@@ -18,6 +18,8 @@ The production catalog currently contains Sol. Use its package as the reference:
 5. Set the primary light, startup camera focus, scale presets, and any per-body home poses. Add guide specifications to bodies that need them. Each guide declares a SPICE center, span, and refresh interval. A center can be absent from the rendered roster. Supply a period only when the path describes a periodic orbit.
 6. Register the definition in `sceneCatalog.ts` after the checks below pass. Keep the scene and body IDs stable so existing v2 links can continue to resolve.
 
+For a scene that needs its own SPICE data, see [Custom SPICE kernels](../custom-kernels/README.md) for the research, build, and release layout.
+
 ## Appearance and alignment
 
 Set each body’s surface color and optional textures, roughness, and atmosphere. Maps use a right-handed body-local frame with north at +Z. A positive `textureLongitudeOffsetRad` rotates the surface texture geometry around body-local +Z before the SPICE body-frame orientation is applied. Frame axes continue to show the SPICE orientation. Cloud maps inherit the same fixed alignment by default, and a drift rate of zero keeps authored cloud landmarks fixed.

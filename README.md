@@ -28,6 +28,8 @@ This viewer ships a small set of **NAIF Generic Kernels** as static assets under
 These kernel files are redistributed **unmodified**, consistent with NAIF's rules:
 https://naif.jpl.nasa.gov/naif/rules.html
 
+See [Custom SPICE kernels](custom-kernels/README.md) for developing and publishing system-specific kernel packs.
+
 ## Scripts
 
 From repo root:
