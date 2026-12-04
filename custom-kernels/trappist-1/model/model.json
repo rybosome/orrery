@@ -1,0 +1,72 @@
+{
+  "solution": "Agol et al. (2021) maximum-likelihood transit-timing fit",
+  "dynamics": "Newtonian point masses",
+  "state_file": "../research/results/candidate-states.csv",
+  "state_sha256": "488439926dba72821cefc9350116b4cd0d75e236d1e354aa4fc488df3bac7ad9",
+  "body_order": ["star", "b", "c", "d", "e", "f", "g", "h"],
+  "time": {
+    "scale": "TDB",
+    "jd_offset": 2450000,
+    "epoch_minus_offset_days": 7257.93115525,
+    "j2000_jd": 2451545,
+    "seconds_per_day": 86400
+  },
+  "units": {
+    "stellar_mass_solar": 0.0898,
+    "stellar_mass_sigma_solar": 0.0023,
+    "au_km": 149597870.7,
+    "g_numerator": 39.4845,
+    "g_year_days": 365.242
+  },
+  "frame": {
+    "name": "TRAPPIST1_AGOL",
+    "origin": "eight-body system barycenter",
+    "axes": "identity relative to source Cartesian axes",
+    "handedness": "right",
+    "x": "sky-plane axis completing the triad",
+    "y": "prograde angular momentum of planar fit",
+    "z": "toward observer",
+    "sky_position_angle_deg": null
+  },
+  "spin": {
+    "bodies": ["b", "c", "d", "e", "f", "g", "h"],
+    "host_fixed_frame": null,
+    "pole_in_model_frame": [0, 1, 0],
+    "obliquity_deg": 0,
+    "longitude": "east positive, right-handed about the pole",
+    "prime_meridian": "body +X points from planet to star at the dynamical epoch",
+    "rate": "uniform positive 2*pi/period about the pole",
+    "period_definition": "least-squares slope of model midtime vs event number over adopted playback",
+    "period_days": {
+      "b": 1.5108832817,
+      "c": 2.4217953157,
+      "d": 4.0496335152,
+      "e": 6.099517046,
+      "f": 9.2064364217,
+      "g": 12.3535464326,
+      "h": 18.7680716488
+    }
+  },
+  "playback": {
+    "start_utc": "2015-09-18T00:00:00Z",
+    "end_utc": "2019-10-28T00:00:00Z",
+    "lsk": "../../../public/static/kernels/naif/lsk/naif0012.tls",
+    "start_minus_offset_days": 7283.500789148378,
+    "end_minus_offset_days": 8784.500800722946
+  },
+  "validation": {
+    "survey_window": [7282.8057, 8785.38901],
+    "common_window": [7662.55436, 8374.794521],
+    "draws_sha256": "25826cf0000245183ff311822d06408e05b063a657b3d707fc4249f9b6c06113",
+    "strict_phase_deg": 1,
+    "strict_position_fraction": 0.02,
+    "system_view_phase_deg": 2,
+    "system_view_position_fraction": 0.04
+  },
+  "state_units": {
+    "mass": "multiples of the host mass (host = 1)",
+    "position": "normalized AU",
+    "velocity": "normalized AU/day",
+    "component_order": ["x", "y", "z", "vx", "vy", "vz"]
+  }
+}
