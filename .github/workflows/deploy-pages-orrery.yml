@@ -256,4 +256,4 @@ jobs:
           edit-mode: replace
           body: |
             <!-- orrery-preview-url -->
-            **orrery preview:** ${{ env.PREVIEW_URL }}
+            **Orrery preview** · [Solar System](${{ env.PREVIEW_URL }}sol) · [TRAPPIST-1](${{ env.PREVIEW_URL }}trappist-1)

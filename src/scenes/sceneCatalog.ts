@@ -1,5 +1,6 @@
 import { validateSceneDefinition, type SceneDefinition } from './sceneDefinition.js'
 import { SOL_SCENE } from './sol.js'
+import { TRAPPIST1_SCENE } from './trappist1.js'
 
 /** Build the route index, validating every entry before the viewer can use it. */
 export function createSceneCatalog(definitions: readonly SceneDefinition[]): ReadonlyMap<string, SceneDefinition> {
@@ -12,7 +13,7 @@ export function createSceneCatalog(definitions: readonly SceneDefinition[]): Rea
   return scenes
 }
 
-const SCENE_CATALOG = createSceneCatalog([SOL_SCENE])
+const SCENE_CATALOG = createSceneCatalog([SOL_SCENE, TRAPPIST1_SCENE])
 
 export const DEFAULT_SCENE: SceneDefinition = SOL_SCENE
 

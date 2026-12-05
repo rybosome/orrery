@@ -21,7 +21,7 @@ const distance = (a: number[], b: number[]) => Math.hypot(...a.map((v, i) => v -
 test('TRAPPIST-1 release reads states, orbit-guide windows, and spin frames in the viewer WASM worker', async ({
   page,
 }) => {
-  // An empty same-origin page lets the viewer client load just this pack, before scene registration.
+  // Isolate pack readback from the rendered scene's animation and WebGL work.
   await page.route('**/kernel-pack-probe', (route) =>
     route.fulfill({ contentType: 'text/html', body: '<!doctype html>' }),
   )
@@ -30,19 +30,18 @@ test('TRAPPIST-1 release reads states, orbit-guide windows, and spin frames in t
     async ({ pack, model, checkpoints, epoch }) => {
       const url = '/src/spice/createSpiceClient.ts'
       const { createSpiceClient }: typeof import('../src/spice/createSpiceClient.js') = await import(url)
-      const client = await createSpiceClient({
-        kernels: pack.kernels.map((path) => ({ path, url: 'static/kernels/' + path })),
-      })
+      const sceneUrl = '/src/scenes/trappist1.ts'
+      const { TRAPPIST1_SCENE: scene }: typeof import('../src/scenes/trappist1.js') = await import(sceneUrl)
+      const client = await createSpiceClient(scene.kernelPack)
       const kit = client.spice.kit
-      const frame = pack.frame.name
-      const center = pack.barycenter.name
-      const host = pack.bodies[0].name
+      const { frame, observer: center } = scene.coordinates
+      const host = scene.bodies.find((body) => body.id === scene.primaryLight.bodyId)!.body
       try {
-        const start = await kit.utcToEt(model.playback.start_utc)
-        const end = await kit.utcToEt(model.playback.end_utc)
+        const start = await kit.utcToEt(scene.time.minUtc)
+        const end = await kit.utcToEt(scene.time.maxUtc)
         const states = await Promise.all(
           checkpoints.map(async ({ body, at }) => {
-            const target = pack.bodies.find((b) => b.modelBody === body)!.name
+            const target = scene.bodies.find((b) => b.id === body)!.body
             const state = await kit.getState({ target, observer: center, frame, at })
             return [...state.position, ...state.velocity]
           }),

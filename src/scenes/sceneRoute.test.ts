@@ -11,7 +11,11 @@ describe('scene routes', () => {
     expect(resolveSceneRoute('/viewer/', '/viewer/')).toMatchObject({ kind: 'scene', scene: { id: 'sol' } })
     expect(resolveSceneRoute('/viewer/sol', '/viewer/')).toMatchObject({ kind: 'scene', scene: { id: 'sol' } })
     expect(resolveSceneRoute('/viewer-other/sol', '/viewer/')).toMatchObject({ kind: 'unknown' })
-    expect(resolveSceneRoute('/trappist-1', '/')).toMatchObject({ kind: 'unknown' })
+    expect(resolveSceneRoute('/viewer/trappist-1', '/viewer/')).toMatchObject({
+      kind: 'scene',
+      scene: { id: 'trappist-1' },
+    })
+    expect(resolveSceneRoute('/unregistered', '/')).toMatchObject({ kind: 'unknown' })
   })
 
   it('canonicalizes only the application root', () => {

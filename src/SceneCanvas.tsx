@@ -30,6 +30,14 @@ import {
 import { snapshotCameraToControllerState, type SceneSnapshotRestore } from './snapshot/sceneSnapshot.js'
 import type { SceneSnapshotV2 } from './snapshot/sceneSnapshotV2.js'
 
+const PLANET_SCALE_MAX = 800
+const PLANET_SCALE_SLIDER_MAX = Math.round(20 * Math.log10(PLANET_SCALE_MAX))
+
+function planetScaleSliderForMultiplier(multiplier: number): number {
+  if (!Number.isFinite(multiplier) || multiplier <= 1) return 0
+  return THREE.MathUtils.clamp(Math.round(20 * Math.log10(multiplier)), 0, PLANET_SCALE_SLIDER_MAX)
+}
+
 type AdvancedPaneId = 'time' | 'scale' | 'guides' | 'orbits' | 'system' | 'rendering'
 
 type AdvancedHelpTopicId =
@@ -84,7 +92,7 @@ const ADVANCED_PANES: Array<{ id: AdvancedPaneId; tabLabel: string; title: strin
     id: 'rendering',
     tabLabel: 'RENDERING',
     title: 'RENDERING',
-    summary: 'Sun postprocessing and lighting/emissive tuning.',
+    summary: 'Stellar emission, lighting, and bloom.',
   },
 ]
 
@@ -120,17 +128,17 @@ const ADVANCED_HELP: Record<AdvancedHelpTopicId, { title: string; short: string;
     title: 'Planet scale',
     short: 'Makes planets easier to see/click.',
     body: [
-      'Boosts the rendered size of planets and moons (everything except the Sun).',
-      'Useful when zoomed far out or when focusing the Sun (so nearby planets are still clickable).',
+      'Boosts the rendered size of planets and moons.',
+      'Useful when zoomed far out or when focusing the star (so nearby planets are still clickable).',
       'This is a visual exaggeration only; orbits/positions remain physically accurate.',
     ],
   },
   sunScale: {
-    title: 'Sun scale',
-    short: 'Helps keep the Sun visible at long distances.',
+    title: 'Star scale',
+    short: 'Helps keep the star visible at long distances.',
     body: [
-      'Boosts the rendered radius of the Sun only.',
-      'Useful when focusing outer planets so the Sun stays visible and easier to locate.',
+      'Boosts the rendered radius of the star.',
+      'Useful when focusing outer planets so the star stays visible and easier to locate.',
       'Visual-only; SPICE positions are unchanged.',
     ],
   },
@@ -206,10 +214,10 @@ const ADVANCED_HELP: Record<AdvancedHelpTopicId, { title: string; short: string;
     ],
   },
   j2000Axes: {
-    title: 'J2000 axes',
+    title: 'Scene axes',
     short: 'Global inertial reference frame axes.',
     body: [
-      'Shows a fixed inertial axes widget (J2000 frame) for orientation reference.',
+      'Shows the axes of the scene’s inertial frame.',
       'This is separate from body-fixed axes, which rotate with a body.',
     ],
   },
@@ -252,6 +260,9 @@ export function SceneCanvas({
 }) {
   const bodiesById = useMemo(() => new Map(definition.bodies.map((body) => [body.id, body])), [definition])
   const starId = definition.primaryLight.bodyId
+  const starLabel = bodiesById.get(starId)?.style.label ?? starId
+  const initialScalePreset = definition.viewer.initialScalePreset ?? 'planetary'
+  const initialScale = definition.viewer.scalePresets[initialScalePreset]
   const [timeStore] = useState(() => createTimeStore(definition.time))
   const sceneReadyRef = useRef(false)
   const [sceneStartupError, setSceneStartupError] = useState<string | null>(null)
@@ -346,11 +357,11 @@ export function SceneCanvas({
   const [orbitLineWidthPx, setOrbitLineWidthPx] = useState(1.5)
   const [orbitSamplesPerOrbit, setOrbitSamplesPerOrbit] = useState(512)
   const [orbitMaxTotalPoints, setOrbitMaxTotalPoints] = useState(10_000)
-  // Top-level orbit paths toggle (non-advanced, default off)
-  const [orbitPathsEnabled, setOrbitPathsEnabled] = useState(false)
+  // The scene chooses whether its orbit guides are visible on arrival.
+  const [orbitPathsEnabled, setOrbitPathsEnabled] = useState(definition.viewer.initialOrbitPaths ?? false)
   // Sun visual scale multiplier: 1 = true size, >1 = enlarged for visibility.
   // This is ephemeral (not persisted) and only affects the Sun's rendered radius.
-  const [sunScaleMultiplier, setSunScaleMultiplier] = useState(1)
+  const [sunScaleMultiplier, setSunScaleMultiplier] = useState(initialScale.starMultiplier)
   // Labels toggle (non-advanced, default off)
   const [labelsEnabled, setLabelsEnabled] = useState(false)
   // Occlusion toggle for labels (advanced, default off)
@@ -368,25 +379,14 @@ export function SceneCanvas({
   // Planet visual scale multiplier (applies to all non-Sun bodies, including the Moon).
   // Uses a log-scale slider so the range can go "absurdly" large without being fiddly.
   // This is ephemeral (not persisted) and only affects rendered radii.
-  const [planetScaleSlider, setPlanetScaleSlider] = useState(0)
-  const [scalePreset, setScalePreset] = useState<'planetary' | 'solar'>('planetary')
-
-  const PLANET_SCALE_MAX = 800
-  const PLANET_SCALE_SLIDER_MAX = Math.round(20 * Math.log10(PLANET_SCALE_MAX))
+  const [planetScaleSlider, setPlanetScaleSlider] = useState(() =>
+    planetScaleSliderForMultiplier(initialScale.planetMultiplier),
+  )
+  const [scalePreset, setScalePreset] = useState(initialScalePreset)
 
   const planetScaleMultiplier = useMemo(
     () => Math.min(PLANET_SCALE_MAX, Math.pow(10, planetScaleSlider / 20)),
     [planetScaleSlider],
-  )
-
-  const planetScaleSliderForMultiplier = useCallback(
-    (multiplier: number) => {
-      if (!Number.isFinite(multiplier) || multiplier <= 1) return 0
-
-      const raw = 20 * Math.log10(multiplier)
-      return THREE.MathUtils.clamp(Math.round(raw), 0, PLANET_SCALE_SLIDER_MAX)
-    },
-    [PLANET_SCALE_SLIDER_MAX],
   )
 
   // HUD stats state - updated on render frames when HUD is enabled
@@ -630,7 +630,7 @@ export function SceneCanvas({
       controller.applyToCamera(camera)
       invalidateRef.current?.()
     },
-    [definition.viewer, planetScaleSliderForMultiplier, zoomSliderForRadius],
+    [definition.viewer, zoomSliderForRadius],
   )
 
   // Enable keyboard controls (disabled in e2e mode)
@@ -1022,7 +1022,7 @@ export function SceneCanvas({
         },
       })
     },
-    [timeStore, planetScaleSliderForMultiplier, zoomSliderForRadius],
+    [timeStore, zoomSliderForRadius],
   )
 
   // Subscribe to time store changes and update the scene (without React rerenders)
@@ -1650,7 +1650,7 @@ export function SceneCanvas({
 
                     <div className="advancedSlider">
                       <span className="advancedSliderLabel advancedControlLabel">
-                        <span>Sun Scale</span>
+                        <span>Star Scale</span>
                         <AdvancedHelpButton topic="sunScale" onOpen={setAdvancedHelpTopic} />
                       </span>
                       <input
@@ -1847,10 +1847,12 @@ export function SceneCanvas({
                         type="button"
                         onClick={refocusSun}
                         disabled={focusBody === starId}
-                        title="Quickly refocus the scene on the Sun"
+                        title={`Refocus on ${starLabel}`}
                       >
                         <span className="asciiBtnBracket">[</span>
-                        <span className="asciiBtnContent">{focusBody === starId ? 'focus sun' : 'Focus Sun'}</span>
+                        <span className="asciiBtnContent">
+                          {focusBody === starId ? 'Focused on' : 'Focus'} {starLabel}
+                        </span>
                         <span className="asciiBtnBracket">]</span>
                       </button>
                     </div>
@@ -1905,7 +1907,7 @@ export function SceneCanvas({
                           onChange={(e) => setShowJ2000Axes(e.target.checked)}
                         />
                         <span className="asciiCheckboxBox" aria-hidden="true" />
-                        <span className="asciiCheckboxLabel">J2000 Axes</span>
+                        <span className="asciiCheckboxLabel">{definition.coordinates.frame} Axes</span>
                       </label>
                       <AdvancedHelpButton topic="j2000Axes" onOpen={setAdvancedHelpTopic} />
                     </div>
@@ -2161,7 +2163,7 @@ export function SceneCanvas({
                     </div>
 
                     <div className="advancedSlider">
-                      <span className="advancedSliderLabel">Sun light</span>
+                      <span className="advancedSliderLabel">Star light</span>
                       <input
                         type="range"
                         min={0}
@@ -2174,7 +2176,7 @@ export function SceneCanvas({
                     </div>
 
                     <div className="advancedSlider">
-                      <span className="advancedSliderLabel">Sun emissive</span>
+                      <span className="advancedSliderLabel">Star emissive</span>
                       <input
                         type="range"
                         min={0}
@@ -2193,7 +2195,7 @@ export function SceneCanvas({
                           type="color"
                           value={sunEmissiveColor}
                           onChange={(e) => setSunEmissiveColor(e.target.value)}
-                          aria-label="Sun emissive color"
+                          aria-label={`${starLabel} emissive color`}
                         />
                         <input
                           className="advancedTextInput"

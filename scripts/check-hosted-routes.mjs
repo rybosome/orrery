@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
 import { setTimeout as delay } from 'node:timers/promises'
 
+import trappistPack from '../custom-kernels/trappist-1/pack.json' with { type: 'json' }
 import { V1_MARS_VIEW_PAYLOAD } from '../src/snapshot/fixtures/v1SolViews.ts'
 import { V2_SOL_MARS_VIEW_PAYLOAD } from '../src/snapshot/fixtures/v2SolViews.ts'
 
@@ -55,6 +56,7 @@ await Promise.all(
     `/sol/s/${V2_SOL_MARS_VIEW_PAYLOAD}`,
     '/sol/s/invalid',
     '/trappist-1',
+    '/trappist-1/s/invalid',
   ].map(checkShell),
 )
 
@@ -62,8 +64,12 @@ const bundle = await get(entry)
 assert.match(bundle.headers.get('content-type') ?? '', /javascript/i)
 await bundle.body.cancel()
 
-const lsk = await get('/static/kernels/naif/lsk/naif0012.tls')
-assert.match(await lsk.text(), /^KPL\/LSK/)
+for (const kernel of trappistPack.kernels) {
+  const path = `/static/kernels/${kernel}`
+  const expected = await readFile(new URL(`../dist${path}`, import.meta.url))
+  const served = Buffer.from(await (await get(path)).arrayBuffer())
+  assert.ok(served.equals(expected), `${path} should match the built kernel bytes`)
+}
 
 const wasm = new Uint8Array(await (await get('/static/backend-wasm/dist/tspice_backend_wasm.wasm')).arrayBuffer())
 assert.deepEqual([...wasm.slice(0, 4)], [0, 97, 115, 109], 'The worker should receive WebAssembly bytes')
