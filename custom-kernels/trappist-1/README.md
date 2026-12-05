@@ -1,6 +1,6 @@
 # TRAPPIST-1 custom kernels
 
-The [adopted model](model/model.json) uses Agol et al.'s 2021 eight-body maximum-likelihood solution. It defines the physical scale, local coordinate system, planetary spin assumptions and historical playback interval for a future kernel pack. The [validation report](validation/README.md) gives the numerical and observational checks behind these choices. The [research handoff](research/analysis/orbital-solution.md) and [source index](research/sources.md) trace the inputs to their authors.
+The [adopted model](model/model.json) uses Agol et al.'s 2021 eight-body maximum-likelihood solution. It defines the physical scale, local coordinate system, planetary spin assumptions and historical playback interval for the [v1 kernel pack](release.md). The [validation report](validation/README.md) gives the numerical and observational checks behind these choices. The [research handoff](research/analysis/orbital-solution.md) and [source index](research/sources.md) trace the inputs to their authors.
 
 ## Handoff to kernel, scene and appearance authors
 
@@ -16,4 +16,4 @@ Within [model.json](model/model.json), `state_file` and `playback.lsk` resolve r
 
 For a surface map, take local +Z along the declared pole and local +X along the **planet-to-star** direction at the epoch. Set local +Y to +Z cross +X. Longitude increases eastward from +X toward +Y. Rotate these axes by `+2π × (t − epoch) / period` about the pole with time in days. The seven sidereal periods in the JSON approximate 1:1 spin using mean orbital periods measured across playback. A longitude-zero feature starts at local noon. Its substellar offset varies as the planets speed up and slow down. The [timing summary](validation/timing-summary.csv) includes the maximum sampled offset for each planet.
 
-The next pack builder can use the [40 physical state checkpoints](validation/epoch-checkpoints.csv) to test SPICE reads, including the moving host. Allocate SPICE targets and realize the named frame when packaging. Provide segment padding for orbit guides beyond user-facing endpoints. The scene's physical radii, visual scaling and primary light belong in the [scene definition](../../docs/scene-authoring.md). Kernel generation remains a separate release operation.
+The [pack release](release.md) records SPICE target IDs, load order, file checksums, coverage, numerical accuracy and regeneration instructions. The [machine-readable manifest](pack.json) provides the names and paths for the scene. Select the local barycenter as observer, the moving host as orbit-guide center and the star as primary light. The [scene authoring guide](../../docs/scene-authoring.md) describes physical radii, visual scaling and texture alignment.
