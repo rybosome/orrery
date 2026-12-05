@@ -60,7 +60,7 @@ test('Sol has an ordinary scene route and explicit invalid share fallback', asyn
 })
 
 test('an unregistered scene shows a link to Sol', async ({ page }) => {
-  await page.goto('/trappist-1')
+  await page.goto('/unregistered')
   await expect(page.getByRole('heading', { name: 'Unknown scene' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Open the Solar System' })).toHaveAttribute('href', '/sol')
 })

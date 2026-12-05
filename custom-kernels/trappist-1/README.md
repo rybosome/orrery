@@ -17,3 +17,9 @@ Within [model.json](model/model.json), `state_file` and `playback.lsk` resolve r
 For a surface map, take local +Z along the declared pole and local +X along the **planet-to-star** direction at the epoch. Set local +Y to +Z cross +X. Longitude increases eastward from +X toward +Y. Rotate these axes by `+2π × (t − epoch) / period` about the pole with time in days. The seven sidereal periods in the JSON approximate 1:1 spin using mean orbital periods measured across playback. A longitude-zero feature starts at local noon. Its substellar offset varies as the planets speed up and slow down. The [timing summary](validation/timing-summary.csv) includes the maximum sampled offset for each planet.
 
 The [pack release](release.md) records SPICE target IDs, load order, file checksums, coverage, numerical accuracy and regeneration instructions. The [machine-readable manifest](pack.json) provides the names and paths for the scene. Select the local barycenter as observer, the moving host as orbit-guide center and the star as primary light. The [scene authoring guide](../../docs/scene-authoring.md) describes physical radii, visual scaling and texture alignment.
+
+## Viewer scene
+
+Open `/trappist-1` in a running Orrery deployment. The overview starts at the midpoint of validated playback with orbit guides enabled. The system preset enlarges the planets by about 32× and the star by 5×. The planetary preset focuses on e and restores physical sizes. The planet colors are illustrative.
+
+The [scene definition](../../src/scenes/trappist1.ts) uses the central radii from Agol et al. (2021). Table 6 reports the planet radii in units of 10⁸ cm (1,000 km). Table 7 gives the stellar radius as 0.1192 nominal solar radii, converted with 695,700 km per solar radius. [Paper](https://doi.org/10.3847/PSJ/abd022) · [Authors’ source tables](https://github.com/ericagol/TRAPPIST1_Spitzer/blob/0a417ab77425a016eed2b492efa8a556631ac152/tex/refining_trappist1_ttvs.tex)

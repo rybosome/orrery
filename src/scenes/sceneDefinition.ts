@@ -34,6 +34,8 @@ export interface SceneDefinition {
   time: SceneTimeDefinition
   viewer: {
     initialFocusId: string
+    initialScalePreset?: 'planetary' | 'solar'
+    initialOrbitPaths?: boolean
     cameraFovDeg: number
     homePoses: ReadonlyMap<string, CameraControllerState>
     scalePresets: Readonly<
