@@ -1,0 +1,72 @@
+{
+  "kernels": [
+    "naif/lsk/naif0012.tls",
+    "trappist-1/trappist-1.tf",
+    "trappist-1/trappist-1.tpc",
+    "trappist-1/trappist-1.bsp"
+  ],
+  "barycenter": {
+    "name": "TRAPPIST-1 BARYCENTER",
+    "id": 1500001000
+  },
+  "frame": {
+    "name": "TRAPPIST1_AGOL",
+    "id": 1500010
+  },
+  "bodies": [
+    {
+      "modelBody": "star",
+      "name": "TRAPPIST-1",
+      "id": 1500001001
+    },
+    {
+      "modelBody": "b",
+      "name": "TRAPPIST-1 B",
+      "id": 1500001002,
+      "fixedFrame": "TRAPPIST1_B_FIXED",
+      "frameId": 1500012
+    },
+    {
+      "modelBody": "c",
+      "name": "TRAPPIST-1 C",
+      "id": 1500001003,
+      "fixedFrame": "TRAPPIST1_C_FIXED",
+      "frameId": 1500013
+    },
+    {
+      "modelBody": "d",
+      "name": "TRAPPIST-1 D",
+      "id": 1500001004,
+      "fixedFrame": "TRAPPIST1_D_FIXED",
+      "frameId": 1500014
+    },
+    {
+      "modelBody": "e",
+      "name": "TRAPPIST-1 E",
+      "id": 1500001005,
+      "fixedFrame": "TRAPPIST1_E_FIXED",
+      "frameId": 1500015
+    },
+    {
+      "modelBody": "f",
+      "name": "TRAPPIST-1 F",
+      "id": 1500001006,
+      "fixedFrame": "TRAPPIST1_F_FIXED",
+      "frameId": 1500016
+    },
+    {
+      "modelBody": "g",
+      "name": "TRAPPIST-1 G",
+      "id": 1500001007,
+      "fixedFrame": "TRAPPIST1_G_FIXED",
+      "frameId": 1500017
+    },
+    {
+      "modelBody": "h",
+      "name": "TRAPPIST-1 H",
+      "id": 1500001008,
+      "fixedFrame": "TRAPPIST1_H_FIXED",
+      "frameId": 1500018
+    }
+  ]
+}
