@@ -38,6 +38,8 @@ export interface KeyboardControlsOptions {
   toggleLabels?: () => void
   /** Reset the free-look offset (recenter view) */
   resetLookOffset?: () => void
+  /** Recompute a time-dependent home view from the current scene sample. */
+  refocusBody?: () => void
   /** Snapshot of the initial controller state (used for Reset / R). */
   initialControllerStateRef?: React.RefObject<CameraControllerState | null>
 
@@ -108,6 +110,7 @@ export function useKeyboardControls({
   toggleHelp,
   toggleLabels,
   resetLookOffset,
+  refocusBody,
   initialControllerStateRef,
   resetControllerStateByBodyRef,
   focusBodyRef,
@@ -385,6 +388,7 @@ export function useKeyboardControls({
           e.preventDefault()
           cancelFocusTweenRef.current?.()
           {
+            if (refocusBody) return refocusBody()
             const focusKey = focusBodyRef?.current != null ? String(focusBodyRef.current).toUpperCase() : undefined
 
             const perBody = resetControllerStateByBodyRef?.current ?? null
@@ -455,6 +459,7 @@ export function useKeyboardControls({
     controllerRef,
     cameraRef,
     canvasRef,
+    refocusBody,
     initialControllerStateRef,
     resetControllerStateByBodyRef,
     focusBodyRef,

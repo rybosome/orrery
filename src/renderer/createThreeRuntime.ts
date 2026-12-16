@@ -6,7 +6,7 @@ import { SavePass } from 'three/examples/jsm/postprocessing/SavePass.js'
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js'
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
 import { SUN_BLOOM_LAYER } from '../renderLayers.js'
-import { CameraController, type CameraControllerState } from '../controls/CameraController.js'
+import { CameraController, type CameraControllerState, type OrbitUp } from '../controls/CameraController.js'
 import { createSelectionOverlay, type SelectionOverlay } from '../scene/SelectionOverlay.js'
 import { createSkydome, type CreateSkydomeOptions } from '../scene/Skydome.js'
 import { createStarfield, type StarfieldHandle } from '../scene/Starfield.js'
@@ -74,6 +74,7 @@ export function createThreeRuntime(args: {
   /** Keep invalidate behavior in sync with the sky animation RAF loop. */
   skyAnimationActiveRef: { current: boolean }
 
+  orbitUp?: OrbitUp
   initialFocusBody: BodyRef
   initialCameraFovDeg: number
   getHomePresetState: (focusBody: BodyRef) => CameraControllerState | null
@@ -99,6 +100,7 @@ export function createThreeRuntime(args: {
     enableLogDepth,
     starSeed,
     skyAnimationActiveRef,
+    orbitUp = 'z',
     initialFocusBody,
     initialCameraFovDeg,
     getHomePresetState,
@@ -155,14 +157,15 @@ export function createThreeRuntime(args: {
 
   const camera = new THREE.PerspectiveCamera(initialCameraFovDeg, 1, DEFAULT_NEAR, 10_000)
 
-  // Z-up to match SPICE/IAU north (+Z) and keep orbit controls consistent.
-  camera.up.set(0, 0, 1)
+  if (orbitUp === 'z') camera.up.set(0, 0, 1)
   camera.position.set(2.2, 1.4, 2.2)
   camera.lookAt(0, 0, 0)
 
   // If we have a home preset for the initial focus body, start there.
   const initialHomePreset = getHomePresetState(initialFocusBody)
-  const controller = initialHomePreset ? new CameraController(initialHomePreset) : CameraController.fromCamera(camera)
+  const controller = initialHomePreset
+    ? new CameraController(initialHomePreset, { orbitUp })
+    : CameraController.fromCamera(camera, undefined, orbitUp)
 
   if (initialHomePreset) {
     controller.applyToCamera(camera)

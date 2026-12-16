@@ -20,9 +20,9 @@ The [pack release](release.md) records SPICE target IDs, load order, file checks
 
 ## Viewer scene
 
-Open `/trappist-1` in a running Orrery deployment. The overview starts at the midpoint of validated playback with orbit guides enabled. The system preset enlarges the planets by about 32× and the star by 5×. The planetary preset focuses on e and restores physical sizes.
+Open `/trappist-1` in a running Orrery deployment. The scene opens on the [Drowned Ring](../../public/static/textures/planets/README.md#trappist-1-b--the-drowned-ring) on b at the midpoint of validated playback, with physical sizes and orbit guides hidden. Horizontal drags orbit around +Y, the system’s north axis. The system preset enlarges the planets by about 32× and the star by 5×. The planetary preset returns to b and restores physical sizes.
 
-To see the [Drowned Ring](../../public/static/textures/planets/README.md#trappist-1-b--the-drowned-ring), choose **Controls → Guides → TRAPPIST-1 b**. Turn off orbit paths for an unobstructed view. Its geography and the solid colors used for c–h are artistic interpretations. The surface alignment leaves the SPICE spin model unchanged.
+Press **R** while focused on b to recenter the ring at the current playback time. Its geography and the solid colors used for c–h are artistic interpretations. The surface alignment leaves the SPICE spin model unchanged.
 
 The [scene definition](../../src/scenes/trappist1.ts) uses the central radii from Agol et al. (2021). Table 6 reports the planet radii in units of 10⁸ cm (1,000 km). Table 7 gives the stellar radius as 0.1192 nominal solar radii, converted with 695,700 km per solar radius. [Paper](https://doi.org/10.3847/PSJ/abd022) · [Authors’ source tables](https://github.com/ericagol/TRAPPIST1_Spitzer/blob/0a417ab77425a016eed2b492efa8a556631ac152/tex/refining_trappist1_ttvs.tex)
 

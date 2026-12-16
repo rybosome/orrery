@@ -46,7 +46,7 @@ export type SceneUiState = {
 
 export type SpiceSceneRuntime = {
   spice: SpiceAsync
-  updateScene: (next: SceneUiState, options?: { required?: boolean }) => Promise<void>
+  updateScene: (next: SceneUiState, options?: { required?: boolean; refocus?: boolean }) => Promise<void>
   afterRender: () => void
   onDrawingBufferResize: (bufferSize: { width: number; height: number }) => void
   dispose: () => void
@@ -338,7 +338,7 @@ async function buildSceneRuntime(
 
   const ORBIT_MIN_POINTS_PER_ORBIT = 32
 
-  const updateScene: SpiceSceneRuntime['updateScene'] = async (next, { required = false } = {}) => {
+  const updateScene: SpiceSceneRuntime['updateScene'] = async (next, { required = false, refocus = false } = {}) => {
     const token = ++sceneUpdateToken
 
     try {
@@ -377,7 +377,7 @@ async function buildSceneRuntime(
         shouldAutoZoomOnFocusChange({
           isE2e,
           nextFocusBody: next.focusBody,
-          lastAutoZoomFocusBody,
+          lastAutoZoomFocusBody: refocus ? undefined : lastAutoZoomFocusBody,
           skipAutoZoomForFocusBody,
         })
 
@@ -451,18 +451,21 @@ async function buildSceneRuntime(
                 controller.maxRadius,
               )
               controller.restore(
-                bodyFixedFocusPose(mat3ToMatrix4(lastBodyFixedRotation), focusLongitudeRad, nextRadius),
+                bodyFixedFocusPose(
+                  mat3ToMatrix4(lastBodyFixedRotation),
+                  focusLongitudeRad,
+                  nextRadius,
+                  controller.orbitUp,
+                ),
               )
             } else if (String(next.focusBody) !== starId) {
               // Otherwise bias the camera to keep the star in view.
-              const sunPosWorld = new THREE.Vector3(
-                sunDirKm[0] * kmToWorld,
-                sunDirKm[1] * kmToWorld,
-                sunDirKm[2] * kmToWorld,
+              const sunPosOrbit = controller.toOrbitFrame(
+                new THREE.Vector3(sunDirKm[0] * kmToWorld, sunDirKm[1] * kmToWorld, sunDirKm[2] * kmToWorld),
               )
 
-              if (sunPosWorld.lengthSq() > 1e-12) {
-                const sunDir = sunPosWorld.clone().normalize()
+              if (sunPosOrbit.lengthSq() > 1e-12) {
+                const sunDir = sunPosOrbit.clone().normalize()
 
                 // Current forward direction (camera -> target) derived from the
                 // controller's yaw/pitch (target/radius don't affect direction).
@@ -497,7 +500,7 @@ async function buildSceneRuntime(
 
                 if (!sunInFov || !sunNotOccluded) {
                   const angles = computeOrbitAnglesToKeepPointInView({
-                    pointWorld: sunPosWorld,
+                    pointWorld: sunPosOrbit,
                     cameraFovDeg: next.cameraFovDeg,
                     cameraAspect: camera.aspect,
                     desiredOffAxisRad: minSeparationRad,

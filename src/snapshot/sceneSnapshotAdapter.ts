@@ -53,7 +53,10 @@ export function captureSnapshotView(input: SceneSnapshotCaptureInput): SceneSnap
   const direction = playbackDirectionForRate(input.time.rateSecPerSec)
 
   return {
-    camera: cameraControllerStateToSnapshotCamera(input.controller.snapshot()),
+    camera: {
+      ...cameraControllerStateToSnapshotCamera(input.controller.snapshot()),
+      ...(input.controller.orbitUp === 'y' && { orbitUp: 'y' }),
+    },
     player: {
       etSec: input.time.etSec,
       rateSecPerSec: input.time.rateSecPerSec,

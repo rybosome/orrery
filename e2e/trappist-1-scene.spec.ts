@@ -1,8 +1,10 @@
 import { expect, test } from '@playwright/test'
 
+import { decodeSnapshotDocument } from '../src/snapshot/sceneSnapshotCodec.js'
+import type { SceneSnapshotV2 } from '../src/snapshot/sceneSnapshotV2.js'
 import pack from '../custom-kernels/trappist-1/pack.json' with { type: 'json' }
 
-test('TRAPPIST-1 opens in system view and a generated share restores a planet close-up', async ({ page }) => {
+test('TRAPPIST-1 opens on b at physical scale and a generated share restores a different focus', async ({ page }) => {
   await page.setViewportSize({ width: 900, height: 650 })
   const loaded = new Set<string>()
   page.on('response', (response) => {
@@ -15,7 +17,7 @@ test('TRAPPIST-1 opens in system view and a generated share restores a planet cl
   await expand.click()
   await page.getByRole('tab', { name: 'GUIDES', exact: true }).click()
   const focus = page.getByRole('combobox')
-  await expect(focus).toHaveValue('star')
+  await expect(focus).toHaveValue('b')
   await expect(focus.getByRole('option')).toHaveText([
     'TRAPPIST-1',
     ...'bcdefgh'.split('').map((k) => 'TRAPPIST-1 ' + k),
@@ -25,10 +27,15 @@ test('TRAPPIST-1 opens in system view and a generated share restores a planet cl
     expect(loaded.has('/static/textures/planets/trappist-1b-' + name)).toBe(true)
   }
   await page.getByRole('tab', { name: 'ORBITS', exact: true }).click()
-  await expect(page.getByRole('checkbox', { name: 'Orbit Paths' })).toBeChecked()
+  await expect(page.getByRole('checkbox', { name: 'Orbit Paths' })).not.toBeChecked()
   await page.getByRole('tab', { name: 'SCALE', exact: true }).click()
+  await expect(page.getByTitle('Planetary scale preset')).toHaveAttribute('aria-pressed', 'true')
+  await page.getByTitle('Solar scale preset').click()
   await expect(page.getByTitle('Solar scale preset')).toHaveAttribute('aria-pressed', 'true')
   await page.getByTitle('Planetary scale preset').click()
+  await page.getByRole('tab', { name: 'GUIDES', exact: true }).click()
+  await expect(focus).toHaveValue('b')
+  await focus.selectOption('e')
   await page.getByRole('tab', { name: 'TIME', exact: true }).click()
   await page.getByTitle('Step forward 60s').click()
   const time = await page.locator('.playbackTimeValue').last().innerText()
@@ -58,4 +65,39 @@ test('TRAPPIST-1 e keeps its illuminated hemisphere when focus moves to the host
   expect(planet.lit - planet.dark).toBeGreaterThan(25)
   expect(Math.abs(planet.lit - star.lit)).toBeLessThanOrEqual(3)
   expect(Math.abs(planet.dark - star.dark)).toBeLessThanOrEqual(3)
+})
+
+test('dragging orbits b on independent axes and Reset restores the ring', async ({ page }) => {
+  await page.setViewportSize({ width: 1000, height: 650 })
+  await page.goto('/trappist-1')
+  await page.getByRole('button', { name: 'Expand controls' }).click({ timeout: 25000 })
+  await page.getByRole('tab', { name: 'SYSTEM', exact: true }).click()
+  const capture = async () => {
+    await page.getByRole('button', { name: /Create snapshot URL/ }).click()
+    const link = await page.locator('.advancedSnapshotUrlValue').innerText()
+    const decoded = decodeSnapshotDocument(new URL(link).pathname.split('/').pop()!)
+    if (!decoded.ok) throw new Error(decoded.error.message)
+    return (decoded.document as SceneSnapshotV2).camera
+  }
+  const drag = async (dx: number, dy: number) => {
+    await page.mouse.move(800, 300)
+    await page.mouse.down()
+    await page.mouse.move(800 + dx, 300 + dy, { steps: 3 })
+    await page.mouse.up()
+  }
+  const home = await capture()
+  expect(home.orbitUp).toBe('y')
+  expect(home.pitch).toBeCloseTo(0)
+  expect(home.lookRoll).toBeCloseTo(0)
+  expect(home.radius).toBeCloseTo(0.0204, 4)
+  await drag(80, 0)
+  const horizontal = await capture()
+  expect(horizontal.yaw).toBeLessThan(home.yaw)
+  expect(horizontal.pitch).toBeCloseTo(home.pitch)
+  await drag(0, 80)
+  const vertical = await capture()
+  expect(vertical.yaw).toBeCloseTo(horizontal.yaw)
+  expect(vertical.pitch).toBeLessThan(horizontal.pitch)
+  await page.keyboard.press('r')
+  expect(await capture()).toEqual(home)
 })

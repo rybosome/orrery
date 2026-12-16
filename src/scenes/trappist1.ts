@@ -85,7 +85,6 @@ const overview: CameraControllerState = {
   lookPitch: 0,
   lookRoll: 0,
 }
-const closeup: CameraControllerState = { ...overview, radius: 0.035 }
 const midpoint = (model.playback.start_minus_offset_days + model.playback.end_minus_offset_days) / 2
 
 /** Historical eight-body scene backed by the TRAPPIST-1 v1 kernel release. */
@@ -106,13 +105,14 @@ export const TRAPPIST1_SCENE = {
     resumeRates: { closeSecPerSec: 60, wideSecPerSec: 3600, maxSecPerSec: day },
   },
   viewer: {
-    initialFocusId: host.modelBody,
-    initialScalePreset: 'solar',
-    initialOrbitPaths: true,
+    orbitUp: 'y',
+    initialFocusId: 'b',
+    initialScalePreset: 'planetary',
+    initialOrbitPaths: false,
     cameraFovDeg: 50,
     homePoses: new Map([[host.modelBody, overview]]),
     scalePresets: {
-      planetary: { focusId: 'e', planetMultiplier: 1, starMultiplier: 1, cameraPose: closeup },
+      planetary: { focusId: 'b', planetMultiplier: 1, starMultiplier: 1 },
       solar: { focusId: host.modelBody, planetMultiplier: 10 ** 1.5, starMultiplier: 5, cameraPose: overview },
     },
     radiusLimits: { minRadius: 0.006, maxRadius: 180 },
