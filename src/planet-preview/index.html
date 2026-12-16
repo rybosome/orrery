@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Planet preview · Orrery</title>
+    <link rel="stylesheet" href="./preview.css" />
+  </head>
+  <body>
+    <main>
+      <canvas aria-label="Planet surface"></canvas>
+      <header><strong>ORRERY</strong> / Material preview</header>
+    </main>
+    <aside>
+      <section>
+        <h1>Surface maps</h1>
+        <dl></dl>
+        <output id="status">Loading…</output>
+        <div id="notice" role="status">
+          <div id="error"></div>
+          <div id="warning"></div>
+        </div>
+      </section>
+      <section>
+        <h2>Sol lighting</h2>
+        <label for="phase">Phase <output id="degrees"></output></label>
+        <input id="phase" type="range" min="0" max="180" step="any" />
+        <label><input type="checkbox" id="relief" /> Normal map</label>
+      </section>
+      <section>
+        <button id="freeze" disabled>Freeze reference</button>
+        <label><input type="checkbox" id="compare" disabled /> Show reference</label>
+        <button id="reset">Reset view</button>
+      </section>
+      <footer>Drag to orbit · Scroll to zoom</footer>
+    </aside>
+    <script type="module" src="./preview.ts"></script>
+  </body>
+</html>
