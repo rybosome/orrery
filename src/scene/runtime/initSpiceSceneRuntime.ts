@@ -172,6 +172,7 @@ async function buildSceneRuntime(
       bodyId,
       appearance: body.style.appearance,
       deferTexturesUntil: priority ? undefined : firstFrame,
+      refine: !isE2e && bodyId === args.initialFocusId ? { firstFrame, invalidate } : undefined,
     })
 
     mesh.userData.bodyId = bodyId
