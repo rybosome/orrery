@@ -1,0 +1,523 @@
+{
+  "$schema": "./attribution.schema.json",
+  "sources": [
+    {
+      "id": "archive-earth",
+      "creator": "NASA Visible Earth / GSFC",
+      "credit": "Historical Blue Marble land, ocean and ice map used in the tspice-viewer capture at 256 × 128.",
+      "rights": "NASA",
+      "url": "https://eoimages.gsfc.nasa.gov/images/imagerecords/57000/57730/land_ocean_ice_2048.png"
+    },
+    {
+      "id": "clouds",
+      "creator": "NASA Earth Observatory",
+      "credit": "Blue Marble cloud composite. NASA Visible Earth / GSFC, Reto Stöckli and the MODIS team.",
+      "rights": "NASA",
+      "url": "https://eoimages.gsfc.nasa.gov/images/imagerecords/57000/57747/cloud_combined_2048.jpg"
+    },
+    {
+      "id": "comparison",
+      "creator": "tspice-viewer contributors",
+      "credit": "Historical screenshots of the viewer for the texture tint comparison in tspice #155.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/tspice/commit/62e7749e2afe00f4c54384fe485e2a6d01601c0e"
+    },
+    {
+      "id": "concepts",
+      "creator": "Orrery",
+      "credit": "Original generated A3 concept artwork for The Drowned Ring. These are speculative studies.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/orrery/blob/main/docs/planet-art/trappist-1b/README.md"
+    },
+    {
+      "id": "earth",
+      "creator": "NASA Earth Observatory",
+      "credit": "Blue Marble land, ocean and ice map. NASA Visible Earth / GSFC, Reto Stöckli and the MODIS team.",
+      "rights": "NASA",
+      "url": "https://eoimages.gsfc.nasa.gov/images/imagerecords/57000/57730/land_ocean_ice_2048.png"
+    },
+    {
+      "id": "earth-view",
+      "creator": "Orrery",
+      "credit": "Orrery Earth screenshot for the README, confirmed by the maintainer.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/orrery/commit/4e063e36c591a94c89764bef3df43262346daa5c"
+    },
+    {
+      "id": "icons",
+      "creator": "Orrery",
+      "credit": "Original AI-generated icon artwork for Orrery, confirmed by the maintainer. Imported from tspice PR #246.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/tspice/pull/246"
+    },
+    {
+      "id": "jupiter",
+      "creator": "JPL & Caltech",
+      "credit": "Voyager-based Jupiter map from NASA 3D Resources.",
+      "rights": "NASA",
+      "url": "https://science.nasa.gov/3d-resources/jupiter/"
+    },
+    {
+      "id": "lights",
+      "creator": "NASA Earth Observatory",
+      "credit": "Black Marble 2016. NASA Earth Observatory image by Joshua Stevens, using Suomi NPP VIIRS data from Miguel Román, NASA GSFC.",
+      "rights": "NASA",
+      "url": "https://assets.science.nasa.gov/content/dam/science/esd/eo/images/imagerecords/144000/144898/BlackMarble_2016_01deg.jpg"
+    },
+    {
+      "id": "mars",
+      "creator": "NASA / Jet Propulsion Laboratory and Caltech",
+      "credit": "Mars map from NASA 3D Resources.",
+      "rights": "NASA",
+      "url": "https://science.nasa.gov/3d-resources/mars/"
+    },
+    {
+      "id": "mercury",
+      "creator": "Applied Coherent Technology Corporation",
+      "credit": "MESSENGER MDIS enhanced color mosaic. NASA, Johns Hopkins APL, Arizona State University and Carnegie Science. Published by USGS Astrogeology.",
+      "rights": "USGS",
+      "url": "https://astrogeology.usgs.gov/search/map/mercury_messenger_mdis_basemap_enhanced_color_global_mosaic_665m"
+    },
+    {
+      "id": "mola",
+      "creator": "NASA Mars Global Surveyor MOLA team",
+      "credit": "MOLA MEGDR, 16 pixels per degree. NASA Planetary Data System, MGS-M-MOLA-5-MEGDR-L3-V1.0, megt90n000eb.img.",
+      "rights": "NASA",
+      "url": "https://pds-geosciences.wustl.edu/mgs/mgs-m-mola-5-megdr-l3-v1/mgsl_300x/meg016/megt90n000eb.lbl"
+    },
+    {
+      "id": "moon",
+      "creator": "NASA SVS",
+      "credit": "CGI Moon Kit. NASA’s Scientific Visualization Studio, LRO / LROC WAC mosaic (ASU) and LOLA data.",
+      "rights": "NASA",
+      "url": "https://svs.gsfc.nasa.gov/4720/"
+    },
+    {
+      "id": "neptune",
+      "creator": "Don Davis & JPL/Caltech",
+      "credit": "Fictional Neptune cloud map from NASA 3D Resources.",
+      "rights": "NASA",
+      "url": "https://science.nasa.gov/3d-resources/neptune/"
+    },
+    {
+      "id": "preview",
+      "creator": "Orrery",
+      "credit": "Orrery Earth screenshot for social sharing, confirmed by the maintainer.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/tspice/pull/317"
+    },
+    {
+      "id": "saturn",
+      "creator": "JPL & Caltech",
+      "credit": "Generated Saturn map from NASA 3D Resources.",
+      "rights": "NASA",
+      "url": "https://science.nasa.gov/3d-resources/saturn/"
+    },
+    {
+      "id": "saturn-rings",
+      "creator": "NASA/JPL",
+      "credit": "Mosaic of Saturn’s Rings (PIA02242).",
+      "rights": "JPL",
+      "url": "https://science.nasa.gov/photojournal/mosaic-of-saturns-rings/"
+    },
+    {
+      "id": "sun",
+      "creator": "NASA SVS",
+      "credit": "NASA/Goddard Space Flight Center Scientific Visualization Studio. Solar Cycle 23, SOHO/MDI synoptic frame 02004.",
+      "rights": "NASA",
+      "url": "https://svs.gsfc.nasa.gov/3505"
+    },
+    {
+      "id": "terrain",
+      "creator": "Orrery",
+      "credit": "The Drowned Ring. Original procedural terrain, materials and renders for TRAPPIST-1 b.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/orrery/tree/main/tools/planet-art/trappist-1b"
+    },
+    {
+      "id": "uranus",
+      "creator": "NASA/JPL-Caltech",
+      "credit": "Courtesy NASA/JPL-Caltech. Solar System Simulator fictional Uranus map, ura0fss1.jpg.",
+      "rights": "JPL",
+      "url": "https://maps.jpl.nasa.gov/tmaps/uranus.html"
+    },
+    {
+      "id": "uranus-rings",
+      "creator": "NASA/JPL",
+      "credit": "Epsilon Ring of Uranus (PIA01983).",
+      "rights": "JPL",
+      "url": "https://www.jpl.nasa.gov/images/pia01983-epsilon-ring-of-uranus/"
+    },
+    {
+      "id": "venus",
+      "creator": "USGS",
+      "credit": "Magellan global mosaic of Venus, colorized radar imagery.",
+      "rights": "USGS",
+      "url": "https://www.usgs.gov/media/images/global-mosaic-venus-magellan-mission"
+    },
+    {
+      "id": "viking",
+      "creator": "USGS Astrogeology Science Center",
+      "credit": "Mars Viking Colorized Global Mosaic, 232 m.",
+      "rights": "USGS",
+      "url": "https://astrogeology.usgs.gov/search/map/mars_viking_colorized_global_mosaic_232m"
+    }
+  ],
+  "assets": [
+    {
+      "path": "docs/planet-art/trappist-1b/approved/A3-breach-study.png",
+      "sha256": "034055595a3afdba30845c3e4a324893fc65d1df3e5745916ad23e7c7ef573e9",
+      "origin": "original",
+      "sources": [
+        "concepts"
+      ],
+      "description": "Approved concept illustration"
+    },
+    {
+      "path": "docs/planet-art/trappist-1b/approved/A3-flooded-basin.png",
+      "sha256": "0f998583052e04b07350e56a79dde9232f0d00fa28dd315ccc46f29d451d11ba",
+      "origin": "original",
+      "sources": [
+        "concepts"
+      ],
+      "description": "Approved concept illustration"
+    },
+    {
+      "path": "docs/planet-art/trappist-1b/benchmark.jpg",
+      "sha256": "584a1675ea0780729f1e5d79d488874fe8f8ed0e1da5b2756b122ae146a2eeaf",
+      "origin": "derived",
+      "sources": [
+        "concepts",
+        "terrain"
+      ],
+      "description": "Global comparison",
+      "modifications": "Combined reference artwork and rendered views for visual review."
+    },
+    {
+      "path": "docs/planet-art/trappist-1b/breach.jpg",
+      "sha256": "a8ec39886208420dfeb485bc7838cb566b92e6bb72759292233f32d440b450fa",
+      "origin": "derived",
+      "sources": [
+        "concepts",
+        "terrain"
+      ],
+      "description": "Regional comparison",
+      "modifications": "Combined reference artwork and rendered views for visual review."
+    },
+    {
+      "path": "docs/trappist-1b.png",
+      "sha256": "4bcc4cc46c9a11ad56a16b92d92eb3505bc4d7f21660294c89e3233c6e0156c3",
+      "origin": "derived",
+      "sources": [
+        "terrain"
+      ],
+      "description": "Orrery screenshot of TRAPPIST-1 b",
+      "modifications": "Captured the procedural surface in the TRAPPIST-1 scene."
+    },
+    {
+      "path": "e2e/before-after/issue-155-after.png",
+      "sha256": "9ee26d29291ec13351b4203ae1da4fd7188f6263e3df7ad3490c31790806da89",
+      "origin": "original",
+      "sources": [
+        "comparison"
+      ],
+      "description": "Texture tint regression comparison"
+    },
+    {
+      "path": "e2e/before-after/issue-155-before.png",
+      "sha256": "9ee26d29291ec13351b4203ae1da4fd7188f6263e3df7ad3490c31790806da89",
+      "origin": "original",
+      "sources": [
+        "comparison"
+      ],
+      "description": "Texture tint regression comparison"
+    },
+    {
+      "path": "e2e/before-after/issue-155-initial-view-after.png",
+      "sha256": "45a2fe581bb4fc80c8f0cf0077f255ef8fd2488d8f458589d650a553551b28cf",
+      "origin": "derived",
+      "sources": [
+        "comparison",
+        "archive-earth"
+      ],
+      "description": "Texture tint regression comparison",
+      "modifications": "Captured the viewer with the historical downscaled Earth map."
+    },
+    {
+      "path": "e2e/before-after/issue-155-initial-view-before.png",
+      "sha256": "2542ae3ab21f20aff2072ac74cf124494cd3e603375094c9a13bfb8dd5157898",
+      "origin": "derived",
+      "sources": [
+        "comparison",
+        "archive-earth"
+      ],
+      "description": "Texture tint regression comparison",
+      "modifications": "Captured the viewer with the historical downscaled Earth map."
+    },
+    {
+      "path": "public/orrery-earth-lighting.png",
+      "sha256": "83253a9240f6fa2e4fb62a59d27c3db5d762e064ecf910a8184bb3330e5e6589",
+      "origin": "derived",
+      "sources": [
+        "earth-view",
+        "earth",
+        "clouds",
+        "lights",
+        "sun"
+      ],
+      "description": "Earth and Sun in Orrery",
+      "modifications": "Captured the rendered scene with layered Earth imagery."
+    },
+    {
+      "path": "public/static/icons/apple-touch-icon.png",
+      "sha256": "16a646ddf7e9a537283add78ae1d2eb6522c2a808842e13bf9763c0b500c4266",
+      "origin": "original",
+      "sources": [
+        "icons"
+      ],
+      "description": "Orrery app icon"
+    },
+    {
+      "path": "public/static/icons/favicon-32.png",
+      "sha256": "2f94b01c36f9c0bafb8c3aac970a47b718d8276f105a44b55c77f4cbd562ad04",
+      "origin": "original",
+      "sources": [
+        "icons"
+      ],
+      "description": "Orrery app icon"
+    },
+    {
+      "path": "public/static/icons/favicon-48.png",
+      "sha256": "4d9d34e8c1bcb10eef9e93b70fbe8dbc2022eb4e5b20813d483ebe38a06b7724",
+      "origin": "original",
+      "sources": [
+        "icons"
+      ],
+      "description": "Orrery app icon"
+    },
+    {
+      "path": "public/static/og/preview-1200x630.png",
+      "sha256": "462dbe2501c58954a29727d36e4076fb2fc0bd0b70552f677dc7eb7a37433982",
+      "origin": "derived",
+      "sources": [
+        "preview",
+        "earth",
+        "clouds",
+        "lights",
+        "sun"
+      ],
+      "description": "Earth and Sun in Orrery",
+      "modifications": "Captured the rendered scene with layered Earth imagery."
+    },
+    {
+      "path": "public/static/textures/planets/earth-clouds.jpg",
+      "sha256": "daddaad84d7a33bbbc86cdda3f591099f57cee8607b7bcf3b67eb7e4f7a1c793",
+      "origin": "third-party",
+      "sources": [
+        "clouds"
+      ],
+      "description": "Earth cloud layer"
+    },
+    {
+      "path": "public/static/textures/planets/earth-nightlights.jpg",
+      "sha256": "d87de751a264e4f8ff69c68de5dab9606daee87a6f15ae743c93200743bd7ec1",
+      "origin": "third-party",
+      "sources": [
+        "lights"
+      ],
+      "description": "Earth city lights"
+    },
+    {
+      "path": "public/static/textures/planets/earth.png",
+      "sha256": "b5e0139834c638d10c2c747f4bac63df5f9387680c00d87e5a2a9ed9a3dfea71",
+      "origin": "third-party",
+      "sources": [
+        "earth"
+      ],
+      "description": "Earth surface"
+    },
+    {
+      "path": "public/static/textures/planets/jupiter.png",
+      "sha256": "b79b814b1c01da882868c281a4c52371f22af5436d9fff8be0bc1f60a30620e8",
+      "origin": "derived",
+      "sources": [
+        "jupiter"
+      ],
+      "description": "Jupiter demo texture",
+      "modifications": "Resized to 256 × 128 and exported as PNG."
+    },
+    {
+      "path": "public/static/textures/planets/mars-mola-normal-2k.png",
+      "sha256": "f08c7be4d92d0c5c2d8b3b27cbce9e73f3fcc5a794b8e18037dd3d69a89c3755",
+      "origin": "derived",
+      "sources": [
+        "mola"
+      ],
+      "description": "Mars normal map",
+      "modifications": "Computed tangent-space normals from elevation gradients with latitude correction.",
+      "generatedBy": "scripts/generate-mars-maps.js"
+    },
+    {
+      "path": "public/static/textures/planets/mars-roughness-proxy-2k.png",
+      "sha256": "331a376cbb3f9d9b6cd46e4a35883ebc470ec9128851af51a5f1a3cf7ef52353",
+      "origin": "derived",
+      "sources": [
+        "mola",
+        "viking"
+      ],
+      "description": "Mars roughness approximation",
+      "modifications": "Combined terrain slope and color luminance for a matte finish.",
+      "generatedBy": "scripts/generate-mars-maps.js"
+    },
+    {
+      "path": "public/static/textures/planets/mars-viking-colorized-4k.jpg",
+      "sha256": "52c1abc6eed03393aebc77f5b856b7fa780cb63b89704459b448682635e5936e",
+      "origin": "derived",
+      "sources": [
+        "viking"
+      ],
+      "description": "Mars color map",
+      "modifications": "Downscaled the [1 km mosaic](https://astrogeology.usgs.gov/ckan/dataset/7131d503-cdc9-45a5-8f83-5126c0fd397e/resource/5ea881c6-01b3-41fa-a7af-42d2131b54f1/download/mars_viking_mdim21_clrmosaic_1km.jpg) to 4096 × 2048."
+    },
+    {
+      "path": "public/static/textures/planets/mars.png",
+      "sha256": "15547a9e30ba564ce097a40b53cbcce6e0299695629a69d03b8b0688e9edf551",
+      "origin": "derived",
+      "sources": [
+        "mars"
+      ],
+      "description": "Mars demo texture",
+      "modifications": "Resized to 256 × 128 and exported as PNG."
+    },
+    {
+      "path": "public/static/textures/planets/mercury.jpg",
+      "sha256": "3dc81e269ef03c839daf0c20bd0d01af5526d39e6c876a0f0a18218a9485f43a",
+      "origin": "derived",
+      "sources": [
+        "mercury"
+      ],
+      "description": "Mercury enhanced color map",
+      "modifications": "Prepared a 4096 × 2048 JPEG from the [32 px/degree mosaic](https://upload.wikimedia.org/wikipedia/commons/4/41/Mercury_MESSENGER_MDIS_Basemap_EnhancedColor_Mosaic_Global_32ppd.jpg)."
+    },
+    {
+      "path": "public/static/textures/planets/moon-lroc-4k.jpg",
+      "sha256": "cbce9880367cc36ddd1596b45ffe5ef666fbd16b27dedd9daacb659c5110687b",
+      "origin": "derived",
+      "sources": [
+        "moon"
+      ],
+      "description": "Lunar surface map",
+      "modifications": "Prepared the LROC color mosaic at 4096 × 2048."
+    },
+    {
+      "path": "public/static/textures/planets/moon.png",
+      "sha256": "f5aef779a803531904703d36772f4435161ac3774ab9ccc52d7f5a33101ed896",
+      "origin": "derived",
+      "sources": [
+        "moon"
+      ],
+      "description": "Moon demo texture",
+      "modifications": "Resized to 256 × 128 and exported as PNG."
+    },
+    {
+      "path": "public/static/textures/planets/neptune.png",
+      "sha256": "8b534a3748a91af6ff17274c9548215385f48c947def71e214140f3bdf89cc07",
+      "origin": "derived",
+      "sources": [
+        "neptune"
+      ],
+      "description": "Neptune demo texture",
+      "modifications": "Resized to 256 × 128 and exported as PNG."
+    },
+    {
+      "path": "public/static/textures/planets/saturn-rings.png",
+      "sha256": "f6b9f164df24be92e0df7d753250f538fc1ad61934a9ecefe71f3e929084ec00",
+      "origin": "derived",
+      "sources": [
+        "saturn-rings"
+      ],
+      "description": "Saturn ring texture",
+      "modifications": "Converted the mosaic to a radial strip with transparency. Resized to 512 × 64."
+    },
+    {
+      "path": "public/static/textures/planets/saturn.png",
+      "sha256": "134d16749a8e785a5993f24a4630c674916ad5d7485a9aa64faeef9ca23db5cc",
+      "origin": "derived",
+      "sources": [
+        "saturn"
+      ],
+      "description": "Saturn demo texture",
+      "modifications": "Resized to 256 × 128 and exported as PNG."
+    },
+    {
+      "path": "public/static/textures/planets/sun.png",
+      "sha256": "cc61dda52c04fbd01a478331bdd2d2aac32d1e55bd220f2bd32a9671102c7fc8",
+      "origin": "derived",
+      "sources": [
+        "sun"
+      ],
+      "description": "Sun demo texture",
+      "modifications": "Resized to 256 × 128 and exported as PNG."
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1b-albedo-4k.jpg",
+      "sha256": "2a7e7077386f07b105f2d492d659d7e5eb730c3554cde36106029a3e52ee8732",
+      "origin": "original",
+      "sources": [
+        "terrain"
+      ],
+      "description": "TRAPPIST-1 b albedo map",
+      "generatedBy": "tools/planet-art/trappist-1b/rebuild.sh"
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1b-normal-4k.jpg",
+      "sha256": "19ed554605ac53c6abb111be15bc82d633da6ecc08327320264f781f8268b2b1",
+      "origin": "original",
+      "sources": [
+        "terrain"
+      ],
+      "description": "TRAPPIST-1 b normal map",
+      "generatedBy": "tools/planet-art/trappist-1b/rebuild.sh"
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1b-roughness-4k.png",
+      "sha256": "e65b9636fd1449d41061b5cea02421c738bd17d254f8c0438d5255f0016208a7",
+      "origin": "original",
+      "sources": [
+        "terrain"
+      ],
+      "description": "TRAPPIST-1 b roughness map",
+      "generatedBy": "tools/planet-art/trappist-1b/rebuild.sh"
+    },
+    {
+      "path": "public/static/textures/planets/uranus-rings.png",
+      "sha256": "7e40d5af2c4f479fae6cfa00083d91da9e834cce81ccf364d59dd6bbbe74d20a",
+      "origin": "derived",
+      "sources": [
+        "uranus-rings"
+      ],
+      "description": "Uranus ring texture",
+      "modifications": "Collapsed a cropped band into a radial opacity profile. Resized to 512 × 64."
+    },
+    {
+      "path": "public/static/textures/planets/uranus.png",
+      "sha256": "45c4cf04bb9f60156714a934e784906c459d283a1370c3263f295da87846dff1",
+      "origin": "derived",
+      "sources": [
+        "uranus"
+      ],
+      "description": "Uranus demo texture",
+      "modifications": "Resized to 256 × 128 and exported as PNG."
+    },
+    {
+      "path": "public/static/textures/planets/venus.png",
+      "sha256": "35a0afa8a7a0e7dffa81c78a6c81bc12f68e4ecd08348be54cad6a13e889d546",
+      "origin": "derived",
+      "sources": [
+        "venus"
+      ],
+      "description": "Venus demo texture",
+      "modifications": "Resized to 256 × 128 and exported as PNG."
+    }
+  ]
+}

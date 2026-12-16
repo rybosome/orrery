@@ -8,6 +8,8 @@ Share the current view from **Controls → System → State**. New links use `/<
 
 ![orrery screenshot](public/orrery-earth-lighting.png)
 
+[Image credits](CREDITS.md) · [Registering artwork and textures](assets/README.md)
+
 ## Development
 
 From repo root:
