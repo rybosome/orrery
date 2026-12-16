@@ -1,6 +1,6 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
-test('selection separates the model, sources and artwork and follows the inspected body', async ({ page }) => {
+async function selectTrappistB(page: Page) {
   await page.setViewportSize({ width: 1100, height: 700 })
   await page.goto('/trappist-1')
   const controls = page.getByRole('button', { name: 'Expand controls' })
@@ -8,12 +8,17 @@ test('selection separates the model, sources and artwork and follows the inspect
   await page.locator('.sceneCanvas').click()
   const panel = page.getByRole('complementary')
   await expect(panel).toHaveAccessibleName('TRAPPIST-1 b')
+  const read = panel.getByRole('button', { name: 'Research & art' })
+  return { controls, panel, read }
+}
+
+test('selection separates the model, sources and artwork', async ({ page }) => {
+  const { panel, read } = await selectTrappistB(page)
   await expect(panel).toContainText('Imagined surface')
   await expect(panel).toContainText('Distance from center of mass')
   await panel.getByRole('button', { name: 'Show advanced info' }).click()
   await expect(panel).toContainText('Orbital period')
 
-  const read = panel.getByRole('button', { name: 'Research & art' })
   await read.press('Space')
   await expect(read).toHaveAttribute('aria-expanded', 'true')
   await expect(panel.getByRole('heading')).toHaveText([
@@ -39,6 +44,10 @@ test('selection separates the model, sources and artwork and follows the inspect
 
   await read.click()
   await expect(panel).toContainText('Position (X)')
+})
+
+test('research follows the inspected body when focus changes', async ({ page }) => {
+  const { controls, panel, read } = await selectTrappistB(page)
   await controls.click()
   await page.getByRole('tab', { name: 'GUIDES', exact: true }).click()
   const focus = page.getByRole('combobox', { name: 'Focus' })
@@ -46,6 +55,7 @@ test('selection separates the model, sources and artwork and follows the inspect
   await focus.selectOption('e')
   await expect(panel).toContainText('Distance to TRAPPIST-1 e')
   await read.click()
+  await expect(panel).toContainText('Drowned Ring')
   await inspect.press('Space')
   await expect(panel).toHaveAccessibleName('TRAPPIST-1 e')
   await expect(panel).toContainText('muted green')
