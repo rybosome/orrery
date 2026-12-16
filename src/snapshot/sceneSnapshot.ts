@@ -1,7 +1,8 @@
 import * as THREE from 'three'
 
 import type { CameraControllerState } from '../controls/CameraController.js'
-import type { SunToneMap } from '../runtimeConfig/sceneCanvasRuntimeConfig.js'
+import { normalizeColorHex } from '../normalizeColorHex.js'
+import type { StarToneMap } from '../runtimeConfig/sceneCanvasRuntimeConfig.js'
 import type { BodyRef } from '../spice/types.js'
 import { quantizeEt } from '../time/quantizeEt.js'
 import {
@@ -71,7 +72,7 @@ export type SceneSnapshotRenderingOptionsV1 = {
   sunEmissiveColor: string
 
   sunPostprocessExposure: number
-  sunPostprocessToneMap: SunToneMap
+  sunPostprocessToneMap: StarToneMap
   sunPostprocessBloomThreshold: number
   sunPostprocessBloomStrength: number
   sunPostprocessBloomRadius: number
@@ -148,8 +149,6 @@ const V1_CAMERA_FALLBACK: SceneSnapshotCameraV1 = {
   lookRoll: -0.0007037276316926686,
 }
 
-const COLOR_HEX_RE = /^#(?:[\da-fA-F]{3}|[\da-fA-F]{6})$/
-
 function asRecord(value: unknown): Record<string, unknown> | null {
   if (!value || typeof value !== 'object' || Array.isArray(value)) return null
   return value as Record<string, unknown>
@@ -180,22 +179,9 @@ function normalizeBodyRef(value: unknown, fallback: BodyRef): BodyRef {
   return fallback
 }
 
-function normalizeToneMap(value: unknown, fallback: SunToneMap): SunToneMap {
+function normalizeToneMap(value: unknown, fallback: StarToneMap): StarToneMap {
   if (value === 'none' || value === 'filmic' || value === 'acesLike') return value
   return fallback
-}
-
-function normalizeColorHex(value: unknown, fallback: string): string {
-  if (typeof value !== 'string') return fallback
-
-  const trimmed = value.trim()
-  if (!COLOR_HEX_RE.test(trimmed)) return fallback
-
-  if (trimmed.length === 4) {
-    return `#${trimmed[1]}${trimmed[1]}${trimmed[2]}${trimmed[2]}${trimmed[3]}${trimmed[3]}`.toLowerCase()
-  }
-
-  return trimmed.toLowerCase()
 }
 
 function normalizeTarget(
@@ -431,7 +417,7 @@ export function normalizeSceneSnapshot(input: unknown): SceneSnapshotV1 {
       SUN_EMISSIVE_INTENSITY_MIN,
       SUN_EMISSIVE_INTENSITY_MAX,
     ),
-    sunEmissiveColor: normalizeColorHex(renderingRaw?.sunEmissiveColor, defaults.rendering.sunEmissiveColor),
+    sunEmissiveColor: normalizeColorHex(renderingRaw?.sunEmissiveColor) ?? defaults.rendering.sunEmissiveColor,
     sunPostprocessExposure: clamp(
       asFiniteNumber(renderingRaw?.sunPostprocessExposure, defaults.rendering.sunPostprocessExposure),
       SUN_POSTPROCESS_EXPOSURE_MIN,

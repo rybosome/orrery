@@ -2,6 +2,8 @@ import { useCallback, useEffect, useId, useMemo, useRef, useState, type ChangeEv
 import * as THREE from 'three'
 import type { SpiceAsync } from '@rybosome/tspice'
 import type { CameraController, CameraControllerState } from './controls/CameraController.js'
+import { normalizeColorHex } from './normalizeColorHex.js'
+import { HexColorInput } from './ui/HexColorInput.js'
 import { useKeyboardControls } from './controls/useKeyboardControls.js'
 import { computeBodyRadiusWorld } from './scene/bodyScaling.js'
 import { createTimeStore, useTimeStoreSelector } from './time/timeStore.js'
@@ -339,10 +341,9 @@ export function SceneCanvas({
 
   const [cameraFovDeg, setCameraFovDeg] = useState(definition.viewer.cameraFovDeg)
 
-  // Lighting + Sun appearance defaults.
+  // Lighting + star appearance defaults.
   const AMBIENT_LIGHT_INTENSITY_DEFAULT = definition.viewer.ambientLightIntensity
   const SUN_LIGHT_INTENSITY_DEFAULT = definition.primaryLight.intensity
-  // Sun emissive is in addition to the base texture `kind: 'sun'`.
   const SUN_EMISSIVE_INTENSITY_DEFAULT = bodiesById.get(starId)?.style.appearance.emission?.intensity ?? 0
   const SUN_EMISSIVE_COLOR_DEFAULT = bodiesById.get(starId)?.style.appearance.emission?.color ?? '#000000'
 
@@ -850,7 +851,6 @@ export function SceneCanvas({
     if (!controller) return null
 
     const time = timeStore.getState()
-    const emission = new THREE.Color(SUN_EMISSIVE_COLOR_DEFAULT).set(sunEmissiveColor)
     const view = captureSnapshotView({
       controller,
       time: { ...time, quantumSec: THREE.MathUtils.clamp(time.quantumSec, 0.001, 86_400) },
@@ -880,7 +880,7 @@ export function SceneCanvas({
         ambientLightIntensity,
         sunLightIntensity,
         sunEmissiveIntensity,
-        sunEmissiveColor: `#${emission.getHexString()}`,
+        sunEmissiveColor,
         sunPostprocessExposure,
         sunPostprocessToneMap,
         sunPostprocessBloomThreshold,
@@ -893,7 +893,6 @@ export function SceneCanvas({
   }, [
     timeStore,
     definition.id,
-    SUN_EMISSIVE_COLOR_DEFAULT,
     focusBody,
     cameraFovDeg,
     sunScaleMultiplier,
@@ -997,7 +996,8 @@ export function SceneCanvas({
           setAmbientLightIntensity(next.ambientLightIntensity)
           setSunLightIntensity(next.sunLightIntensity)
           setSunEmissiveIntensity(next.sunEmissiveIntensity)
-          setSunEmissiveColor(next.sunEmissiveColor)
+          const color = normalizeColorHex(next.sunEmissiveColor)
+          if (color) setSunEmissiveColor(color)
 
           setSunPostprocessExposure(next.sunPostprocessExposure)
           setSunPostprocessToneMap(next.sunPostprocessToneMap)
@@ -1168,7 +1168,7 @@ export function SceneCanvas({
         sky: definition.viewer.sky ?? { seed: starSeed },
         animatedSky,
         twinkleEnabled,
-        sunPostprocess: {
+        starPostprocess: {
           mode: initRuntimeConfigRef.current.sunPostprocessMode,
           exposure: initRuntimeConfigRef.current.sunExposure,
           toneMap: initRuntimeConfigRef.current.sunToneMap,
@@ -1508,7 +1508,7 @@ export function SceneCanvas({
   useEffect(() => {
     if (isE2e) return
 
-    rendererRuntimeRef.current?.updateSunPostprocess({
+    rendererRuntimeRef.current?.updateStarPostprocess({
       exposure: sunPostprocessExposure,
       toneMap: sunPostprocessToneMap,
       bloom: {
@@ -2248,11 +2248,10 @@ export function SceneCanvas({
                           onChange={(e) => setSunEmissiveColor(e.target.value)}
                           aria-label={`${starLabel} emissive color`}
                         />
-                        <input
-                          className="advancedTextInput"
-                          type="text"
-                          value={sunEmissiveColor}
-                          onChange={(e) => setSunEmissiveColor(e.target.value)}
+                        <HexColorInput
+                          label={`${starLabel} emissive hex`}
+                          color={sunEmissiveColor}
+                          onCommit={setSunEmissiveColor}
                         />
                       </div>
                       <span className="advancedSliderValue" />
