@@ -11,7 +11,7 @@ export function createSolTestScene(): SceneDefinition {
   return {
     ...SOL_SCENE,
     id: 'sol-test-geometry',
-    coordinates: { ...SOL_SCENE.coordinates, observer: 'EARTH' },
+    coordinates: { ...SOL_SCENE.coordinates, observer: 'EARTH', observerLabel: 'Earth' },
     bodies: [
       sun,
       {

@@ -122,7 +122,9 @@ export function HelpOverlay({ isOpen, onClose }: HelpOverlayProps) {
                 <h4 className="helpControlGroupTitle">Selection</h4>
                 <p>
                   Click or tap any planet to select it and center the view. Use the <strong>Focus</strong> dropdown to
-                  jump to a specific body.
+                  jump to a specific body. In TRAPPIST-1, you can also choose <strong>Inspect</strong> beside the
+                  dropdown. Open <strong>Research &amp; art</strong> to see what astronomers measured, what we assumed
+                  and which details we imagined.
                 </p>
               </div>
               <div className="helpControlGroup">

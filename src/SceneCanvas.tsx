@@ -453,6 +453,7 @@ export function SceneCanvas({
   const lookModeEnabledRef = useRef(lookModeEnabled)
   const focusOnOriginRef = useRef<(() => void) | null>(null)
   const selectedBodyIdRef = useRef<string | undefined>(undefined)
+  const selectBodyRef = useRef<SceneInteractions['selectBody'] | null>(null)
   const initialControllerStateRef = useRef<CameraControllerState | null>(null)
   const skipAutoZoomForNextFocusBodyRef = useRef<string | null>(null)
   const initialPlanetaryRadiusRef = useRef<number | null>(null)
@@ -1244,6 +1245,7 @@ export function SceneCanvas({
       focusOn = interactions.focusOn
 
       cancelFocusTweenRef.current = cancelFocusTween
+      selectBodyRef.current = interactions.selectBody
 
       // Expose focusOn to the keyboard controls via ref
       focusOnOriginRef.current = () => {
@@ -1277,6 +1279,7 @@ export function SceneCanvas({
       invalidateRef.current = null
       renderOnceRef.current = null
       cancelFocusTweenRef.current = null
+      selectBodyRef.current = null
       focusOnOriginRef.current = null
       resetLookOffsetRef.current = null
 
@@ -1863,6 +1866,7 @@ export function SceneCanvas({
                         <span className="focusLabel">Focus:</span>
                         <select
                           className="focusSelect"
+                          aria-label="Focus"
                           value={String(focusBody)}
                           onChange={(e) => {
                             setFocusBody(e.target.value)
@@ -1874,6 +1878,19 @@ export function SceneCanvas({
                             </option>
                           ))}
                         </select>
+                        {bodiesById.get(focusBody)?.research && (
+                          <button
+                            className={`btn ${selectedBody === focusBody ? 'btn--active' : ''}`}
+                            type="button"
+                            aria-pressed={selectedBody === focusBody}
+                            onClick={() => selectBodyRef.current?.(selectedBody === focusBody ? null : focusBody)}
+                            onKeyDown={(event) => {
+                              if (event.key === ' ') event.stopPropagation()
+                            }}
+                          >
+                            Inspect
+                          </button>
+                        )}
                       </div>
 
                       <button
@@ -2257,6 +2274,7 @@ export function SceneCanvas({
           spice={spiceClient}
           bodiesById={bodiesById}
           observer={definition.coordinates.observer}
+          observerLabel={definition.coordinates.observerLabel}
           frame={definition.coordinates.frame}
         />
       ) : null}

@@ -1,9 +1,10 @@
-import { Fragment, useEffect, useMemo, useState } from 'react'
+import { Fragment, useEffect, useId, useMemo, useState } from 'react'
 import type { SpiceAsync } from '@rybosome/tspice'
 import type { BodyRef, FrameId } from '../spice/types.js'
 import type { SceneBodyDefinition } from '../scenes/sceneDefinition.js'
 import { getNaifExtras, type NaifExtras } from '../data/naifExtras.js'
 import { useTimeStoreSelector, type TimeStore } from '../time/timeStore.js'
+import { ResearchPanel } from './ResearchPanel.js'
 
 interface SelectionInspectorProps {
   timeStore: TimeStore
@@ -12,6 +13,7 @@ interface SelectionInspectorProps {
   bodiesById: ReadonlyMap<string, SceneBodyDefinition>
   spice: SpiceAsync
   observer: BodyRef
+  observerLabel: string
   frame: FrameId
 }
 
@@ -167,17 +169,89 @@ function formatBodyKind(kind: string): string {
 }
 
 /** UI panel showing details and live SPICE state for the currently selected body. */
-export function SelectionInspector({
+export function SelectionInspector(props: SelectionInspectorProps) {
+  const { selectedBody, bodiesById } = props
+  const body = bodiesById.get(selectedBody)
+  const bodyLabel = body?.style.label ?? selectedBody
+  const research = body?.research
+  const [showAdvanced, setShowAdvanced] = useState(false)
+  const [showResearch, setShowResearch] = useState(false)
+  const reading = research && showResearch
+  const panelId = useId()
+  const label = showAdvanced ? 'Show basic info' : 'Show advanced info'
+  const dataToggle = (
+    <button
+      className={`selectionInspectorToggle ${showAdvanced ? 'selectionInspectorToggleActive' : ''}`}
+      onClick={() => setShowAdvanced((v) => !v)}
+      type="button"
+      aria-expanded={showAdvanced}
+      aria-label={label}
+      title={label}
+    >
+      {showAdvanced ? '−' : '+'}
+    </button>
+  )
+
+  return (
+    <aside
+      className={`selectionInspector${research ? ' selectionInspectorWithResearch' : ''}`}
+      aria-label={bodyLabel}
+      onKeyDown={(event) => {
+        // Leave activation and scrolling keys to the inspector instead of the camera.
+        if ([' ', 'ArrowDown', 'ArrowUp', 'Home', 'End'].includes(event.key)) event.stopPropagation()
+      }}
+    >
+      <div className="selectionInspectorHeader">
+        <div>
+          <span className="selectionInspectorTitle">{bodyLabel}</span>
+          {research && <div className="selectionArtworkLabel">{research.artworkLabel}</div>}
+        </div>
+        {research ? (
+          <button
+            type="button"
+            className="btn researchToggle"
+            aria-expanded={showResearch}
+            aria-controls={panelId}
+            onClick={() => setShowResearch((open) => !open)}
+          >
+            Research &amp; art <span aria-hidden="true">{showResearch ? '−' : '+'}</span>
+          </button>
+        ) : (
+          dataToggle
+        )}
+      </div>
+      {research && (
+        <div id={panelId} hidden={!reading} className="selectionInspectorScroll" key={selectedBody} tabIndex={0}>
+          {reading && <ResearchPanel research={research} />}
+        </div>
+      )}
+      {!reading && (
+        <>
+          {research && (
+            <div className="selectionModelHeader">
+              Model data
+              {dataToggle}
+            </div>
+          )}
+          <ModelData key={selectedBody} {...props} showAdvanced={showAdvanced} />
+        </>
+      )}
+    </aside>
+  )
+}
+
+// Only subscribe to playback and query SPICE while the numbers are visible.
+function ModelData({
   selectedBody,
   focusBody,
   bodiesById,
   spice,
   observer,
+  observerLabel,
   frame,
   timeStore,
-}: SelectionInspectorProps) {
-  const [showAdvanced, setShowAdvanced] = useState(false)
-
+  showAdvanced,
+}: SelectionInspectorProps & { showAdvanced: boolean }) {
   type BodyInfo = {
     positionKm: readonly [number, number, number]
     positionMagnitude: number
@@ -273,7 +347,6 @@ export function SelectionInspector({
     }
   }, [selectedBodyForSpice, focusBodyForSpice, spice, etSec, observer, frame, orbitalPeriodSec])
 
-  const bodyLabel = bodyDefinition?.style.label ?? selectedBody
   const focusLabel = focusDefinition?.style.label ?? focusBody
   const isFocused = selectedBody === focusBody
 
@@ -295,20 +368,7 @@ export function SelectionInspector({
       : null
 
   return (
-    <div className="selectionInspector">
-      <div className="selectionInspectorHeader">
-        <span className="selectionInspectorTitle">{bodyLabel}</span>
-        <button
-          className={`selectionInspectorToggle ${showAdvanced ? 'selectionInspectorToggleActive' : ''}`}
-          onClick={() => setShowAdvanced((v) => !v)}
-          type="button"
-          aria-pressed={showAdvanced}
-          title={showAdvanced ? 'Show basic info' : 'Show advanced info'}
-        >
-          {showAdvanced ? '−' : '+'}
-        </button>
-      </div>
-
+    <div className="selectionInspectorScroll">
       <div className="selectionInspectorBody">
         {!bodyInfo && (
           <div className="selectionInspectorRow">
@@ -338,7 +398,7 @@ export function SelectionInspector({
 
         {bodyInfo && isFocused && (
           <div className="selectionInspectorRow">
-            <span className="selectionInspectorLabel">Distance from Sun:</span>
+            <span className="selectionInspectorLabel">Distance from {observerLabel}:</span>
             <span className="selectionInspectorValue">{formatDistance(bodyInfo.positionMagnitude)}</span>
           </div>
         )}

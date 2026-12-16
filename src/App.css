@@ -977,16 +977,124 @@
   margin: 4px 0;
 }
 
-.selectionInspectorSectionTitle {
-  font-weight: 600;
-  color: var(--phosphor-fg);
+/* Research and model data share one reading area. Keep the title in reach. */
+.selectionInspectorWithResearch {
+  display: flex;
+  flex-direction: column;
+  width: 334px;
+  max-width: calc(100% - 24px);
+  max-height: calc(100% - 24px);
+  background: rgba(10, 14, 20, 0.95);
   font-size: 12px;
 }
 
-.selectionInspectorGroupTitle {
-  font-weight: 600;
-  color: var(--phosphor-dim);
+.selectionInspectorWithResearch .selectionInspectorTitle {
+  font-size: 14px;
+}
+
+@media (min-width: 721px) {
+  .sceneOverlayOpen ~ .selectionInspectorWithResearch {
+    /* Leave room for the 420px controls and three gaps. */
+    max-width: calc(100% - 456px);
+  }
+}
+
+.selectionInspectorWithResearch .selectionInspectorLabel {
+  white-space: normal;
+}
+
+.selectionInspectorScroll {
+  overflow: auto;
+  overscroll-behavior: contain;
+  scrollbar-color: var(--phosphor-dim) transparent;
+  scrollbar-width: thin;
+}
+
+.selectionInspectorScroll:focus-visible {
+  outline: 1px solid var(--phosphor-border);
+  outline-offset: -1px;
+}
+
+.researchToggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  font-weight: 500;
+  padding: 5px 9px;
+}
+
+.researchToggle span {
+  font: 16px/1 var(--font-mono);
+}
+
+.researchToggle[aria-expanded='true'] {
+  background: var(--active-bg);
+  border-color: var(--phosphor-fg);
+}
+
+.selectionModelHeader,
+.researchPanel h3 {
+  font: 600 11px/1.4 var(--font-mono);
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  margin: 0 0 5px;
+}
+
+.selectionModelHeader {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.researchPanel {
+  font-size: 13px;
+  line-height: 1.5;
+  padding: 4px 0;
+}
+
+.researchPanel section + section {
+  border-top: var(--stroke-1) solid var(--panel-border);
+  margin-top: 12px;
+  padding-top: 12px;
+}
+
+.researchPanel p {
+  color: #d5e4df;
+  margin: 0;
+}
+
+.selectionArtworkLabel {
   font-size: 11px;
+  margin-top: 2px;
+}
+
+.selectionArtworkLabel,
+.researchInterpretation h3 {
+  color: #ffbd85;
+}
+
+.researchLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 14px;
+  margin-top: 7px;
+}
+
+.researchLinks a {
+  font-size: 12px;
+  color: #7adeb3;
+  text-underline-offset: 3px;
+  text-decoration-color: var(--phosphor-dim);
+}
+
+.researchLinks a:is(:hover, :focus-visible) {
+  color: var(--phosphor-bright);
+}
+
+.researchLinks a span[aria-hidden] {
+  color: var(--phosphor-dim);
+  display: inline-block;
 }
 
 /* --- Render HUD --- */
@@ -1115,6 +1223,24 @@
     max-width: none;
     padding: 8px 12px;
     font-size: var(--font-size-sm);
+  }
+
+  .selectionInspectorWithResearch {
+    width: auto;
+    max-height: min(max(44%, 220px), calc(100% - 98px - env(safe-area-inset-bottom, 0px)));
+  }
+
+  .sceneOverlayOpen ~ .selectionInspectorWithResearch {
+    max-height: calc(40% - 30px - env(safe-area-inset-bottom, 0px));
+  }
+
+  .selectionInspectorWithResearch button {
+    min-height: 32px;
+    min-width: 32px;
+  }
+
+  .researchLinks a {
+    padding: 4px 0;
   }
 
   .selectionInspectorHeader {

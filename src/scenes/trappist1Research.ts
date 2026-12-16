@@ -1,0 +1,105 @@
+import type { BodyResearch } from './sceneDefinition.js'
+
+const orbits = { label: 'Agol et al. (2021)', url: 'https://doi.org/10.3847/PSJ/abd022' }
+const notes = {
+  label: 'Our research notes',
+  url: 'https://github.com/rybosome/orrery/blob/main/custom-kernels/trappist-1/README.md',
+}
+const rotation = { label: 'Turbet et al. (2018)', url: 'https://doi.org/10.1051/0004-6361/201731620' }
+const heat = { label: 'Gillon et al. (2026)', url: 'https://doi.org/10.1038/s41550-026-02806-9' }
+const timings = {
+  label: 'Transit times',
+  url: 'https://github.com/ericagol/TRAPPIST1_Spitzer/blob/0a417ab77425a016eed2b492efa8a556631ac152/data/T1_timings_20191203.txt',
+}
+
+// The authors group the 447 measured times by planet, starting with b.
+function transitResearch(planet: string, first: number, last: number, interpretation: string): BodyResearch {
+  return {
+    artworkLabel: 'Illustrative color',
+    observations: `The star dims a little each time planet ${planet} passes in front of it. Astronomers timed ${last - first + 1} of these crossings for the study we use.`,
+    observationSources: [orbits, { ...timings, url: `${timings.url}#L${first}-L${last}` }],
+    assumptions:
+      'We use those timings to calculate where the planet travels between crossings. We assume it turns once per orbit, keeping roughly the same side toward the star.',
+    modelSources: [rotation, notes],
+    interpretation,
+  }
+}
+
+/** Reading notes for the surfaces, light and motions in this scene. */
+export const trappistResearch = {
+  star: {
+    artworkLabel: 'Illustrative lighting',
+    observations:
+      'Seen from Earth, TRAPPIST-1 dims each time one of its seven planets passes in front of it. The study we use includes 447 measurements of when this happened.',
+    observationSources: [timings],
+    assumptions:
+      'The planets pull on the star as they orbit it. We calculate how all eight bodies move around their shared center of mass. We keep the light steady throughout playback.',
+    modelSources: [orbits, notes],
+    interpretation:
+      'We chose a warm light for the planets and added a glow around the star. We placed the band of the Milky Way behind planet b and filled the sky with stars at invented positions.',
+  },
+  b: {
+    artworkLabel: 'Imagined surface',
+    observations:
+      'The Webb telescope measured infrared light from the day side of planet b. It found no clear signal from the night side. These measurements cannot show individual craters.',
+    observationSources: [
+      heat,
+      {
+        label: 'Webb eclipse graph',
+        url: 'https://science.nasa.gov/asset/webb/rocky-exoplanet-trappist-1-b-secondary-eclipse-light-curve/',
+      },
+    ],
+    assumptions:
+      'We calculate the orbit from the times planet b crosses in front of its star. The contrast between day and night makes a thick atmosphere unlikely, so we show bare rock without haze.',
+    modelSources: [orbits, notes],
+    interpretation:
+      'In our version of planet b, lava buried old craters and cooled into the dark plains. A broken arc of copper-colored crust still shows through. We call it the Drowned Ring.',
+  },
+  c: {
+    artworkLabel: 'Illustrative color',
+    observations:
+      'As planet c moved behind its star, Webb recorded a drop in infrared light. The missing light tells us how much heat came from the planet’s day side.',
+    observationSources: [
+      heat,
+      {
+        label: 'Webb measurements',
+        url: 'https://science.nasa.gov/asset/webb/trappist-1-c-emission-spectra/',
+      },
+    ],
+    assumptions:
+      'We use the timing of planet c’s crossings in front of the star to trace its orbit. The heat measurements make a thick atmosphere unlikely. We show the planet without clouds.',
+    modelSources: [orbits, notes],
+    interpretation:
+      'We gave planet c a single sandy color to help you tell it apart from its neighbors. The heat measurements cannot tell us what color the ground is.',
+  },
+  d: transitResearch(
+    'd',
+    269,
+    321,
+    'We used a single gray-brown color for planet d. The change from light to dark across the disk comes from the angle of the starlight.',
+  ),
+  e: transitResearch(
+    'e',
+    322,
+    370,
+    'We chose a muted green for planet e so it stands out between planets d and f. The color tells us nothing about water or life on the planet.',
+  ),
+  f: transitResearch(
+    'f',
+    371,
+    403,
+    'We chose a pale tan for planet f so you can pick it out between green e and blue-gray g. The same color covers the whole planet.',
+  ),
+  g: transitResearch(
+    'g',
+    404,
+    433,
+    'We used blue-gray for planet g to distinguish it from planet f. We have no map of oceans, clouds or land to draw here.',
+  ),
+  h: transitResearch(
+    'h',
+    434,
+    447,
+    'We gave the outermost planet a pale gray surface. Its brightness here is an artistic choice. The transit times cannot tell us whether ice covers the ground.',
+  ),
+} satisfies Record<string, BodyResearch>

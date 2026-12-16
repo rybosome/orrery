@@ -43,7 +43,7 @@ export const SOL_SCENE = {
   kernelPack: kernels
     .custom({ origin: 'static/kernels/naif/', pathBase: 'naif/' })
     .pick(['lsk/naif0012.tls', 'pck/pck00011.tpc', 'spk/planets/de432s.bsp']),
-  coordinates: { frame: J2000_FRAME, observer: 'SUN' },
+  coordinates: { frame: J2000_FRAME, observer: 'SUN', observerLabel: 'Sun' },
   bodies: SOL_BODIES,
   primaryLight: { bodyId: 'SUN', color: '#ffffff', intensity: 2.1 },
   time: {

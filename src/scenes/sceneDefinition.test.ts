@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs'
+
 import { describe, expect, it } from 'vitest'
 
 import { createSceneCatalog, DEFAULT_SCENE, getSceneDefinition } from './sceneCatalog.js'
@@ -43,6 +45,28 @@ describe('authored scene definitions', () => {
         bodies: scene.bodies.map((body) => (body === b ? { ...b, bodyFixedFrame: undefined } : body)),
       }),
     ).toThrow('Invalid body-fixed focus longitude')
+  })
+
+  it('links each TRAPPIST-1 planet to its own measurements and separates them from model notes', () => {
+    const timings = readFileSync('custom-kernels/trappist-1/research/raw/agol-2021/T1_timings_20191203.txt', 'utf8')
+      .trim()
+      .split('\n')
+    const { bodies } = getSceneDefinition('trappist-1')!
+    for (const body of bodies) {
+      const research = body.research!
+      expect(research.observationSources.length).toBeGreaterThan(0)
+      expect(research.modelSources.some(({ url }) => url.endsWith('/trappist-1/README.md'))).toBe(true)
+      expect(research.interpretation).toBeTruthy()
+
+      // The authors number the planets from 1 (b) through 7 (h).
+      const planet = 'bcdefgh'.indexOf(body.id) + 1
+      for (const { url } of research.observationSources) {
+        if (!planet || !url.includes('T1_timings_20191203.txt')) continue
+        const lines = timings.flatMap((row, i) => (row.startsWith(`${planet},`) ? [i + 1] : []))
+        expect(new URL(url).hash).toBe(`#L${lines[0]}-L${lines.at(-1)}`)
+        expect(research.observations).toContain(String(lines.length))
+      }
+    }
   })
 
   it('rejects duplicate body IDs and dangling references', () => {
