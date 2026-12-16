@@ -1290,6 +1290,7 @@ export function SceneCanvas({
       try {
         const runtime = await initSpiceSceneRuntime({
           definition,
+          initialFocusId: initRuntimeConfigRef.current.snapshot?.focusBody ?? definition.viewer.initialFocusId,
           isE2e,
           initialEt,
           timeStore,
@@ -1335,6 +1336,7 @@ export function SceneCanvas({
         three.resize()
         three.controller.applyToCamera(three.camera)
         three.renderOnce()
+        runtime.startBackgroundLoads()
 
         // -------------------------------------------------------------------
         // E2E API: phase 0 guardrails for appearance iteration
