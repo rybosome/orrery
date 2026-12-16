@@ -14,6 +14,8 @@ export type CreateBodyMeshOptions = {
   /** Optional stable ID (e.g. `"EARTH"`) for diagnostics and deterministic texture detail. */
   bodyId?: string
 
+  /** Optionally postpone surface and layer maps until the first positioned frame. */
+  deferTexturesUntil?: Promise<void>
   appearance: BodyAppearanceStyle
 }
 
@@ -418,6 +420,14 @@ export function createBodyMesh(options: CreateBodyMeshOptions): {
 
   let disposed = false
 
+  const loadMap: typeof loadTextureCached = options.deferTexturesUntil
+    ? async (url, settings) => {
+        await options.deferTexturesUntil
+        if (disposed) throw new Error('Body disposed before texture load')
+        return loadTextureCached(url, settings)
+      }
+    : loadTextureCached
+
   const warnOnce = createWarnOnce()
 
   const { surface, emission, nightLights, clouds, water } = options.appearance
@@ -471,14 +481,7 @@ export function createBodyMesh(options: CreateBodyMeshOptions): {
   // non-white base color can significantly darken / distort the result.
   // Use `surface.color` as a fallback when no texture is present.
   // If a body needs dimming/tinting while textured, use `surface.texture.color`.
-  // NOTE: URL-backed textures load async, so `map` is initially unset.
-  // Initialize `material.color` as if the texture is present to avoid a tinted
-  // flash before the texture finishes loading.
-  const baseColor = textureUrl
-    ? new THREE.Color(textureColor ?? '#ffffff')
-    : map
-      ? new THREE.Color(textureColor ?? surface.color)
-      : new THREE.Color(surface.color)
+  const baseColor = new THREE.Color(map ? (textureColor ?? surface.color) : surface.color)
   const material = new THREE.MeshStandardMaterial({
     color: baseColor,
     roughness: surfaceRoughness,
@@ -569,7 +572,7 @@ export function createBodyMesh(options: CreateBodyMeshOptions): {
 
   if (textureUrl) {
     readyExtras.push(
-      loadTextureCached(textureUrl, { colorSpace: THREE.SRGBColorSpace, highDetail })
+      loadMap(textureUrl, { colorSpace: THREE.SRGBColorSpace, highDetail })
         .then(({ texture: tex, release }) => {
           let installed = false
           try {
@@ -600,7 +603,7 @@ export function createBodyMesh(options: CreateBodyMeshOptions): {
 
   if (normalTextureUrl) {
     readyExtras.push(
-      loadTextureCached(normalTextureUrl, { colorSpace: THREE.NoColorSpace, highDetail })
+      loadMap(normalTextureUrl, { colorSpace: THREE.NoColorSpace, highDetail })
         .then(({ texture: tex, release }) => {
           let installed = false
           try {
@@ -628,7 +631,7 @@ export function createBodyMesh(options: CreateBodyMeshOptions): {
 
   if (roughnessTextureUrl) {
     readyExtras.push(
-      loadTextureCached(roughnessTextureUrl, { colorSpace: THREE.NoColorSpace, highDetail })
+      loadMap(roughnessTextureUrl, { colorSpace: THREE.NoColorSpace, highDetail })
         .then(({ texture: tex, release }) => {
           let installed = false
           try {
@@ -1295,7 +1298,7 @@ export function createBodyMesh(options: CreateBodyMeshOptions): {
     cloudsDriftRadPerSec = clouds.driftRadPerSec ?? 0.0
 
     readyExtras.push(
-      loadTextureCached(clouds.textureUrl, { colorSpace: THREE.SRGBColorSpace })
+      loadMap(clouds.textureUrl, { colorSpace: THREE.SRGBColorSpace })
         .then(({ texture: tex, release }) => {
           let installed = false
           try {
@@ -1329,7 +1332,7 @@ export function createBodyMesh(options: CreateBodyMeshOptions): {
 
   if (nightLights) {
     readyExtras.push(
-      loadTextureCached(nightLights.textureUrl, { colorSpace: THREE.SRGBColorSpace })
+      loadMap(nightLights.textureUrl, { colorSpace: THREE.SRGBColorSpace })
         .then(({ texture: tex, release }) => {
           let installed = false
           try {
@@ -1362,7 +1365,7 @@ export function createBodyMesh(options: CreateBodyMeshOptions): {
 
   if (water?.maskTextureUrl) {
     readyExtras.push(
-      loadTextureCached(water.maskTextureUrl, { colorSpace: THREE.NoColorSpace })
+      loadMap(water.maskTextureUrl, { colorSpace: THREE.NoColorSpace })
         .then(({ texture: tex, release }) => {
           let installed = false
           try {

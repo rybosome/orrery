@@ -48,6 +48,7 @@ export type SceneUiState = {
 export type SpiceSceneRuntime = {
   spice: SpiceAsync
   updateScene: (next: SceneUiState, options?: { required?: boolean; refocus?: boolean }) => Promise<void>
+  startBackgroundLoads: () => void
   afterRender: () => void
   onDrawingBufferResize: (bufferSize: { width: number; height: number }) => void
   dispose: () => void
@@ -56,6 +57,7 @@ export type SpiceSceneRuntime = {
 
 type SpiceSceneRuntimeOptions = {
   definition: SceneDefinition
+  initialFocusId: string
   isE2e: boolean
   initialEt: number | null
   timeStore: TimeStore
@@ -152,25 +154,24 @@ async function buildSceneRuntime(
   scene.add(light)
   sceneObjects.push(light)
 
-  const { spice: cachedSpice, dispose: disposeSpice } = await createSpiceClient(definition.kernelPack)
-
-  resources.add(disposeSpice)
-  signal.throwIfAborted()
-
-  const bounds = await computeViewerScrubRangeEt({ spice: cachedSpice, time: definition.time })
-  signal.throwIfAborted()
-  timeStore.initializeBounds(bounds, initialEt ?? definition.time.initialEtSec)
-  resources.add(installTspiceViewerE2eApi({ isE2e, spice: cachedSpice }))
-
   const { frame, observer } = definition.coordinates
   const starId = definition.primaryLight.bodyId
   const observerKey = String(observer)
+  // Fetch the destination and light source while the worker loads its kernels.
+  // Tiny ring strips can load immediately. Hold other surface maps until the
+  // first positioned render, even when a resize draws the sky during startup.
+  let startBackgroundLoads!: () => void
+  const firstFrame = new Promise<void>((resolve) => {
+    startBackgroundLoads = resolve
+  })
   const bodies = definition.bodies.map((body) => {
     const bodyId = body.id
 
+    const priority = isE2e || bodyId === args.initialFocusId || bodyId === starId
     const { mesh, dispose, ready, update } = createBodyMesh({
       bodyId,
       appearance: body.style.appearance,
+      deferTexturesUntil: priority ? undefined : firstFrame,
     })
 
     mesh.userData.bodyId = bodyId
@@ -181,10 +182,8 @@ async function buildSceneRuntime(
       mesh.layers.enable(STAR_BLOOM_LAYER)
     }
 
-    pickables.push(mesh)
     sceneObjects.push(mesh)
     resources.add(dispose)
-    scene.add(mesh)
 
     const axes = !isE2e && body.bodyFixedFrame ? createFrameAxes({ sizeWorld: 0.45, opacity: 0.9 }) : undefined
 
@@ -208,6 +207,7 @@ async function buildSceneRuntime(
       axes,
       update,
       ready,
+      priority,
 
       // Populated on-demand by the async SPICE update pipeline.
       lastState: undefined as StateVector | undefined,
@@ -219,9 +219,24 @@ async function buildSceneRuntime(
   const star = bodiesById.get(starId)
   const starMaterial = star?.hasEmission ? star.mesh.material : undefined
 
-  // Ensure textures are loaded before we mark the scene as rendered.
-  await Promise.all(bodies.map((b) => b.ready))
+  const { spice: cachedSpice, dispose: disposeSpice } = await createSpiceClient(definition.kernelPack)
 
+  resources.add(disposeSpice)
+  signal.throwIfAborted()
+
+  const bounds = await computeViewerScrubRangeEt({ spice: cachedSpice, time: definition.time })
+  signal.throwIfAborted()
+  timeStore.initializeBounds(bounds, initialEt ?? definition.time.initialEtSec)
+  resources.add(installTspiceViewerE2eApi({ isE2e, spice: cachedSpice }))
+
+  // Deterministic screenshot mode keeps its all-assets readiness contract.
+  for (const body of bodies) {
+    if (body.priority) continue
+    void body.ready.then(() => {
+      if (!isDisposed()) invalidate()
+    })
+  }
+  await Promise.all(bodies.filter((body) => body.priority).map((body) => body.ready))
   signal.throwIfAborted()
 
   const guides = definition.bodies.flatMap((body) =>
@@ -599,6 +614,12 @@ async function buildSceneRuntime(
           b.mesh.setRotationFromMatrix(mat3ToMatrix4(bodyFixedRotation))
         }
 
+        // Until now the unit sphere and its rings would sit at the origin.
+        if (!b.mesh.parent) {
+          scene.add(b.mesh)
+          pickables.push(b.mesh)
+        }
+
         if (b.axes) {
           const visible = next.showBodyFixedAxes && Boolean(b.bodyFixedFrame)
           b.axes.object.visible = visible
@@ -676,6 +697,7 @@ async function buildSceneRuntime(
     spice: cachedSpice,
     pickables,
     updateScene,
+    startBackgroundLoads,
     afterRender,
     onDrawingBufferResize,
     dispose: resources.dispose,

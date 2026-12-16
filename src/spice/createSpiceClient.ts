@@ -10,12 +10,23 @@ export type ViewerSpiceClientBundle = {
   dispose: () => void
 }
 
+// Only production builds emit content-addressed copies. Keep the original
+// virtual kernel paths (and arbitrary external packs) unchanged.
+function assetPath(url: string) {
+  const versions: Record<string, string> = import.meta.env.ORRERY_SPICE_ASSETS ?? {}
+  return versions[url] ?? url
+}
+
 /**
  * Viewer entrypoint for initializing a worker-backed `SpiceAsync` client.
  */
 export async function createSpiceClient(pack: KernelPack): Promise<ViewerSpiceClientBundle> {
-  const staticWasmUrl = resolveVitePublicUrl('static/backend-wasm/dist/tspice_backend_wasm.wasm')
-  const resolvedPack: KernelPack = { ...pack, baseUrl: resolveVitePublicUrl(pack.baseUrl ?? './') }
+  const staticWasmUrl = resolveVitePublicUrl(assetPath('static/backend-wasm/dist/tspice_backend_wasm.wasm'))
+  const resolvedPack: KernelPack = {
+    ...pack,
+    kernels: pack.kernels.map((kernel) => ({ ...kernel, url: assetPath(kernel.url) })),
+    baseUrl: resolveVitePublicUrl(pack.baseUrl ?? './'),
+  }
 
   const { spice, dispose: disposeAsync } = await spiceClients
     .caching({
