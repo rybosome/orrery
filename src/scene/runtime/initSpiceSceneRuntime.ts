@@ -16,7 +16,7 @@ import type { TimeStore } from '../../time/timeStore.js'
 import { computeViewerScrubRangeEt } from '../../time/viewerTimeBounds.js'
 import { installTspiceViewerE2eApi } from '../../e2eHooks/index.js'
 import type { CameraController, CameraControllerState } from '../../controls/CameraController.js'
-import { shouldAutoZoomOnFocusChange } from './focusAutoZoom.js'
+import { bodyFixedFocusPose, shouldAutoZoomOnFocusChange, surfaceViewDistance } from './focusAutoZoom.js'
 import { createSceneResources } from './sceneResources.js'
 
 export type SceneUiState = {
@@ -201,6 +201,7 @@ async function buildSceneRuntime(
       kind: body.kind,
       hasEmission: Boolean(body.style.appearance.emission),
       bodyFixedFrame: body.bodyFixedFrame,
+      focusLongitudeRad: body.focusLongitudeRad,
       radiusKm: body.style.radiusKm,
       mesh,
       axes,
@@ -438,11 +439,22 @@ async function buildSceneRuntime(
             // Match the rendered size when auto-zooming.
             radiusWorld *= String(next.focusBody) === starId ? next.sunScaleMultiplier : next.planetScaleMultiplier
 
-            const nextRadius = computeFocusRadius(radiusWorld)
+            let nextRadius = computeFocusRadius(radiusWorld)
 
-            // When focusing a non-Sun body, bias the camera orientation so the
-            // Sun remains visible (it provides important spatial context).
-            if (String(next.focusBody) !== starId) {
+            // Sample the requested meridian once on selection. Playback and
+            // camera drags stay inertial, and restored snapshots retain their pose.
+            const { focusLongitudeRad, lastBodyFixedRotation } = focusBodyMeta
+            if (focusLongitudeRad != null && lastBodyFixedRotation) {
+              nextRadius = THREE.MathUtils.clamp(
+                surfaceViewDistance(radiusWorld, next.cameraFovDeg, camera.aspect),
+                controller.minRadius,
+                controller.maxRadius,
+              )
+              controller.restore(
+                bodyFixedFocusPose(mat3ToMatrix4(lastBodyFixedRotation), focusLongitudeRad, nextRadius),
+              )
+            } else if (String(next.focusBody) !== starId) {
+              // Otherwise bias the camera to keep the star in view.
               const sunPosWorld = new THREE.Vector3(
                 sunDirKm[0] * kmToWorld,
                 sunDirKm[1] * kmToWorld,

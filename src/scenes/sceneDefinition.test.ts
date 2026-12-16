@@ -29,6 +29,22 @@ describe('authored scene definitions', () => {
     })
   })
 
+  it('places the Drowned Ring under the focus camera on b alone', () => {
+    const scene = getSceneDefinition('trappist-1')!
+    const detailed = scene.bodies.filter((body) => body.style.appearance.surface.highDetail)
+    expect(detailed.map((body) => body.id)).toEqual(['b'])
+    const b = detailed[0]
+    expect(b.focusLongitudeRad).toBeCloseTo((-53 * Math.PI) / 180)
+    expect(b.style.appearance.textureLongitudeOffsetRad! - Math.PI / 2).toBeCloseTo(b.focusLongitudeRad!)
+    expect(b.style.appearance.surface.texture?.color).toBe('#ffffff')
+    expect(() =>
+      validateSceneDefinition({
+        ...scene,
+        bodies: scene.bodies.map((body) => (body === b ? { ...b, bodyFixedFrame: undefined } : body)),
+      }),
+    ).toThrow('Invalid body-fixed focus longitude')
+  })
+
   it('rejects duplicate body IDs and dangling references', () => {
     expect(() => validateSceneDefinition({ ...SOL_SCENE, bodies: [...SOL_SCENE.bodies, SOL_SCENE.bodies[0]] })).toThrow(
       'duplicate body ID',

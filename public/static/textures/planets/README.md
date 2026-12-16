@@ -1,8 +1,20 @@
 # Planet texture credits
 
-This directory contains low-resolution textures used by the Orrery demo.
+This directory contains runtime textures used by Orrery.
 
-Most textures here are **256×128** PNGs (lightweight demo goal), but a few Earth-specific layers are higher-resolution to support atmosphere / clouds / night lights.
+Older demo textures are **256×128** PNGs. Earth, Mars, the Moon and TRAPPIST-1 b also use higher-resolution maps.
+
+## TRAPPIST-1 b · The Drowned Ring
+
+Original speculative artwork for Orrery. A broken arc of copper-brown crust survives flooding by darker basalt. An earlier generation of impacts lies under the flows. Later impacts cut through them. The design assumes a rocky body with little atmospheric scattering. No resolved image establishes this geography or palette.
+
+These 4096 × 2048 maps come from one spherical terrain model evaluated at 16384 × 8192. Orbital photography informed the design. The maps contain no imagery from those photographs or the concept illustrations.
+
+- `trappist-1b-albedo-4k.jpg` contains unlit sRGB color. Apply a white tint.
+- `trappist-1b-normal-4k.jpg` contains linear, east/north/outward OpenGL normals from the elevation gradients. Use `normalScale: 1.7`.
+- `trappist-1b-roughness-4k.png` contains linear grayscale roughness. Use a multiplier of 1.
+
+The reference camera faces 90°W in the source atlas. The scene rotates the map 37° east to put that view at 53°W in the synchronous spin frame. This leaves the landmark on the day side with the star to its right.
 
 ## Licensing notes
 

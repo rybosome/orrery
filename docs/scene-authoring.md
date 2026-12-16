@@ -27,6 +27,10 @@ Set each body’s surface color and optional textures, roughness, and atmosphere
 
 Use one primary light body per scene. Stellar surface color, emission, and bloom are declared on that body’s appearance. The point light follows its ephemeris position, while optional terminator effects receive the direction from each body to the star. The viewer uses constant visual light intensity.
 
+For detailed 2:1 maps, `surface.highDetail` opts into a 96 × 48 sphere with clamped latitude and up to 16× anisotropy. Check the limb and both poles with the real renderer. The default 48 × 24 sphere and texture sampling remain available for less detailed bodies.
+
+Set `focusLongitudeRad` on a body with a fixed frame to show a specific meridian when it gains focus. Provide the east longitude in the body frame **after** any texture alignment. The camera looks toward the equator with north up, fitting the disk to 80% of the shorter viewport dimension. This pose is computed once from the current spin and scale. A home pose or an explicit snapshot pose takes precedence.
+
 ## Validate and release
 
 - Run `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, and `pnpm e2e`.

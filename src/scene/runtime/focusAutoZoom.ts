@@ -1,4 +1,23 @@
+import * as THREE from 'three'
+
+import { CameraController } from '../../controls/CameraController.js'
 import type { BodyRef } from '../../spice/types.js'
+
+/** Fit the apparent disk to 80% of the shorter viewport dimension, including portrait. */
+export function surfaceViewDistance(radiusWorld: number, fovDeg: number, aspect: number) {
+  const halfAngle = Math.atan(0.8 * Math.min(1, aspect) * Math.tan(THREE.MathUtils.degToRad(fovDeg) / 2))
+  return radiusWorld / Math.sin(halfAngle)
+}
+
+/** Look at the equator from the chosen body longitude, with body north at the top. */
+export function bodyFixedFocusPose(rotation: THREE.Matrix4, longitude: number, radius: number) {
+  const position = new THREE.Vector3(Math.cos(longitude), Math.sin(longitude), 0)
+    .applyMatrix4(rotation)
+    .multiplyScalar(radius)
+  const north = new THREE.Vector3(0, 0, 1).transformDirection(rotation)
+  const view = new THREE.Matrix4().lookAt(position, new THREE.Vector3(), north)
+  return CameraController.stateFromPose({ position, quaternion: new THREE.Quaternion().setFromRotationMatrix(view) })
+}
 
 /**
  * Determines whether `updateScene` should run its focus-change auto-zoom logic.

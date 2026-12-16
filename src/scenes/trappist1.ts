@@ -4,23 +4,44 @@ import { Vector3 } from 'three'
 import model from '../../custom-kernels/trappist-1/model/model.json'
 import pack from '../../custom-kernels/trappist-1/pack.json'
 import type { CameraControllerState } from '../controls/CameraController.js'
+import type { BodyAppearanceStyle } from '../scene/SceneModel.js'
 import type { SceneBodyDefinition, SceneDefinition } from './sceneDefinition.js'
 
 const day = model.time.seconds_per_day
 const periods = model.spin.period_days
 type Planet = keyof typeof periods
 
+// The Drowned Ring is an imagined geography. The map's reference view is
+// centered at 90°W. Put it 53° west of local noon on this synchronous body.
+const ringLongitude = (-53 * Math.PI) / 180
+const drownedRing: BodyAppearanceStyle = {
+  textureLongitudeOffsetRad: Math.PI / 2 + ringLongitude,
+  surface: {
+    color: '#795644',
+    highDetail: true,
+    texture: { url: 'static/textures/planets/trappist-1b-albedo-4k.jpg', color: '#ffffff' },
+    normalTexture: { url: 'static/textures/planets/trappist-1b-normal-4k.jpg' },
+    normalScale: 1.7,
+    roughnessTexture: { url: 'static/textures/planets/trappist-1b-roughness-4k.png' },
+    roughness: 1,
+    nightAlbedo: 0.04,
+    terminatorTwilight: 0.12,
+  },
+}
+
+const solid = (color: string): BodyAppearanceStyle => ({ surface: { color, roughness: 1 } })
+
 // Agol et al. (2021), Table 6, R [10^8 cm] converted directly to km.
-// Colors distinguish the planets in this first scene and are illustrative.
+// The other six planets still use illustrative colors.
 const planets = {
-  b: { radiusKm: 7119, color: '#c58b70' },
-  c: { radiusKm: 6995, color: '#d3aa82' },
-  d: { radiusKm: 5026, color: '#a89991' },
-  e: { radiusKm: 5868, color: '#96aba6' },
-  f: { radiusKm: 6664, color: '#bbad99' },
-  g: { radiusKm: 7204, color: '#9cabb7' },
-  h: { radiusKm: 4817, color: '#c6cdd6' },
-} satisfies Record<Planet, { radiusKm: number; color: string }>
+  b: { radiusKm: 7119, appearance: drownedRing },
+  c: { radiusKm: 6995, appearance: solid('#d3aa82') },
+  d: { radiusKm: 5026, appearance: solid('#a89991') },
+  e: { radiusKm: 5868, appearance: solid('#96aba6') },
+  f: { radiusKm: 6664, appearance: solid('#bbad99') },
+  g: { radiusKm: 7204, appearance: solid('#9cabb7') },
+  h: { radiusKm: 4817, appearance: solid('#c6cdd6') },
+} satisfies Record<Planet, { radiusKm: number; appearance: BodyAppearanceStyle }>
 
 const [clockKernel, ...systemKernels] = pack.kernels
 const [host, ...companions] = pack.bodies
@@ -41,15 +62,16 @@ const bodies: SceneBodyDefinition[] = [
   ...companions.map((body): SceneBodyDefinition => {
     const key = body.modelBody
     if (!Object.hasOwn(planets, key) || !body.fixedFrame) throw new Error(`Incomplete TRAPPIST-1 planet: ${key}`)
-    const { radiusKm, color } = planets[key as Planet]
+    const { radiusKm, appearance } = planets[key as Planet]
     const periodSec = periods[key as Planet] * day
     return {
       id: key,
       body: body.name,
       kind: 'planet',
       bodyFixedFrame: body.fixedFrame,
+      focusLongitudeRad: key === 'b' ? ringLongitude : undefined,
       orbitGuide: { center: host.name, periodSec, spanSec: periodSec, resampleEverySec: periodSec / 12 },
-      style: { label: `TRAPPIST-1 ${key}`, radiusKm, appearance: { surface: { color, roughness: 1 } } },
+      style: { label: `TRAPPIST-1 ${key}`, radiusKm, appearance },
     }
   }),
 ]

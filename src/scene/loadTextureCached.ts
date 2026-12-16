@@ -41,6 +41,9 @@ export type LoadTextureCachedOptions = {
    * defaults (e.g. future non-sRGB maps).
    */
   colorSpace: THREE.ColorSpace
+
+  /** Isolate textures whose sampler state differs from the default. */
+  highDetail?: boolean
 }
 
 export type CachedTextureHandle = {
@@ -98,8 +101,8 @@ type TextureCacheEntry = {
 
 const entryByKey = new Map<string, TextureCacheEntry>()
 
-function makeKey(args: { resolvedUrl: string; colorSpace: THREE.ColorSpace }): string {
-  return `${args.resolvedUrl}|colorSpace:${args.colorSpace}`
+function makeKey(args: { resolvedUrl: string; colorSpace: THREE.ColorSpace; highDetail?: boolean }): string {
+  return `${args.resolvedUrl}|colorSpace:${args.colorSpace}|highDetail:${args.highDetail === true}`
 }
 
 function disposeEntry(key: string, entry: TextureCacheEntry) {
@@ -173,7 +176,7 @@ export function clearTextureCache(options: { force?: boolean } = {}) {
 export async function loadTextureCached(url: string, options: LoadTextureCachedOptions): Promise<CachedTextureHandle> {
   const resolvedUrl = resolveVitePublicUrl(url)
   const colorSpace = options.colorSpace
-  const key = makeKey({ resolvedUrl, colorSpace })
+  const key = makeKey({ resolvedUrl, colorSpace, highDetail: options.highDetail })
 
   let entry = entryByKey.get(key)
   if (!entry) {

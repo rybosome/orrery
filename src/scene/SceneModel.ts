@@ -28,6 +28,9 @@ export interface BodySurfaceStyle {
   /** Renderer color hint (e.g. `"#ffffff"`, `"skyblue"`). */
   color: string
 
+  /** Use denser geometry and anisotropic sampling for detailed 2:1 surface maps. */
+  highDetail?: boolean
+
   /** Optional surface texture settings. */
   texture?: BodySurfaceTextureStyle
 
