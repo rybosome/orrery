@@ -79,7 +79,7 @@
   border: var(--stroke-1) solid var(--phosphor-border);
   border-radius: var(--radius-xs);
   overflow: hidden;
-  background: #0f131a;
+  background: #04070d;
   overscroll-behavior: none;
 }
 

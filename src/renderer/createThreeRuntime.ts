@@ -10,6 +10,7 @@ import { createSelectionOverlay, type SelectionOverlay } from '../scene/Selectio
 import { createSkydome } from '../scene/Skydome.js'
 import { createStarfield, type StarfieldHandle } from '../scene/Starfield.js'
 import type { BodyRef } from '../spice/types.js'
+import { createOpticalFocus } from './opticalFocus.js'
 import { createDrawingBufferResizeSubscription } from './drawingBufferResizeSubscription.js'
 import type { RenderHudStats } from './RenderHud.js'
 
@@ -21,6 +22,7 @@ export type ThreeRuntime = {
 
   selectionOverlay?: SelectionOverlay
 
+  beginFocus: () => void
   renderOnce: (timeMs?: number) => void
   invalidate: () => void
   resize: () => void
@@ -245,6 +247,7 @@ export function createThreeRuntime(args: {
   const hudUpdateIntervalMs = 150 // ~6-7 Hz
   const fpsBuffer: number[] = []
 
+  let focus = isE2e ? null : createOpticalFocus(canvas)
   const renderOnce = (timeMs?: number) => {
     if (disposed) return
 
@@ -253,6 +256,11 @@ export function createThreeRuntime(args: {
     const nowMs = timeMs ?? performance.now()
     const timeSec = nowMs * 0.001
 
+    if (focus) {
+      const lens = focus.sample()
+      if (lens.animate) invalidate()
+      if (lens.finished) focus = null
+    }
     starfield?.update?.(timeSec)
     starfield?.syncToCamera(camera)
 
@@ -456,6 +464,7 @@ export function createThreeRuntime(args: {
     afterRender = null
     drawingBufferResize.set(null)
 
+    focus?.clear()
     postprocessing?.dispose()
     renderer.dispose()
   }
@@ -467,6 +476,11 @@ export function createThreeRuntime(args: {
     controller,
     selectionOverlay,
 
+    beginFocus() {
+      if (!focus) return
+      focus.begin()
+      invalidate()
+    },
     renderOnce,
     invalidate,
     resize,

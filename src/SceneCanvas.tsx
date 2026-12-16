@@ -1336,6 +1336,7 @@ export function SceneCanvas({
         three.resize()
         three.controller.applyToCamera(three.camera)
         three.renderOnce()
+        three.beginFocus()
         runtime.startBackgroundLoads()
 
         // -------------------------------------------------------------------
