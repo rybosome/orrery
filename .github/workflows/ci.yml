@@ -7,6 +7,20 @@ on:
       - main
 
 jobs:
+  asset-attribution:
+    name: Asset attribution
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup-pnpm-node
+        with:
+          node-version: '22'
+      - run: pnpm install --frozen-lockfile --ignore-scripts
+      - run: pnpm assets:check
+      - run: pnpm exec vitest run scripts/assets.test.mjs
+
   lint-typecheck-vitest:
     name: Lint + typecheck + vitest (ubuntu + node 22)
     uses: ./.github/workflows/reusable-node-pnpm.yml
