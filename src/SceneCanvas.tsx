@@ -1315,6 +1315,11 @@ export function SceneCanvas({
         signal.throwIfAborted()
 
         spiceSceneRuntime = runtime
+        // Simulated wait only on opt-in review URLs.
+        if (new URLSearchParams(location.search).get('demo') === '1') {
+          await new Promise((resolve) => window.setTimeout(resolve, Math.max(0, 3200 - performance.now())))
+          signal.throwIfAborted()
+        }
 
         three.setAfterRender(() => {
           spiceSceneRuntime?.afterRender()
@@ -2301,6 +2306,16 @@ export function SceneCanvas({
       ) : null}
 
       <canvas ref={canvasRef} className="sceneCanvas" />
+      {!isE2e && !sceneStartupError && (
+        <canvas
+          className={spiceClient ? 'plate developed' : 'plate'}
+          aria-hidden="true"
+          onTransitionEnd={(event) => {
+            event.currentTarget.width = 0
+            event.currentTarget.hidden = true
+          }}
+        />
+      )}
 
       {/* Render HUD overlays */}
       {showRenderHud && <RenderHud stats={hudStats} />}

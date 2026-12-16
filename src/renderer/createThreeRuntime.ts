@@ -245,6 +245,9 @@ export function createThreeRuntime(args: {
   const hudUpdateIntervalMs = 150 // ~6-7 Hz
   const fpsBuffer: number[] = []
 
+  // One exposure of this scene's actual sky, before foreground compositing.
+  // Animate that still while the GPU prepares the rest of the system.
+  const plate = container.querySelector<HTMLCanvasElement>('.plate')
   const renderOnce = (timeMs?: number) => {
     if (disposed) return
 
@@ -270,6 +273,17 @@ export function createThreeRuntime(args: {
     // Background first (outside postprocessing).
     if (starfield || skydome) {
       renderer.render(bgScene, camera)
+      if (
+        plate &&
+        !plate.hidden &&
+        !plate.classList.contains('developed') &&
+        (!plate.dataset.exposing || plate.width !== canvas.width || plate.height !== canvas.height)
+      ) {
+        plate.width = canvas.width
+        plate.height = canvas.height
+        plate.getContext('2d')?.drawImage(canvas, 0, 0)
+        plate.dataset.exposing = 'true'
+      }
     }
 
     // Foreground should not be depth-tested against the background.
