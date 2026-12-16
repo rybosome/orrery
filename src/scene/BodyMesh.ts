@@ -483,7 +483,7 @@ export function createBodyMesh(options: CreateBodyMeshOptions): {
     color: baseColor,
     roughness: surfaceRoughness,
     metalness: surfaceMetalness,
-    map,
+    map: map ?? null,
     emissive: new THREE.Color(emission?.color ?? '#000000'),
     emissiveIntensity: emission?.intensity ?? 0,
   })

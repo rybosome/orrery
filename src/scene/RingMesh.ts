@@ -98,7 +98,7 @@ export function createRingMesh(options: CreateRingMeshOptions): {
     depthWrite: false,
     roughness: 0.95,
     metalness: 0,
-    map,
+    map: map ?? null,
   })
 
   const disposeMap = () => {

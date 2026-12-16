@@ -1,11 +1,12 @@
 import * as THREE from 'three'
 import type { SpiceAsync, StateVector } from '@rybosome/tspice'
 
+import { normalizeColorHex } from '../../normalizeColorHex.js'
 import { computeOrbitAnglesToKeepPointInView, isDirectionWithinFov } from '../../controls/sunFocus.js'
 import { createSpiceClient } from '../../spice/createSpiceClient.js'
 import type { EtSeconds, Mat3, Vec3Km } from '../../spice/types.js'
 import { createBodyMesh } from '../BodyMesh.js'
-import { SUN_BLOOM_LAYER } from '../../renderLayers.js'
+import { STAR_BLOOM_LAYER } from '../../renderLayers.js'
 import { computeBodyRadiusWorld } from '../bodyScaling.js'
 import { createFrameAxes, mat3ToMatrix4 } from '../FrameAxes.js'
 import { OrbitPaths } from '../orbits/OrbitPaths.js'
@@ -39,7 +40,7 @@ export type SceneUiState = {
   ambientLightIntensity: number
   sunLightIntensity: number
 
-  // Debug-only: helps the Sun read as a glowing object at distance.
+  // Star emission settings keep their historical snapshot names.
   sunEmissiveIntensity: number
   sunEmissiveColor: string
 }
@@ -177,7 +178,7 @@ async function buildSceneRuntime(
     mesh.userData.radiusKm = body.style.radiusKm
 
     if (body.style.appearance.emission?.bloom) {
-      mesh.layers.enable(SUN_BLOOM_LAYER)
+      mesh.layers.enable(STAR_BLOOM_LAYER)
     }
 
     pickables.push(mesh)
@@ -216,7 +217,7 @@ async function buildSceneRuntime(
 
   const bodiesById = new Map(bodies.map((body) => [body.bodyId, body]))
   const star = bodiesById.get(starId)
-  const sunMaterial = star?.hasEmission ? star.mesh.material : undefined
+  const starMaterial = star?.hasEmission ? star.mesh.material : undefined
 
   // Ensure textures are loaded before we mark the scene as rendered.
   await Promise.all(bodies.map((b) => b.ready))
@@ -348,11 +349,12 @@ async function buildSceneRuntime(
       ambient.intensity = next.ambientLightIntensity
       light.intensity = next.sunLightIntensity
 
-      // Sun glow tuning.
-      if (sunMaterial) {
+      // Star glow tuning.
+      if (starMaterial) {
         const intensity = THREE.MathUtils.clamp(next.sunEmissiveIntensity, 0, 50)
-        sunMaterial.emissive.set(next.sunEmissiveColor)
-        sunMaterial.emissiveIntensity = intensity
+        const color = normalizeColorHex(next.sunEmissiveColor)
+        if (color) starMaterial.emissive.set(color)
+        starMaterial.emissiveIntensity = intensity
       }
 
       // Only refetch SPICE if ET changes.

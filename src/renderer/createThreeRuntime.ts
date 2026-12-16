@@ -1,11 +1,9 @@
 import * as THREE from 'three'
-import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js'
-import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js'
-import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js'
-import { SavePass } from 'three/examples/jsm/postprocessing/SavePass.js'
-import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js'
-import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
-import { SUN_BLOOM_LAYER } from '../renderLayers.js'
+import {
+  createStarPostprocessing,
+  type StarPostprocessConfig,
+  type StarPostprocessUpdate,
+} from './createStarPostprocessing.js'
 import { CameraController, type CameraControllerState, type OrbitUp } from '../controls/CameraController.js'
 import type { ProceduralSky } from '../scene/SceneModel.js'
 import { createSelectionOverlay, type SelectionOverlay } from '../scene/SelectionOverlay.js'
@@ -31,30 +29,8 @@ export type ThreeRuntime = {
   setOnDrawingBufferResize: (fn: ((bufferSize: { width: number; height: number }) => void) | null) => void
 
   updateSky: (opts: { animatedSky: boolean; twinkleEnabled: boolean; isE2e: boolean }) => void
-  updateSunPostprocess: (next: SunPostprocessUpdate) => void
+  updateStarPostprocess: (next: StarPostprocessUpdate) => void
   dispose: () => void
-}
-
-export type SunPostprocessMode = 'off' | 'wholeFrame' | 'sunIsolated'
-
-export type SunToneMap = 'none' | 'filmic' | 'acesLike'
-
-export type SunPostprocessConfig = {
-  mode: SunPostprocessMode
-  exposure: number
-  toneMap: SunToneMap
-  bloom: {
-    threshold: number
-    strength: number
-    radius: number
-    resolutionScale: number
-  }
-}
-
-export type SunPostprocessUpdate = {
-  exposure?: number
-  toneMap?: SunToneMap
-  bloom?: Partial<SunPostprocessConfig['bloom']>
 }
 
 /**
@@ -70,7 +46,7 @@ export function createThreeRuntime(args: {
   animatedSky: boolean
   twinkleEnabled: boolean
 
-  sunPostprocess: SunPostprocessConfig
+  starPostprocess: StarPostprocessConfig
 
   /** Keep invalidate behavior in sync with the sky animation RAF loop. */
   skyAnimationActiveRef: { current: boolean }
@@ -136,7 +112,7 @@ export function createThreeRuntime(args: {
 
   const CLEAR_COLOR = new THREE.Color('#0f131a')
 
-  // Foreground scene: planets, Sun, orbits, interactions, etc.
+  // Foreground scene: planets, star, orbits, interactions, etc.
   const scene = new THREE.Scene()
   // Keep background fully owned by `bgScene`.
   scene.background = null
@@ -261,382 +237,7 @@ export function createThreeRuntime(args: {
 
   ensureSky({ animatedSky: args.animatedSky, twinkleEnabled: args.twinkleEnabled, isE2e })
 
-  // Copy so TEMP debug controls can mutate without changing caller refs.
-  const sunPostprocess: SunPostprocessConfig = {
-    ...args.sunPostprocess,
-    bloom: { ...args.sunPostprocess.bloom },
-  }
-
-  const applyTonemapConfig = (pass: ShaderPass, cfg: { exposure: number; toneMap: SunToneMap }) => {
-    const u = pass.material.uniforms as unknown as {
-      exposure: { value: number }
-      toneMapMode: { value: number }
-    }
-    u.exposure.value = cfg.exposure
-    // Map string mode to numeric for GLSL switch (stable across minifiers).
-    u.toneMapMode.value = cfg.toneMap === 'none' ? 0 : cfg.toneMap === 'filmic' ? 1 : 2
-  }
-
-  const createTonemapPass = (cfg: { exposure: number; toneMap: SunToneMap }) => {
-    const shader = {
-      uniforms: {
-        tDiffuse: { value: null },
-        exposure: { value: cfg.exposure },
-        toneMapMode: { value: 0 },
-      },
-      vertexShader: /* glsl */ `
-        varying vec2 vUv;
-        void main() {
-          vUv = uv;
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }
-      `,
-      fragmentShader: /* glsl */ `
-        uniform sampler2D tDiffuse;
-        uniform float exposure;
-        uniform int toneMapMode;
-        varying vec2 vUv;
-
-        vec3 filmicToneMap(vec3 x) {
-          x = max(vec3(0.0), x - 0.004);
-          return (x * (6.2 * x + 0.5)) / (x * (6.2 * x + 1.7) + 0.06);
-        }
-
-        vec3 acesLikeToneMap(vec3 x) {
-          // Narkowicz 2015, "ACES Filmic Tone Mapping Curve" (approx).
-          const float a = 2.51;
-          const float b = 0.03;
-          const float c = 2.43;
-          const float d = 0.59;
-          const float e = 0.14;
-          return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
-        }
-
-        void main() {
-          vec4 texel = texture2D(tDiffuse, vUv);
-          vec3 color = texel.rgb;
-          color *= exposure;
-
-          if (toneMapMode == 1) {
-            color = filmicToneMap(color);
-          } else if (toneMapMode == 2) {
-            color = acesLikeToneMap(color);
-          }
-
-          gl_FragColor = vec4(color, texel.a);
-        }
-      `,
-    }
-
-    const pass = new ShaderPass(shader)
-    applyTonemapConfig(pass, cfg)
-    return pass
-  }
-
-  const createBloomPass = (cfg: SunPostprocessConfig['bloom']) => {
-    const pass = new UnrealBloomPass(new THREE.Vector2(1, 1), cfg.strength, cfg.radius, cfg.threshold)
-    pass.threshold = cfg.threshold
-    pass.strength = cfg.strength
-    pass.radius = cfg.radius
-    return pass
-  }
-
-  const createMixBloomPass = (bloomTexture: THREE.Texture) => {
-    // NOTE: `ShaderPass` will clone uniforms when given a "shader" object.
-    // Render-target textures (e.g. `WebGLRenderTarget.texture`) cannot be
-    // cloned via `UniformsUtils.clone()`, so construct a `ShaderMaterial`
-    // directly and pass it to `ShaderPass` to keep uniforms intact.
-    const material = new THREE.ShaderMaterial({
-      uniforms: {
-        tDiffuse: { value: null },
-        bloomTexture: { value: bloomTexture },
-      },
-      vertexShader: /* glsl */ `
-        varying vec2 vUv;
-        void main() {
-          vUv = uv;
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }
-      `,
-      fragmentShader: /* glsl */ `
-        uniform sampler2D tDiffuse;
-        uniform sampler2D bloomTexture;
-        varying vec2 vUv;
-
-        void main() {
-          vec4 baseTex = texture2D(tDiffuse, vUv);
-          vec3 base = baseTex.rgb;
-          vec3 bloom = texture2D(bloomTexture, vUv).rgb;
-          gl_FragColor = vec4(base + bloom, baseTex.a);
-        }
-      `,
-    })
-
-    return new ShaderPass(material)
-  }
-
-  const createRestoreAlphaPass = (alphaTexture: THREE.Texture) => {
-    const material = new THREE.ShaderMaterial({
-      uniforms: {
-        tDiffuse: { value: null },
-        alphaTexture: { value: alphaTexture },
-      },
-      vertexShader: /* glsl */ `
-        varying vec2 vUv;
-        void main() {
-          vUv = uv;
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }
-      `,
-      fragmentShader: /* glsl */ `
-        uniform sampler2D tDiffuse;
-        uniform sampler2D alphaTexture;
-        varying vec2 vUv;
-
-        void main() {
-          vec4 col = texture2D(tDiffuse, vUv);
-          float a = texture2D(alphaTexture, vUv).a;
-          gl_FragColor = vec4(col.rgb, a);
-        }
-      `,
-    })
-
-    return new ShaderPass(material)
-  }
-
-  const createBloomOverlayPass = (args: {
-    bloomTexture: THREE.Texture
-    alphaTexture: THREE.Texture
-    exposure: number
-    toneMap: SunToneMap
-  }) => {
-    const material = new THREE.ShaderMaterial({
-      uniforms: {
-        // `ShaderPass` will set this if present. This pass doesn't use it, but
-        // include it as a no-op to avoid any surprises.
-        tDiffuse: { value: null },
-        bloomTexture: { value: args.bloomTexture },
-        alphaTexture: { value: args.alphaTexture },
-        exposure: { value: args.exposure },
-        toneMapMode: { value: 0 },
-      },
-      vertexShader: /* glsl */ `
-        varying vec2 vUv;
-        void main() {
-          vUv = uv;
-          gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
-        }
-      `,
-      fragmentShader: /* glsl */ `
-        uniform sampler2D bloomTexture;
-        uniform sampler2D alphaTexture;
-        uniform float exposure;
-        uniform int toneMapMode;
-        varying vec2 vUv;
-
-        vec3 filmicToneMap(vec3 x) {
-          x = max(vec3(0.0), x - 0.004);
-          return (x * (6.2 * x + 0.5)) / (x * (6.2 * x + 1.7) + 0.06);
-        }
-
-        vec3 acesLikeToneMap(vec3 x) {
-          const float a = 2.51;
-          const float b = 0.03;
-          const float c = 2.43;
-          const float d = 0.59;
-          const float e = 0.14;
-          return clamp((x * (a * x + b)) / (x * (c * x + d) + e), 0.0, 1.0);
-        }
-
-        void main() {
-          // Only apply bloom where no foreground coverage exists.
-          // (The base post chain already includes bloom where objects render.)
-          float fgA = texture2D(alphaTexture, vUv).a;
-          float w = 1.0 - fgA;
-
-          vec3 color = texture2D(bloomTexture, vUv).rgb;
-          color *= exposure;
-
-          if (toneMapMode == 1) {
-            color = filmicToneMap(color);
-          } else if (toneMapMode == 2) {
-            color = acesLikeToneMap(color);
-          }
-
-          gl_FragColor = vec4(color * w, 1.0);
-        }
-      `,
-    })
-
-    const pass = new ShaderPass(material)
-    // Reuse the same string->int mapping as the main tonemap pass.
-    const u = pass.material.uniforms as unknown as { toneMapMode: { value: number } }
-    u.toneMapMode.value = args.toneMap === 'none' ? 0 : args.toneMap === 'filmic' ? 1 : 2
-    return pass
-  }
-
-  const getBloomOnlyTexture = (bloomPass: UnrealBloomPass): THREE.Texture | null => {
-    // three@0.160's `UnrealBloomPass` renders the bloom-only composite into
-    // `renderTargetsHorizontal[0]`, then *additively blends* that over the input
-    // buffer. For selective bloom we want the bloom-only texture (otherwise we
-    // double-add the Sun/background when compositing).
-    const unsafe = bloomPass as unknown as { renderTargetsHorizontal?: Array<{ texture: THREE.Texture }> }
-    return unsafe.renderTargetsHorizontal?.[0]?.texture ?? null
-  }
-
-  type PostprocessRuntime =
-    | { mode: 'off' }
-    | {
-        mode: 'wholeFrame'
-        bloomComposer: EffectComposer
-        bloomPass: UnrealBloomPass
-        finalComposer: EffectComposer
-        alphaSavePass: SavePass
-        bloomOverlayComposer: EffectComposer
-        bloomOverlayPass: ShaderPass
-        outputPass: OutputPass
-        bloomOverlayOutputPass: OutputPass
-      }
-    | {
-        mode: 'sunIsolated'
-        bloomComposer: EffectComposer
-        bloomPass: UnrealBloomPass
-        finalComposer: EffectComposer
-        alphaSavePass: SavePass
-        bloomOverlayComposer: EffectComposer
-        bloomOverlayPass: ShaderPass
-        outputPass: OutputPass
-        bloomOverlayOutputPass: OutputPass
-      }
-
-  let tonemapPassRef: ShaderPass | null = null
-
-  const postprocessRuntime: PostprocessRuntime = (() => {
-    if (sunPostprocess.mode === 'off') return { mode: 'off' }
-
-    if (sunPostprocess.mode === 'wholeFrame') {
-      const bloomComposer = new EffectComposer(renderer)
-      bloomComposer.renderToScreen = false
-      const bloomRenderPass = new RenderPass(scene, camera, null, new THREE.Color(0x000000), 0)
-      const bloomPass = createBloomPass(sunPostprocess.bloom)
-
-      bloomComposer.addPass(bloomRenderPass)
-      bloomComposer.addPass(bloomPass)
-
-      const finalComposer = new EffectComposer(renderer)
-      const finalRenderPass = new RenderPass(scene, camera, null, new THREE.Color(0x000000), 0)
-      const alphaSavePass = new SavePass()
-      const bloomTexture = getBloomOnlyTexture(bloomPass) ?? bloomComposer.readBuffer.texture
-      const mixPass = createMixBloomPass(bloomTexture)
-      const tonemapPass = createTonemapPass({ exposure: sunPostprocess.exposure, toneMap: sunPostprocess.toneMap })
-      const restoreAlphaPass = createRestoreAlphaPass(alphaSavePass.renderTarget.texture)
-      const outputPass = new OutputPass()
-
-      // Output should blend over the already-rendered background.
-      outputPass.material.transparent = true
-      outputPass.material.blending = THREE.NormalBlending
-      outputPass.material.depthTest = false
-      outputPass.material.depthWrite = false
-
-      tonemapPassRef = tonemapPass
-
-      finalComposer.addPass(finalRenderPass)
-      finalComposer.addPass(alphaSavePass)
-      finalComposer.addPass(mixPass)
-      finalComposer.addPass(tonemapPass)
-      finalComposer.addPass(restoreAlphaPass)
-      finalComposer.addPass(outputPass)
-
-      // Separate additive bloom overlay for pixels not covered by the base pass.
-      const bloomOverlayComposer = new EffectComposer(renderer)
-      const bloomOverlayPass = createBloomOverlayPass({
-        bloomTexture,
-        alphaTexture: alphaSavePass.renderTarget.texture,
-        exposure: sunPostprocess.exposure,
-        toneMap: sunPostprocess.toneMap,
-      })
-      const bloomOverlayOutputPass = new OutputPass()
-      bloomOverlayOutputPass.material.transparent = true
-      bloomOverlayOutputPass.material.blending = THREE.AdditiveBlending
-      bloomOverlayOutputPass.material.depthTest = false
-      bloomOverlayOutputPass.material.depthWrite = false
-
-      bloomOverlayComposer.addPass(bloomOverlayPass)
-      bloomOverlayComposer.addPass(bloomOverlayOutputPass)
-
-      return {
-        mode: 'wholeFrame',
-        bloomComposer,
-        bloomPass,
-        finalComposer,
-        alphaSavePass,
-        bloomOverlayComposer,
-        bloomOverlayPass,
-        outputPass,
-        bloomOverlayOutputPass,
-      }
-    }
-
-    // sunIsolated
-    const bloomComposer = new EffectComposer(renderer)
-    bloomComposer.renderToScreen = false
-    const bloomRenderPass = new RenderPass(scene, camera, null, new THREE.Color(0x000000), 0)
-    const bloomPass = createBloomPass(sunPostprocess.bloom)
-    bloomComposer.addPass(bloomRenderPass)
-    bloomComposer.addPass(bloomPass)
-
-    const finalComposer = new EffectComposer(renderer)
-    const finalRenderPass = new RenderPass(scene, camera, null, new THREE.Color(0x000000), 0)
-    const alphaSavePass = new SavePass()
-    const bloomTexture = getBloomOnlyTexture(bloomPass) ?? bloomComposer.readBuffer.texture
-    const mixPass = createMixBloomPass(bloomTexture)
-    const tonemapPass = createTonemapPass({ exposure: sunPostprocess.exposure, toneMap: sunPostprocess.toneMap })
-    const restoreAlphaPass = createRestoreAlphaPass(alphaSavePass.renderTarget.texture)
-    const outputPass = new OutputPass()
-
-    // Output should blend over the already-rendered background.
-    outputPass.material.transparent = true
-    outputPass.material.blending = THREE.NormalBlending
-    outputPass.material.depthTest = false
-    outputPass.material.depthWrite = false
-
-    tonemapPassRef = tonemapPass
-
-    finalComposer.addPass(finalRenderPass)
-    finalComposer.addPass(alphaSavePass)
-    finalComposer.addPass(mixPass)
-    finalComposer.addPass(tonemapPass)
-    finalComposer.addPass(restoreAlphaPass)
-    finalComposer.addPass(outputPass)
-
-    const bloomOverlayComposer = new EffectComposer(renderer)
-    const bloomOverlayPass = createBloomOverlayPass({
-      bloomTexture,
-      alphaTexture: alphaSavePass.renderTarget.texture,
-      exposure: sunPostprocess.exposure,
-      toneMap: sunPostprocess.toneMap,
-    })
-    const bloomOverlayOutputPass = new OutputPass()
-    bloomOverlayOutputPass.material.transparent = true
-    bloomOverlayOutputPass.material.blending = THREE.AdditiveBlending
-    bloomOverlayOutputPass.material.depthTest = false
-    bloomOverlayOutputPass.material.depthWrite = false
-
-    bloomOverlayComposer.addPass(bloomOverlayPass)
-    bloomOverlayComposer.addPass(bloomOverlayOutputPass)
-
-    return {
-      mode: 'sunIsolated',
-      bloomComposer,
-      bloomPass,
-      finalComposer,
-      alphaSavePass,
-      bloomOverlayComposer,
-      bloomOverlayPass,
-      outputPass,
-      bloomOverlayOutputPass,
-    }
-  })()
+  const postprocessing = createStarPostprocessing(renderer, scene, camera, args.starPostprocess)
 
   // For FPS calculation
   let lastFrameTimeMs = performance.now()
@@ -674,28 +275,8 @@ export function createThreeRuntime(args: {
     // Foreground should not be depth-tested against the background.
     renderer.clearDepth()
 
-    if (postprocessRuntime.mode === 'off') {
-      renderer.render(scene, camera)
-    } else if (postprocessRuntime.mode === 'wholeFrame') {
-      postprocessRuntime.bloomComposer.render()
-      postprocessRuntime.finalComposer.render()
-      postprocessRuntime.bloomOverlayComposer.render()
-    } else {
-      // Render bloom only for Sun layer, then composite over the full scene.
-      const prevMask = camera.layers.mask
-      const prevBackground = scene.background
-      camera.layers.set(SUN_BLOOM_LAYER)
-      scene.background = null
-      try {
-        postprocessRuntime.bloomComposer.render()
-      } finally {
-        scene.background = prevBackground
-        camera.layers.mask = prevMask
-      }
-
-      postprocessRuntime.finalComposer.render()
-      postprocessRuntime.bloomOverlayComposer.render()
-    }
+    if (postprocessing) postprocessing.render()
+    else renderer.render(scene, camera)
 
     afterRender?.({ nowMs })
 
@@ -775,25 +356,14 @@ export function createThreeRuntime(args: {
     // inputs that affect resize work.
     // - container size (`clientWidth`/`clientHeight`)
     // - effective pixel ratio (incl `isE2e` clamping)
-    // - postprocess mode (affects which composers exist)
-    // - bloom resolution scale (affects `bloomPass.setSize`)
-    const resizeKey = `${width}x${height}@${nextPixelRatio}|${postprocessRuntime.mode}|${sunPostprocess.bloom.resolutionScale}`
+    const resizeKey = `${width}x${height}@${nextPixelRatio}`
     if (resizeKey === lastResizeKey) return
     lastResizeKey = resizeKey
 
     renderer.setPixelRatio(nextPixelRatio)
     renderer.setSize(width, height, false)
 
-    const pixelRatio = renderer.getPixelRatio()
-
-    if (postprocessRuntime.mode === 'wholeFrame' || postprocessRuntime.mode === 'sunIsolated') {
-      postprocessRuntime.bloomComposer.setPixelRatio(pixelRatio)
-      postprocessRuntime.bloomComposer.setSize(width, height)
-      postprocessRuntime.finalComposer.setPixelRatio(pixelRatio)
-      postprocessRuntime.finalComposer.setSize(width, height)
-      postprocessRuntime.bloomOverlayComposer.setPixelRatio(pixelRatio)
-      postprocessRuntime.bloomOverlayComposer.setSize(width, height)
-    }
+    postprocessing?.resize(width, height)
 
     camera.aspect = width / height
     camera.updateProjectionMatrix()
@@ -802,62 +372,13 @@ export function createThreeRuntime(args: {
 
     selectionOverlay?.setResolution(buffer.x, buffer.y)
 
-    if (postprocessRuntime.mode === 'wholeFrame' || postprocessRuntime.mode === 'sunIsolated') {
-      const scale = THREE.MathUtils.clamp(sunPostprocess.bloom.resolutionScale, 0.1, 1)
-      const scaledW = Math.max(1, Math.floor(buffer.x * scale))
-      const scaledH = Math.max(1, Math.floor(buffer.y * scale))
-      postprocessRuntime.bloomPass.setSize(scaledW, scaledH)
-    }
-
     drawingBufferResize.emit(buffer.x, buffer.y)
   }
 
-  const updateSunPostprocess = (next: SunPostprocessUpdate) => {
+  const updateStarPostprocess = (next: StarPostprocessUpdate) => {
     if (disposed) return
 
-    // Allow live tuning of postprocessing parameters (via UI).
-    const prevResolutionScale = sunPostprocess.bloom.resolutionScale
-
-    if (next.exposure != null && Number.isFinite(next.exposure)) {
-      sunPostprocess.exposure = next.exposure
-    }
-
-    if (next.toneMap) {
-      sunPostprocess.toneMap = next.toneMap
-    }
-
-    if (next.bloom) {
-      sunPostprocess.bloom = { ...sunPostprocess.bloom, ...next.bloom }
-    }
-
-    if (postprocessRuntime.mode === 'wholeFrame' || postprocessRuntime.mode === 'sunIsolated') {
-      postprocessRuntime.bloomPass.threshold = sunPostprocess.bloom.threshold
-      postprocessRuntime.bloomPass.strength = sunPostprocess.bloom.strength
-      postprocessRuntime.bloomPass.radius = sunPostprocess.bloom.radius
-    }
-
-    if (tonemapPassRef) {
-      applyTonemapConfig(tonemapPassRef, {
-        exposure: sunPostprocess.exposure,
-        toneMap: sunPostprocess.toneMap,
-      })
-    }
-
-    // Keep bloom overlay in sync with the main tonemap params.
-    if (postprocessRuntime.mode === 'wholeFrame' || postprocessRuntime.mode === 'sunIsolated') {
-      const u = postprocessRuntime.bloomOverlayPass.material.uniforms as unknown as {
-        exposure: { value: number }
-        toneMapMode: { value: number }
-      }
-      u.exposure.value = sunPostprocess.exposure
-      u.toneMapMode.value = sunPostprocess.toneMap === 'none' ? 0 : sunPostprocess.toneMap === 'filmic' ? 1 : 2
-    }
-
-    // Resolution scale is applied via `bloomPass.setSize` inside `resize()`.
-    if (sunPostprocess.bloom.resolutionScale !== prevResolutionScale) {
-      resize()
-    }
-
+    postprocessing?.update(next)
     invalidate()
   }
 
@@ -895,6 +416,7 @@ export function createThreeRuntime(args: {
   })
 
   const dispose = () => {
+    if (disposed) return
     disposed = true
 
     if (scheduledFrame != null) {
@@ -934,13 +456,7 @@ export function createThreeRuntime(args: {
     afterRender = null
     drawingBufferResize.set(null)
 
-    if (postprocessRuntime.mode === 'wholeFrame' || postprocessRuntime.mode === 'sunIsolated') {
-      postprocessRuntime.bloomComposer.dispose()
-      postprocessRuntime.finalComposer.dispose()
-      postprocessRuntime.alphaSavePass.dispose()
-      postprocessRuntime.bloomOverlayComposer.dispose()
-    }
-
+    postprocessing?.dispose()
     renderer.dispose()
   }
 
@@ -968,7 +484,7 @@ export function createThreeRuntime(args: {
       invalidate()
     },
 
-    updateSunPostprocess,
+    updateStarPostprocess,
 
     dispose,
   }

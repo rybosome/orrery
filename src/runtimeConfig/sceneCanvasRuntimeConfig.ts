@@ -1,6 +1,6 @@
-export type SunPostprocessMode = 'off' | 'wholeFrame' | 'sunIsolated'
+export type StarPostprocessMode = 'off' | 'wholeFrame' | 'sunIsolated'
 
-export type SunToneMap = 'none' | 'filmic' | 'acesLike'
+export type StarToneMap = 'none' | 'filmic' | 'acesLike'
 
 export type SceneCanvasRuntimeConfig = {
   isE2e: boolean
@@ -19,9 +19,9 @@ export type SceneCanvasRuntimeConfig = {
   initialEt: number | null
 
   // Sun postprocessing startup config.
-  sunPostprocessMode: SunPostprocessMode
+  sunPostprocessMode: StarPostprocessMode
   sunExposure: number
-  sunToneMap: SunToneMap
+  sunToneMap: StarToneMap
   sunBloomThreshold: number
   sunBloomStrength: number
   sunBloomRadius: number
@@ -77,17 +77,17 @@ export function parseSceneCanvasRuntimeConfigFromLocationSearch(locationSearch: 
   // Sun postprocessing mode defaults:
   // - E2E: disabled unless explicitly requested for postprocess screenshot tests.
   // - Interactive: whole-frame postprocessing enabled by default.
-  const sunPostprocessModeDefault: SunPostprocessMode = isE2e ? 'off' : 'wholeFrame'
+  const sunPostprocessModeDefault: StarPostprocessMode = isE2e ? 'off' : 'wholeFrame'
   const sunPostprocessMode = isE2e
-    ? parseEnum(searchParams, 'sunPostprocessMode', ['off', 'wholeFrame', 'sunIsolated'] as const) ??
-      sunPostprocessModeDefault
+    ? (parseEnum(searchParams, 'sunPostprocessMode', ['off', 'wholeFrame', 'sunIsolated'] as const) ??
+      sunPostprocessModeDefault)
     : sunPostprocessModeDefault
 
   // Postprocess tuning defaults (live-tuned from UI and snapshot payloads).
   const sunExposure = 1.5
-  const sunToneMapDefault: SunToneMap = 'acesLike'
+  const sunToneMapDefault: StarToneMap = 'acesLike'
   const sunToneMap = isE2e
-    ? parseEnum(searchParams, 'sunToneMap', ['none', 'filmic', 'acesLike'] as const) ?? sunToneMapDefault
+    ? (parseEnum(searchParams, 'sunToneMap', ['none', 'filmic', 'acesLike'] as const) ?? sunToneMapDefault)
     : sunToneMapDefault
 
   // Bloom defaults tuned for Sun appearance.
