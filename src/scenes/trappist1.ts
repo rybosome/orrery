@@ -105,7 +105,7 @@ export const TRAPPIST1_SCENE = {
   kernelPack: kernels.custom({ origin: 'static/kernels/', pathBase: '' }).pick(clockKernel, ...systemKernels),
   coordinates: { frame: pack.frame.name, observer: pack.barycenter.name },
   bodies,
-  primaryLight: { bodyId: host.modelBody, color: '#ffefe0', intensity: 2.1 },
+  primaryLight: { bodyId: host.modelBody, color: '#ffd0ad', intensity: 2.1 },
   time: {
     minUtc: model.playback.start_utc,
     maxUtc: model.playback.end_utc,
