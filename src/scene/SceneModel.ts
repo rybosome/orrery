@@ -1,4 +1,14 @@
+import type { Vector3 } from 'three'
+
 import type { BodyRef, FrameId } from '../spice/types.js'
+
+/** Shared orientation and noise settings for the dome and point stars. */
+export interface ProceduralSky {
+  /** Stable seed for the star layers and the skydome noise. */
+  seed: number
+  /** Unit pole in the scene frame. Omit to preserve Sol's original sky. */
+  galacticNorth?: Vector3
+}
 
 export type BodyTextureKind = 'earth' | 'moon' | 'sun'
 

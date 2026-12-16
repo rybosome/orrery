@@ -7,8 +7,9 @@ import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js'
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
 import { SUN_BLOOM_LAYER } from '../renderLayers.js'
 import { CameraController, type CameraControllerState, type OrbitUp } from '../controls/CameraController.js'
+import type { ProceduralSky } from '../scene/SceneModel.js'
 import { createSelectionOverlay, type SelectionOverlay } from '../scene/SelectionOverlay.js'
-import { createSkydome, type CreateSkydomeOptions } from '../scene/Skydome.js'
+import { createSkydome } from '../scene/Skydome.js'
 import { createStarfield, type StarfieldHandle } from '../scene/Starfield.js'
 import type { BodyRef } from '../spice/types.js'
 import { createDrawingBufferResizeSubscription } from './drawingBufferResizeSubscription.js'
@@ -65,7 +66,7 @@ export function createThreeRuntime(args: {
   isE2e: boolean
   enableLogDepth: boolean
 
-  starSeed: number
+  sky: ProceduralSky
   animatedSky: boolean
   twinkleEnabled: boolean
 
@@ -98,7 +99,7 @@ export function createThreeRuntime(args: {
     container,
     isE2e,
     enableLogDepth,
-    starSeed,
+    sky,
     skyAnimationActiveRef,
     orbitUp = 'z',
     initialFocusBody,
@@ -240,7 +241,7 @@ export function createThreeRuntime(args: {
         starfield.dispose()
       }
 
-      starfield = createStarfield({ seed: starSeed, twinkle: opts.twinkleEnabled })
+      starfield = createStarfield({ ...sky, twinkle: opts.twinkleEnabled })
       bgScene.add(starfield.object)
       starfield.syncToCamera(camera)
     }
@@ -250,8 +251,7 @@ export function createThreeRuntime(args: {
       skydome.dispose()
       skydome = null
     } else if (!skydome && shouldHaveSkydome) {
-      const skydomeOpts: CreateSkydomeOptions = { seed: starSeed }
-      skydome = createSkydome(skydomeOpts)
+      skydome = createSkydome(sky)
       bgScene.add(skydome.object)
       skydome.syncToCamera(camera)
     }

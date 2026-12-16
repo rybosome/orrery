@@ -18,6 +18,12 @@ For a surface map, take local +Z along the declared pole and local +X along the 
 
 The [pack release](release.md) records SPICE target IDs, load order, file checksums, coverage, numerical accuracy and regeneration instructions. The [machine-readable manifest](pack.json) provides the names and paths for the scene. Select the local barycenter as observer, the moving host as orbit-guide center and the star as primary light. The [scene authoring guide](../../docs/scene-authoring.md) describes physical radii, visual scaling and texture alignment.
 
+## Procedural sky
+
+The [NASA Exoplanet Archive](https://exoplanetarchive.ipac.caltech.edu/overview/TRAPPIST-1) gives TRAPPIST-1 a Galactic latitude of −56.64891° as seen from Earth. In the opposite direction, Earth lies at +56.64891° along the model’s +Z axis. We treat the distant Galactic plane as parallel at both locations.
+
+The orbit model leaves the roll around that sightline free. We place the projected Galactic pole 40° from +Y toward +X so the Milky Way passes behind b’s dark limb in the opening view. This artistic choice puts the Galactic and orbital planes about 65° apart. Both the diffuse band and the brighter stars use this pole. The stars are generated from a fixed scene seed, so their positions are illustrative.
+
 ## Viewer scene
 
 Open `/trappist-1` in a running Orrery deployment. The scene opens on the [Drowned Ring](../../public/static/textures/planets/README.md#trappist-1-b--the-drowned-ring) on b at the midpoint of validated playback, with physical sizes and orbit guides hidden. Horizontal drags orbit around +Y, the system’s north axis. The system preset enlarges the planets by about 32× and the star by 5×. The planetary preset returns to b and restores physical sizes.
