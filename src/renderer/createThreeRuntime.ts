@@ -258,7 +258,6 @@ export function createThreeRuntime(args: {
 
     if (focus) {
       const lens = focus.sample()
-      starfield?.setDefocus(lens.diameter)
       if (lens.animate) invalidate()
       if (lens.finished) focus = null
     }
