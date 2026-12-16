@@ -1,6 +1,6 @@
 import type { KernelPack } from '@rybosome/tspice'
 
-import type { CameraControllerState } from '../controls/CameraController.js'
+import type { CameraControllerState, OrbitUp } from '../controls/CameraController.js'
 import type { SceneBody } from '../scene/SceneModel.js'
 import type { BodyRef, FrameId } from '../spice/types.js'
 
@@ -35,6 +35,8 @@ export interface SceneDefinition {
   primaryLight: { bodyId: string; color: string; intensity: number }
   time: SceneTimeDefinition
   viewer: {
+    /** Orbit north in the kernel frame. Defaults to Sol's +Z. */
+    orbitUp?: OrbitUp
     initialFocusId: string
     initialScalePreset?: 'planetary' | 'solar'
     initialOrbitPaths?: boolean

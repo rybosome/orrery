@@ -1,6 +1,6 @@
 import * as THREE from 'three'
 
-import { CameraController } from '../../controls/CameraController.js'
+import { CameraController, type OrbitUp } from '../../controls/CameraController.js'
 import type { BodyRef } from '../../spice/types.js'
 
 /** Fit the apparent disk to 80% of the shorter viewport dimension, including portrait. */
@@ -10,13 +10,16 @@ export function surfaceViewDistance(radiusWorld: number, fovDeg: number, aspect:
 }
 
 /** Look at the equator from the chosen body longitude, with body north at the top. */
-export function bodyFixedFocusPose(rotation: THREE.Matrix4, longitude: number, radius: number) {
+export function bodyFixedFocusPose(rotation: THREE.Matrix4, longitude: number, radius: number, orbitUp: OrbitUp = 'z') {
   const position = new THREE.Vector3(Math.cos(longitude), Math.sin(longitude), 0)
     .applyMatrix4(rotation)
     .multiplyScalar(radius)
   const north = new THREE.Vector3(0, 0, 1).transformDirection(rotation)
   const view = new THREE.Matrix4().lookAt(position, new THREE.Vector3(), north)
-  return CameraController.stateFromPose({ position, quaternion: new THREE.Quaternion().setFromRotationMatrix(view) })
+  return CameraController.stateFromPose(
+    { position, quaternion: new THREE.Quaternion().setFromRotationMatrix(view) },
+    orbitUp,
+  )
 }
 
 /**

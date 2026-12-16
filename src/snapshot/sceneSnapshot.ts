@@ -16,6 +16,8 @@ export const SCENE_SNAPSHOT_SCHEMA_VERSION = 1 as const
 export type SnapshotPlaybackDirection = 'forward' | 'reverse' | 'paused'
 
 export type SceneSnapshotCameraV1 = {
+  /** Absent on legacy links and Sol views. */
+  orbitUp?: 'y'
   target: readonly [number, number, number]
   radius: number
   yaw: number

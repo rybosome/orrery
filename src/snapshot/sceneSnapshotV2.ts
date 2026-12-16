@@ -19,6 +19,7 @@ const color = (value: unknown): boolean => typeof value === 'string' && /^#(?:[\
 
 const viewFields = {
   camera: {
+    orbitUp: (value: unknown) => value === undefined || value === 'y',
     target: vector,
     radius: range(0.001, 1_000_000),
     yaw: finite,
@@ -81,6 +82,7 @@ export function decodeSceneSnapshotV2(payload: string, scene: SceneDefinition): 
   if (!decoded.ok || !isSnapshotV2(decoded.document)) return null
 
   const { sceneId, focusBodyId, camera, player, scale, guides, orbitPaths, system, rendering } = decoded.document
+  if (camera.orbitUp && camera.orbitUp !== scene.viewer.orbitUp) return null
   if (sceneId !== scene.id || !scene.bodies.some((body) => body.id === focusBodyId)) return null
   if (player.scrubMinEtSec >= player.scrubMaxEtSec) return null
   if (

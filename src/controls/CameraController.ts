@@ -1,5 +1,12 @@
 import * as THREE from 'three'
 
+export type OrbitUp = 'y' | 'z'
+
+/** Express a world vector in the controller's right-handed, Z-up orbit frame. */
+function toOrbitFrame(vector: THREE.Vector3, up: OrbitUp) {
+  return up === 'y' ? new THREE.Vector3(vector.x, -vector.z, vector.y) : vector
+}
+
 export type CameraControllerState = {
   target: THREE.Vector3
   radius: number
@@ -34,6 +41,7 @@ export class CameraController {
   lookPitch: number = 0
   lookRoll: number = 0
 
+  readonly orbitUp: OrbitUp
   minRadius: number
   maxRadius: number
   private readonly minPitch: number
@@ -49,12 +57,14 @@ export class CameraController {
   constructor(
     state: CameraControllerState,
     opts?: {
+      orbitUp?: OrbitUp
       minRadius?: number
       maxRadius?: number
       minPitch?: number
       maxPitch?: number
     },
   ) {
+    this.orbitUp = opts?.orbitUp ?? 'z'
     // Always own our own target vector so external snapshots/presets stay immutable.
     this.target = state.target.clone()
     this.radius = state.radius
@@ -80,8 +90,8 @@ export class CameraController {
   /**
    * Create a controller by inferring orbit parameters from a world-space camera pose.
    */
-  static fromCamera(camera: THREE.Camera, target = new THREE.Vector3(0, 0, 0)) {
-    const offset = camera.position.clone().sub(target)
+  static fromCamera(camera: THREE.Camera, target = new THREE.Vector3(0, 0, 0), orbitUp: OrbitUp = 'z') {
+    const offset = toOrbitFrame(camera.position.clone().sub(target), orbitUp)
     const radius = offset.length() || 1
 
     // Z-up orbit:
@@ -90,7 +100,7 @@ export class CameraController {
     const yaw = Math.atan2(offset.y, offset.x)
     const pitch = Math.asin(THREE.MathUtils.clamp(offset.z / radius, -1, 1))
 
-    return new CameraController({ target, radius, yaw, pitch, lookYaw: 0, lookPitch: 0, lookRoll: 0 })
+    return new CameraController({ target, radius, yaw, pitch, lookYaw: 0, lookPitch: 0, lookRoll: 0 }, { orbitUp })
   }
 
   /**
@@ -103,9 +113,9 @@ export class CameraController {
    * `lookAt` orientation and decomposes it using the matching intrinsic Euler
    * order (`'YXZ'`).
    */
-  static stateFromPose(pose: CameraPose): CameraControllerState {
+  static stateFromPose(pose: CameraPose, orbitUp: OrbitUp = 'z'): CameraControllerState {
     const target = pose.target?.clone() ?? new THREE.Vector3(0, 0, 0)
-    const offset = pose.position.clone().sub(target)
+    const offset = toOrbitFrame(pose.position.clone().sub(target), orbitUp)
     const radius = offset.length() || 1
 
     // Z-up orbit:
@@ -116,7 +126,7 @@ export class CameraController {
 
     // Deterministic base orientation produced by `lookAt`.
     const tmp = new THREE.PerspectiveCamera()
-    tmp.up.set(0, 0, 1)
+    if (orbitUp === 'z') tmp.up.set(0, 0, 1)
     tmp.position.copy(pose.position)
     tmp.lookAt(target)
     const baseQuat = tmp.quaternion.clone().normalize()
@@ -138,6 +148,25 @@ export class CameraController {
       lookPitch: euler.x,
       lookRoll: euler.z,
     }
+  }
+
+  /** Star framing uses the same local azimuth and elevation as orbit gestures. */
+  toOrbitFrame(vector: THREE.Vector3) {
+    return toOrbitFrame(vector, this.orbitUp)
+  }
+
+  /** Older shared views always encoded Z-up angles, even in Y-up systems. */
+  restoreSharedView(state: CameraControllerState, up: OrbitUp = 'z') {
+    if (up === this.orbitUp) return this.restore(state)
+    const camera = new THREE.PerspectiveCamera()
+    camera.up.set(0, 0, 1)
+    new CameraController(state, { orbitUp: up }).applyToCamera(camera)
+    this.restore(
+      CameraController.stateFromPose(
+        { position: camera.position, quaternion: camera.quaternion, target: state.target },
+        this.orbitUp,
+      ),
+    )
   }
 
   /** Clamp radius/pitch (and free-look pitch) to configured limits. */
@@ -168,6 +197,10 @@ export class CameraController {
       this.radius * Math.sin(this.pitch),
     )
 
+    if (this.orbitUp === 'y') {
+      offset.set(offset.x, offset.z, -offset.y)
+      camera.up.set(0, 1, 0)
+    }
     camera.position.copy(this.target).add(offset)
     camera.lookAt(this.target)
 

@@ -261,6 +261,7 @@ export function SceneCanvas({
   const bodiesById = useMemo(() => new Map(definition.bodies.map((body) => [body.id, body])), [definition])
   const starId = definition.primaryLight.bodyId
   const starLabel = bodiesById.get(starId)?.style.label ?? starId
+  const surfaceHome = bodiesById.get(definition.viewer.initialFocusId)?.focusLongitudeRad != null
   const initialScalePreset = definition.viewer.initialScalePreset ?? 'planetary'
   const initialScale = definition.viewer.scalePresets[initialScalePreset]
   const [timeStore] = useState(() => createTimeStore(definition.time))
@@ -382,7 +383,16 @@ export function SceneCanvas({
   const [planetScaleSlider, setPlanetScaleSlider] = useState(() =>
     planetScaleSliderForMultiplier(initialScale.planetMultiplier),
   )
-  const [scalePreset, setScalePreset] = useState(initialScalePreset)
+  const [scalePreset, setScalePreset] = useState(() => {
+    if (!surfaceHome) return initialScalePreset
+    const overview = definition.viewer.scalePresets.solar
+    if (
+      snapshot?.scale.sunScaleMultiplier === overview.starMultiplier &&
+      snapshot.scale.planetScaleMultiplier === overview.planetMultiplier
+    )
+      return 'solar'
+    return initialScalePreset
+  })
 
   const planetScaleMultiplier = useMemo(
     () => Math.min(PLANET_SCALE_MAX, Math.pow(10, planetScaleSlider / 20)),
@@ -588,6 +598,22 @@ export function SceneCanvas({
     [scheduleApplyZoomSliderValue],
   )
 
+  const refocusBody = useCallback(
+    (scale?: { planetMultiplier: number; starMultiplier: number }) => {
+      const ui = latestUiRef.current
+      void updateSceneRef.current?.(
+        {
+          ...ui,
+          etSec: timeStore.getState().etSec,
+          planetScaleMultiplier: scale?.planetMultiplier ?? ui.planetScaleMultiplier,
+          sunScaleMultiplier: scale?.starMultiplier ?? ui.sunScaleMultiplier,
+        },
+        { refocus: true },
+      )
+    },
+    [timeStore],
+  )
+
   const applyScalePreset = useCallback(
     (preset: 'planetary' | 'solar') => {
       setScalePreset(preset)
@@ -616,6 +642,10 @@ export function SceneCanvas({
           skipAutoZoomForNextFocusBodyRef.current = settings.focusId
         }
         controller.restore(settings.cameraPose)
+      } else if (bodiesById.get(settings.focusId)?.focusLongitudeRad != null) {
+        // A focus change samples the meridian automatically. Re-selecting the
+        // preset on the same body needs a fresh sample at the requested scale.
+        if (focusBodyRef.current === settings.focusId) refocusBody(settings)
       } else if (initialPlanetaryRadiusRef.current != null) {
         controller.radius = THREE.MathUtils.clamp(
           initialPlanetaryRadiusRef.current,
@@ -630,7 +660,7 @@ export function SceneCanvas({
       controller.applyToCamera(camera)
       invalidateRef.current?.()
     },
-    [definition.viewer, zoomSliderForRadius],
+    [bodiesById, definition.viewer, refocusBody, zoomSliderForRadius],
   )
 
   // Enable keyboard controls (disabled in e2e mode)
@@ -644,6 +674,7 @@ export function SceneCanvas({
     focusOnOrigin: () => focusOnOriginRef.current?.(),
     toggleHelp: () => setHelpOpen((open) => !open),
     resetLookOffset: () => resetLookOffsetRef.current?.(),
+    refocusBody: surfaceHome ? refocusBody : undefined,
     initialControllerStateRef,
     resetControllerStateByBodyRef,
     focusBodyRef,
@@ -676,11 +707,11 @@ export function SceneCanvas({
       })
       if (controllerRef.current !== controller || focusBodyRef.current !== focusBody) return
 
-      const sunPosWorld = new THREE.Vector3(...relativeStar.position).multiplyScalar(kmToWorld)
+      const sunPosOrbit = controller.toOrbitFrame(new THREE.Vector3(...relativeStar.position).multiplyScalar(kmToWorld))
 
-      if (sunPosWorld.lengthSq() < 1e-12) return
+      if (sunPosOrbit.lengthSq() < 1e-12) return
 
-      const sunDir = sunPosWorld.clone().normalize()
+      const sunDir = sunPosOrbit.clone().normalize()
 
       // Compute current forward direction (camera -> target) derived from yaw/pitch.
       const cosPitch = Math.cos(controller.pitch)
@@ -743,7 +774,7 @@ export function SceneCanvas({
 
       if (!sunInFov || !sunNotOccluded) {
         const angles = computeOrbitAnglesToKeepPointInView({
-          pointWorld: sunPosWorld,
+          pointWorld: sunPosOrbit,
           cameraFovDeg,
           cameraAspect: camera.aspect,
           desiredOffAxisRad: minSeparationRad,
@@ -1015,7 +1046,7 @@ export function SceneCanvas({
 
         applyCamera: (nextCamera) => {
           if (controllerRef.current !== controller) return
-          controller.restore(snapshotCameraToControllerState(nextCamera))
+          controller.restoreSharedView(snapshotCameraToControllerState(nextCamera), nextCamera.orbitUp)
           controller.applyToCamera(camera)
           setZoomSlider(zoomSliderForRadius(controller.radius, controller.minRadius, controller.maxRadius))
           invalidateRef.current?.()
@@ -1148,6 +1179,7 @@ export function SceneCanvas({
           },
         },
         skyAnimationActiveRef,
+        orbitUp: definition.viewer.orbitUp,
         initialFocusBody: latestUiRef.current.focusBody,
         initialCameraFovDeg: latestUiRef.current.cameraFovDeg,
         getHomePresetState: (id) => definition.viewer.homePoses.get(String(id)) ?? null,
@@ -1287,6 +1319,8 @@ export function SceneCanvas({
 
         updateSceneRef.current = runtime.updateScene
 
+        // Surface framing needs the viewport aspect before the first focus.
+        if (surfaceHome) three.resize()
         const bootSnapshot = initRuntimeConfigRef.current.snapshot
         if (bootSnapshot) {
           await applySceneSnapshot(bootSnapshot)
@@ -1460,7 +1494,7 @@ export function SceneCanvas({
     })()
 
     return disposeSession
-  }, [applySceneSnapshot, timeStore])
+  }, [applySceneSnapshot, surfaceHome, timeStore])
 
   // Swap the background elements in-place when toggled.
   useEffect(() => {
