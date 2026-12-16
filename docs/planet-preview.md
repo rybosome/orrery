@@ -2,6 +2,8 @@
 
 Frame a lava front, rebake it in Blender and inspect the change under the same light. The preview runs locally with Orrery's [planet mesh](../src/scene/BodyMesh.ts) and [Sol lighting](../src/scenes/sol.ts). It needs no Blender connection, SPICE kernels or scene registration.
 
+The [planet art workflow](planet-art/README.md) shows how to compare the preview with an approved concept, Blender renders and previous bakes. The [TRAPPIST-1 b example](../tools/planet-art/trappist-1b/README.md) includes automated polar, seam, close and distant views.
+
 ## Try it with Mars
 
 After `pnpm install`, run this from the repository root.
