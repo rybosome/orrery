@@ -1164,7 +1164,7 @@ export function SceneCanvas({
         container,
         isE2e,
         enableLogDepth,
-        starSeed,
+        sky: definition.viewer.sky ?? { seed: starSeed },
         animatedSky,
         twinkleEnabled,
         sunPostprocess: {

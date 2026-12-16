@@ -1,9 +1,8 @@
 import * as THREE from 'three'
 
-export type CreateSkydomeOptions = {
-  /** Seed for deterministic procedural details. Typically derived from `starSeed`. */
-  seed: number
+import type { ProceduralSky } from './SceneModel.js'
 
+export type CreateSkydomeOptions = ProceduralSky & {
   /** Radius (world units) of the dome. */
   radiusWorld?: number
 }
@@ -38,6 +37,9 @@ export function createSkydome(options: CreateSkydomeOptions): {
 
     uniform float uSeed;
     uniform float uTime;
+    #ifdef SCENE_GALACTIC_NORTH
+    uniform vec3 uGalacticNorth;
+    #endif
 
     varying vec3 vWorldDir;
 
@@ -164,7 +166,10 @@ export function createSkydome(options: CreateSkydomeOptions): {
       vec3 base = mix(vec3(0.03, 0.04, 0.06), vec3(0.01, 0.015, 0.03), up);
 
       // ---------------------------------------------------------------------
-      // Milky Way: fixed alignment to the real Galactic plane (J2000 / ICRS).
+      #ifdef SCENE_GALACTIC_NORTH
+      vec3 planeN = uGalacticNorth;
+      #else
+      // Preserve Sol's original Galactic plane mapping.
       //
       // Canonical IAU north galactic pole (NGP):
       //   RA  = 192.85948 deg
@@ -189,6 +194,7 @@ export function createSkydome(options: CreateSkydomeOptions): {
         cos(ngpDec) * sin(ngpRa)
       ));
 
+      #endif
       float distToPlane = abs(dot(dir, planeN));
 
       // Milky Way band: concentrated around the plane, with noise modulation.
@@ -252,7 +258,9 @@ export function createSkydome(options: CreateSkydomeOptions): {
   `
 
   const material = new THREE.ShaderMaterial({
+    defines: options.galacticNorth ? { SCENE_GALACTIC_NORTH: 1 } : {},
     uniforms: {
+      uGalacticNorth: { value: options.galacticNorth },
       uSeed: { value: options.seed },
       uTime: { value: 0 },
     },

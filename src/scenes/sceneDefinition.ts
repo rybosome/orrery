@@ -1,7 +1,7 @@
 import type { KernelPack } from '@rybosome/tspice'
 
 import type { CameraControllerState, OrbitUp } from '../controls/CameraController.js'
-import type { SceneBody } from '../scene/SceneModel.js'
+import type { ProceduralSky, SceneBody } from '../scene/SceneModel.js'
 import type { BodyRef, FrameId } from '../spice/types.js'
 
 /** An authored renderable body with a stable ID and an optional orbit guide. */
@@ -37,6 +37,7 @@ export interface SceneDefinition {
   viewer: {
     /** Orbit north in the kernel frame. Defaults to Sol's +Z. */
     orbitUp?: OrbitUp
+    sky?: ProceduralSky
     initialFocusId: string
     initialScalePreset?: 'planetary' | 'solar'
     initialOrbitPaths?: boolean
@@ -112,6 +113,11 @@ export function validateSceneDefinition(scene: SceneDefinition): void {
   }
 
   const { primaryLight, viewer, time, kernelPack } = scene
+  if (viewer.sky) {
+    const { seed, galacticNorth } = viewer.sky
+    if (!Number.isSafeInteger(seed)) fail('Invalid sky seed')
+    if (galacticNorth && !(Math.abs(galacticNorth.lengthSq() - 1) < 1e-6)) fail('Expected a unit Galactic pole')
+  }
   for (const id of viewer.homePoses.keys()) {
     if (!bodies.has(id)) fail(`Unknown home pose body "${id}"`)
   }

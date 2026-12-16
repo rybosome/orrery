@@ -1,9 +1,8 @@
 import * as THREE from 'three'
 
-export type CreateStarfieldOptions = {
-  /** Seed for deterministic star placement. */
-  seed: number
+import type { ProceduralSky } from './SceneModel.js'
 
+export type CreateStarfieldOptions = ProceduralSky & {
   /**
    * Enable subtle twinkling animation.
    *
@@ -132,6 +131,7 @@ function createStarLayer(opts: {
   radiusWorld: number
   sizePx: number
   baseBrightness: number
+  twinkleRng?: () => number
   bandNormal: THREE.Vector3
   bandWidth: number
   bandBoost: number
@@ -144,6 +144,7 @@ function createStarLayer(opts: {
   dispose: () => void
 } {
   const rng = createRng(opts.seed)
+  const twinkleRng = opts.twinkleRng ?? rng
   const rotation = randomQuaternion(rng)
 
   const positions = new Float32Array(opts.count * 3)
@@ -188,8 +189,8 @@ function createStarLayer(opts: {
       // Brightness can exceed 1 due to band boosts, so clamp.
       const bright01 = THREE.MathUtils.clamp((brightness - 0.85) / 0.85, 0, 1)
       twinkleAmp[i] = 0.18 * bright01
-      twinkleSpeed[i] = 0.7 + 1.6 * rng()
-      twinklePhase[i] = 2 * Math.PI * rng()
+      twinkleSpeed[i] = 0.7 + 1.6 * twinkleRng()
+      twinklePhase[i] = 2 * Math.PI * twinkleRng()
     }
   }
 
@@ -290,8 +291,9 @@ export function createStarfield(options: CreateStarfieldOptions): StarfieldHandl
   group.frustumCulled = false
   group.raycast = () => {}
 
-  const rng = createRng(seed ^ 0x9e3779b9)
-  const bandNormal = new THREE.Vector3(0, 1, 0).applyQuaternion(randomQuaternion(rng)).normalize()
+  const bandNormal =
+    options.galacticNorth ??
+    new THREE.Vector3(0, 1, 0).applyQuaternion(randomQuaternion(createRng(seed ^ 0x9e3779b9))).normalize()
 
   // Layer tuning: simple + deterministic.
   const layers = [
@@ -335,6 +337,9 @@ export function createStarfield(options: CreateStarfieldOptions): StarfieldHandl
     createStarLayer({
       seed: seed + 1013 * (idx + 1),
       ...layer,
+      // Keep the same stars when toggling twinkle on authored skies. Sol
+      // historically draws both animation and placement from the same stream.
+      twinkleRng: options.galacticNorth ? createRng(seed + idx) : undefined,
       bandNormal,
     }),
   )
