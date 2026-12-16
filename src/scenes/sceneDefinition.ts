@@ -4,10 +4,23 @@ import type { CameraControllerState, OrbitUp } from '../controls/CameraControlle
 import type { ProceduralSky, SceneBody } from '../scene/SceneModel.js'
 import type { BodyRef, FrameId } from '../spice/types.js'
 
+export type ResearchSource = { label: string; url: string }
+
+/** What the observations support, what the model assumes, and what the artist supplied. */
+export interface BodyResearch {
+  artworkLabel: string
+  observations: string
+  observationSources: readonly ResearchSource[]
+  assumptions: string
+  modelSources: readonly ResearchSource[]
+  interpretation: string
+}
+
 /** An authored renderable body with a stable ID and an optional orbit guide. */
 export interface SceneBodyDefinition extends SceneBody {
   id: string
   kind: 'star' | 'planet' | 'moon'
+  research?: BodyResearch
   naifIds?: { body: number; barycenter?: number }
   /** Optional east longitude for a north-up equatorial view when focusing this body. */
   focusLongitudeRad?: number
@@ -30,7 +43,7 @@ export interface SceneDefinition {
   id: string
   title: string
   kernelPack: KernelPack
-  coordinates: { frame: FrameId; observer: BodyRef }
+  coordinates: { frame: FrameId; observer: BodyRef; observerLabel: string }
   bodies: readonly SceneBodyDefinition[]
   primaryLight: { bodyId: string; color: string; intensity: number }
   time: SceneTimeDefinition

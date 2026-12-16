@@ -6,6 +6,7 @@ import pack from '../../custom-kernels/trappist-1/pack.json'
 import type { CameraControllerState } from '../controls/CameraController.js'
 import type { BodyAppearanceStyle } from '../scene/SceneModel.js'
 import type { SceneBodyDefinition, SceneDefinition } from './sceneDefinition.js'
+import { trappistResearch } from './trappist1Research.js'
 
 const day = model.time.seconds_per_day
 const periods = model.spin.period_days
@@ -50,6 +51,7 @@ const bodies: SceneBodyDefinition[] = [
     id: host.modelBody,
     body: host.name,
     kind: 'star',
+    research: trappistResearch.star,
     style: {
       label: host.name,
       radiusKm: 0.1192 * 695_700, // Agol Table 7, in nominal solar radii.
@@ -68,6 +70,7 @@ const bodies: SceneBodyDefinition[] = [
       id: key,
       body: body.name,
       kind: 'planet',
+      research: trappistResearch[key as Planet],
       bodyFixedFrame: body.fixedFrame,
       focusLongitudeRad: key === 'b' ? ringLongitude : undefined,
       orbitGuide: { center: host.name, periodSec, spanSec: periodSec, resampleEverySec: periodSec / 12 },
@@ -103,7 +106,7 @@ export const TRAPPIST1_SCENE = {
   id: 'trappist-1',
   title: 'TRAPPIST-1',
   kernelPack: kernels.custom({ origin: 'static/kernels/', pathBase: '' }).pick(clockKernel, ...systemKernels),
-  coordinates: { frame: pack.frame.name, observer: pack.barycenter.name },
+  coordinates: { frame: pack.frame.name, observer: pack.barycenter.name, observerLabel: 'center of mass' },
   bodies,
   primaryLight: { bodyId: host.modelBody, color: '#ffd0ad', intensity: 2.1 },
   time: {

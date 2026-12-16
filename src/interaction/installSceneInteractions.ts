@@ -10,6 +10,7 @@ export type SelectionOverlayTarget = {
 
 export type SceneInteractions = {
   cancelFocusTween: () => void
+  selectBody: (bodyId: string | null) => void
   focusOn: (nextTarget: THREE.Vector3, opts?: { radius?: number; immediate?: boolean }) => void
   dispose: () => void
 }
@@ -860,6 +861,7 @@ export function installSceneInteractions(args: {
 
   return {
     cancelFocusTween,
+    selectBody: (bodyId) => setSelectedMesh(pickables.find((mesh) => mesh.userData.bodyId === bodyId)),
     focusOn,
     dispose,
   }

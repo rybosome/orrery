@@ -1,4 +1,32 @@
-# TRAPPIST-1 custom kernels
+# What we know about TRAPPIST-1
+
+[Open TRAPPIST-1 in Orrery](https://orrery.ryboso.me/trappist-1). Select a planet or the star and choose **Research & art**. The numbers in **Model data** describe our reconstruction at the time on the playback clock.
+
+## What did telescopes see?
+
+TRAPPIST-1 dims slightly when a planet passes in front of it. Astronomers call this a **transit**. How much light the planet blocks helps us estimate its size. How often it crosses tells us the length of its year. The planets pull on one another, so the crossings can happen a little early or late. Those small shifts give us clues about the planets’ masses.
+
+[Agol and colleagues (2021)](https://doi.org/10.3847/PSJ/abd022) combined observations from Spitzer, other space telescopes and observatories on Earth. Their [447 measured transit times](research/raw/agol-2021/T1_timings_20191203.txt) include 161 for b and 14 for h. The first column numbers the planets from 1 (b) to 7 (h). See the [guide to the data](research/results/README.md#timing-comparisons) for the other columns.
+
+Webb also measured infrared light as the inner planets moved **behind** the star. When a planet disappears, the light we lose tells us how much it was giving off. You can see the dip in [Webb’s eclipse graph for b](https://science.nasa.gov/asset/webb/rocky-exoplanet-trappist-1-b-secondary-eclipse-light-curve/) and compare [the measurement for c with possible atmospheres](https://science.nasa.gov/asset/webb/trappist-1-c-emission-spectra/).
+
+## What did we infer or assume?
+
+**Motion.** We use the orbits that best fit the transit times in the 2021 study. We calculate how the star and seven planets move under one another’s gravity. The center of mass is the balance point of all eight bodies. The star moves around it too. When the selected planet is also the camera target, the distance and speed in the pane refer to this point. The radius comes from the study, and the orbital period is an average over playback.
+
+**Dates.** Playback covers September 18, 2015 through October 28, 2019. The model fills in the gaps between observations. Extending it past the survey would mean extrapolating. For example, [two later Webb observations of h](https://doi.org/10.3847/2515-5172/ad8b46) showed the planet crossing about half an hour later than [our model predicted](validation/jwst-holdout.csv). That is one reason we keep the clock within the survey dates. [How we checked the orbits](validation/README.md)
+
+**Rotation.** We assume each planet turns once per orbit, with no tilt, so roughly the same side faces the star. [Calculations of tidal forces](https://doi.org/10.1051/0004-6361/201731620) make this plausible. [Other simulations of d, e and f](https://doi.org/10.1093/mnras/stz2113) allow more complicated spins. Timing a transit cannot tell us which part of the surface faces the star.
+
+**Air and rock.** [Gillon and colleagues (2026)](https://doi.org/10.1038/s41550-026-02806-9) tracked the heat from b and c as they orbited. The contrast between day and night makes a thick atmosphere that carries heat around either planet unlikely. On b we chose to show bare rock with little haze. The measurements leave room for other possibilities, including a thin atmosphere.
+
+## What did we imagine?
+
+**The Drowned Ring on b.** In our imagined history, impacts left craters in copper-colored rock. Lava filled the low ground, buried parts of the old surface and cooled into dark plains. A broken arc of the older crust rises above the plains. Later impacts cut new craters into them. We chose the colors, drew the terrain and placed the arc in the daylight so you can see it when the scene opens. [How we made the surface](../../public/static/textures/planets/README.md#trappist-1-b--the-drowned-ring)
+
+**The other planets and the sky.** Each planet from c to h has one flat base color to help you tell them apart. Green on e tells us nothing about vegetation, and pale gray on h tells us nothing about ice. We chose the warmth of the starlight and the glow around the star. We also chose how to turn the [Milky Way](#procedural-sky) in the frame and generated the background stars.
+
+## Technical references
 
 The [adopted model](model/model.json) uses Agol et al.'s 2021 eight-body maximum-likelihood solution. It defines the physical scale, local coordinate system, planetary spin assumptions and historical playback interval for the [v1 kernel pack](release.md). The [validation report](validation/README.md) gives the numerical and observational checks behind these choices. The [research handoff](research/analysis/orbital-solution.md) and [source index](research/sources.md) trace the inputs to their authors.
 

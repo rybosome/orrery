@@ -2,7 +2,7 @@
 
 An interactive planetary-system viewer built with Vite, React, TypeScript and SPICE ephemerides.
 
-[Explore the Solar System](https://orrery.ryboso.me/sol) · [Explore TRAPPIST-1](https://orrery.ryboso.me/trappist-1)
+[Explore the Solar System](https://orrery.ryboso.me/sol) · [Explore TRAPPIST-1](https://orrery.ryboso.me/trappist-1) · [What we know about TRAPPIST-1](custom-kernels/trappist-1/README.md)
 
 Share the current view from **Controls → System → State**. New links use `/<scene>/s/<payload>`. Existing share links continue to open the saved Solar System view.
 

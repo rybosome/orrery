@@ -1,0 +1,89 @@
+import { expect, test } from '@playwright/test'
+
+test('selection separates the model, sources and artwork and follows the inspected body', async ({ page }) => {
+  await page.setViewportSize({ width: 1100, height: 700 })
+  await page.goto('/trappist-1')
+  const controls = page.getByRole('button', { name: 'Expand controls' })
+  await expect(controls).toBeVisible({ timeout: 25_000 })
+  await page.locator('.sceneCanvas').click()
+  const panel = page.getByRole('complementary')
+  await expect(panel).toHaveAccessibleName('TRAPPIST-1 b')
+  await expect(panel).toContainText('Imagined surface')
+  await expect(panel).toContainText('Distance from center of mass')
+  await panel.getByRole('button', { name: 'Show advanced info' }).click()
+  await expect(panel).toContainText('Orbital period')
+
+  const read = panel.getByRole('button', { name: 'Research & art' })
+  await read.press('Space')
+  await expect(read).toHaveAttribute('aria-expanded', 'true')
+  await expect(panel.getByRole('heading')).toHaveText([
+    'Observations',
+    'Model & assumptions',
+    'Speculative interpretation',
+  ])
+  await expect(panel).toContainText('Drowned Ring')
+  await expect(panel).not.toContainText('Position (X)')
+  await expect(panel.getByRole('link', { name: /Webb eclipse graph/ })).toHaveAttribute(
+    'href',
+    /^https:\/\/science\.nasa\.gov\//,
+  )
+  await expect(panel.getByRole('link', { name: /Gillon/ })).toHaveAttribute(
+    'href',
+    'https://doi.org/10.1038/s41550-026-02806-9',
+  )
+  await expect(panel.getByRole('link', { name: /Agol/ })).toHaveAttribute('href', 'https://doi.org/10.3847/PSJ/abd022')
+  await expect(panel.getByRole('link', { name: /Our research notes/ })).toHaveAttribute(
+    'href',
+    /custom-kernels\/trappist-1\/README.md$/,
+  )
+
+  await read.click()
+  await expect(panel).toContainText('Position (X)')
+  await controls.click()
+  await page.getByRole('tab', { name: 'GUIDES', exact: true }).click()
+  const focus = page.getByRole('combobox', { name: 'Focus' })
+  const inspect = page.getByRole('button', { name: 'Inspect', exact: true })
+  await focus.selectOption('e')
+  await expect(panel).toContainText('Distance to TRAPPIST-1 e')
+  await read.click()
+  await inspect.press('Space')
+  await expect(panel).toHaveAccessibleName('TRAPPIST-1 e')
+  await expect(panel).toContainText('muted green')
+  await expect(panel).not.toContainText('Drowned Ring')
+  await expect(panel.getByRole('link', { name: /Transit times/ })).toHaveAttribute('href', /#L322-L370$/)
+  await focus.selectOption('star')
+  await inspect.click()
+  await expect(panel).toHaveAccessibleName('TRAPPIST-1')
+  await expect(panel).toContainText('447 measurements')
+  await inspect.click()
+  await expect(panel).toHaveCount(0)
+})
+
+test('research stays scrollable above the controls on a small screen', async ({ page }) => {
+  await page.setViewportSize({ width: 360, height: 600 })
+  await page.goto('/trappist-1')
+  const controls = page.getByRole('button', { name: 'Expand controls' })
+  await expect(controls).toBeVisible({ timeout: 25_000 })
+  await page.locator('.sceneCanvas').click()
+  const panel = page.getByRole('complementary')
+  const toggle = panel.getByRole('button', { name: 'Research & art' })
+  await toggle.click()
+  const last = panel.getByText(/Drowned Ring/)
+  await last.scrollIntoViewIfNeeded()
+  await expect(last).toBeInViewport({ ratio: 1 })
+  await expect(toggle).toBeInViewport({ ratio: 1 })
+  await expect(controls).toBeInViewport({ ratio: 1 })
+  await toggle.click()
+  await expect(panel).toContainText('Orbital velocity')
+})
+
+test('Solar System selections keep the Sun reference and original controls', async ({ page }) => {
+  await page.goto('/sol')
+  await expect(page.getByRole('button', { name: 'Expand controls' })).toBeVisible({ timeout: 25_000 })
+  await page.locator('.sceneCanvas').click()
+  const panel = page.getByRole('complementary', { name: 'Earth' })
+  await expect(panel).toContainText('Distance from Sun')
+  await expect(panel.getByRole('button', { name: 'Research & art' })).toHaveCount(0)
+  await panel.getByRole('button', { name: 'Show advanced info' }).click()
+  await expect(panel).toContainText('Position (X)')
+})
