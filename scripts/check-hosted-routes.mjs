@@ -38,16 +38,21 @@ async function checkShell(path) {
   assert.ok((await response.text()).includes(entry), `${path} should serve this deployment’s app shell`)
 }
 
-for (let attempt = 1; ; attempt++) {
-  try {
-    await checkShell('/')
-    break
-  } catch (error) {
-    if (attempt === 12) throw error
-    await delay(5_000)
+// Pages can serve the new shell at / before every deep link has updated.
+async function waitForShell(path) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await checkShell(path)
+      return
+    } catch (error) {
+      if (attempt === 12) throw error
+      await delay(5_000)
+    }
   }
 }
 
+// Detect protected previews before requesting any deep links.
+await waitForShell('/')
 await Promise.all(
   [
     '/sol',
@@ -57,7 +62,7 @@ await Promise.all(
     '/sol/s/invalid',
     '/trappist-1',
     '/trappist-1/s/invalid',
-  ].map(checkShell),
+  ].map(waitForShell),
 )
 
 const bundle = await get(entry)
