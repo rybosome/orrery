@@ -16,6 +16,7 @@ export type CreateBodyMeshOptions = {
 
   /** Optionally postpone surface and layer maps until the first positioned frame. */
   deferTexturesUntil?: Promise<void>
+  refine?: { firstFrame: Promise<void>; invalidate: () => void }
   appearance: BodyAppearanceStyle
 }
 
@@ -420,7 +421,7 @@ export function createBodyMesh(options: CreateBodyMeshOptions): {
 
   let disposed = false
 
-  const loadMap: typeof loadTextureCached = options.deferTexturesUntil
+  const loadOriginal: typeof loadTextureCached = options.deferTexturesUntil
     ? async (url, settings) => {
         await options.deferTexturesUntil
         if (disposed) throw new Error('Body disposed before texture load')
@@ -568,6 +569,78 @@ export function createBodyMesh(options: CreateBodyMeshOptions): {
     // Three.js limits anisotropy to what the device supports.
     if (polar) tex.anisotropy = 16
     tex.needsUpdate = true
+  }
+
+  // Refinement happens in texture space. Both samples use exactly the same
+  // surface coordinates, including when the camera or the planet moves.
+  const mips: Record<string, string> = import.meta.env.ORRERY_MIPS ?? {}
+  const loadMap: typeof loadTextureCached = async (url, settings) => {
+    const refine = options.refine
+    const preview = mips[url]
+    if (!refine || !preview) return loadOriginal(url, settings)
+    const coarse = await loadTextureCached(preview, settings).catch(() => null)
+    if (!coarse) return loadOriginal(url, settings)
+    if (disposed) return coarse
+
+    const [slot, chunk, order] =
+      url === clouds?.textureUrl
+        ? (['alphaMap', 'alphamap_fragment', 1] as const)
+        : url === nightLights?.textureUrl
+          ? (['emissiveMap', 'emissivemap_fragment', 2] as const)
+          : url === normalTextureUrl
+            ? (['normalMap', 'normal_fragment_maps', 2] as const)
+            : url === roughnessTextureUrl
+              ? (['roughnessMap', 'roughnessmap_fragment', 1] as const)
+              : (['map', 'map_fragment', 0] as const)
+
+    const target = slot === 'alphaMap' && cloudsMaterial ? cloudsMaterial : material
+    const fine = { value: coarse.texture }
+    const blend = { value: 0 }
+    const sampler = 'fine_' + slot
+    const fraction = 'detail_' + slot
+    const uv = 'v' + slot[0].toUpperCase() + slot.slice(1) + 'Uv'
+    onBeforeCompileRestores.push(
+      composeOnBeforeCompile(target, sampler, (shader) => {
+        shader.uniforms[sampler] = fine
+        shader.uniforms[fraction] = blend
+        const original = `texture2D( ${slot}, ${uv} )`
+        const sample = `mix(${original}, texture2D(${sampler}, ${uv}, 2.5 * (1.0 - ${fraction})), ${fraction})`
+        const layer = THREE.ShaderChunk[chunk].replaceAll(original, sample)
+        shader.fragmentShader =
+          `uniform sampler2D ${sampler};\nuniform float ${fraction};\n` +
+          shader.fragmentShader.replace(`#include <${chunk}>`, layer)
+      }),
+    )
+
+    void loadOriginal(url, settings)
+      .then(async (full) => {
+        if (disposed) {
+          full.release()
+          return
+        }
+        extraTextureReleases.push(full.release)
+        await refine.firstFrame
+        if (disposed) return
+        full.texture.wrapS = coarse.texture.wrapS
+        full.texture.wrapT = coarse.texture.wrapT
+        full.texture.anisotropy = coarse.texture.anisotropy
+        fine.value = full.texture
+        const demo = new URLSearchParams(location.search).get('demo') === '1'
+        const still = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+        const start = performance.now() + (demo ? 340 + order * 465 : order * 60)
+        const duration = demo ? 1690 : 540
+        const tick = (now: number) => {
+          if (disposed) return
+          blend.value = still ? 1 : THREE.MathUtils.smoothstep(now, start, start + duration)
+          if (blend.value > 0) refine.invalidate()
+          if (blend.value < 1) requestAnimationFrame(tick)
+        }
+        requestAnimationFrame(tick)
+      })
+      .catch((error) => {
+        if (!disposed) console.warn('Keeping preview texture', url, error)
+      })
+    return coarse
   }
 
   if (textureUrl) {
