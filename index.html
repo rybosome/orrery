@@ -23,8 +23,134 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Orrery | Planetary Systems" />
     <meta name="twitter:image" content="https://orrery.ryboso.me/static/og/preview-1200x630.png" />
+    <style>
+      html {
+        background: #0b0f14;
+      }
+      #arrival {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      body:has(.sceneRouteError, [role='alert']) #arrival,
+      html[data-test] #arrival {
+        display: none;
+      }
+      #arrival {
+        display: grid;
+        place-items: center;
+        color: #94ffc1;
+        background: radial-gradient(ellipse at center, #040f1180, #030a0ec6);
+        transition:
+          opacity 0.32s ease-in,
+          visibility 0s 0.35s;
+      }
+      #arrival svg {
+        width: clamp(224px, 42vmin, 360px);
+        filter: drop-shadow(0 0 5px #6effaa36);
+      }
+      #arrival .scales {
+        opacity: 0.63;
+        animation: meter 2.4s ease-in-out infinite alternate;
+      }
+      #arrival .registration {
+        transition: transform 0.31s cubic-bezier(0.3, 0, 0.25, 1);
+      }
+      #arrival .guide {
+        animation: guide 3.8s ease-in-out infinite;
+      }
+      #arrival .registration use {
+        animation: refine 2s cubic-bezier(0.2, 0.8, 0.25, 1) both;
+      }
+      @keyframes refine {
+        from {
+          scale: 1.47;
+          opacity: 0.3;
+        }
+        to {
+          scale: 1;
+          opacity: 1;
+        }
+      }
+      @keyframes meter {
+        to {
+          opacity: 0.34;
+        }
+      }
+      @keyframes guide {
+        0%,
+        100% {
+          transform: translate(-7px, 4px);
+        }
+        36% {
+          transform: translate(3px, -3px);
+        }
+        65% {
+          transform: translate(0, 0);
+        }
+      }
+      body:has(.sceneOverlay) #arrival {
+        opacity: 0;
+        visibility: hidden;
+      }
+      body:has(.sceneOverlay) #arrival .registration {
+        transform: scale(0.22);
+      }
+      body:has(.sceneOverlay) #arrival .scales {
+        animation: none;
+      }
+      body:has(.sceneOverlay) #arrival .guide {
+        animation: none;
+        filter: drop-shadow(0 0 3px #9fa);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #arrival,
+        #arrival * {
+          animation: none !important;
+          transition: none !important;
+        }
+        body:has(.sceneOverlay) #arrival {
+          display: none;
+        }
+      }
+    </style>
   </head>
   <body>
+    <div id="arrival" aria-hidden="true">
+      <svg viewBox="-160 -160 320 320" fill="none" stroke="currentColor">
+        <defs>
+          <g id="registration">
+            <path d="M-88 -68v-20h20" stroke-width="1.5" />
+            <path d="M-59 -88h4m-33 29v4" opacity=".6" />
+          </g>
+          <g id="ruler">
+            <path d="M0 -114v13 M-24 -110v5 M24 -110v5 M-12 -110v5 M12 -110v5" />
+            <path d="M0 -92v28" stroke-dasharray="1 4" />
+          </g>
+        </defs>
+        <g class="scales">
+          <use href="#ruler" />
+          <use href="#ruler" transform="rotate(90)" />
+          <use href="#ruler" transform="rotate(180)" />
+          <use href="#ruler" transform="rotate(270)" />
+          <circle r="48" opacity=".47" stroke-dasharray="1 5.283" />
+          <path d="M-56 0h24m64 0h24M0 -56v24m0 64v24" />
+        </g>
+        <g class="registration">
+          <use href="#registration" />
+          <use href="#registration" transform="rotate(90)" />
+          <use href="#registration" transform="rotate(180)" />
+          <use href="#registration" transform="rotate(270)" />
+        </g>
+        <g class="guide">
+          <path d="M-15 0h10m10 0h10M0 -15v10m0 10v10" stroke-width="1.5" />
+          <circle r="1" fill="currentColor" />
+        </g>
+      </svg>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
