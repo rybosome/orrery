@@ -2,10 +2,11 @@
 
 Orrery loads one scene per navigation. A scene declares its SPICE kernels, coordinates, renderable bodies, primary light, playback coverage, and viewer defaults. The viewer reads the same definition for geometry, rendering, camera presets, and share restoration.
 
-The production catalog currently contains Sol. Use its package as the reference:
+The catalog contains Sol and TRAPPIST-1. Their definitions illustrate shared NAIF assets and a custom system pack.
 
 - [Sol definition](../src/scenes/sol.ts)
 - [Sol bodies and appearance](../src/scenes/solBodies.ts)
+- [TRAPPIST-1 definition](../src/scenes/trappist1.ts) and [kernel release](../custom-kernels/trappist-1/release.md)
 - [Scene contract and validator](../src/scenes/sceneDefinition.ts)
 - [Scene catalog](../src/scenes/sceneCatalog.ts)
 

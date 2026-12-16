@@ -5,9 +5,18 @@ import { validateSceneDefinition, type SceneDefinition } from './sceneDefinition
 import { SOL_SCENE } from './sol.js'
 
 describe('authored scene definitions', () => {
-  it('registers Sol and leaves future scenes unavailable', () => {
+  it('registers the released scenes and keeps Sol as the default', () => {
     expect(getSceneDefinition('sol')).toBe(DEFAULT_SCENE)
-    expect(getSceneDefinition('trappist-1')).toBeUndefined()
+    expect(getSceneDefinition('trappist-1')?.bodies.map((body) => body.id)).toEqual([
+      'star',
+      'b',
+      'c',
+      'd',
+      'e',
+      'f',
+      'g',
+      'h',
+    ])
     expect(() => createSceneCatalog([SOL_SCENE, SOL_SCENE])).toThrow('Duplicate scene ID')
   })
 

@@ -59,7 +59,7 @@ export function HelpOverlay({ isOpen, onClose }: HelpOverlayProps) {
           <section className="helpSection">
             <h3 className="helpSectionTitle">About Orrery</h3>
             <p>
-              This is a 3D solar system visualization tool built with{' '}
+              Explore planetary systems in 3D with{' '}
               <a href="https://github.com/rybosome/tspice" target="_blank" rel="noopener noreferrer">
                 tspice
               </a>
@@ -122,18 +122,18 @@ export function HelpOverlay({ isOpen, onClose }: HelpOverlayProps) {
                 <h4 className="helpControlGroupTitle">Selection</h4>
                 <p>
                   Click or tap any planet to select it and center the view. Use the <strong>Focus</strong> dropdown to
-                  jump to a specific body. Selection inspector is coming in a future update.
+                  jump to a specific body.
                 </p>
               </div>
               <div className="helpControlGroup">
                 <h4 className="helpControlGroupTitle">Scaling tips</h4>
                 <ul className="helpControlList">
                   <li>
-                    <strong>Sun size</strong> can help when focusing outer planets (keeps the Sun visible and easier to
-                    spot at long distances).
+                    <strong>Star size</strong> can help when focusing outer planets (keeps the star visible and easier
+                    to spot at long distances).
                   </li>
                   <li>
-                    <strong>Planet size</strong> can help when focusing the Sun (makes nearby planets big enough to
+                    <strong>Planet size</strong> can help when focusing the star (makes nearby planets big enough to
                     click).
                   </li>
                 </ul>

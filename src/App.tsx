@@ -9,6 +9,11 @@ const query = new URLSearchParams(search)
 const route = resolveSceneRoute(pathname, import.meta.env.BASE_URL)
 const canonicalPath = canonicalHomePath(pathname, import.meta.env.BASE_URL)
 if (canonicalPath) window.history.replaceState(window.history.state, '', canonicalPath + search + hash)
+if (route.kind === 'scene') {
+  document.title = `Orrery | ${route.scene.title}`
+  const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
+  if (canonical) canonical.href = new URL(buildScenePath(route.scene.id, import.meta.env.BASE_URL), canonical.href).href
+}
 const useTestScene = import.meta.env.DEV && query.has('e2e') && query.has('testScene')
 
 function App() {

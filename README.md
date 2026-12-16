@@ -1,10 +1,10 @@
 # Orrery
 
-Minimal Vite + React + TypeScript app that renders a solar system visualization using real space geometry data from NAIF (NASA’s Navigation and Ancillary Information Facility).
+An interactive planetary-system viewer built with Vite, React, TypeScript and SPICE ephemerides.
 
-[Explore the Solar System](https://orrery.ryboso.me/sol)
+[Explore the Solar System](https://orrery.ryboso.me/sol) · [Explore TRAPPIST-1](https://orrery.ryboso.me/trappist-1)
 
-Share the current view from **Controls → System → State**. New links use `/sol/s/<payload>`. Existing share links continue to open the saved Solar System view.
+Share the current view from **Controls → System → State**. New links use `/<scene>/s/<payload>`. Existing share links continue to open the saved Solar System view.
 
 ![orrery screenshot](public/orrery-earth-lighting.png)
 
