@@ -19,6 +19,8 @@ Most scene content is declared in TypeScript. See [Scene authoring](docs/scene-a
 
 To inspect a planetary material and watch for rebakes, run `pnpm planet:preview --albedo public/static/textures/planets/mercury.jpg`. See [Live planet material preview](docs/planet-preview.md) for normal maps, lighting controls and PNG captures.
 
+For new artwork, see the [planet art workflow](docs/planet-art/README.md), the [seven TRAPPIST-1 design briefs](docs/planet-art/trappist-1.md) and the [reproducible Blender and material pipeline for b](tools/planet-art/trappist-1b/README.md).
+
 ## NAIF kernels
 
 This viewer ships a small set of **NAIF Generic Kernels** as static assets under `public/static/kernels/naif/`:
