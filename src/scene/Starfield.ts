@@ -23,6 +23,7 @@ export type CreateStarfieldOptions = ProceduralSky & {
 export type StarfieldHandle = {
   object: THREE.Object3D
   syncToCamera: (camera: THREE.Camera) => void
+  setDefocus: (diameterPx: number) => void
   /** Optional per-frame update hook (used for twinkle). */
   update?: (timeSec: number) => void
   dispose: () => void
@@ -40,7 +41,7 @@ function createRng(seed: number): () => number {
   }
 }
 
-function makeStarSpriteTexture(): THREE.Texture {
+function makeStarSpriteTexture(annular = false): THREE.Texture {
   const canvas = document.createElement('canvas')
   canvas.width = 32
   canvas.height = 32
@@ -52,11 +53,22 @@ function makeStarSpriteTexture(): THREE.Texture {
   ctx.clearRect(0, 0, canvas.width, canvas.height)
 
   const g = ctx.createRadialGradient(16, 16, 0, 16, 16, 16)
-  g.addColorStop(0, 'rgba(255,255,255,1)')
-  g.addColorStop(0.25, 'rgba(255,255,255,0.85)')
-  g.addColorStop(0.55, 'rgba(255,255,255,0.35)')
-  g.addColorStop(1, 'rgba(255,255,255,0)')
-
+  if (annular) {
+    // Defocused point source through an obstructed aperture. Keep the same
+    // star coordinates and depth ordering as the sharp image.
+    g.addColorStop(0.23, 'rgba(255,255,255,0.02)')
+    g.addColorStop(0.35, 'rgba(255,255,255,0.33)')
+    g.addColorStop(0.52, 'rgba(255,255,255,0.2)')
+    g.addColorStop(0.68, 'rgba(255,255,255,0.9)')
+    g.addColorStop(0.76, 'rgba(255,255,255,0.04)')
+    g.addColorStop(0.83, 'rgba(255,255,255,0.3)')
+    g.addColorStop(0.95, 'rgba(255,255,255,0)')
+  } else {
+    g.addColorStop(0, 'rgba(255,255,255,1)')
+    g.addColorStop(0.25, 'rgba(255,255,255,0.85)')
+    g.addColorStop(0.55, 'rgba(255,255,255,0.35)')
+    g.addColorStop(1, 'rgba(255,255,255,0)')
+  }
   ctx.fillStyle = g
   ctx.fillRect(0, 0, canvas.width, canvas.height)
 
@@ -139,7 +151,7 @@ function createStarLayer(opts: {
   distribution?: 'fibonacci' | 'random'
   twinkle?: boolean
 }): {
-  object: THREE.Points
+  object: THREE.Points<THREE.BufferGeometry, THREE.PointsMaterial>
   update?: (timeSec: number) => void
   dispose: () => void
 } {
@@ -346,8 +358,49 @@ export function createStarfield(options: CreateStarfieldOptions): StarfieldHandl
 
   for (const { object } of created) group.add(object)
 
+  const [, , { object: accents }] = created
+  let rings: THREE.Points<THREE.BufferGeometry, THREE.PointsMaterial> | undefined
+  const clearRings = () => {
+    if (!rings) return
+    group.remove(rings)
+    rings.material.map?.dispose()
+    rings.material.dispose()
+    rings = undefined
+  }
+
   return {
     object: group,
+    setDefocus(diameterPx) {
+      // Crossfade over the last few pixels so the central obstruction closes
+      // continuously. Both images use the very same point buffer.
+      const amount = THREE.MathUtils.smoothstep(diameterPx, 0, 10)
+      accents.material.opacity = 1 - amount
+      if (!rings && amount > 0) {
+        const material = accents.material.clone()
+        material.map = makeStarSpriteTexture(true)
+        material.onBeforeCompile = (shader) => {
+          // Let the brightest stars read larger and retain their warm/cool
+          // tint despite the light spreading over many pixels.
+          shader.vertexShader = shader.vertexShader.replace(
+            'gl_PointSize = size;',
+            `
+              float intensity = max(color.r, color.b);
+              gl_PointSize = size * (0.55 + 0.65 * smoothstep(0.74, 1.42, intensity));
+              vColor = pow(color / intensity, vec3(4.0)) * smoothstep(0.73, 1.21, intensity);
+            `,
+          )
+        }
+        rings = new THREE.Points(accents.geometry, material)
+        rings.frustumCulled = false
+        rings.raycast = () => {}
+        group.add(rings)
+      }
+      if (rings) {
+        rings.material.size = accents.material.size + diameterPx
+        rings.material.opacity = amount / (1 + 0.082 * diameterPx)
+        if (diameterPx === 0) clearRings()
+      }
+    },
     syncToCamera: (camera) => {
       group.position.copy(camera.position)
     },
@@ -357,6 +410,7 @@ export function createStarfield(options: CreateStarfieldOptions): StarfieldHandl
         }
       : undefined,
     dispose: () => {
+      clearRings()
       for (const c of created) c.dispose()
     },
   }

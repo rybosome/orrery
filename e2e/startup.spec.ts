@@ -29,10 +29,17 @@ for (const [path, target, other] of [
       const kernel = page.waitForRequest('**/de432s.bsp')
       await page.goto(path, { waitUntil: 'domcontentloaded' })
       await Promise.all([destination, kernel])
+      // Even a saved camera may be pointing in the wrong direction until SPICE is ready.
+      const canvas = page.locator('.sceneCanvas')
+      await expect(canvas).toHaveCSS('filter', /^blur\(/)
+      await expect.poll(() => canvas.evaluate((el) => Number(getComputedStyle(el).opacity))).toBeLessThan(0.1)
       expect(otherStarted).toBe(false)
       resumeKernel()
       await expect(page.getByRole('button', { name: 'Expand controls' })).toBeVisible({ timeout: 25000 })
       await expect.poll(() => otherStarted).toBe(true)
+      // The view should reach full focus with a background texture still held back.
+      await expect(canvas).toHaveCSS('filter', 'none')
+      await expect(canvas).toHaveCSS('opacity', '1')
     } finally {
       resumeKernel()
       resumeOther()
