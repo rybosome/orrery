@@ -6,6 +6,7 @@
   "packageManager": "pnpm@10.13.1",
   "scripts": {
     "dev": "vite",
+    "planet:preview": "node scripts/planet-preview.mjs",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "build": "vite build",
