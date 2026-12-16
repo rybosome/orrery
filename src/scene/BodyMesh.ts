@@ -409,7 +409,9 @@ export function createBodyMesh(options: CreateBodyMeshOptions): {
   update?: BodyMeshUpdate
 } {
   // Unit sphere geometry - scale is applied via mesh.scale
-  const geometry = new THREE.SphereGeometry(1, 48, 24)
+  const highDetail = options.appearance.surface.highDetail === true
+  const segments = highDetail ? 96 : 48
+  const geometry = new THREE.SphereGeometry(1, segments, segments / 2)
   // Three.js spheres have their poles on ±Y, but SPICE IAU_* body-fixed frames use +Z as
   // the north pole. Rotate the geometry so the mesh's local +Z corresponds to geographic north.
   geometry.rotateX(Math.PI / 2)
@@ -555,17 +557,25 @@ export function createBodyMesh(options: CreateBodyMeshOptions): {
     tex?.dispose()
   }
 
+  function configureSurfaceTexture(tex: THREE.Texture) {
+    const polar = highDetail && tex.image?.width === 2 * tex.image?.height
+    tex.wrapS = THREE.RepeatWrapping
+    tex.wrapT = polar ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping
+    // At high latitudes mip selection along longitude can blur many rows.
+    // Three.js limits anisotropy to what the device supports.
+    if (polar) tex.anisotropy = 16
+    tex.needsUpdate = true
+  }
+
   if (textureUrl) {
     readyExtras.push(
-      loadTextureCached(textureUrl, { colorSpace: THREE.SRGBColorSpace })
+      loadTextureCached(textureUrl, { colorSpace: THREE.SRGBColorSpace, highDetail })
         .then(({ texture: tex, release }) => {
           let installed = false
           try {
             if (disposed) return
 
-            tex.wrapS = THREE.RepeatWrapping
-            tex.wrapT = THREE.RepeatWrapping
-            tex.needsUpdate = true
+            configureSurfaceTexture(tex)
 
             disposeMap(material)
             map = tex
@@ -590,15 +600,13 @@ export function createBodyMesh(options: CreateBodyMeshOptions): {
 
   if (normalTextureUrl) {
     readyExtras.push(
-      loadTextureCached(normalTextureUrl, { colorSpace: THREE.NoColorSpace })
+      loadTextureCached(normalTextureUrl, { colorSpace: THREE.NoColorSpace, highDetail })
         .then(({ texture: tex, release }) => {
           let installed = false
           try {
             if (disposed) return
 
-            tex.wrapS = THREE.RepeatWrapping
-            tex.wrapT = THREE.RepeatWrapping
-            tex.needsUpdate = true
+            configureSurfaceTexture(tex)
 
             disposeNormalMap(material)
             normalMap = tex
@@ -620,15 +628,13 @@ export function createBodyMesh(options: CreateBodyMeshOptions): {
 
   if (roughnessTextureUrl) {
     readyExtras.push(
-      loadTextureCached(roughnessTextureUrl, { colorSpace: THREE.NoColorSpace })
+      loadTextureCached(roughnessTextureUrl, { colorSpace: THREE.NoColorSpace, highDetail })
         .then(({ texture: tex, release }) => {
           let installed = false
           try {
             if (disposed) return
 
-            tex.wrapS = THREE.RepeatWrapping
-            tex.wrapT = THREE.RepeatWrapping
-            tex.needsUpdate = true
+            configureSurfaceTexture(tex)
 
             disposeRoughnessMap(material)
             roughnessMap = tex

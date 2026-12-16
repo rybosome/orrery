@@ -21,6 +21,9 @@ test('TRAPPIST-1 opens in system view and a generated share restores a planet cl
     ...'bcdefgh'.split('').map((k) => 'TRAPPIST-1 ' + k),
   ])
   for (const path of pack.kernels) expect(loaded.has('/static/kernels/' + path)).toBe(true)
+  for (const name of ['albedo-4k.jpg', 'normal-4k.jpg', 'roughness-4k.png']) {
+    expect(loaded.has('/static/textures/planets/trappist-1b-' + name)).toBe(true)
+  }
   await page.getByRole('tab', { name: 'ORBITS', exact: true }).click()
   await expect(page.getByRole('checkbox', { name: 'Orbit Paths' })).toBeChecked()
   await page.getByRole('tab', { name: 'SCALE', exact: true }).click()

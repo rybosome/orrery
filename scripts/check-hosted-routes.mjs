@@ -64,11 +64,15 @@ const bundle = await get(entry)
 assert.match(bundle.headers.get('content-type') ?? '', /javascript/i)
 await bundle.body.cancel()
 
-for (const kernel of trappistPack.kernels) {
-  const path = `/static/kernels/${kernel}`
+for (const path of [
+  ...trappistPack.kernels.map((kernel) => `/static/kernels/${kernel}`),
+  '/static/textures/planets/trappist-1b-albedo-4k.jpg',
+  '/static/textures/planets/trappist-1b-normal-4k.jpg',
+  '/static/textures/planets/trappist-1b-roughness-4k.png',
+]) {
   const expected = await readFile(new URL(`../dist${path}`, import.meta.url))
   const served = Buffer.from(await (await get(path)).arrayBuffer())
-  assert.ok(served.equals(expected), `${path} should match the built kernel bytes`)
+  assert.ok(served.equals(expected), `${path} should match the built asset bytes`)
 }
 
 const wasm = new Uint8Array(await (await get('/static/backend-wasm/dist/tspice_backend_wasm.wasm')).arrayBuffer())

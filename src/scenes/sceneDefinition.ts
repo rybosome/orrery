@@ -9,6 +9,8 @@ export interface SceneBodyDefinition extends SceneBody {
   id: string
   kind: 'star' | 'planet' | 'moon'
   naifIds?: { body: number; barycenter?: number }
+  /** Optional east longitude for a north-up equatorial view when focusing this body. */
+  focusLongitudeRad?: number
   orbitGuide?: { center: BodyRef; spanSec: number; resampleEverySec: number; periodSec?: number }
 }
 
@@ -77,6 +79,9 @@ export function validateSceneDefinition(scene: SceneDefinition): void {
     if (!body.id.trim() || body.id !== body.id.trim() || bodies.has(body.id))
       fail(`Invalid or duplicate body ID "${body.id}"`)
     if (!isPositive(body.style.radiusKm)) fail(`Invalid radius for "${body.id}"`)
+    if (body.focusLongitudeRad != null && (!body.bodyFixedFrame || !Number.isFinite(body.focusLongitudeRad))) {
+      fail(`Invalid body-fixed focus longitude for "${body.id}"`)
+    }
     const { textureLongitudeOffsetRad, emission } = body.style.appearance
     if (textureLongitudeOffsetRad != null && !Number.isFinite(textureLongitudeOffsetRad)) {
       fail(`Invalid texture longitude offset for "${body.id}"`)
