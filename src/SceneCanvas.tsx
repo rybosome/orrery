@@ -1315,6 +1315,11 @@ export function SceneCanvas({
         signal.throwIfAborted()
 
         spiceSceneRuntime = runtime
+        // Opt-in review link. Normal visits always proceed immediately.
+        if (new URLSearchParams(location.search).get('demo') === '1') {
+          await new Promise((resolve) => window.setTimeout(resolve, Math.max(0, 3200 - performance.now())))
+          signal.throwIfAborted()
+        }
 
         three.setAfterRender(() => {
           spiceSceneRuntime?.afterRender()

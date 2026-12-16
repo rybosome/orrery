@@ -23,8 +23,176 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Orrery | Planetary Systems" />
     <meta name="twitter:image" content="https://orrery.ryboso.me/static/og/preview-1200x630.png" />
+    <style>
+      html {
+        background: #0b0f14;
+      }
+      #arrival {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      body:has(.sceneRouteError, [role='alert']) #arrival,
+      html[data-test] #arrival {
+        display: none;
+      }
+      #arrival {
+        display: grid;
+        place-items: center;
+        background: radial-gradient(ellipse at center, #090710 8%, #090710f7 31%, #070612b0 62%, #04060de0);
+        transition:
+          opacity 0.52s 0.09s cubic-bezier(0.42, 0, 0.32, 1),
+          visibility 0s 0.62s;
+      }
+      .flare {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: clamp(340px, 76vmin, 880px);
+        aspect-ratio: 1;
+        transition: transform 0.62s cubic-bezier(0.16, 0.7, 0.32, 1);
+      }
+      .flare > * {
+        position: absolute;
+        inset: 0;
+      }
+      .radiance {
+        background:
+          radial-gradient(
+            closest-side,
+            #ffffff 0%,
+            #fff9e8 1%,
+            #ffebbded 2%,
+            #ffb769a6 4%,
+            #ff784749 10%,
+            #fb69311e 24%,
+            #ff783911 33%,
+            #e9673305 53%,
+            transparent 77%
+          ),
+          radial-gradient(closest-side, #fec69042, #ff745518 22%, #bc624b09 46%, #7945680d 65%, transparent 100%);
+        animation:
+          ignite 1.4s cubic-bezier(0.13, 0.8, 0.41, 1) both,
+          burn 2.5s 1.4s infinite alternate ease-in-out;
+      }
+      .photosphere {
+        background: radial-gradient(
+          closest-side,
+          #fff 0%,
+          #fff 1.35%,
+          #fff8e3de 1.65%,
+          #fff3be59 2.55%,
+          #ffad5d1f 6%,
+          transparent 15%
+        );
+      }
+      .rays {
+        display: grid;
+        place-items: center;
+        animation: ignite 1.25s ease-out both;
+      }
+      .rays i,
+      .rays:before,
+      .rays:after {
+        position: absolute;
+        content: '';
+        width: 91%;
+        height: 2px;
+        background: linear-gradient(
+          90deg,
+          transparent,
+          #ffaa7666 35%,
+          #fff7d5 49%,
+          white,
+          #fff7d5 51%,
+          #ffaa7666 65%,
+          transparent
+        );
+        mask-image: linear-gradient(transparent, #000, transparent);
+        box-shadow: 0 0 4px #ffb58b33;
+      }
+      .rays i:first-child {
+        transform: rotate(90deg);
+        width: 66%;
+      }
+      .rays i:nth-child(2) {
+        transform: rotate(45deg);
+        width: 35%;
+        opacity: 0.52;
+      }
+      .rays i:nth-child(3) {
+        transform: rotate(-45deg);
+        width: 35%;
+        opacity: 0.52;
+      }
+      .rays:before {
+        height: 9px;
+        opacity: 0.4;
+        width: 63%;
+        filter: blur(3px);
+      }
+      .rays:after {
+        height: 9px;
+        opacity: 0.4;
+        width: 50%;
+        filter: blur(3px);
+        transform: rotate(90deg);
+      }
+      @keyframes ignite {
+        from {
+          opacity: 0.14;
+          transform: scale(0.075);
+        }
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+      @keyframes burn {
+        from {
+          opacity: 1;
+        }
+        to {
+          opacity: 0.65;
+        }
+      }
+      body:has(.sceneOverlay) #arrival {
+        opacity: 0;
+        visibility: hidden;
+      }
+      body:has(.sceneOverlay) .flare {
+        transform: scale(3.4);
+      }
+      body:has(.sceneOverlay) .radiance {
+        animation: none;
+      }
+      body:has(.sceneOverlay) .photosphere {
+        transform: scale(3.1);
+        transition: transform 0.4s cubic-bezier(0.17, 0.72, 0.26, 1);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #arrival,
+        #arrival * {
+          animation: none !important;
+          transition: none !important;
+        }
+        body:has(.sceneOverlay) #arrival {
+          display: none;
+        }
+      }
+    </style>
   </head>
   <body>
+    <div id="arrival" aria-hidden="true">
+      <div class="flare">
+        <div class="radiance"></div>
+        <div class="rays"><i></i><i></i><i></i></div>
+        <div class="photosphere"></div>
+      </div>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
