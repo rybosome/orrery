@@ -23,8 +23,201 @@
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Orrery | Planetary Systems" />
     <meta name="twitter:image" content="https://orrery.ryboso.me/static/og/preview-1200x630.png" />
+    <style>
+      html {
+        background: #0b0f14;
+      }
+      #arrival {
+        position: fixed;
+        inset: 0;
+        z-index: 200;
+        overflow: hidden;
+        pointer-events: none;
+      }
+      body:has(.sceneRouteError, [role='alert']) #arrival,
+      html[data-test] #arrival {
+        display: none;
+      }
+      #arrival {
+        background:
+          radial-gradient(ellipse 27% 105% at 62% 62%, #a2776914, transparent),
+          radial-gradient(ellipse 52% 110% at 54% 57%, #2823459e, transparent),
+          radial-gradient(ellipse 43% 122% at 35% 30%, #152c488f, transparent), #030611;
+        transition:
+          opacity 0.51s cubic-bezier(0.36, 0, 0.34, 1),
+          visibility 0s 0.64s;
+      }
+      #arrival canvas {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        inset: 0;
+        opacity: 0.6;
+        animation: resolve 2.1s ease-out both;
+      }
+      #arrival i {
+        position: absolute;
+        aspect-ratio: 1;
+        translate: -50% -50%;
+        width: var(--size);
+        opacity: var(--light);
+        transition: transform 0.47s ease-in-out;
+      }
+      #arrival i::before,
+      #arrival i::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: 50%;
+      }
+      #arrival i::before {
+        background: radial-gradient(
+          closest-side,
+          rgb(var(--tone) / 0.14) 21%,
+          rgb(var(--tone) / 0.23) 31%,
+          rgb(var(--tone) / 0.4) 34%,
+          rgb(var(--tone) / 0.35) 39%,
+          rgb(var(--tone) / 0.4) 52%,
+          rgb(var(--tone) / 0.52) 59%,
+          rgb(var(--tone) / 0.66) 62%,
+          rgb(var(--tone) / 0.18) 67%,
+          rgb(var(--tone) / 0.27) 70%,
+          rgb(var(--tone) / 0.06) 73%,
+          transparent 77%
+        );
+        animation:
+          focus 2.9s cubic-bezier(0.22, 0.54, 0.22, 1) both,
+          drift 3s 2.9s ease-in-out infinite alternate;
+      }
+      #arrival i::after {
+        background: radial-gradient(
+          closest-side,
+          white 0%,
+          rgb(var(--tone) / 0.98) 4%,
+          rgb(var(--tone) / 0.32) 8%,
+          rgb(var(--tone) / 0.125) 19%,
+          transparent 55%
+        );
+        animation: resolve 1.9s ease-in-out both;
+      }
+      @keyframes resolve {
+        from {
+          opacity: 0.04;
+        }
+        to {
+          opacity: 0.9;
+        }
+      }
+      @keyframes focus {
+        0% {
+          transform: scale(1.36);
+          opacity: 0.48;
+        }
+        39% {
+          transform: scale(0.46);
+          opacity: 0.75;
+        }
+        59% {
+          transform: scale(0.24);
+          opacity: 0.48;
+        }
+        76% {
+          transform: scale(0.38);
+          opacity: 0.72;
+        }
+        100% {
+          transform: scale(0.115);
+          opacity: 0.32;
+        }
+      }
+      @keyframes drift {
+        from {
+          scale: 1;
+        }
+        to {
+          scale: 1.36;
+        }
+      }
+      body:has(.sceneOverlay) #arrival {
+        opacity: 0;
+        visibility: hidden;
+      }
+      body:has(.sceneOverlay) #arrival i {
+        transform: scale(0.08);
+      }
+      body:has(.sceneOverlay) #arrival i::before {
+        animation-play-state: paused;
+      }
+      @media (prefers-reduced-motion: no-preference) {
+        html:not([data-test]) .sceneCanvas {
+          filter: blur(8px);
+          transition: filter 0.64s ease-out;
+        }
+        html:not([data-test]) .sceneOverlay ~ .sceneCanvas {
+          filter: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #arrival i::before,
+        #arrival i::after {
+          animation: none;
+          scale: 0.25;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        #arrival,
+        #arrival * {
+          animation: none !important;
+          transition: none !important;
+        }
+        body:has(.sceneOverlay) #arrival {
+          display: none;
+        }
+      }
+    </style>
   </head>
   <body>
+    <div id="arrival" aria-hidden="true">
+      <canvas width="1440" height="920"></canvas>
+      <script>
+        // A small field of reference stars. Every image circle contracts together
+        // as the telescope passes through best focus, then backs off a little.
+        {
+          const field = document.getElementById('arrival')
+          field.addEventListener('transitionend', (event) => {
+            if (event.target === field && event.propertyName === 'opacity') field.remove()
+          })
+          const plane = field.querySelector('canvas')
+          const ctx = plane.getContext('2d')
+          let seed = 2001
+          const random = () => (seed = (seed * 16807) % 2147483647) / 2147483647
+          for (let i = 0; i < 1040; i++) {
+            ctx.fillStyle = 'rgba(196,218,255,' + (random() ** 3 * 0.76 + 0.12) + ')'
+            ctx.fillRect(random() * 1440, random() * 920, 1.5, 1.5)
+          }
+          const colors = ['148 192 255', '195 224 255', '255 204 153', '255 243 215', '167 199 255']
+          const mobile = innerWidth < 600
+          for (let i = 0; i < (mobile ? 38 : 68); i++) {
+            const star = document.createElement('i')
+            const shine = random() ** 3
+            const d = (mobile ? 15 : 22) + (mobile ? 48 : 78) * shine
+            star.style.cssText =
+              'left:' +
+              random() * 100 +
+              '%;top:' +
+              random() * 100 +
+              '%;--tone:' +
+              colors[i % 5] +
+              ';--size:' +
+              d +
+              'px;--light:' +
+              (0.36 + shine * 0.64)
+            field.append(star)
+          }
+        }
+      </script>
+    </div>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
