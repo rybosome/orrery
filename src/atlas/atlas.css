@@ -1,0 +1,177 @@
+.starAtlas {
+  position: absolute;
+  z-index: 5;
+  left: 12px;
+  top: 70px;
+  width: min(max(350px, 34%), 455px, calc(100% - 24px));
+  height: min(556px, calc(100% - 82px));
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #071416;
+  box-shadow: 0 20px 60px #0009;
+}
+.atlasHeader,
+.atlasGuides,
+.atlasZoom,
+.atlasHeader .btn,
+.atlasZoom .btn {
+  display: flex;
+  align-items: center;
+}
+.atlasHeader .btn,
+.atlasZoom .btn {
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  padding: 0;
+  font: 600 13px var(--font-mono);
+}
+.atlasHeader {
+  padding: 8px 10px 8px 14px;
+  border-bottom: 1px solid var(--phosphor-dim);
+  gap: 7px;
+  background: var(--panel-bg);
+}
+.atlasHeader h2 {
+  margin: 0;
+  text-transform: uppercase;
+  font: 600 12px var(--font-mono);
+  letter-spacing: 0.6px;
+}
+.atlasGuides {
+  margin-left: auto;
+}
+.atlasGuides button + button,
+.atlasZoom button + button {
+  margin-left: -1px;
+}
+.atlasGuides [aria-pressed='true'] {
+  background: var(--active-bg);
+  border-color: var(--phosphor-fg);
+  z-index: 1;
+}
+.atlasHeader .atlasClose {
+  font-size: 18px;
+}
+.atlasHeader .atlasHelp {
+  border-radius: 50%;
+}
+.atlasMap {
+  position: relative;
+  min-height: 0;
+  flex: 1;
+  overflow: hidden;
+}
+.atlasMap canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+  cursor: grab;
+  overscroll-behavior: none;
+}
+.atlasMap canvas:focus-visible {
+  outline: 1px dashed var(--phosphor-fg);
+  outline-offset: -4px;
+}
+.atlasZoom {
+  position: absolute;
+  bottom: 12px;
+  right: 12px;
+  flex-direction: column;
+  background: #061412f5;
+}
+.atlasZoom .btn {
+  font-weight: 400;
+  font-size: 18px;
+  width: 32px;
+  height: 33px;
+}
+.atlasZoom button + button {
+  margin: -1px 0 0;
+}
+.atlasNotice {
+  position: absolute;
+  top: 55px;
+  left: 50%;
+  width: max-content;
+  max-width: 90%;
+  transform: translateX(-50%);
+  padding: 8px;
+  pointer-events: none;
+}
+.atlasMap .atlasKeyboard {
+  position: absolute;
+  top: 6px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: auto;
+  padding: 5px;
+  background: #071416;
+}
+.atlasKeyboard:not(:focus-visible) {
+  clip-path: inset(50%);
+  pointer-events: none;
+}
+.starAtlas + .infoBackdrop .infoContent a {
+  color: var(--phosphor-bright);
+}
+@media (max-width: 720px) {
+  .starAtlas {
+    top: auto;
+    bottom: calc(75px + env(safe-area-inset-bottom, 0px));
+    left: 10px;
+    width: calc(100% - 20px);
+    height: min(490px, calc(100% - 85px - env(safe-area-inset-bottom, 0px)));
+  }
+}
+@media (max-width: 410px) {
+  .atlasHeader {
+    padding: 7px;
+    gap: 5px;
+  }
+  .atlasHeader h2 {
+    font-size: 11px;
+  }
+  .atlasHeader .btn {
+    width: 27px;
+    height: 28px;
+  }
+}
+@media (max-height: 490px) {
+  .starAtlas {
+    top: 4px;
+    height: calc(100% - 8px);
+  }
+  .atlasHeader {
+    padding-block: 4px;
+  }
+}
+.starAtlas.atlasExpanded {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: none;
+}
+.scene:has(.atlasExpanded) :is(.sceneOverlay, .skyDestination, .selectionInspector) {
+  visibility: hidden;
+}
+@media (min-width: 721px) {
+  .atlasExpanded .atlasHeader {
+    padding: 11px 18px;
+    gap: 10px;
+  }
+  .atlasExpanded .atlasHeader h2 {
+    font-size: 14px;
+  }
+  .atlasExpanded .atlasHeader .btn,
+  .atlasExpanded .atlasZoom .btn {
+    width: 35px;
+    height: 35px;
+  }
+  .atlasExpanded .atlasZoom {
+    right: 19px;
+    bottom: 19px;
+  }
+}

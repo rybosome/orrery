@@ -116,6 +116,18 @@ export function HelpOverlay({ isOpen, definition, onClose }: HelpOverlayProps) {
           </section>
 
           <section className="helpSection">
+            <h3 className="helpSectionTitle">Visiting another system</h3>
+            <p>
+              Open <strong>Star atlas</strong> beside Controls, or select a labeled star system in the sky. An orange
+              marker shows where you can travel. Select it to see the destination and start the trip.
+            </p>
+            <p>
+              Drag the chart to pan. Scroll or pinch to zoom from nearby stars out to the Milky Way. Choose the shared
+              neighborhood marker to zoom back in.
+            </p>
+          </section>
+
+          <section className="helpSection">
             <h3 className="helpSectionTitle">Camera &amp; selection</h3>
             <div className="helpControls">
               <div className="helpControlGroup">

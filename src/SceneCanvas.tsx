@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useId, useMemo, useRef, useState, type ChangeEvent } from 'react'
+import { lazy, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState, type ChangeEvent } from 'react'
 import * as THREE from 'three'
 import type { SpiceAsync } from '@rybosome/tspice'
 import type { CameraController, CameraControllerState } from './controls/CameraController.js'
@@ -31,6 +31,11 @@ import {
 } from './snapshot/sceneSnapshotShare.js'
 import { snapshotCameraToControllerState, type SceneSnapshotRestore } from './snapshot/sceneSnapshot.js'
 import type { SceneSnapshotV2 } from './snapshot/sceneSnapshotV2.js'
+
+import { SkyDestination, type SkyHandle } from './atlas/SkyDestination'
+import { systems } from './atlas/systems'
+
+const StarAtlas = lazy(() => import('./atlas/StarAtlas'))
 
 const PLANET_SCALE_MAX = 800
 const PLANET_SCALE_SLIDER_MAX = Math.round(20 * Math.log10(PLANET_SCALE_MAX))
@@ -443,7 +448,12 @@ export function SceneCanvas({
     twinkleEnabled,
   })
 
-  // Control pane collapsed state: starts collapsed on all screen sizes
+  const [atlasOpen, setAtlasOpen] = useState(false)
+  const atlasButton = useRef<HTMLButtonElement>(null)
+  const skyDestination = useRef<SkyHandle>(null)
+  const homeSystem = systems.find((s) => s.scene === definition.id)
+  const destination = systems.find((s) => s !== homeSystem)
+  // Control pane starts collapsed on all screen sizes.
   const [overlayOpen, setOverlayOpen] = useState(false)
   const [panModeEnabled, setPanModeEnabled] = useState(false)
   // New: Look mode toggle for touch - when enabled, 1-finger drag does free-look instead of orbit
@@ -682,7 +692,7 @@ export function SceneCanvas({
     focusBodyRef,
     toggleLabels: () => setLabelsEnabled((v) => !v),
     getDefaultResumeRateSecPerSec,
-    enabled: !isE2e && spiceClient != null,
+    enabled: !isE2e && spiceClient != null && !atlasOpen,
   })
   const refocusSun = async () => {
     const controller = controllerRef.current
@@ -1318,6 +1328,7 @@ export function SceneCanvas({
 
         three.setAfterRender(() => {
           spiceSceneRuntime?.afterRender()
+          skyDestination.current?.update(three.camera, pickables)
         })
         three.setOnDrawingBufferResize(runtime.onDrawingBufferResize)
 
@@ -1558,7 +1569,10 @@ export function SceneCanvas({
           <div className="sceneOverlayHeader">
             <button
               className="sceneOverlayToggle"
-              onClick={() => setOverlayOpen((v) => !v)}
+              onClick={() => {
+                setAtlasOpen(false)
+                setOverlayOpen((v) => !v)
+              }}
               type="button"
               aria-expanded={overlayOpen}
               aria-controls="scene-overlay-body"
@@ -1569,10 +1583,34 @@ export function SceneCanvas({
 
             <div className="sceneOverlayHeaderTitle">CONTROLS</div>
 
+            {homeSystem && (
+              <button
+                className={`btn atlasLaunch ${atlasOpen ? 'btn--active' : ''}`}
+                ref={atlasButton}
+                type="button"
+                aria-expanded={atlasOpen}
+                aria-controls="star-atlas"
+                onClick={() => {
+                  setOverlayOpen(false)
+                  skyDestination.current?.dismiss()
+                  setAtlasOpen((v) => !v)
+                }}
+              >
+                <svg width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 20 20">
+                  <circle cx="10" cy="10" r="6.5" />
+                  <ellipse cx="10" cy="10" rx="10" ry="3" transform="rotate(-35 10 10)" />
+                  <circle cx="10" cy="10" r="1" />
+                </svg>
+                Star atlas
+              </button>
+            )}
             <div className="sceneOverlayHeaderActions">
               <button
                 className="helpButton"
-                onClick={() => setHelpOpen(true)}
+                onClick={() => {
+                  setAtlasOpen(false)
+                  setHelpOpen(true)
+                }}
                 type="button"
                 aria-label="Orrery help"
                 title="Help (?)"
@@ -2303,6 +2341,34 @@ export function SceneCanvas({
 
       <canvas ref={canvasRef} className="sceneCanvas" />
 
+      {!isE2e && homeSystem && destination && (
+        <SkyDestination
+          ref={skyDestination}
+          home={homeSystem}
+          destination={destination}
+          onOpen={() => {
+            setAtlasOpen(false)
+            setOverlayOpen(false)
+          }}
+        />
+      )}
+      {atlasOpen && homeSystem && (
+        <Suspense
+          fallback={
+            <div role="status" className="sceneBootNotice">
+              Opening star atlas…
+            </div>
+          }
+        >
+          <StarAtlas
+            home={homeSystem}
+            onClose={() => {
+              setAtlasOpen(false)
+              atlasButton.current?.focus()
+            }}
+          />
+        </Suspense>
+      )}
       {/* Render HUD overlays */}
       {showRenderHud && <RenderHud stats={hudStats} />}
 
