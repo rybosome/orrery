@@ -47,7 +47,7 @@ export type SceneUiState = {
   sunEmissiveColor: string
 }
 
-export type Framing = 'faceStar' | 'surface' | 'system' | { lightSeconds: number }
+export type Framing = 'faceStar' | 'surface' | 'overview' | 'fit' | { lightSeconds: number }
 
 export type SpiceSceneRuntime = {
   spice: SpiceAsync
@@ -465,16 +465,21 @@ async function buildSceneRuntime(
               controller.orbitUp,
               arrival ? homePreset : undefined,
             )
-        } else if (framing === 'system' || typeof framing === 'object') {
-          const extentKm =
-            framing === 'system'
-              ? Math.max(
-                  ...bodies.map((body) =>
-                    body.lastState ? Math.hypot(...rebasePositionKm(body.lastState.position, starPosKm)) : 0,
-                  ),
-                ) * 2.5
-              : (framing.lightSeconds * LIGHT_KM_S) / 0.45
-          compose = () => chartPose(orbitalNorth, extentKm, camera, controller.orbitUp)
+        } else if (framing === 'fit' || framing === 'overview' || typeof framing === 'object') {
+          if (framing === 'overview') {
+            compose = () =>
+              chartPose(orbitalNorth, definition.viewer.overviewSpanKm, camera, controller.orbitUp, Math.PI / 4)
+          } else {
+            const spanKm =
+              framing === 'fit'
+                ? Math.max(
+                    ...bodies.map(({ lastState }) =>
+                      lastState ? Math.hypot(...rebasePositionKm(lastState.position, starPosKm)) : 0,
+                    ),
+                  ) * 2.5
+                : (framing.lightSeconds * LIGHT_KM_S) / 0.45
+            compose = () => chartPose(orbitalNorth, spanKm, camera, controller.orbitUp)
+          }
           // The origin is changing from the planet to the star. Start the flight
           // at the same physical position, outside the stellar surface.
           const previous = lastAutoZoomFocusBody && bodiesById.get(lastAutoZoomFocusBody)

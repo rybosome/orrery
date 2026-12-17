@@ -9,6 +9,7 @@ import {
   LIGHT_KM_S,
   LIGHT_LANDMARKS,
 } from '../controls/physicalScale.js'
+import { createPlanetMarkers } from './PlanetMarkers.js'
 import { interval } from '../utils/interval.js'
 
 const lightSecond = LIGHT_KM_S / KM_PER_UNIT
@@ -77,14 +78,8 @@ export function createDistanceGuides(
     return { ring, label, seconds, count }
   })
   plane.add(modes.rings, modes.grid)
-  // Keep subpixel planet locations legible without changing meshes or hit targets.
-  const positions = new THREE.Float32BufferAttribute(new Float32Array(planets.length * 3), 3)
-  const markers = new THREE.Points(
-    new THREE.BufferGeometry().setAttribute('position', positions),
-    new THREE.PointsMaterial({ color: '#ecfff4', size: 4, sizeAttenuation: false, depthWrite: false }),
-  )
-  markers.frustumCulled = false
-  scene.add(plane, markers)
+  const markers = createPlanetMarkers(root, planets)
+  scene.add(plane)
 
   const offset = new THREE.Vector3()
   const depth = new THREE.Vector3()
@@ -94,11 +89,13 @@ export function createDistanceGuides(
   function update(
     camera: THREE.PerspectiveCamera,
     target: THREE.Vector3,
-    star: THREE.Vector3,
+    host: THREE.Mesh,
+    showOrbits: boolean,
     mode: Guide,
     showBar: boolean,
-    enlarged: boolean,
+    exaggeration: string,
   ) {
+    const star = host.position
     const h = container.clientHeight,
       w = container.clientWidth
     camera.updateMatrixWorld()
@@ -108,7 +105,7 @@ export function createDistanceGuides(
     const inclination = Math.abs(offset.subVectors(camera.position, star).normalize().dot(north))
     const fade = THREE.MathUtils.smoothstep(inclination, 0.03, 0.22)
     plane.visible = mode !== 'off' && atStar > camera.near && fade > 0 && h > 0
-    markers.visible = plane.visible
+    markers.update(camera, host, showOrbits || mode !== 'off', projection, w, h)
     let spacing = ''
     if (mode !== 'off' && plane.visible) {
       plane.position.copy(star)
@@ -122,17 +119,6 @@ export function createDistanceGuides(
       guide.material.scale = step / perPx
       guide.material.opacity = 0.3 * fade
       spacing = (mode === 'rings' ? 'Rings' : 'Grid') + ' every ' + lightTime(seconds)
-
-      let visible = 0
-      for (const planet of planets) {
-        const distance = -depth.copy(planet.position).applyMatrix4(camera.matrixWorldInverse).z
-        if (distance > camera.near && planet.scale.x * 2 < distance * projection * 3) {
-          const { x, y, z } = planet.position
-          positions.setXYZ(visible++, x, y, z)
-        }
-      }
-      positions.needsUpdate = true
-      markers.geometry.setDrawRange(0, visible)
 
       // Anchor each caption on its world-space circle and project with the scene camera.
       anchor.setFromMatrixColumn(camera.matrixWorld, 0).projectOnPlane(north).normalize()
@@ -166,7 +152,7 @@ export function createDistanceGuides(
     const kmPerPixel = atFocus * projection * KM_PER_UNIT
     const km = interval(140 * kmPerPixel)
     const text = formatKm(km) + ' · ' + lightTime(km / LIGHT_KM_S)
-    const note = [enlarged ? 'Bodies enlarged' : '', spacing].filter(Boolean).join(' · ')
+    const note = [exaggeration, spacing].filter(Boolean).join(' · ')
     const width = Number((km / kmPerPixel).toFixed(2)) + 'px'
     if (caption.textContent !== text) caption.textContent = text
     if (details.textContent !== note) details.textContent = note
@@ -175,14 +161,12 @@ export function createDistanceGuides(
 
   function dispose() {
     root.remove()
-    scene.remove(plane, markers)
-    markers.material.dispose()
-    markers.geometry.dispose()
+    scene.remove(plane)
     for (const line of [modes.grid, modes.rings, ...landmarks.map((item) => item.ring)]) {
       line.geometry.dispose()
       line.material.dispose()
     }
   }
 
-  return { update, dispose }
+  return { update, dispose, pickMarker: markers.pickMarker }
 }

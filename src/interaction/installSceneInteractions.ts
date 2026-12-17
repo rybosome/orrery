@@ -26,6 +26,7 @@ export function installSceneInteractions(args: {
   camera: THREE.PerspectiveCamera
   controller: CameraController
   pickables: THREE.Mesh[]
+  pickMarker: (x: number, y: number, touch: boolean) => THREE.Mesh | undefined
   invalidate: () => void
   renderOnce: (timeMs?: number) => void
 
@@ -61,6 +62,12 @@ export function installSceneInteractions(args: {
   } = args
 
   const raycaster = new THREE.Raycaster()
+  const pick = (clientX: number, clientY: number, touch = false) => {
+    const hit = pickFirstIntersection({ clientX, clientY, element: canvas, camera, pickables, raycaster })
+    if (hit?.object instanceof THREE.Mesh) return hit.object
+    const { left, top } = canvas.getBoundingClientRect()
+    return args.pickMarker(clientX - left, clientY - top, touch)
+  }
 
   const clickMoveThresholdPx = 6
   const orbitSensitivity = 0.006
@@ -578,16 +585,7 @@ export function installSceneInteractions(args: {
           if (!p) return
           pendingHoverPick = null
 
-          const hit = pickFirstIntersection({
-            clientX: p.x,
-            clientY: p.y,
-            element: canvas,
-            camera,
-            pickables,
-            raycaster,
-          })
-
-          const nextMesh = hit?.object instanceof THREE.Mesh ? hit.object : undefined
+          const nextMesh = pick(p.x, p.y)
 
           // If a mesh is selected, keep hover state around for quick fallback but
           // let the overlay implementation prefer selection.
@@ -663,56 +661,45 @@ export function installSceneInteractions(args: {
       }
 
       if (wasSingleTap) {
-        const hit = pickFirstIntersection({
-          clientX: ev.clientX,
-          clientY: ev.clientY,
-          element: canvas,
-          camera,
-          pickables,
-          raycaster,
-        })
-
-        if (!hit) {
+        const hitMesh = pick(ev.clientX, ev.clientY, true)
+        if (!hitMesh) {
           setHoveredMesh(undefined)
           setSelectedMesh(undefined)
           invalidate()
         } else {
-          const hitMesh = hit.object
-          if (hitMesh instanceof THREE.Mesh) {
-            const resolved = resolveMeshBody(hitMesh)
-            const nextSelectedUiId = resolved.selectedUiId
-            const selectionChanged = nextSelectedUiId !== selectedUiId
-            if (selectionChanged) {
-              setSelectedMesh(hitMesh)
-              // Clear look offset when focusing new object
-              controller.resetLookOffset()
-              if (resolved.focusBody) {
-                setFocusBody(resolved.focusBody)
-              } else {
-                // The mesh has no scene body, so we can't safely focus via
-                // SPICE. Fall back to focusing by world position.
-                const target = new THREE.Vector3()
-                hitMesh.getWorldPosition(target)
-
-                const worldScale = new THREE.Vector3()
-                hitMesh.getWorldScale(worldScale)
-                const radiusWorld = Math.max(Math.abs(worldScale.x), Math.abs(worldScale.y), Math.abs(worldScale.z))
-                if (Number.isFinite(radiusWorld) && radiusWorld > 0) {
-                  focusOn(target, { radius: computeFocusRadius(radiusWorld) })
-                } else {
-                  focusOn(target)
-                }
-              }
-            }
-
-            // When selection changes, rely on focus-body changes to center
-            // and auto-zoom (avoids focusing in the pre-rebase coordinate
-            // system).
-            if (!selectionChanged) {
+          const resolved = resolveMeshBody(hitMesh)
+          const nextSelectedUiId = resolved.selectedUiId
+          const selectionChanged = nextSelectedUiId !== selectedUiId
+          if (selectionChanged) {
+            setSelectedMesh(hitMesh)
+            // Clear look offset when focusing new object
+            controller.resetLookOffset()
+            if (resolved.focusBody) {
+              setFocusBody(resolved.focusBody)
+            } else {
+              // The mesh has no scene body, so we can't safely focus via
+              // SPICE. Fall back to focusing by world position.
               const target = new THREE.Vector3()
               hitMesh.getWorldPosition(target)
-              focusOn(target)
+
+              const worldScale = new THREE.Vector3()
+              hitMesh.getWorldScale(worldScale)
+              const radiusWorld = Math.max(Math.abs(worldScale.x), Math.abs(worldScale.y), Math.abs(worldScale.z))
+              if (Number.isFinite(radiusWorld) && radiusWorld > 0) {
+                focusOn(target, { radius: computeFocusRadius(radiusWorld) })
+              } else {
+                focusOn(target)
+              }
             }
+          }
+
+          // When selection changes, rely on focus-body changes to center
+          // and auto-zoom (avoids focusing in the pre-rebase coordinate
+          // system).
+          if (!selectionChanged) {
+            const target = new THREE.Vector3()
+            hitMesh.getWorldPosition(target)
+            focusOn(target)
           }
         }
       }
@@ -780,24 +767,13 @@ export function installSceneInteractions(args: {
     // Only left-click (without shift) selects/focuses.
     if (mode !== 'orbit') return
 
-    const hit = pickFirstIntersection({
-      clientX: ev.clientX,
-      clientY: ev.clientY,
-      element: canvas,
-      camera,
-      pickables,
-      raycaster,
-    })
-
-    if (!hit) {
+    const hitMesh = pick(ev.clientX, ev.clientY)
+    if (!hitMesh) {
       setHoveredMesh(undefined)
       setSelectedMesh(undefined)
       invalidate()
       return
     }
-
-    const hitMesh = hit.object
-    if (!(hitMesh instanceof THREE.Mesh)) return
 
     const resolved = resolveMeshBody(hitMesh)
     const nextSelectedUiId = resolved.selectedUiId

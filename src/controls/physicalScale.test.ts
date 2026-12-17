@@ -83,3 +83,12 @@ it('keeps guide intervals readable at different physical scales', () => {
     '1 light-h',
   ])
 })
+
+it.each(cases)('composes the $name system at 45 degrees with the requested field', ({ pole, up }) => {
+  const camera = new PerspectiveCamera(50, 1.6)
+  if (up === 'z') camera.up.set(0, 0, 1)
+  const pose = chartPose(pole, 30e6, camera, up, Math.PI / 4)
+  new CameraController(pose, { orbitUp: up, ...CAMERA_LIMITS }).applyToCamera(camera)
+  expect(camera.position.angleTo(pole)).toBeCloseTo(Math.PI / 4)
+  expect(viewSpan(pose.radius, camera.fov, camera.aspect) * KM_PER_UNIT).toBeCloseTo(30e6)
+})

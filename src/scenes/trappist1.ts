@@ -129,6 +129,7 @@ export const TRAPPIST1_SCENE = {
     initialScalePreset: 'planetary',
     initialOrbitPaths: false,
     cameraFovDeg: 50,
+    overviewSpanKm: 30_000_000,
     homePoses: new Map([[host.modelBody, overview]]),
     scalePresets: {
       planetary: { focusId: 'b', planetMultiplier: 1, starMultiplier: 1 },

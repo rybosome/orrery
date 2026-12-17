@@ -21,7 +21,9 @@ Open [Sol](https://orrery.ryboso.me/sol) and [TRAPPIST-1](https://orrery.ryboso.
 
 - **Guides → Face the star** frames the focused body with its star at the current time. **Surface** returns to the detailed views of b and c.
 - **Guides → 1 light-min** shows the same distance from each star. Count the planets inside the bright dashed circle. The smaller dashed rings or grid adapt to zoom. The solid lines trace orbital paths.
-- **Scale → Fit system** frames the outermost planet. Dots mark planets smaller than three pixels when distance guides are on. The zoom slider uses the same logarithmic range in both systems.
+- **Scale → system** views the orbital plane from 45° above it. It enlarges planets 20× and the star 5× in both systems. The field spans 300 million km in inner Sol and 30 million km in TRAPPIST-1. The original **solar** preset keeps each scene’s individual enlargement settings.
+- **Scale → Fit system** frames the outermost planet at true size. The zoom slider uses the same logarithmic range in both systems.
+- With orbits or distance guides on, small markers identify distant planets. Click or tap a marker in **system** to inspect the planet at true size.
 
 ## Running locally
 

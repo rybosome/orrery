@@ -33,6 +33,8 @@ For detailed 2:1 maps, `surface.highDetail` opts into a 96 × 48 sphere with cla
 
 Set `viewer.orbitalNorth` to the unit normal of the orbital plane in the kernel frame. The camera and star-centered guides use this vector, independently of the controller’s `orbitUp`. Use the shared `CAMERA_LIMITS` so each slider position maps to the same physical distance across systems.
 
+Set `viewer.overviewSpanKm` to the short dimension of the **system** view at the star. Both scenes use a 45° viewing elevation, 20× planet radii and a 5× star radius. Near the camera, the enlargement decreases to keep the lens outside the enlarged surface. **Fit system** computes a separate true-size view from the current positions.
+
 At true size, the initial planet faces its star on arrival, on reset and when selected again. The camera samples the star direction once. Playback leaves the camera inertial. The shorter field spans 30,000 km at the target or four planetary radii for larger bodies. Explicit snapshot poses take precedence.
 
 Set `focusLongitudeRad` on a body with a fixed frame to show a specific meridian when it gains focus. Provide the east longitude in the body frame **after** any texture alignment. The camera looks toward the equator with north up, fitting the disk to 80% of the shorter viewport dimension. This pose is computed once from the current spin and scale. The **Surface** button also offers this view for the initial planet, whose arrival otherwise takes precedence.

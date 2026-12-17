@@ -65,6 +65,7 @@ export const SOL_SCENE = {
   viewer: {
     initialFocusId: 'EARTH',
     cameraFovDeg: 50,
+    overviewSpanKm: 300_000_000,
     homePoses: SOL_HOME_POSES,
     scalePresets: {
       planetary: { focusId: 'EARTH', planetMultiplier: 1, starMultiplier: 1 },
