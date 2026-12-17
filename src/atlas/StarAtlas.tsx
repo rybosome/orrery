@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Callout } from './Callout'
 import { mountChart } from './controller'
 import type { Guide } from './draw'
-import { systems, type System, type Target, type Point } from './systems'
+import { projectedSeparation, separation, systems, type System, type Target, type Point } from './systems'
 import { step } from './view'
 import './atlas.css'
 
@@ -44,6 +44,9 @@ export default function StarAtlas({
   onClose: () => void
 }) {
   const [expanded, expand] = useState(false)
+  const [showGuide, setShowGuide] = useState(false)
+  const [zoom, setZoom] = useState<'hover' | 'open' | null>(null)
+  const zoomButton = useRef<HTMLButtonElement>(null)
   const [selection, setSelection] = useState<Target | null>(null)
   const [message, report] = useState('')
   const canvas = useRef<HTMLCanvasElement>(null)
@@ -62,6 +65,23 @@ export default function StarAtlas({
     chart.current?.setGuide(guide)
   }, [guide])
   useEffect(() => {
+    if (!showGuide) return
+    const id = setTimeout(() => setShowGuide(false), 1250)
+    return () => clearTimeout(id)
+  }, [guide, showGuide])
+  useEffect(() => {
+    if (!zoom) return
+    const dismiss = (event: Event) => {
+      if (!zoomButton.current?.parentElement?.contains(event.target as Node)) setZoom(null)
+    }
+    document.addEventListener('pointerdown', dismiss, true)
+    document.addEventListener('focusin', dismiss)
+    return () => {
+      document.removeEventListener('pointerdown', dismiss, true)
+      document.removeEventListener('focusin', dismiss)
+    }
+  }, [zoom])
+  useEffect(() => {
     if (!message) return
     const id = setTimeout(() => report(''), 3600)
     return () => clearTimeout(id)
@@ -78,7 +98,10 @@ export default function StarAtlas({
       const api = chart.current!
       switch (e.key.toLowerCase()) {
         case 'escape':
-          if (selection) deselect()
+          if (zoom) {
+            if (zoomButton.current?.parentElement?.contains(document.activeElement)) zoomButton.current.focus()
+            setZoom(null)
+          } else if (selection) deselect()
           else if (expanded) expand(false)
           else onClose()
           break
@@ -106,6 +129,7 @@ export default function StarAtlas({
           break
         case 'g':
           setGuide(guides[(guides.indexOf(guide) + 1) % guides.length])
+          setShowGuide(true)
           break
         case 'f':
           expand((v) => !v)
@@ -120,17 +144,23 @@ export default function StarAtlas({
     }
     document.addEventListener('keydown', key)
     return () => document.removeEventListener('keydown', key)
-  }, [helpOpen, onHelp, onClose, selection, expanded, guide, setGuide])
+  }, [helpOpen, onHelp, onClose, selection, expanded, guide, setGuide, zoom])
   return (
     <div className={`atlasMap ${expanded ? 'atlasExpanded' : ''}`}>
       <div className="atlasTools">
-        <label className="atlasGuide">
+        <label className="btn atlasGuide">
+          <span className={showGuide ? 'visible' : ''} aria-hidden="true">
+            {labels[guide]}
+          </span>
           <GuideIcon guide={guide} />
           <select
             aria-label="Chart guides"
-            title="Chart guides (G)"
+            title={`Chart guides (G) · ${labels[guide]}`}
             value={guide}
-            onChange={(e) => setGuide(e.currentTarget.value as Guide)}
+            onChange={(e) => {
+              setGuide(e.currentTarget.value as Guide)
+              setShowGuide(true)
+            }}
           >
             {guides.map((g) => (
               <option key={g} value={g}>
@@ -174,6 +204,11 @@ export default function StarAtlas({
           key={s.scene}
           type="button"
           className="btn atlasKeyboard"
+          aria-description={
+            s === home
+              ? 'Current system'
+              : `${projectedSeparation.toFixed(1)} light-years on the map, ${separation} light-years in 3D`
+          }
           onClick={() => {
             chart.current?.center(s)
             chart.current?.select(s)
@@ -182,38 +217,72 @@ export default function StarAtlas({
           Inspect {s.title}
         </button>
       ))}
-      <div className="atlasZoom">
+      <div
+        className="atlasZoom"
+        onPointerEnter={(e) => {
+          if (e.pointerType === 'mouse' && !e.buttons && !zoom) setZoom('hover')
+        }}
+        onPointerLeave={() => {
+          if (zoom === 'hover') setZoom(null)
+        }}
+      >
         <button
+          ref={zoomButton}
           type="button"
           className="btn"
-          aria-label="Zoom in"
-          title="Zoom in (+)"
-          onClick={() => chart.current?.magnify(-step)}
+          aria-label="Zoom controls"
+          aria-expanded={!!zoom}
+          title="Zoom and recenter"
+          onClick={() => setZoom(zoom === 'open' ? null : 'open')}
         >
-          +
-        </button>
-        <button
-          type="button"
-          className="btn"
-          aria-label="Zoom out"
-          title="Zoom out (-)"
-          onClick={() => chart.current?.magnify(step)}
-        >
-          −
-        </button>
-        <button
-          type="button"
-          className="btn"
-          aria-label="Center on current system"
-          title="Center on current system (0)"
-          onClick={() => chart.current?.fit()}
-        >
-          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none">
-            <circle cx="10" cy="10" r="6" />
-            <circle cx="10" cy="10" r="2" />
-            <path d="M10 1v5m0 8v5M1 10h5m8 0h5" />
+          <svg
+            aria-hidden="true"
+            width="19"
+            height="19"
+            viewBox="0 0 20 20"
+            stroke="currentColor"
+            strokeWidth="1.5"
+            fill="none"
+          >
+            <circle cx="8.5" cy="8.5" r="6.75" />
+            <path d="M13.5 13.5l5 5M5.5 7h6m-3-3v6m-3 2h6" />
           </svg>
         </button>
+        {zoom && (
+          <div className="atlasZoomActions">
+            <button
+              type="button"
+              className="btn"
+              aria-label="Zoom in"
+              title="Zoom in (+)"
+              onClick={() => chart.current?.magnify(-step)}
+            >
+              +
+            </button>
+            <button
+              type="button"
+              className="btn"
+              aria-label="Zoom out"
+              title="Zoom out (-)"
+              onClick={() => chart.current?.magnify(step)}
+            >
+              −
+            </button>
+            <button
+              type="button"
+              className="btn"
+              aria-label="Center on current system"
+              title="Center on current system (0)"
+              onClick={() => chart.current?.fit()}
+            >
+              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none">
+                <circle cx="10" cy="10" r="6" />
+                <circle cx="10" cy="10" r="2" />
+                <path d="M10 1v5m0 8v5M1 10h5m8 0h5" />
+              </svg>
+            </button>
+          </div>
+        )}
       </div>
       {selection && (
         <Callout

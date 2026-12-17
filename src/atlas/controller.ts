@@ -112,7 +112,7 @@ export function mountChart({ canvas, anchor, home, onSelect, report }: AtlasOpti
     const focus = pointer && unit ? { x: (pointer.x - w / 2) / unit, y: (pointer.y - h / 2) / unit } : undefined
     const next = zoom(home, goal, amount, focus)
     if (!next) {
-      report('Local detail ends here. Use the target to return to both systems.')
+      report('Local detail ends here. Open zoom controls and select the target to return.')
       return
     }
     if (selection) select(null)

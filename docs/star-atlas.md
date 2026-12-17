@@ -2,7 +2,7 @@
 
 Expand **Controls** in Sol or TRAPPIST-1. **Atlas** is the first tab. It opens centered on the current system. Use the guide selector to switch between rings, a grid and no guides. Expanding the chart preserves the guides, center, selection and scale across the shorter viewport dimension. Switching tabs or closing the controls preserves the guide setting and resets the view when you reopen the atlas.
 
-- Drag to pan. A vertical wheel or trackpad scroll always zooms. Horizontal wheel deltas are ignored. Pinch to zoom on a touch screen or trackpad.
+- Drag to pan. A vertical wheel or trackpad scroll always zooms. Horizontal wheel deltas are ignored. Pinch to zoom on a touch screen or trackpad. Hover over or tap the magnifier to reveal the zoom buttons and the target that recenters the map.
 - The orange mark leads to the other scene. Hover in the atlas to see the route. Click or tap to keep the route visible while the travel panel is open. In the sky, hover over the orange diamond to reveal its name or select the diamond directly to open the same panel. Travel opens the destination's default scene and time. Browser Back returns to the previous URL.
 - Select a reference star or labeled cluster to inspect its distance from the Sun. Select the shared neighborhood marker at larger scales to return to both systems.
 - Arrow keys pan, `+` and `-` zoom, `0` recenters the map on the current system, `G` cycles guides, `F` changes size and `?` opens help. Tab reaches both system selectors. Escape backs out one level at a time.
@@ -11,7 +11,7 @@ Expand **Controls** in Sol or TRAPPIST-1. **Atlas** is the first tab. It opens c
 
 The atlas looks down from Galactic north, with the Galactic center up. Screen axes are Galactic −Y and −X, measured from the Sun in light-years. The rings and grid both use the current system as their origin, even when you select another object. The scale bar, rings and grid measure projected distance.
 
-[TRAPPIST-1](https://exoplanetarchive.ipac.caltech.edu/overview/TRAPPIST-1) is about 40.5 light-years away. Projecting its J2000 direction onto the disk gives a separation of about 22.3 light-years. The travel panel and hover line use the three-dimensional distance. The comparison at the widest view uses a nominal 100,000 light-year disk diameter.
+The route between Sol and [TRAPPIST-1](https://exoplanetarchive.ipac.caltech.edu/overview/TRAPPIST-1) shows two distances. **Map** gives the projected distance in the Galactic plane, about 22.3 light-years. That puts the destination just beyond the 20 light-year ring. **3D** includes the difference in height perpendicular to the plane, giving the full 40.5 light-years shown in the travel panel.
 
 The sky uses a distant direction independent of camera translation. From Sol we use TRAPPIST-1's J2000 right ascension and declination. From TRAPPIST-1 we use +Z, the [kernel frame's direction toward the observer](../custom-kernels/trappist-1/README.md). The scene's displayed body spheres can occult the marker. These are fixed directions, with no parallax or proper motion correction.
 

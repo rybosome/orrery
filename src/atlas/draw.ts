@@ -1,4 +1,4 @@
-import { systems, separation, type Target, type System, type Point } from './systems'
+import { systems, separation, projectedSeparation, type Target, type System, type Point } from './systems'
 import { clamp, fade, centerDistance, type View } from './view'
 import { drawLayers } from './layers'
 import type { Catalog } from './catalog'
@@ -58,8 +58,8 @@ export function drawChart(ctx: CanvasRenderingContext2D, chart: Chart) {
   const hits: Hit[] = []
   const avoid: Box[] = [
     [0, 0, 181, 53],
-    [w - 155, 0, w, 53],
-    [w - 62, h - 133, w, h],
+    [w - 124, 0, w, 53],
+    [w - 54, h - 54, w, h],
     [0, h - 49, 145, h],
   ]
   const fits = ([l, t, r, b]: Box) =>
@@ -222,6 +222,24 @@ export function drawChart(ctx: CanvasRenderingContext2D, chart: Chart) {
     if (opacity > 0.45) hits.push({ target: system, x, y, radius: 19, box: area })
   }
 
+  function routeDistances(a: Point, b: Point, length: number) {
+    const midX = (a.x + b.x) / 2,
+      midY = (a.y + b.y) / 2
+    // Short routes need room for both markers. Place the readings on the
+    // opposite side of the line from the destination's label or travel card.
+    const side = length >= 144 ? 0 : home === systems[0] ? 1 : -1
+    const x = clamp(midX - side * Math.max(18, 94 - Math.abs(a.x - b.x) / 2), 48, w - 48)
+    const y = midY + side * 52
+    if (midX < 0 || midX > w || y < 54 || y > h - 52) return
+    if (side) line(midX, midY, x, y, '#77bf97')
+    box(x - 43, y - 18, 86, 36, '#45775f')
+    text('MAP', x - 35, y - 7, '#97ceb4', 10)
+    text(`${format(projectedSeparation)} ly`, x + 35, y - 7, colorOfLabel, 11, 'right')
+    text('3D', x - 35, y + 7, '#97ceb4', 10)
+    text(`${separation} ly`, x + 35, y + 7, colorOfLabel, 11, 'right')
+    avoid.push([x - 47, y - 22, x + 47, y + 22])
+  }
+
   function routes() {
     const a = project(systems[0]),
       b = project(systems[1])
@@ -232,32 +250,34 @@ export function drawChart(ctx: CanvasRenderingContext2D, chart: Chart) {
         ctx.setLineDash([3, 5])
         line(a.x, a.y, b.x, b.y, '#9eedbcbd')
         ctx.setLineDash([])
-        const x = (a.x + b.x) / 2,
-          y = (a.y + b.y) / 2
-        if (d > 116 && x > 53 && x < w - 53 && y > 45 && y < h - 43) {
-          box(x - 50, y - 11, 100, 22, '#45775f')
-          text(`${separation} ly · 3D`, x, y, '#c5f8d9', 11, 'center')
-          avoid.push([x - 54, y - 15, x + 54, y + 15])
-        }
+        routeDistances(a, b, d)
       }
       for (const system of systems) systemMark(system, split)
     }
     if (split === 1 || a.x < 0 || a.y < 0 || a.x > w || a.y > h) return
     const { x, y } = a
-    const width = wide ? 184 : 158
+    const width = wide ? 152 : 126
+    const height = 28
     const left = clamp(x + 24, 8, w - width - 55)
-    const top = y > h - 91 ? y - 69 : y + 22
+    const top = y > h - height - 62 ? y - height - 22 : y + 22
     ctx.save()
     ctx.globalAlpha = 1 - split
     circle(x, y, 16, mint + '79')
     circle(x, y, 10, mint, '#051815ab')
     circle(x, y, 3, mint, mint)
-    line(x, y + (top > y ? 10 : -10), left + 10, top > y ? top : top + 43, mint)
-    box(left, top, width, 43, hover === 'neighborhood' ? mint : '#5c997d')
-    text(wide ? 'Solar neighborhood' : 'Sol + TRAPPIST-1', left + 10, top + 13, mint, wide ? 12 : 11, 'left', 600)
-    text(view.span > 52000 ? '40.5 ly ≈ 0.04% of disk' : '40.5 ly apart  ↗', left + 10, top + 30, colorOfLabel, 10)
+    line(x, y + (top > y ? 10 : -10), left + 10, top > y ? top : top + height, mint)
+    box(left, top, width, height, hover === 'neighborhood' ? mint : '#5c997d')
+    text(
+      wide ? 'Solar neighborhood' : 'Sol + TRAPPIST-1',
+      left + width / 2,
+      top + height / 2,
+      mint,
+      wide ? 12 : 11,
+      'center',
+      600,
+    )
     ctx.restore()
-    const area: Box = [left, top, left + width, top + 43]
+    const area: Box = [left, top, left + width, top + height]
     avoid.push(area, [x - 16, y - 16, x + 16, y + 16])
     if (split < 0.55) hits.push({ target: 'neighborhood', x, y, radius: 19, box: area })
   }

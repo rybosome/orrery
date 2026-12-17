@@ -2,7 +2,7 @@ import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { Object3D, PerspectiveCamera } from 'three'
 import { describe, expect, it } from 'vitest'
-import { projectDestination, sun, trappist, separation } from './systems'
+import { projectDestination, projectedSeparation, sun, trappist, separation } from './systems'
 import { centerDistance, galaxy, nearby, overview, pan, step, wheelZoom, zoom } from './view'
 
 describe('sky directions', () => {
@@ -25,7 +25,7 @@ describe('sky directions', () => {
   })
 
   it('distinguishes the Galactic projection from the 3D separation', () => {
-    expect(Math.hypot(trappist.x, trappist.y)).toBeCloseTo(22.27)
+    expect(projectedSeparation).toBeCloseTo(22.27)
     expect(separation).toBe(40.5)
     expect(sun.direction.toArray()).toEqual([0, 0, 1])
   })

@@ -125,18 +125,23 @@ export function HelpOverlay({ isOpen, definition, onClose }: HelpOverlayProps) {
               <strong>Travel</strong>.
             </p>
             <p>
-              Drag or use the arrow keys to pan. Scroll, pinch or press + and − to zoom. In the Milky Way, select the
-              shared neighborhood marker to return.
+              Drag or use the arrow keys to pan. Scroll, pinch or press + and − to zoom. Hover over or tap the magnifier
+              to zoom or recenter. In the Milky Way, select the shared neighborhood marker to return.
             </p>
             <p>
-              The rings and grid measure from your current system. <strong>G</strong> changes guides, <strong>F</strong>{' '}
-              switches size and <strong>0</strong> recenters the map. Escape steps back.
+              The rings and grid measure from your current system. <strong>Map</strong> matches those guides.{' '}
+              <strong>3D</strong> includes the difference in height above or below the Galactic plane.
+            </p>
+            <p>
+              Use the guide icon or press <strong>G</strong> to change guides. <strong>F</strong> switches size and{' '}
+              <strong>0</strong> recenters the map. Escape steps back.
             </p>
             <details>
               <summary>Map distances, sources and credits</summary>
               <p>
-                Looking down from Galactic north, the disk projection shows a 22.3 light-year gap. The true separation
-                is 40.5 light-years. The sample is incomplete. Brightness, haze and spiral structure are illustrative.
+                Looking down from Galactic north, we see Sol and TRAPPIST-1 projected onto the Galactic plane. Their
+                projected distance is 22.3 light-years. They are 40.5 light-years apart in space. The sample is
+                incomplete. Brightness, haze and spiral structure are illustrative.
               </p>
               <p>
                 Projected stars from{' '}

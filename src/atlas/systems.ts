@@ -50,6 +50,7 @@ export const trappist: System = {
   direction: toTrappist,
 }
 export const systems = [sun, trappist]
+export const projectedSeparation = Math.hypot(trappist.x - sun.x, trappist.y - sun.y)
 
 /** Project a direction at infinity, without camera translation or far-plane clipping. */
 export function projectDestination(

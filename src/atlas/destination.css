@@ -156,15 +156,23 @@
 }
 /* A short, narrow chart has no room beside the pair. Keep the marker
    and its leader visible above or below a compact card. */
-@container callout (max-height: 465px) and (max-width: 680px) {
+@container callout (max-height: 540px) and (max-width: 680px) {
   .chartCallout .panel {
     padding: 5px 9px;
   }
+  .chartCallout p {
+    margin: 3px 0;
+  }
+  .chartDistance {
+    margin: 0;
+  }
+}
+@container callout (max-width: 680px) and ((max-height: 465px) or ((min-aspect-ratio: 4/5) and (max-height: 504px))) {
   .chartCallout .systemDescription {
     display: none;
   }
   .chartDistance {
-    margin: 0 0 3px;
+    margin-bottom: 3px;
   }
   .chartCallout .panel > .btn {
     min-height: 26px;
