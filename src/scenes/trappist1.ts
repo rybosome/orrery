@@ -1,6 +1,7 @@
 import { kernels } from '@rybosome/tspice'
 import { MathUtils, Vector3 } from 'three'
 
+import { DEFAULT_RESUME_RATE_HOUR_SEC_PER_SEC } from '../time/defaultPlaybackRate.js'
 import { CAMERA_LIMITS } from '../controls/physicalScale.js'
 import model from '../../custom-kernels/trappist-1/model/model.json'
 import pack from '../../custom-kernels/trappist-1/pack.json'
@@ -120,7 +121,7 @@ export const TRAPPIST1_SCENE = {
     quantumSec: 0.1,
     stepSec: 60,
     rateLadder: [-day, -21600, -3600, -600, -60, -1, 0, 1, 60, 600, 3600, 21600, day],
-    resumeRates: { closeSecPerSec: 60, wideSecPerSec: 3600, maxSecPerSec: day },
+    resumeRates: { closeSecPerSec: 60, wideSecPerSec: DEFAULT_RESUME_RATE_HOUR_SEC_PER_SEC, maxSecPerSec: day },
   },
   viewer: {
     orbitUp: 'y',

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import type { SpiceAsync } from '@rybosome/tspice'
-import { useTimeStore, type TimeStore } from '../time/timeStore.js'
+import { useTimeStore, useTimeStoreSelector, type TimeStore } from '../time/timeStore.js'
 
 interface PlaybackControlsProps {
   timeStore: TimeStore
@@ -49,6 +49,24 @@ function formatRateShort(rate: number): string {
 }
 
 const PAUSE_ICON = '⏸\uFE0E'
+
+/** Keep the simulation rate visible while comparing orbits with the controls closed. */
+export function OverviewPlayback({ timeStore, resumeRate }: { timeStore: TimeStore; resumeRate: number }) {
+  const rate = useTimeStoreSelector(timeStore, (state) => state.rateSecPerSec)
+  const action = rate === 0 ? 'Play' : 'Pause'
+  const speed = formatRateShort(rate || resumeRate)
+  return (
+    <button
+      type="button"
+      className="overviewPlayback"
+      aria-label={action + ' at ' + speed}
+      title="Adjust speed under Time"
+      onClick={() => timeStore.togglePlay(resumeRate)}
+    >
+      <span aria-hidden="true">{rate === 0 ? '▶' : PAUSE_ICON}</span> {speed}
+    </button>
+  )
+}
 
 /** Time playback and scrub controls (UTC/ET display + rate controls). */
 export function PlaybackControls({ spice, timeStore, getDefaultResumeRateSecPerSec }: PlaybackControlsProps) {
@@ -158,7 +176,6 @@ export function PlaybackControls({ spice, timeStore, getDefaultResumeRateSecPerS
         </button>
       </div>
 
-      {/* RATE row: RATE: [-] 1d/s [+] */}
       <div className="playbackRateRow">
         <span className="playbackRateLabel">RATE:</span>
         <button className="asciiBtn asciiBtnSmall" onClick={() => timeStore.slower()} title="Slower">

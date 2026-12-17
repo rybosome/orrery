@@ -10,6 +10,7 @@ for (const [scene, id, span] of [
   ['trappist-1', 'h', 30],
 ] as const) {
   test(scene + ' shares an exact overview and lets you select a tiny planet', async ({ page }) => {
+    test.setTimeout(120_000)
     const expand = page.getByRole('button', { name: 'Expand controls' })
     const tab = (name: string) => page.getByRole('tab', { name, exact: true }).click()
     const button = (name: string) => page.getByRole('button', { name, exact: true })
@@ -19,7 +20,14 @@ for (const [scene, id, span] of [
     await button('system').click()
     const scale = page.locator('.distanceDetails')
     await expect(scale).toHaveText('Planets 20× · star 5×')
+    await button('Play at 1h/s').click()
+    await expect(button('Pause at 1h/s')).toBeVisible()
     await expand.click()
+    await tab('TIME')
+    await expect(page.locator('.playbackRateValue')).toHaveText('1h/s')
+    await page.getByTitle('Faster').click()
+    await expect(page.locator('.playbackRateValue')).toHaveText(scene === 'sol' ? '1d/s' : '6h/s')
+    await page.getByTitle('Pause', { exact: true }).click()
     await tab('SYSTEM')
     await page.getByRole('button', { name: /Create snapshot URL/ }).click()
     const link = await page.locator('.advancedSnapshotUrlValue').innerText()

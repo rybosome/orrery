@@ -1886,3 +1886,23 @@
     0 0 0 1px #071510,
     0 0 6px #7df6bd66;
 }
+
+.overviewPlayback {
+  position: absolute;
+  z-index: 2;
+  top: 12px;
+  right: 12px;
+  min-height: 40px;
+  padding: 8px 12px;
+  border: var(--stroke-1) solid var(--phosphor-border);
+  border-radius: var(--radius-xs);
+  background: var(--panel-bg);
+  font: 12px var(--font-mono);
+  color: var(--phosphor-fg);
+  cursor: pointer;
+}
+.overviewPlayback:hover,
+.overviewPlayback:focus-visible {
+  color: var(--phosphor-bright);
+  border-color: currentColor;
+}

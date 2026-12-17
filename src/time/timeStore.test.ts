@@ -1,10 +1,6 @@
 import { beforeEach, describe, expect, it } from 'vitest'
 
-import {
-  DEFAULT_RESUME_RATE_DAY_SEC_PER_SEC,
-  DEFAULT_RESUME_RATE_HOUR_SEC_PER_SEC,
-  DEFAULT_RESUME_RATE_WEEK_SEC_PER_SEC,
-} from './defaultPlaybackRate.js'
+import { DEFAULT_RESUME_RATE_HOUR_SEC_PER_SEC, DEFAULT_RESUME_RATE_WEEK_SEC_PER_SEC } from './defaultPlaybackRate.js'
 import { SOL_SCENE } from '../scenes/sol.js'
 import { createTimeStore } from './timeStore.js'
 
@@ -14,22 +10,22 @@ describe('timeStore default resume rate', () => {
     timeStore = createTimeStore(SOL_SCENE.time)
   })
 
-  it('falls back to 1d/s when no default is provided', () => {
+  it('falls back to 1h/s when no default is provided', () => {
     timeStore.togglePlay(undefined)
-    expect(timeStore.getState().rateSecPerSec).toBe(DEFAULT_RESUME_RATE_DAY_SEC_PER_SEC)
+    expect(timeStore.getState().rateSecPerSec).toBe(DEFAULT_RESUME_RATE_HOUR_SEC_PER_SEC)
   })
 
-  it('treats <= 0 (and non-finite) as invalid and falls back to 1d/s', () => {
+  it('treats <= 0 (and non-finite) as invalid and falls back to 1h/s', () => {
     timeStore.togglePlay(0)
-    expect(timeStore.getState().rateSecPerSec).toBe(DEFAULT_RESUME_RATE_DAY_SEC_PER_SEC)
+    expect(timeStore.getState().rateSecPerSec).toBe(DEFAULT_RESUME_RATE_HOUR_SEC_PER_SEC)
 
     timeStore.pause()
     timeStore.togglePlay(-1)
-    expect(timeStore.getState().rateSecPerSec).toBe(DEFAULT_RESUME_RATE_DAY_SEC_PER_SEC)
+    expect(timeStore.getState().rateSecPerSec).toBe(DEFAULT_RESUME_RATE_HOUR_SEC_PER_SEC)
 
     timeStore.pause()
     timeStore.togglePlay(Number.POSITIVE_INFINITY)
-    expect(timeStore.getState().rateSecPerSec).toBe(DEFAULT_RESUME_RATE_DAY_SEC_PER_SEC)
+    expect(timeStore.getState().rateSecPerSec).toBe(DEFAULT_RESUME_RATE_HOUR_SEC_PER_SEC)
   })
 
   it('clamps tiny positive values up to 1h/s', () => {

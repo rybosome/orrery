@@ -297,9 +297,10 @@ export function HelpOverlay({ isOpen, definition, onClose }: HelpOverlayProps) {
                 quantum.
               </li>
               <li>
-                <strong>SCALE</strong> includes the planetary and solar presets, body sizes, zoom distance and field of
-                view. <strong>Fit system</strong> shows all planets from above at true size with their orbital paths.
-                Dots mark distant planets when distance guides are on.
+                <strong>SCALE</strong> includes planetary, system and solar presets, body sizes, zoom distance and field
+                of view. <strong>System</strong> enlarges planets 20× and the star 5×. Select a marker to inspect a
+                planet at true size. <strong>Fit system</strong> frames all planets from above at true size. Both
+                overviews start playback at one simulated hour per second. Adjust the rate under <strong>TIME</strong>.
               </li>
               <li>
                 <strong>GUIDES</strong> lets you choose a target. <strong>Face the star</strong> frames {starLabel} and

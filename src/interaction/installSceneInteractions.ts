@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 import type { CameraController, CameraControllerState } from '../controls/CameraController.js'
+import { zoomFlight } from './zoomFlight.js'
 import { pickFirstIntersection } from './pick.js'
 
 export type SelectionOverlayTarget = {
@@ -279,7 +280,8 @@ export function installSceneInteractions(args: {
       controller.minRadius,
       controller.maxRadius,
     )
-    const duration = pose ? Math.min(1200, 440 + 50 * Math.abs(Math.log2(endRadius / startRadius))) : focusTweenMs
+    const flight = zoomFlight(startRadius, endRadius)
+    const duration = pose ? flight.duration : focusTweenMs
 
     const immediate = opts?.immediate || window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
@@ -305,10 +307,10 @@ export function installSceneInteractions(args: {
       const eased = easeInOutCubic(t)
 
       if (pose) {
-        // A constant number of doublings per step keeps long trips legible.
-        controller.radius = startRadius * (endRadius / startRadius) ** eased
+        controller.radius = flight.radiusAt(now - startTime)
         // Follow the departure planet until the field is wide enough to pan.
-        const pan = endRadius > startRadius ? (controller.radius - startRadius) / (endRadius - startRadius) : eased
+        const pan =
+          endRadius > startRadius ? (eased * (controller.radius - startRadius)) / (endRadius - startRadius) : eased
         controller.target.copy(startTarget).lerp(endTarget, pan)
         for (const key of ['yaw', 'pitch', 'lookYaw', 'lookPitch', 'lookRoll'] as const) {
           const delta = pose[key] - start[key]

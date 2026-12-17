@@ -10,7 +10,7 @@ import { formatKm, KM_PER_UNIT, LIGHT_LANDMARKS, lightTime, SYSTEM_SCALE } from 
 import { createTimeStore, useTimeStoreSelector } from './time/timeStore.js'
 import { computeDefaultResumeRateSecPerSecForZoomSlider } from './time/defaultPlaybackRate.js'
 import { usePlaybackTicker } from './time/usePlaybackTicker.js'
-import { PlaybackControls } from './ui/PlaybackControls.js'
+import { OverviewPlayback, PlaybackControls } from './ui/PlaybackControls.js'
 
 import { HelpOverlay } from './ui/HelpOverlay.js'
 import { InfoOverlay } from './ui/InfoOverlay.js'
@@ -525,6 +525,7 @@ export function SceneCanvas({
   const zoomDistance = formatKm(radiusForZoomSlider(zoomSlider, minRadius, maxRadius) * KM_PER_UNIT)
 
   const getDefaultResumeRateSecPerSec = useCallback(() => {
+    if (focusBody === starId && orbitPathsEnabled) return definition.time.resumeRates.wideSecPerSec
     const controller = controllerRef.current
     if (controller) {
       const slider = zoomSliderForRadius(controller.radius, controller.minRadius, controller.maxRadius)
@@ -533,7 +534,7 @@ export function SceneCanvas({
 
     // Fallback: use the last-known slider UI state if the controller is not ready.
     return computeDefaultResumeRateSecPerSecForZoomSlider(zoomSlider, definition.time.resumeRates)
-  }, [definition.time.resumeRates, zoomSlider, zoomSliderForRadius])
+  }, [definition.time.resumeRates, focusBody, starId, orbitPathsEnabled, zoomSlider, zoomSliderForRadius])
 
   useEffect(() => {
     if (!overlayOpen) return
@@ -1523,6 +1524,9 @@ export function SceneCanvas({
 
   return (
     <div ref={containerRef} className="scene">
+      {!isE2e && spiceClient && focusBody === starId && orbitPathsEnabled && !overlayOpen && !selectedBody && (
+        <OverviewPlayback timeStore={timeStore} resumeRate={definition.time.resumeRates.wideSecPerSec} />
+      )}
       {!isE2e && spiceClient ? (
         <div className={`sceneOverlay ${overlayOpen ? 'sceneOverlayOpen' : 'sceneOverlayCollapsed'}`}>
           {/* Header: Collapse toggle on left, title, help + mobile-only Look/Pan on right */}

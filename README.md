@@ -25,6 +25,10 @@ Open [Sol](https://orrery.ryboso.me/sol) and [TRAPPIST-1](https://orrery.ryboso.
 - **Scale → Fit system** frames the outermost planet at true size. The zoom slider uses the same logarithmic range in both systems.
 - With orbits or distance guides on, small markers identify distant planets. Click or tap a marker in **system** to inspect the planet at true size.
 
+Choose **Fit system** from each arrival to compare the time it takes to reach the outermost planet. The zoom covers four distance doublings per second between short ramps. Drag or scroll to take control. The reduced-motion setting skips the flight.
+
+With the controls collapsed, press **▶ 1h/s** in the upper right of a system view to advance one simulated hour per second. Watch b complete an orbit in about 36 seconds while Earth barely moves over that interval. **Time** still offers the full range of speeds for each scene.
+
 ## Running locally
 
 Requires Node.js 22+ and `pnpm` (pinned via `packageManager` in `package.json`).
