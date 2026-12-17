@@ -2,7 +2,7 @@
 
 This directory contains runtime textures used by Orrery.
 
-Older demo textures are **256×128** PNGs. Earth, Mars, the Moon and TRAPPIST-1 b also use higher-resolution maps.
+Older demo textures are **256×128** PNGs. Earth, Mars, the Moon and TRAPPIST-1 b and c also use higher-resolution maps.
 
 ## TRAPPIST-1 b · The Drowned Ring
 
@@ -15,6 +15,16 @@ These 4096 × 2048 maps come from one spherical terrain model evaluated at 16384
 - `trappist-1b-roughness-4k.png` contains linear grayscale roughness. Use a multiplier of 1.
 
 The reference camera faces 90°W in the source atlas. The scene rotates the map 37° east to put that view at 53°W in the synchronous spin frame. This leaves the landmark on the day side with the star to its right.
+
+## TRAPPIST-1 c · The Crossing
+
+[The Crossing](../../../../docs/planet-art/trappist-1c/README.md) is an imagined rocky surface. Two dark ridges rise through pale, impact-fragmented rock. One cuts across the rim of an older crater. The [production tools](../../../../tools/planet-art/trappist-1c/README.md) derive all three 4096 × 2048 maps from the same 16384 × 8192 terrain. The illustrations and orbital photographs served only as visual references.
+
+- `trappist-1c-albedo-4k.jpg` contains unlit sRGB color. Apply a white tint.
+- `trappist-1c-normal-4k.jpg` contains linear OpenGL tangent normals. Use `normalScale: 1.75`.
+- `trappist-1c-roughness-4k.png` contains linear grayscale roughness. Use a multiplier of 1.
+
+Rotate the atlas 51° east to put its reference meridian at 39°W. Keep high-detail sampling enabled on both b and c. The 4K set for c totals 16.35 MB. It preserves the gap between the ridges at ordinary viewing distances and works with the startup mip generator.
 
 ## Per-file sources
 

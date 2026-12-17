@@ -9,12 +9,13 @@ const __dirname = path.dirname(__filename)
 const PORT = 4173
 const BASE_URL = `http://127.0.0.1:${PORT}`
 
-// Note: `--disable-gpu` can cause SwiftShader WebGL to render without textures
-// on some ARM64 environments. Keep it enabled on x64 (where it historically
-// improved determinism), but skip it on arm64 so e2e snapshots render correctly.
-const BASE_CHROMIUM_LAUNCH_ARGS = ['--use-gl=swiftshader', '--disable-dev-shm-usage'] as const
-const CHROMIUM_LAUNCH_ARGS =
-  process.arch !== 'arm64' ? [...BASE_CHROMIUM_LAUNCH_ARGS, '--disable-gpu'] : [...BASE_CHROMIUM_LAUNCH_ARGS]
+// On macOS, Chromium needs the ANGLE backend to create a WebGL context.
+const CHROMIUM_LAUNCH_ARGS = [
+  process.platform === 'darwin' ? '--use-angle=swiftshader' : '--use-gl=swiftshader',
+  '--disable-dev-shm-usage',
+]
+// Preserve deterministic x64 CI snapshots. Disabling the GPU can drop textures on ARM64.
+if (process.platform !== 'darwin' && process.arch !== 'arm64') CHROMIUM_LAUNCH_ARGS.push('--disable-gpu')
 
 export default defineConfig({
   testDir: 'e2e',

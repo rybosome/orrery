@@ -30,6 +30,20 @@
       "url": "https://github.com/rybosome/orrery/blob/main/docs/planet-art/trappist-1b/README.md"
     },
     {
+      "id": "crossing-concepts",
+      "creator": "Orrery",
+      "credit": "Original generated concept art for The Crossing on TRAPPIST-1 c. The globe and regional study are speculative.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/orrery/blob/main/docs/planet-art/trappist-1c/README.md"
+    },
+    {
+      "id": "crossing-terrain",
+      "creator": "Orrery",
+      "credit": "The Crossing. Original procedural terrain, materials and renders for TRAPPIST-1 c.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/orrery/tree/main/tools/planet-art/trappist-1c"
+    },
+    {
       "id": "earth",
       "creator": "NASA Earth Observatory",
       "credit": "Blue Marble land, ocean and ice map. NASA Visible Earth / GSFC, Reto Stöckli and the MODIS team.",
@@ -205,6 +219,46 @@
       "modifications": "Combined reference artwork and rendered views for visual review."
     },
     {
+      "path": "docs/planet-art/trappist-1c/approved/crossing-study.png",
+      "sha256": "205d35c24b71ac5bdce4cd3cd4df8b82d69b8f479b8f30f87381a3a2dddbfdba",
+      "origin": "original",
+      "sources": [
+        "crossing-concepts"
+      ],
+      "description": "Regional study of the crater and scarp"
+    },
+    {
+      "path": "docs/planet-art/trappist-1c/approved/mixed.png",
+      "sha256": "f23166a31a764d49320b3d1cf07759a6ca74b94ee934602fff9eea7a45b358e5",
+      "origin": "original",
+      "sources": [
+        "crossing-concepts"
+      ],
+      "description": "Approved globe for The Crossing"
+    },
+    {
+      "path": "docs/planet-art/trappist-1c/benchmark.jpg",
+      "sha256": "2ca1f6c6839f665b38e106478413e0121b78be5b2fe6670752fdf5f10cec20d4",
+      "origin": "derived",
+      "sources": [
+        "crossing-concepts",
+        "crossing-terrain"
+      ],
+      "description": "TRAPPIST-1 c global comparison",
+      "modifications": "Combined the approved globe, Cycles render and 4K material preview at a common disk size."
+    },
+    {
+      "path": "docs/planet-art/trappist-1c/junction.jpg",
+      "sha256": "f969ebb7b459d72cd101d33657b53501bf503f1e098de79e547bb621e610be42",
+      "origin": "derived",
+      "sources": [
+        "crossing-concepts",
+        "crossing-terrain"
+      ],
+      "description": "TRAPPIST-1 c regional comparison",
+      "modifications": "Combined the regional study with successive Cycles renders of the fault and crater."
+    },
+    {
       "path": "docs/trappist-1b.png",
       "sha256": "4bcc4cc46c9a11ad56a16b92d92eb3505bc4d7f21660294c89e3233c6e0156c3",
       "origin": "derived",
@@ -213,6 +267,16 @@
       ],
       "description": "Orrery screenshot of TRAPPIST-1 b",
       "modifications": "Captured the procedural surface in the TRAPPIST-1 scene."
+    },
+    {
+      "path": "docs/trappist-1c.png",
+      "sha256": "a3b121365323a26f1102f9fbda0ffda4d17c69338bf3343cf95dd2a7f09b0a29",
+      "origin": "derived",
+      "sources": [
+        "crossing-terrain"
+      ],
+      "description": "Orrery screenshot of TRAPPIST-1 c",
+      "modifications": "Captured the 4K surface at physical scale in the TRAPPIST-1 scene."
     },
     {
       "path": "e2e/before-after/issue-155-after.png",
@@ -488,6 +552,36 @@
       ],
       "description": "TRAPPIST-1 b roughness map",
       "generatedBy": "tools/planet-art/trappist-1b/rebuild.sh"
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1c-albedo-4k.jpg",
+      "sha256": "8fb452b678e0e07d52554fe3a96c31b01a47d34cff805d9b21b0271bc2903166",
+      "origin": "original",
+      "sources": [
+        "crossing-terrain"
+      ],
+      "description": "TRAPPIST-1 c albedo map",
+      "generatedBy": "tools/planet-art/trappist-1c/rebuild.sh"
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1c-normal-4k.jpg",
+      "sha256": "13c2e59d87fbc1d0d979e113aec954d7068b5effd4a69d9d000d1065d9780e8f",
+      "origin": "original",
+      "sources": [
+        "crossing-terrain"
+      ],
+      "description": "TRAPPIST-1 c normal map",
+      "generatedBy": "tools/planet-art/trappist-1c/rebuild.sh"
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1c-roughness-4k.png",
+      "sha256": "ba9728d13aea3a0739071d7a94ec3fc3cd924701e111cb52918847ea83a32707",
+      "origin": "original",
+      "sources": [
+        "crossing-terrain"
+      ],
+      "description": "TRAPPIST-1 c roughness map",
+      "generatedBy": "tools/planet-art/trappist-1c/rebuild.sh"
     },
     {
       "path": "public/static/textures/planets/uranus-rings.png",

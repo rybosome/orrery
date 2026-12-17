@@ -56,7 +56,7 @@ export const trappistResearch = {
       'In our version of planet b, lava buried old craters and cooled into the dark plains. A broken arc of copper-colored crust still shows through. We call it the Drowned Ring.',
   },
   c: {
-    artworkLabel: 'Illustrative color',
+    artworkLabel: 'Imagined surface',
     observations:
       'As planet c moved behind its star, Webb recorded a drop in infrared light. The missing light tells us how much heat came from the planet’s day side.',
     observationSources: [
@@ -67,10 +67,10 @@ export const trappistResearch = {
       },
     ],
     assumptions:
-      'We use the timing of planet c’s crossings in front of the star to trace its orbit. The heat measurements make a thick atmosphere unlikely. We show the planet without clouds.',
+      'We use the timing of planet c’s crossings in front of the star to trace its orbit. The heat measurements leave room for a thin atmosphere. We chose to show exposed rock with no visible haze.',
     modelSources: [orbits, notes],
     interpretation:
-      'We gave planet c a single sandy color to help you tell it apart from its neighbors. The heat measurements cannot tell us what color the ground is.',
+      'We call this landscape The Crossing. In our imagined history, impacts spread pale crushed rock across the lowlands. As the crust cooled, it buckled into a ridge that cuts across an older crater. Webb cannot see these features or their colors.',
   },
   d: transitResearch(
     'd',

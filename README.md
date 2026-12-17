@@ -9,7 +9,7 @@ Orrery is an interactive 3D planetary-system viewer that runs real [SPICE](https
 ## Scenes
 
 - **Solar System (`/sol`)** — The Sun, eight planets, and Earth's Moon from 1950 to 2050 UTC, computed from unmodified NASA NAIF generic kernels.
-- **TRAPPIST-1 (`/trappist-1`)** — The nearby ultra-cool dwarf star and its seven rocky exoplanets from 2015 to 2019 UTC, driven by a custom eight-body SPICE kernel pack fit to transit-timing observations (Agol et al. 2021). Selecting any body opens **Research & art**, separating telescope measurements, orbital and spin assumptions, and artistic interpretation such as the imagined _Drowned Ring_ terrain on TRAPPIST-1 b. See [What we know about TRAPPIST-1](custom-kernels/trappist-1/README.md).
+- **TRAPPIST-1 (`/trappist-1`)** — The nearby ultra-cool dwarf star and its seven rocky exoplanets from 2015 to 2019 UTC, driven by a custom eight-body SPICE kernel pack fit to transit-timing observations (Agol et al. 2021). Selecting any body opens **Research & art**, separating telescope measurements, orbital and spin assumptions, and artistic interpretation such as _The Drowned Ring_ on b and _The Crossing_ on c. See [What we know about TRAPPIST-1](custom-kernels/trappist-1/README.md).
 
 In either scene, click or tap any body to focus it and inspect live SPICE state vectors and physical properties. Expand **Controls** to scrub or play time, toggle orbit paths, labels, or reference axes, switch between `planetary` (true-to-scale) and `solar` (system-wide) presets, or generate a shareable snapshot link under **Controls → System**. Press `?` in the viewer for full camera controls and keyboard shortcuts.
 
@@ -48,14 +48,14 @@ A few core conventions tie the codebase together:
 
 ### Further reading
 
-| Area              | Where to look                                                                                                                                                                                                        |
-| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Viewer source     | `src/` — React UI, Three.js renderer, camera controls, snapshot codec, and scene definitions                                                                                                                         |
-| Scene authoring   | [docs/scene-authoring.md](docs/scene-authoring.md) — Adding scenes, texture alignment, and release validation                                                                                                        |
-| Custom kernels    | [custom-kernels/README.md](custom-kernels/README.md) — Research, orbital modeling, validation, and kernel pack releases                                                                                              |
-| Planet art & maps | [docs/planet-art/README.md](docs/planet-art/README.md), [TRAPPIST-1 briefs](docs/planet-art/trappist-1.md), [b Blender pipeline](tools/planet-art/trappist-1b/README.md), and [live preview](docs/planet-preview.md) |
-| Image attribution | [assets/README.md](assets/README.md) — Registering new or updated images and regenerating [CREDITS.md](CREDITS.md)                                                                                                   |
-| End-to-end tests  | [e2e/README.md](e2e/README.md) — Playwright test suites and updating visual regression snapshots                                                                                                                     |
+| Area              | Where to look                                                                                                                                                                                                                                                             |
+| ----------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Viewer source     | `src/` — React UI, Three.js renderer, camera controls, snapshot codec, and scene definitions                                                                                                                                                                              |
+| Scene authoring   | [docs/scene-authoring.md](docs/scene-authoring.md) — Adding scenes, texture alignment, and release validation                                                                                                                                                             |
+| Custom kernels    | [custom-kernels/README.md](custom-kernels/README.md) — Research, orbital modeling, validation, and kernel pack releases                                                                                                                                                   |
+| Planet art & maps | [docs/planet-art/README.md](docs/planet-art/README.md), [TRAPPIST-1 briefs](docs/planet-art/trappist-1.md), Blender pipelines for [b](tools/planet-art/trappist-1b/README.md) and [c](tools/planet-art/trappist-1c/README.md), and [live preview](docs/planet-preview.md) |
+| Image attribution | [assets/README.md](assets/README.md) — Registering new or updated images and regenerating [CREDITS.md](CREDITS.md)                                                                                                                                                        |
+| End-to-end tests  | [e2e/README.md](e2e/README.md) — Playwright test suites and updating visual regression snapshots                                                                                                                                                                          |
 
 ## Data & credits
 

@@ -1,10 +1,12 @@
 # Making a planetary surface for Orrery
 
-[Seven TRAPPIST-1 briefs](trappist-1.md) · [How b was made](trappist-1b/README.md) · [Rebuild b](../../tools/planet-art/trappist-1b/README.md) · [Live material preview](../planet-preview.md)
+[Seven TRAPPIST-1 briefs](trappist-1.md) · [How b was made](trappist-1b/README.md) · [How c was made](trappist-1c/README.md) · [Live material preview](../planet-preview.md)
 
 ![The approved concept for b, the displaced Cycles globe and an Orrery material preview with the 4K export](trappist-1b/benchmark.jpg)
 
-The first question for a new body is what someone should recognize when the disk is only 150 pixels across. The second is what they should discover when they get close. For TRAPPIST-1 b the answers were a broken copper ring and evidence of successive floods. Both decisions changed how the terrain was built.
+The first question for a new body is what someone should recognize when the disk is only 150 pixels across. The second is what they should discover when they get close. For TRAPPIST-1 b the answers were a broken copper ring and evidence of successive floods. On c, pale rock passes through a gap in a dark ridge. Up close, a younger impact cuts the ridge where it overtook an older crater wall.
+
+![The original mixed concept for c, Cycles render and Orrery material preview with the 4K export](trappist-1c/benchmark.jpg)
 
 ## 1. Gather evidence and agree on a benchmark
 
@@ -38,7 +40,9 @@ Estimate visible ground scale before adding detail. For a diameter `D` and an im
 4. In Blender, keep a fast control mesh and evaluate displacement at render time. Use the real radius to define heights and gradient distances. Document any display exaggeration separately. If a close-up needs another survey, sample the same terrain at higher density, transform slopes to the same tangent basis and feather the boundary.
 5. Bake north-up 2:1 maps. Use sRGB for albedo, linear data for OpenGL tangent normals and roughness, and white texture tint. Preserve high-precision heights and masks separately. Correct for longitude convergence in the gradients. Renormalize downsampled normals and measure errors after compression.
 
-The [b implementation](../../tools/planet-art/trappist-1b/) is a working example. Reuse the camera, capture, packing and comparison machinery. Replace the geology, controls, survey locations, dimensions, material response and review captions to suit the new body. Its 7,119 km radius, relief gain, rock palette and camera meridian are specific to b.
+The [b pipeline](../../tools/planet-art/trappist-1b/README.md) and [c pipeline](../../tools/planet-art/trappist-1c/README.md) share camera, capture, packing and comparison techniques. Replace the geology, controls, survey locations, dimensions, material response and review captions to suit the new body.
+
+For a close approach, divide the width of ground in frame by the survey spacing. On c the 175 km view had only 551 samples across a render 2,160 pixels wide. A smaller survey nested in the first raised that to about 2,390 samples. [Compare elevations across the overlap](../../tools/planet-art/trappist-1c/registration.py) by projecting the same points into both grids. Then inspect the join in a wider shot with light from both sides.
 
 ## 4. Inspect every meaningful revision
 
@@ -54,7 +58,7 @@ pnpm planet:preview --albedo "$maps/albedo.jpg" --normal "$maps/normal.jpg" \
   --phase 53 --capture "$build/quick-review"
 ```
 
-The [extended capture script](../../tools/planet-art/trappist-1b/preview.mjs) drives the same preview camera, including arbitrary longitudes, latitudes, distances and phases. Run it with `--help`. Use the actual destination scene as a final check because its stellar tint, ambient fill, alignment, filtering and postprocessing may differ.
+The [extended capture script](../../tools/planet-art/trappist-1b/preview.mjs) drives the same preview camera, including arbitrary longitudes, latitudes, distances and phases. Run it with `--help`. The [c version](../../tools/planet-art/trappist-1c/preview.mjs) also tests TRAPPIST-1 lighting and filtering with `--warm` and runs Orrery’s initial mip generator with `--startup`. Match the first frame and fully loaded view at both focus and distant scales. A texture that displays in a direct preview can still exceed the build decoder’s memory limit. Check the actual destination scene for alignment, postprocessing and the transition as the maps load.
 
 | Required view                                                | What can go wrong                                                                                           |
 | ------------------------------------------------------------ | ----------------------------------------------------------------------------------------------------------- |
@@ -74,6 +78,6 @@ Write down the strongest discrepancy, its likely cause, the change and what woul
 
 Continue independently once the direction is approved. Stop when the main landmark, age relationships, material response and smaller structures survive the full review set, and another targeted pass no longer makes a meaningful improvement. State any unresolved gap and the most promising remedy.
 
-- Reopen the packed scene in a fresh Blender process and render a known station. Check the dependencies and compare decoded pixels. Verify output dimensions, signed height encoding, normal directions, seam statistics and runtime sizes. Numerical checks complement the picture review.
+- Reopen the packed scene in a fresh Blender process and render a known station. Check the dependencies and compare decoded pixels. Verify output dimensions, signed height encoding, normal directions, seam statistics and runtime sizes. Rebuild the maps from the saved source in a fresh folder and [compare the results](../../tools/planet-art/trappist-1c/reproduce.py). Numerical checks complement the picture review.
 - Preserve a concise explanation of the history, sources, rights, editing instructions and rebuild command. Present the concept beside the final render, alternate hemispheres, a close-up and the actual web result. Report the size and limitations of the web export.
 - Keep source tools, small approved references and provenance discoverable here. Keep master maps, Blender projects and intermediate renders in the external workspace. For approved integration, follow [scene authoring and release checks](../scene-authoring.md), including a deployed asset check and a restored share link.

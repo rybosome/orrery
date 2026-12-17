@@ -12,37 +12,40 @@ const day = model.time.seconds_per_day
 const periods = model.spin.period_days
 type Planet = keyof typeof periods
 
-// The Drowned Ring is an imagined geography. The map's reference view is
-// centered at 90°W. Put it 53° west of local noon on this synchronous body.
-const ringLongitude = (-53 * Math.PI) / 180
-const drownedRing: BodyAppearanceStyle = {
-  textureLongitudeOffsetRad: Math.PI / 2 + ringLongitude,
-  surface: {
-    color: '#795644',
-    highDetail: true,
-    texture: { url: 'static/textures/planets/trappist-1b-albedo-4k.jpg', color: '#ffffff' },
-    normalTexture: { url: 'static/textures/planets/trappist-1b-normal-4k.jpg' },
-    normalScale: 1.7,
-    roughnessTexture: { url: 'static/textures/planets/trappist-1b-roughness-4k.png' },
-    roughness: 1,
-    nightAlbedo: 0.04,
-    terminatorTwilight: 0.12,
-  },
+// Both source atlases center the approved view on 90°W. Move that meridian
+// into daylight in the synchronous body frame, with the star on the right.
+function rockySurface(planet: Planet, focusLongitudeDeg: number, color: string, normalScale: number) {
+  const focusLongitudeRad = MathUtils.degToRad(focusLongitudeDeg)
+  const prefix = `static/textures/planets/trappist-1${planet}`
+  const appearance: BodyAppearanceStyle = {
+    textureLongitudeOffsetRad: Math.PI / 2 + focusLongitudeRad,
+    surface: {
+      color,
+      highDetail: true,
+      texture: { url: `${prefix}-albedo-4k.jpg`, color: '#ffffff' },
+      normalTexture: { url: `${prefix}-normal-4k.jpg` },
+      normalScale,
+      roughnessTexture: { url: `${prefix}-roughness-4k.png` },
+      roughness: 1,
+      nightAlbedo: 0.04,
+      terminatorTwilight: 0.12,
+    },
+  }
+  return { appearance, focusLongitudeRad }
 }
 
 const solid = (color: string): BodyAppearanceStyle => ({ surface: { color, roughness: 1 } })
 
 // Agol et al. (2021), Table 6, R [10^8 cm] converted directly to km.
-// The other six planets still use illustrative colors.
-const planets = {
-  b: { radiusKm: 7119, appearance: drownedRing },
-  c: { radiusKm: 6995, appearance: solid('#d3aa82') },
+const planets: Record<Planet, { radiusKm: number; appearance: BodyAppearanceStyle; focusLongitudeRad?: number }> = {
+  b: { radiusKm: 7119, ...rockySurface('b', -53, '#795644', 1.7) }, // The Drowned Ring
+  c: { radiusKm: 6995, ...rockySurface('c', -39, '#d3aa82', 1.75) }, // The Crossing
   d: { radiusKm: 5026, appearance: solid('#a89991') },
   e: { radiusKm: 5868, appearance: solid('#96aba6') },
   f: { radiusKm: 6664, appearance: solid('#bbad99') },
   g: { radiusKm: 7204, appearance: solid('#9cabb7') },
   h: { radiusKm: 4817, appearance: solid('#c6cdd6') },
-} satisfies Record<Planet, { radiusKm: number; appearance: BodyAppearanceStyle }>
+}
 
 const [clockKernel, ...systemKernels] = pack.kernels
 const [host, ...companions] = pack.bodies
@@ -64,7 +67,7 @@ const bodies: SceneBodyDefinition[] = [
   ...companions.map((body): SceneBodyDefinition => {
     const key = body.modelBody
     if (!Object.hasOwn(planets, key) || !body.fixedFrame) throw new Error(`Incomplete TRAPPIST-1 planet: ${key}`)
-    const { radiusKm, appearance } = planets[key as Planet]
+    const { radiusKm, appearance, focusLongitudeRad } = planets[key as Planet]
     const periodSec = periods[key as Planet] * day
     return {
       id: key,
@@ -72,7 +75,7 @@ const bodies: SceneBodyDefinition[] = [
       kind: 'planet',
       research: trappistResearch[key as Planet],
       bodyFixedFrame: body.fixedFrame,
-      focusLongitudeRad: key === 'b' ? ringLongitude : undefined,
+      focusLongitudeRad,
       orbitGuide: { center: host.name, periodSec, spanSec: periodSec, resampleEverySec: periodSec / 12 },
       style: { label: `TRAPPIST-1 ${key}`, radiusKm, appearance },
     }
