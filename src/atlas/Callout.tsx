@@ -24,7 +24,7 @@ export function placeCallout(root: HTMLElement, point: Point | null) {
   const atlas = !!root.closest('.atlasMap')
   const roomAbove = y - height - 9
   const roomBelow = h - y - height - (atlas ? 39 : 9)
-  const below = roomAbove < 30 ? roomBelow > roomAbove : y > h / 2 && roomBelow >= 18
+  const below = roomAbove < 16 ? roomBelow > roomAbove : y > h / 2 && roomBelow >= 14
   const top = clamp(below ? y + 34 : y - height - 34, 9, h - height - (atlas ? 39 : 9))
   const limit = w - width - (atlas && top + height > h - 130 ? 58 : 9)
   const side = right ? x + 46 : x - width - 46
@@ -77,7 +77,7 @@ export function Callout({
         {system ? (
           <>
             <div className="chartDistance">{here ? 'Current system' : `${separation} light-years away`}</div>
-            <p>{target.description}</p>
+            <p className="systemDescription">{target.description}</p>
             {!here && (
               <a className="btn" href={buildScenePath(target.scene, import.meta.env.BASE_URL)}>
                 Travel to {target.arrival} <span aria-hidden="true">→</span>

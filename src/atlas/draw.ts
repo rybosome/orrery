@@ -337,10 +337,14 @@ export function drawChart(ctx: CanvasRenderingContext2D, chart: Chart) {
         : view.span > 360
           ? 'Local clusters'
           : 'Solar neighborhood'
-  ctx.fillStyle = '#041111a6'
-  ctx.fillRect(9, 10, wide ? 167 : 144, 36)
-  text(region.toUpperCase(), 14, 19, '#b8e4c8', wide ? 12 : 11, 'left', 600)
-  text(`${format(w / pp)} × ${format(h / pp)} ly`, 14, 36, '#9dcbb4', 10)
+  // On a short pane, leave the upper corner free for the selection panel.
+  const anchor = selection ? project(selection) : null
+  if (!anchor || wide || h > 520 || anchor.y > h / 2) {
+    ctx.fillStyle = '#041111a6'
+    ctx.fillRect(9, 10, wide ? 167 : 144, 36)
+    text(region.toUpperCase(), 14, 19, '#b8e4c8', wide ? 12 : 11, 'left', 600)
+    text(`${format(w / pp)} × ${format(h / pp)} ly`, 14, 36, '#9dcbb4', 10)
+  }
   const ruler = interval(95 / pp),
     end = 15 + ruler * pp
   ctx.save()
@@ -351,5 +355,5 @@ export function drawChart(ctx: CanvasRenderingContext2D, chart: Chart) {
   line(15, h - 19, 15, h - 14, colorOfLabel)
   line(end, h - 19, end, h - 14, colorOfLabel)
   ctx.restore()
-  return { hits, anchor: selection ? project(selection) : null, region }
+  return { hits, anchor, region }
 }

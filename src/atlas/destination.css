@@ -88,6 +88,9 @@
 .skyMarker[aria-expanded='true'] .labelBox {
   display: none;
 }
+.chartCallout {
+  container: callout / size;
+}
 .chartCallout .panel {
   position: absolute;
   top: 0;
@@ -142,6 +145,23 @@
 }
 .chartCallout .panel > .btn:hover {
   background: var(--active-bg);
+}
+/* A short, narrow chart has no room beside the pair. Keep the marker
+   and its leader visible above or below a compact card. */
+@container callout (max-height: 425px) and (max-width: 680px) {
+  .chartCallout .panel {
+    padding: 5px 9px;
+  }
+  .chartCallout .systemDescription {
+    display: none;
+  }
+  .chartDistance {
+    margin: 0 0 3px;
+  }
+  .chartCallout .panel > .btn {
+    min-height: 26px;
+    padding-block: 4px;
+  }
 }
 @media (max-width: 383px) {
   .sceneOverlayHeader .sceneOverlayHeaderTitle {

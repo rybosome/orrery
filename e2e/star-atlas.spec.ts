@@ -81,6 +81,14 @@ test('the sky and atlas offer the same trip, with the destination reversed on ar
   await expect(card).toBeVisible()
   expect(await card.innerText()).toBe(skyText)
   await expect(page.locator('.chartCallout polyline')).toHaveAttribute('points', /^[\d.]+,[\d.]+ /)
+  await page.setViewportSize({ width: 844, height: 390 })
+  const landscape = await positions(map)
+  await expect
+    .poll(async () => {
+      const panel = (await card.boundingBox())!
+      return landscape.trappist.y - (panel.y + panel.height)
+    })
+    .toBeGreaterThan(15)
   await outbound.click()
   await expect(page).toHaveURL(/\/trappist-1$/)
   await page.setViewportSize({ width: 390, height: 844 })
