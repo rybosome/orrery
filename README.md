@@ -1,109 +1,64 @@
 # Orrery
 
-An interactive planetary-system viewer built with Vite, React, TypeScript and SPICE ephemerides.
+Orrery is an interactive 3D planetary-system viewer that runs real [SPICE](https://naif.jpl.nasa.gov/naif/toolkit.html) ephemeris calculations directly in the browser. Powered by [`tspice`](https://github.com/rybosome/tspice) (a TypeScript/WebAssembly wrapper for NASA's SPICE toolkit), Three.js, and React, it renders real orbital geometry while clearly separating measured observations from modeling assumptions and artistic interpretation.
 
-[Explore the Solar System](https://orrery.ryboso.me/sol) · [Explore TRAPPIST-1](https://orrery.ryboso.me/trappist-1) · [What we know about TRAPPIST-1](custom-kernels/trappist-1/README.md)
+[Explore the Solar System](https://orrery.ryboso.me/sol) · [Explore TRAPPIST-1](https://orrery.ryboso.me/trappist-1)
 
-Share the current view from **Controls → System → State**. New links use `/<scene>/s/<payload>`. Existing share links continue to open the saved Solar System view.
+![Earth and Sun in Orrery](public/orrery-earth-lighting.png)
 
-![orrery screenshot](public/orrery-earth-lighting.png)
+## Scenes
 
-[Image credits](CREDITS.md) · [Registering artwork and textures](assets/README.md)
+- **Solar System (`/sol`)** — The Sun, eight planets, and Earth's Moon from 1950 to 2050 UTC, computed from unmodified NASA NAIF generic kernels.
+- **TRAPPIST-1 (`/trappist-1`)** — The nearby ultra-cool dwarf star and its seven rocky exoplanets from 2015 to 2019 UTC, driven by a custom eight-body SPICE kernel pack fit to transit-timing observations (Agol et al. 2021). Selecting any body opens **Research & art**, separating telescope measurements, orbital and spin assumptions, and artistic interpretation such as the imagined _Drowned Ring_ terrain on TRAPPIST-1 b. See [What we know about TRAPPIST-1](custom-kernels/trappist-1/README.md).
 
-## Development
+In either scene, click or tap any body to focus it and inspect live SPICE state vectors and physical properties. Expand **Controls** to scrub or play time, toggle orbit paths, labels, or reference axes, switch between `planetary` (true-to-scale) and `solar` (system-wide) presets, or generate a shareable snapshot link under **Controls → System**. Press `?` in the viewer for full camera controls and keyboard shortcuts.
 
-From repo root:
+## Running locally
 
-- `pnpm install`
-- `pnpm run dev`
+Requires Node.js 22+ and `pnpm` (pinned via `packageManager` in `package.json`).
 
-Most scene content is declared in TypeScript. See [Scene authoring](docs/scene-authoring.md) for the Sol package, asset paths, and validation steps.
+```sh
+pnpm install
+pnpm run dev
+```
 
-To inspect a planetary material and watch for rebakes, run `pnpm planet:preview --albedo public/static/textures/planets/mercury.jpg`. See [Live planet material preview](docs/planet-preview.md) for normal maps, lighting controls and PNG captures.
+`pnpm install` automatically syncs the `tspice` WebAssembly backend into `public/static/backend-wasm/`. The local dev server opens `/sol` by default and serves `/trappist-1` at `/trappist-1`.
 
-For new artwork, see the [planet art workflow](docs/planet-art/README.md), the [seven TRAPPIST-1 design briefs](docs/planet-art/trappist-1.md) and the [reproducible Blender and material pipeline for b](tools/planet-art/trappist-1b/README.md).
+### Commands
 
-## NAIF kernels
+| Command                   | Purpose                                                                       |
+| ------------------------- | ----------------------------------------------------------------------------- |
+| `pnpm run dev`            | Start the local Vite development server                                       |
+| `pnpm run build`          | Verify image attribution, sync WASM assets, and build for production          |
+| `pnpm run test`           | Run Vitest unit tests                                                         |
+| `pnpm run e2e`            | Run Playwright end-to-end and visual regression tests (`e2e:ui` for UI mode)  |
+| `pnpm run lint`           | Run ESLint (`--max-warnings 0`, including JSDoc checks on exported APIs)      |
+| `pnpm run typecheck`      | Run TypeScript type checking (`tsc --noEmit`)                                 |
+| `pnpm run format`         | Auto-format files with Prettier (`format:check` to verify without writing)    |
+| `pnpm run assets:check`   | Verify image attribution records, generated credits, and SHA-256 digests      |
+| `pnpm run planet:preview` | Launch the standalone live material preview server for planetary surface maps |
 
-This viewer ships a small set of **NAIF Generic Kernels** as static assets under `public/static/kernels/naif/`:
+## Architecture & repository guide
 
-- `lsk/naif0012.tls` (LSK)
-- `pck/pck00011.tpc` (PCK)
-- `spk/planets/de432s.bsp` (SPK)
+A few core conventions tie the codebase together:
 
-These kernel files are redistributed **unmodified**, consistent with NAIF's rules:
-https://naif.jpl.nasa.gov/naif/rules.html
+- **Data-driven scenes (`src/scenes/`):** Each planetary system is a typed `SceneDefinition` declaring its SPICE kernel pack, inertial frame and observer, body roster, UTC coverage window, and camera/scale defaults. Routes resolve to `/<scene>` and shareable view snapshots to `/<scene>/s/<payload>`.
+- **In-browser SPICE with floating-origin rendering (`src/spice/`, `src/scene/`):** Ephemeris math stays in double-precision kilometers (`km`), kilometers per second (`km/s`), and SPICE ephemeris time (`ET`, seconds past J2000). Because 32-bit WebGL coordinates lose precision at interplanetary distances, each update rebases all body positions relative to the focused body before converting to world units (`1 world unit = 1,000,000 km`).
+- **Checked-in kernels & verified images (`public/static/`, `custom-kernels/`, `assets/`):** Runtime kernels and maps ship as static assets. Every tracked image in the repository must be registered in [assets/attribution.json](assets/attribution.json), which CI and `pnpm run build` verify by SHA-256 hash.
 
-See [Custom SPICE kernels](custom-kernels/README.md) for developing and publishing system-specific kernel packs.
+### Further reading
 
-## Scripts
+| Area              | Where to look                                                                                                                                                                                                        |
+| ----------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Viewer source     | `src/` — React UI, Three.js renderer, camera controls, snapshot codec, and scene definitions                                                                                                                         |
+| Scene authoring   | [docs/scene-authoring.md](docs/scene-authoring.md) — Adding scenes, texture alignment, and release validation                                                                                                        |
+| Custom kernels    | [custom-kernels/README.md](custom-kernels/README.md) — Research, orbital modeling, validation, and kernel pack releases                                                                                              |
+| Planet art & maps | [docs/planet-art/README.md](docs/planet-art/README.md), [TRAPPIST-1 briefs](docs/planet-art/trappist-1.md), [b Blender pipeline](tools/planet-art/trappist-1b/README.md), and [live preview](docs/planet-preview.md) |
+| Image attribution | [assets/README.md](assets/README.md) — Registering new or updated images and regenerating [CREDITS.md](CREDITS.md)                                                                                                   |
+| End-to-end tests  | [e2e/README.md](e2e/README.md) — Playwright test suites and updating visual regression snapshots                                                                                                                     |
 
-From repo root:
+## Data & credits
 
-- `pnpm run format` (auto-format)
-- `pnpm run format:check` (CI)
-- `pnpm run lint`
-- `pnpm run lint:fix`
-- `pnpm run build`
-- `pnpm run typecheck`
-- `pnpm run test`
-
-## Conventions
-
-### Frames / world space
-
-- Canonical world (inertial) frame: `J2000`.
-- Handedness: follow SPICE conventions for the requested frame (for `J2000`, treat it as a right-handed inertial frame).
-
-### Time
-
-- `et` is **ephemeris time** in **seconds past the J2000 epoch**.
-- In this codebase we represent it as a plain `number` (`EtSeconds`).
-
-### Units
-
-- Positions are expressed in **kilometers** (`positionKm`).
-- Velocities are expressed in **kilometers per second** (`velocityKmPerSec`).
-- Radii (for rendering) are expressed in **kilometers** (`radiusKm`).
-
-### Scaling to renderer units
-
-SPICE scales are huge for typical WebGL scenes.
-
-- `1 threeUnit = 1,000,000 km` (`kmToWorld = 1 / 1_000_000`)
-
-Tune this depending on camera near/far planes, desired look, and precision.
-
-## Precision strategy
-
-WebGL vertices end up in 32-bit float space; solar-system-scale positions (e.g. 1 AU in km) lose fine detail when used directly as world coordinates.
-
-- Query body positions in the scene’s declared frame and relative to its observer. Sol uses `J2000` and `SUN`.
-- Pick a **focus target** (defaults to Earth).
-- Each update, compute delta between body and focus position.
-- Convert delta into renderer units and assign to Three.js object positions.
-
-### Frame transforms
-
-`spice.kit.frameTransform(from, to, et)` returns a rotation matrix. Call `.toColMajor()` to obtain a `Mat3`.
-
-- Representation: a flat `number[9]` in **column-major** order to match Three.js `Matrix3`.
-- Indexing:
-  - `m = [
-  m00, m10, m20,
-  m01, m11, m21,
-  m02, m12, m22
-]`
-  - This corresponds to columns `c0=(m00,m10,m20)`, `c1=(m01,m11,m21)`, `c2=(m02,m12,m22)`.
-
-The transform is intended to be applied as:
-
-- `v_to = M(from->to) * v_from`
-
-## Visual regression testing
-
-Playwright e2e tests live in `e2e`.
-
-From repo root:
-
-- `pnpm run e2e`
+- **NAIF Generic Kernels:** The Solar System scene ships unmodified kernels from NASA's Navigation and Ancillary Information Facility (`naif0012.tls`, `pck00011.tpc`, `de432s.bsp`) under `public/static/kernels/naif/`, redistributed in accordance with [NAIF's rules](https://naif.jpl.nasa.gov/naif/rules.html).
+- **TRAPPIST-1 kernels:** Validated custom kernel pack under `public/static/kernels/trappist-1/`; see [the TRAPPIST-1 release notes](custom-kernels/trappist-1/release.md) for sources, checksums, and coverage.
+- **Image credits:** Full attribution for textures, icons, and artwork is maintained in [CREDITS.md](CREDITS.md) (generated from [assets/attribution.json](assets/attribution.json)).
