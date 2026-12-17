@@ -1,0 +1,186 @@
+.skyDestination,
+.chartCallout,
+.chartCallout > svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.skyDestination {
+  z-index: 1;
+}
+.skyDestination:has(.chartCallout) {
+  z-index: 4;
+}
+.skyMarker {
+  position: absolute;
+  inset: 0 auto auto 0;
+  pointer-events: auto;
+  width: 28px;
+  height: 28px;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  background: none;
+}
+.skyMarker:before {
+  content: '';
+  position: absolute;
+  left: 8px;
+  top: 8px;
+  width: 10px;
+  height: 10px;
+  border: 1px solid #ffbc78;
+  background: radial-gradient(#ffbc78 0 2px, #06110dcc 2.5px);
+  transform: rotate(45deg);
+  box-shadow: 0 0 12px #ffbc7844;
+}
+.skyMarker:focus:not(:focus-visible) {
+  box-shadow: none;
+}
+.skyMarker:not(:is(:hover, :focus-visible)) .labelBox,
+.skyMarker[aria-expanded='true'] .labelBox {
+  display: none;
+}
+.skyMarker:where([aria-expanded='false']):where(:hover, :focus-visible):after {
+  content: '';
+  position: absolute;
+  top: 18px;
+  left: 18px;
+  width: 30px;
+  transform-origin: left;
+  transform: rotate(45deg);
+  border-top: 1px solid var(--phosphor-dim);
+}
+.skyMarker.left:after {
+  left: 10px;
+  transform: rotate(135deg);
+}
+.skyMarker.above:after {
+  top: 10px;
+  transform: rotate(-45deg);
+}
+.skyMarker.left.above:after {
+  transform: rotate(-135deg);
+}
+.skyMarker .labelBox {
+  top: 39px;
+  left: 39px;
+  pointer-events: auto;
+  font-family: var(--font-mono);
+}
+.skyMarker.left .labelBox {
+  right: 39px;
+  left: auto;
+}
+.skyMarker.above .labelBox {
+  top: auto;
+  bottom: 39px;
+}
+.skyMarker:is(:hover, :focus-visible) .labelBox {
+  border-color: var(--phosphor-bright);
+}
+.chartCallout {
+  container: callout / size;
+}
+.chartCallout .panel {
+  position: absolute;
+  top: 0;
+  left: 0;
+  pointer-events: auto;
+  width: min(228px, calc(100% - 62px));
+  max-height: calc(100% - 60px);
+  overflow: auto;
+  padding: 8px 11px 9px;
+  background: rgba(9, 16, 20, 0.96);
+  box-shadow: 0 8px 30px #0006;
+}
+.chartCallout .labelLeader {
+  stroke-opacity: 1;
+}
+.chartCalloutHead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font: 600 13px var(--font-mono);
+}
+.chartCalloutHead .btn {
+  padding: 0;
+  min-width: 24px;
+  height: 24px;
+  font-size: 17px;
+  line-height: 1;
+}
+.chartCallout p {
+  margin: 6px 0;
+  color: #c0e3cf;
+  font-size: 12px;
+  line-height: 1.4;
+}
+.chartDistance {
+  font: 11px var(--font-mono);
+  color: var(--phosphor-fg);
+  margin-top: 3px;
+}
+.chartCallout .panel > .btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 4px;
+  padding: 6px 10px;
+  text-decoration: none;
+  font: 600 11px var(--font-mono);
+  width: 100%;
+  min-height: 32px;
+  background: var(--hover-bg);
+}
+.chartCallout .panel > .btn:hover {
+  background: var(--active-bg);
+}
+.chartShortDistance {
+  display: none;
+}
+@container callout (max-height: 345px) and (max-width: 680px) {
+  .chartShortDistance {
+    display: block;
+    font: 11px var(--font-mono);
+  }
+  .chartCalloutHead:has(.chartShortDistance) + .chartDistance {
+    display: none;
+  }
+  .chartCallout .panel > .btn {
+    margin-top: 3px;
+  }
+}
+/* A short, narrow chart has no room beside the pair. Keep the marker
+   and its leader visible above or below a compact card. */
+@container callout (max-height: 540px) and (max-width: 680px) {
+  .chartCallout .panel {
+    padding: 5px 9px;
+  }
+  .chartCallout p {
+    margin: 3px 0;
+  }
+  .chartDistance {
+    margin: 0;
+  }
+}
+@container callout (max-width: 680px) and ((max-height: 465px) or ((min-aspect-ratio: 4/5) and (max-height: 504px))) {
+  .chartCallout .systemDescription {
+    display: none;
+  }
+  .chartDistance {
+    margin-bottom: 3px;
+  }
+  .chartCallout .panel > .btn {
+    min-height: 26px;
+    padding-block: 4px;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}

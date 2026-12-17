@@ -43,6 +43,6 @@ test('real Sol kernels cover every declared body and frame throughout the sample
 test('a failed kernel load shows a scene error without reporting readiness', async ({ page }) => {
   await page.route('**/naif/lsk/naif0012.tls', (route) => route.abort())
   await page.goto('/?e2e=1')
-  await expect(page.getByRole('alert')).toContainText('Could not load Solar System')
+  await expect(page.getByRole('alert')).toContainText('Could not load Sol')
   expect(await page.evaluate(() => window.__tspice_viewer__rendered_scene)).toBeFalsy()
 })

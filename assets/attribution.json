@@ -58,6 +58,13 @@
       "url": "https://github.com/rybosome/orrery/commit/4e063e36c591a94c89764bef3df43262346daa5c"
     },
     {
+      "id": "gaia-milky-way",
+      "creator": "ESA/Gaia/DPAC, Stefan Payne-Wardenaar",
+      "credit": "The best Milky Way map, by Gaia (2025). Original and green adaptation licensed under CC BY-SA 3.0 IGO.",
+      "rights": "CC BY-SA 3.0 IGO",
+      "url": "https://www.esa.int/media/the-best-milky-way-map-by-gaia"
+    },
+    {
       "id": "icons",
       "creator": "Orrery",
       "credit": "Original AI-generated icon artwork for Orrery, confirmed by the maintainer. Imported from tspice PR #246.",
@@ -331,6 +338,17 @@
       ],
       "description": "Earth and Sun in Orrery",
       "modifications": "Captured the rendered scene with layered Earth imagery."
+    },
+    {
+      "path": "public/static/atlas/milky-way.jpg",
+      "description": "Star atlas, face-on Milky Way illustration",
+      "origin": "derived",
+      "sources": [
+        "gaia-milky-way"
+      ],
+      "modifications": "Mapped intensity to green, feathered the image boundary and recompressed the JPEG.",
+      "generatedBy": "scripts/atlas-galaxy.mjs",
+      "sha256": "84d1239fca72e74ab949aab7dacb621dd37c278878a873427cdb38f8221cc38e"
     },
     {
       "path": "public/static/icons/apple-touch-icon.png",

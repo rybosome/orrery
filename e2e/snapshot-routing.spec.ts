@@ -62,7 +62,7 @@ test('Sol has an ordinary scene route and explicit invalid share fallback', asyn
 test('an unregistered scene shows a link to Sol', async ({ page }) => {
   await page.goto('/unregistered')
   await expect(page.getByRole('heading', { name: 'Unknown scene' })).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Open the Solar System' })).toHaveAttribute('href', '/sol')
+  await expect(page.getByRole('link', { name: 'Open Sol (our system)' })).toHaveAttribute('href', '/sol')
 })
 
 test('the homepage preserves the arrival query and fragment on /sol', async ({ page }) => {
