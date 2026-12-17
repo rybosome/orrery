@@ -13,6 +13,8 @@ async function shareView(page: Page) {
 }
 
 test('TRAPPIST-1 opens on b, restores a shared view of c and can return to b', async ({ page }) => {
+  // Allow one minute per scene load on CI's software renderer. Keep the individual startup checks at 25s.
+  test.setTimeout(120_000)
   await page.setViewportSize({ width: 900, height: 650 })
   const loaded = new Set<string>()
   page.on('response', (response) => {
