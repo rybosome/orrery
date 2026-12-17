@@ -6,11 +6,11 @@ import { normalizeColorHex } from './normalizeColorHex.js'
 import { HexColorInput } from './ui/HexColorInput.js'
 import { useKeyboardControls } from './controls/useKeyboardControls.js'
 import { createDistanceGuides } from './scene/DistanceGuides.js'
-import { formatKm, KM_PER_UNIT, LIGHT_LANDMARKS, lightTime } from './controls/physicalScale.js'
+import { formatKm, KM_PER_UNIT, LIGHT_LANDMARKS, lightTime, SYSTEM_SCALE } from './controls/physicalScale.js'
 import { createTimeStore, useTimeStoreSelector } from './time/timeStore.js'
 import { computeDefaultResumeRateSecPerSecForZoomSlider } from './time/defaultPlaybackRate.js'
 import { usePlaybackTicker } from './time/usePlaybackTicker.js'
-import { PlaybackControls } from './ui/PlaybackControls.js'
+import { OverviewPlayback, PlaybackControls } from './ui/PlaybackControls.js'
 
 import { HelpOverlay } from './ui/HelpOverlay.js'
 import { InfoOverlay } from './ui/InfoOverlay.js'
@@ -44,6 +44,10 @@ const PLANET_SCALE_SLIDER_MAX = Math.round(20 * Math.log10(PLANET_SCALE_MAX))
 function planetScaleSliderForMultiplier(multiplier: number): number {
   if (!Number.isFinite(multiplier) || multiplier <= 1) return 0
   return THREE.MathUtils.clamp(Math.round(20 * Math.log10(multiplier)), 0, PLANET_SCALE_SLIDER_MAX)
+}
+
+function isStarView(framing?: Framing) {
+  return framing === 'overview' || framing === 'fit' || typeof framing === 'object'
 }
 
 type AdvancedPaneId = 'atlas' | 'time' | 'scale' | 'guides' | 'orbits' | 'system' | 'rendering'
@@ -129,9 +133,10 @@ const ADVANCED_HELP: Record<AdvancedHelpTopicId, { title: string; short: string;
     short: 'Switch between close-up planetary views and a system-wide view.',
     body: [
       'Planetary frames the initial planet and its star at true size.',
+      'System looks down at 45° with planets enlarged 20× and the star 5×. Select a marker to inspect the planet at true size.',
       'Solar enlarges the bodies for a wide view around the star.',
-      'Fit system shows all planets at true size from above the orbital plane. Dots mark distant planets when distance guides are on.',
-      'All three views keep the orbital distances from SPICE.',
+      'Fit system shows all planets at true size from above the orbital plane. Markers show small planets when orbits or distance guides are on.',
+      'All views keep the orbital distances from SPICE.',
     ],
   },
   planetScale: {
@@ -384,10 +389,15 @@ export function SceneCanvas({
   // Planet visual scale multiplier (applies to all non-Sun bodies, including the Moon).
   // Uses a log-scale slider so the range can go "absurdly" large without being fiddly.
   // This is ephemeral (not persisted) and only affects rendered radii.
-  const [planetScaleSlider, setPlanetScaleSlider] = useState(() =>
-    planetScaleSliderForMultiplier(initialScale.planetMultiplier),
-  )
-  const [scalePreset, setScalePreset] = useState<'solar' | 'planetary' | null>(() => {
+  // Keep the requested multiplier exact. The slider is a discrete control on a log scale.
+  const [planetScaleMultiplier, setPlanetScaleMultiplier] = useState(initialScale.planetMultiplier)
+  const [scalePreset, setScalePreset] = useState<'solar' | 'planetary' | 'system' | null>(() => {
+    if (
+      snapshot?.focusBody === starId &&
+      snapshot.scale.planetScaleMultiplier === SYSTEM_SCALE.planetMultiplier &&
+      snapshot.scale.sunScaleMultiplier === SYSTEM_SCALE.starMultiplier
+    )
+      return 'system'
     const overview = definition.viewer.scalePresets.solar
     if (
       snapshot?.scale.sunScaleMultiplier === overview.starMultiplier &&
@@ -398,9 +408,16 @@ export function SceneCanvas({
     return initialScalePreset
   })
 
-  const planetScaleMultiplier = useMemo(
-    () => Math.min(PLANET_SCALE_MAX, Math.pow(10, planetScaleSlider / 20)),
-    [planetScaleSlider],
+  const focusTarget = useCallback(
+    (body: string) => {
+      if (body !== starId && scalePreset === 'system') {
+        setScalePreset('planetary')
+        setPlanetScaleMultiplier(1)
+        setSunScaleMultiplier(1)
+      }
+      setFocusBody(body)
+    },
+    [scalePreset, starId],
   )
 
   // HUD stats state - updated on render frames when HUD is enabled
@@ -508,6 +525,7 @@ export function SceneCanvas({
   const zoomDistance = formatKm(radiusForZoomSlider(zoomSlider, minRadius, maxRadius) * KM_PER_UNIT)
 
   const getDefaultResumeRateSecPerSec = useCallback(() => {
+    if (focusBody === starId && orbitPathsEnabled) return definition.time.resumeRates.wideSecPerSec
     const controller = controllerRef.current
     if (controller) {
       const slider = zoomSliderForRadius(controller.radius, controller.minRadius, controller.maxRadius)
@@ -516,7 +534,7 @@ export function SceneCanvas({
 
     // Fallback: use the last-known slider UI state if the controller is not ready.
     return computeDefaultResumeRateSecPerSecForZoomSlider(zoomSlider, definition.time.resumeRates)
-  }, [definition.time.resumeRates, zoomSlider, zoomSliderForRadius])
+  }, [definition.time.resumeRates, focusBody, starId, orbitPathsEnabled, zoomSlider, zoomSliderForRadius])
 
   useEffect(() => {
     if (!overlayOpen) return
@@ -604,7 +622,7 @@ export function SceneCanvas({
   const refocusBody = useCallback(
     (scale?: { planetMultiplier: number; starMultiplier: number }, framing?: Framing) => {
       const ui = latestUiRef.current
-      const chart = framing === 'system' || typeof framing === 'object'
+      const chart = isStarView(framing)
       void updateSceneRef.current?.(
         {
           ...ui,
@@ -638,7 +656,7 @@ export function SceneCanvas({
       }
 
       const settings = definition.viewer.scalePresets[preset]
-      setPlanetScaleSlider(planetScaleSliderForMultiplier(settings.planetMultiplier))
+      setPlanetScaleMultiplier(settings.planetMultiplier)
       setSunScaleMultiplier(settings.starMultiplier)
       setFocusBody(settings.focusId)
 
@@ -678,16 +696,18 @@ export function SceneCanvas({
   })
 
   const frameView = (framing: Framing) => {
-    const chart = framing === 'system' || typeof framing === 'object'
+    const chart = isStarView(framing)
     if (chart) {
+      selectBodyRef.current?.(null)
       setFocusBody(starId)
       setOrbitPathsEnabled(true)
-      if (distanceGuide === 'off') setDistanceGuide('rings')
+      if (framing !== 'overview' && distanceGuide === 'off') setDistanceGuide('rings')
     }
-    setScalePreset(chart ? null : 'planetary')
-    setSunScaleMultiplier(1)
-    setPlanetScaleSlider(0)
-    refocusBody({ starMultiplier: 1, planetMultiplier: 1 }, framing)
+    const scale = framing === 'overview' ? SYSTEM_SCALE : { starMultiplier: 1, planetMultiplier: 1 }
+    setScalePreset(framing === 'overview' ? 'system' : chart ? null : 'planetary')
+    setSunScaleMultiplier(scale.starMultiplier)
+    setPlanetScaleMultiplier(scale.planetMultiplier)
+    refocusBody(scale, framing)
     setOverlayOpen(false)
     controlsButton.current?.focus()
   }
@@ -707,6 +727,8 @@ export function SceneCanvas({
     sunScaleMultiplier,
     planetScaleMultiplier,
     showRenderHud,
+    focusTarget,
+    scalePreset,
 
     orbitLineWidthPx,
     orbitSamplesPerOrbit,
@@ -730,6 +752,8 @@ export function SceneCanvas({
     sunScaleMultiplier,
     planetScaleMultiplier,
     showRenderHud,
+    focusTarget,
+    scalePreset,
 
     orbitLineWidthPx,
     orbitSamplesPerOrbit,
@@ -873,7 +897,7 @@ export function SceneCanvas({
         applyScale: (next) => {
           setCameraFovDeg(next.cameraFovDeg)
           setSunScaleMultiplier(next.sunScaleMultiplier)
-          setPlanetScaleSlider(planetScaleSliderForMultiplier(next.planetScaleMultiplier))
+          setPlanetScaleMultiplier(next.planetScaleMultiplier)
         },
 
         applyGuides: (next) => {
@@ -1139,7 +1163,8 @@ export function SceneCanvas({
         renderOnce: three.renderOnce,
         computeFocusRadius,
         sceneBodyIds: new Set(definition.bodies.map((body) => body.id)),
-        setFocusBody,
+        setFocusBody: (body) => latestUiRef.current.focusTarget(body),
+        pickMarker: (x, y, touch) => distanceGuides?.pickMarker(x, y, touch),
         setSelectedBody: (body) => setSelectedBody(body),
         selectedBodyIdRef,
         selectionOverlay: three.selectionOverlay,
@@ -1248,13 +1273,34 @@ export function SceneCanvas({
           distanceGuides = createDistanceGuides(container, three.scene, definition.viewer.orbitalNorth, planets)
           three.setBeforeRender(() => {
             const ui = latestUiRef.current
+            let limited = false
+            if (ui.scalePreset === 'system') {
+              // Keep nearby bodies at least 20 rendered radii away while enlarging them.
+              // Never shrink the physical surface when the camera is already closer.
+              for (const mesh of pickables) {
+                const physical = mesh.userData.radiusKm * kmToWorld
+                const multiplier = mesh === star ? ui.sunScaleMultiplier : ui.planetScaleMultiplier
+                const distance = three.camera.position.distanceTo(mesh.position)
+                const requested = physical * multiplier
+                const radius = THREE.MathUtils.clamp(distance / 20, physical, requested)
+                limited ||= radius < requested
+                mesh.scale.setScalar(radius)
+              }
+            }
             distanceGuides?.update(
               three.camera,
               three.controller.target,
-              star.position,
+              star,
+              ui.orbitPathsEnabled,
               ui.distanceGuide,
               ui.scaleBar,
-              ui.sunScaleMultiplier !== 1 || ui.planetScaleMultiplier !== 1,
+              ui.scalePreset === 'system'
+                ? limited
+                  ? 'Enlargement limited near camera'
+                  : 'Planets 20× · star 5×'
+                : ui.sunScaleMultiplier !== 1 || ui.planetScaleMultiplier !== 1
+                  ? 'Bodies enlarged'
+                  : '',
             )
           })
         }
@@ -1478,6 +1524,9 @@ export function SceneCanvas({
 
   return (
     <div ref={containerRef} className="scene">
+      {!isE2e && spiceClient && focusBody === starId && orbitPathsEnabled && !overlayOpen && !selectedBody && (
+        <OverviewPlayback timeStore={timeStore} resumeRate={definition.time.resumeRates.wideSecPerSec} />
+      )}
       {!isE2e && spiceClient ? (
         <div className={`sceneOverlay ${overlayOpen ? 'sceneOverlayOpen' : 'sceneOverlayCollapsed'}`}>
           {/* Header: Collapse toggle on left, title, help + mobile-only Look/Pan on right */}
@@ -1622,6 +1671,15 @@ export function SceneCanvas({
                             planetary
                           </button>
                           <button
+                            className={`advancedTab ${scalePreset === 'system' ? 'advancedTabActive' : ''}`}
+                            type="button"
+                            aria-pressed={scalePreset === 'system'}
+                            onClick={() => frameView('overview')}
+                            title="System overview · planets 20× · star 5×"
+                          >
+                            system
+                          </button>
+                          <button
                             className={`advancedTab ${scalePreset === 'solar' ? 'advancedTabActive' : ''}`}
                             type="button"
                             aria-pressed={scalePreset === 'solar'}
@@ -1633,7 +1691,7 @@ export function SceneCanvas({
                           <button
                             type="button"
                             className="advancedTab"
-                            onClick={() => frameView('system')}
+                            onClick={() => frameView('fit')}
                             title="Fit all orbits at true size"
                           >
                             Fit system
@@ -1654,8 +1712,14 @@ export function SceneCanvas({
                         min={0}
                         max={PLANET_SCALE_SLIDER_MAX}
                         step={1}
-                        value={planetScaleSlider}
-                        onChange={(e) => setPlanetScaleSlider(Number(e.target.value))}
+                        value={planetScaleSliderForMultiplier(planetScaleMultiplier)}
+                        onChange={(e) => {
+                          setScalePreset(null)
+                          const value = Number(e.target.value)
+                          setPlanetScaleMultiplier(
+                            value === PLANET_SCALE_SLIDER_MAX ? PLANET_SCALE_MAX : 10 ** (value / 20),
+                          )
+                        }}
                       />
                       <span className="advancedSliderValue">{formatScaleMultiplier(planetScaleMultiplier)}×</span>
                     </div>
@@ -1671,7 +1735,10 @@ export function SceneCanvas({
                         max={20}
                         step={1}
                         value={sunScaleMultiplier}
-                        onChange={(e) => setSunScaleMultiplier(Number(e.target.value))}
+                        onChange={(e) => {
+                          setScalePreset(null)
+                          setSunScaleMultiplier(Number(e.target.value))
+                        }}
                       />
                       <span className="advancedSliderValue">{sunScaleMultiplier}×</span>
                     </div>
@@ -1846,7 +1913,7 @@ export function SceneCanvas({
                           aria-label="Focus"
                           value={String(focusBody)}
                           onChange={(e) => {
-                            setFocusBody(e.target.value)
+                            focusTarget(e.target.value)
                           }}
                         >
                           {focusOptions.map((b) => (

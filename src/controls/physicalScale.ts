@@ -7,6 +7,7 @@ export const KM_PER_UNIT = 1_000_000
 export const LIGHT_KM_S = 299_792.458
 // Leave enough room to fit Neptune even on tall phones.
 export const CAMERA_LIMITS = { minRadius: 0.002, maxRadius: 50_000 }
+export const SYSTEM_SCALE = { planetMultiplier: 20, starMultiplier: 5 }
 export const LIGHT_LANDMARKS = [60, 600, 18_000] as const
 
 /** Span of a perpendicular plane at the given depth along the shorter canvas dimension. */
@@ -62,12 +63,18 @@ export function faceStarPose(
   )
 }
 
-/** Look down on the orbital plane, just shy of the orbit controller's pole. */
-export function chartPose(north: THREE.Vector3, spanKm: number, camera: THREE.PerspectiveCamera, orbitUp: OrbitUp) {
+/** Look down on the orbital plane, or tilt away from its pole for the shared overview. */
+export function chartPose(
+  north: THREE.Vector3,
+  spanKm: number,
+  camera: THREE.PerspectiveCamera,
+  orbitUp: OrbitUp,
+  tilt = 0.011,
+) {
   const radius = spanKm / KM_PER_UNIT / viewSpan(1, camera.fov, camera.aspect)
   const up = new THREE.Vector3(0, 1, 0).projectOnPlane(north)
   if (up.lengthSq() < 1e-8) up.set(0, 0, 1)
-  const position = north.clone().addScaledVector(up.normalize(), -0.011).normalize().multiplyScalar(radius)
+  const position = north.clone().addScaledVector(up.normalize(), -Math.tan(tilt)).normalize().multiplyScalar(radius)
   const rotation = new THREE.Matrix4().lookAt(position, new THREE.Vector3(), up)
   return CameraController.stateFromPose(
     { position, quaternion: new THREE.Quaternion().setFromRotationMatrix(rotation) },

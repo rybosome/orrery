@@ -1,46 +1,21 @@
 import { describe, expect, it } from 'vitest'
 
-import {
-  computeDefaultResumeRateSecPerSecForZoomSlider,
-  DEFAULT_RESUME_RATE_DAY_SEC_PER_SEC,
-  DEFAULT_RESUME_RATE_HOUR_SEC_PER_SEC,
-  DEFAULT_RESUME_RATE_WEEK_SEC_PER_SEC,
-} from './defaultPlaybackRate.js'
+import { SOL_SCENE } from '../scenes/sol.js'
+import { TRAPPIST1_SCENE } from '../scenes/trappist1.js'
+import { computeDefaultResumeRateSecPerSecForZoomSlider as resumeRate } from './defaultPlaybackRate.js'
 
-describe('defaultPlaybackRate', () => {
-  it('returns 1h/s for the first third of the zoom curve', () => {
-    expect(computeDefaultResumeRateSecPerSecForZoomSlider(0)).toBe(DEFAULT_RESUME_RATE_HOUR_SEC_PER_SEC)
-    expect(computeDefaultResumeRateSecPerSecForZoomSlider(33)).toBe(DEFAULT_RESUME_RATE_HOUR_SEC_PER_SEC)
+describe('default playback rate', () => {
+  it.each([SOL_SCENE, TRAPPIST1_SCENE])('uses one simulated hour per second in the $id overview', ({ time }) => {
+    for (const zoom of [100 / 3, 60, 100, 1000]) {
+      expect(resumeRate(zoom, time.resumeRates)).toBe(3600)
+    }
+    expect(time.rateLadder).toContain(3600)
+    expect(time.rateLadder).toContain(86400)
   })
-
-  it('returns 1d/s for the middle third of the zoom curve', () => {
-    expect(computeDefaultResumeRateSecPerSecForZoomSlider(33.5)).toBe(DEFAULT_RESUME_RATE_DAY_SEC_PER_SEC)
-    expect(computeDefaultResumeRateSecPerSecForZoomSlider(66.5)).toBe(DEFAULT_RESUME_RATE_DAY_SEC_PER_SEC)
-  })
-
-  it('returns 1d/s for the final third of the zoom curve', () => {
-    expect(computeDefaultResumeRateSecPerSecForZoomSlider(67)).toBe(DEFAULT_RESUME_RATE_DAY_SEC_PER_SEC)
-    expect(computeDefaultResumeRateSecPerSecForZoomSlider(100)).toBe(DEFAULT_RESUME_RATE_DAY_SEC_PER_SEC)
-  })
-
-  it('clamps zoom outside [0..100]', () => {
-    expect(computeDefaultResumeRateSecPerSecForZoomSlider(-100)).toBe(DEFAULT_RESUME_RATE_HOUR_SEC_PER_SEC)
-    expect(computeDefaultResumeRateSecPerSecForZoomSlider(1000)).toBe(DEFAULT_RESUME_RATE_DAY_SEC_PER_SEC)
-  })
-
-  it('keeps the weekly rate available as an explicit rate', () => {
-    expect(DEFAULT_RESUME_RATE_WEEK_SEC_PER_SEC).toBe(7 * DEFAULT_RESUME_RATE_DAY_SEC_PER_SEC)
-  })
-
-  it('treats the 1/3 and 2/3 thresholds as inclusive of the next segment', () => {
-    const oneThird = 100 / 3
-    const twoThirds = (2 * 100) / 3
-
-    // [0 .. 1/3) is hour, [1/3 .. 100] is day
-    expect(computeDefaultResumeRateSecPerSecForZoomSlider(oneThird - 1e-6)).toBe(DEFAULT_RESUME_RATE_HOUR_SEC_PER_SEC)
-    expect(computeDefaultResumeRateSecPerSecForZoomSlider(oneThird)).toBe(DEFAULT_RESUME_RATE_DAY_SEC_PER_SEC)
-
-    expect(computeDefaultResumeRateSecPerSecForZoomSlider(twoThirds - 1e-6)).toBe(DEFAULT_RESUME_RATE_DAY_SEC_PER_SEC)
-    expect(computeDefaultResumeRateSecPerSecForZoomSlider(twoThirds)).toBe(DEFAULT_RESUME_RATE_DAY_SEC_PER_SEC)
+  it('preserves close-up rates and the threshold at a third of the slider', () => {
+    for (const zoom of [-1, 0, 33, 100 / 3 - 1e-6]) {
+      expect(resumeRate(zoom, SOL_SCENE.time.resumeRates)).toBe(3600)
+      expect(resumeRate(zoom, TRAPPIST1_SCENE.time.resumeRates)).toBe(60)
+    }
   })
 })

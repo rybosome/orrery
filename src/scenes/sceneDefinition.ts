@@ -58,6 +58,8 @@ export interface SceneDefinition {
     initialScalePreset?: 'planetary' | 'solar'
     initialOrbitPaths?: boolean
     cameraFovDeg: number
+    /** Shorter field dimension of the 45° system overview at the star. */
+    overviewSpanKm: number
     homePoses: ReadonlyMap<string, CameraControllerState>
     scalePresets: Readonly<
       Record<
@@ -129,6 +131,7 @@ export function validateSceneDefinition(scene: SceneDefinition): void {
   }
 
   const { primaryLight, viewer, time, kernelPack } = scene
+  if (!isPositive(viewer.overviewSpanKm)) fail('Invalid system overview span')
   if (!(Math.abs(viewer.orbitalNorth.lengthSq() - 1) < 1e-6)) fail('Expected a unit orbital pole')
   if (viewer.sky) {
     const { seed, galacticNorth } = viewer.sky

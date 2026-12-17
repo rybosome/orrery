@@ -4,7 +4,6 @@ import { kernels } from '@rybosome/tspice'
 import { CAMERA_LIMITS } from '../controls/physicalScale.js'
 import { J2000_FRAME } from '../spice/types.js'
 import {
-  DEFAULT_RESUME_RATE_DAY_SEC_PER_SEC,
   DEFAULT_RESUME_RATE_HOUR_SEC_PER_SEC,
   DEFAULT_RESUME_RATE_WEEK_SEC_PER_SEC,
 } from '../time/defaultPlaybackRate.js'
@@ -58,13 +57,14 @@ export const SOL_SCENE = {
     rateLadder: RATE_LADDER,
     resumeRates: {
       closeSecPerSec: DEFAULT_RESUME_RATE_HOUR_SEC_PER_SEC,
-      wideSecPerSec: DEFAULT_RESUME_RATE_DAY_SEC_PER_SEC,
+      wideSecPerSec: DEFAULT_RESUME_RATE_HOUR_SEC_PER_SEC,
       maxSecPerSec: DEFAULT_RESUME_RATE_WEEK_SEC_PER_SEC,
     },
   },
   viewer: {
     initialFocusId: 'EARTH',
     cameraFovDeg: 50,
+    overviewSpanKm: 300_000_000,
     homePoses: SOL_HOME_POSES,
     scalePresets: {
       planetary: { focusId: 'EARTH', planetMultiplier: 1, starMultiplier: 1 },

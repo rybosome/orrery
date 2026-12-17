@@ -176,7 +176,7 @@ export function createTimeStore(config: SceneTimeDefinition) {
 
   /**
    * Toggle playback direction while maintaining approximate speed.
-   * If paused, starts reverse using the provided default (fallback: -1 day/s).
+   * If paused, starts reverse using the provided default.
    */
   const reverse = (defaultResumeRateSecPerSec?: number) => {
     if (state.rateSecPerSec === 0) {
@@ -188,7 +188,7 @@ export function createTimeStore(config: SceneTimeDefinition) {
 
   /**
    * Set direction to forward if currently going backward.
-   * If paused, starts forward using the provided default (fallback: 1 day/s).
+   * If paused, starts forward using the provided default.
    */
   const forward = (defaultResumeRateSecPerSec?: number) => {
     if (state.rateSecPerSec === 0) {
