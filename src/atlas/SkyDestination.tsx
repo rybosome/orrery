@@ -53,9 +53,12 @@ export function SkyDestination({
     [show, destination],
   )
   useEffect(() => {
-    if (!show) return
     const outside = (e: PointerEvent) => {
-      if (!overlay.current?.contains(e.target as Node)) setShow(false)
+      if (overlay.current?.contains(e.target as Node)) return
+      // Camera gestures cancel the canvas's default pointer handling, so they
+      // won't move focus off the diamond after keyboard dismissal.
+      trigger.current?.blur()
+      if (show) setShow(false)
     }
     const key = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
@@ -65,7 +68,7 @@ export function SkyDestination({
       }
     }
     document.addEventListener('pointerdown', outside)
-    document.addEventListener('keydown', key)
+    if (show) document.addEventListener('keydown', key)
     return () => {
       document.removeEventListener('pointerdown', outside)
       document.removeEventListener('keydown', key)
