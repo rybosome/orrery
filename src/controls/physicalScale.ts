@@ -24,31 +24,43 @@ export function faceStarPose(
   orbitUp: OrbitUp,
   home?: CameraControllerState,
 ) {
-  const outward = toStar.clone().normalize().negate()
-  const up = north.clone().projectOnPlane(outward).normalize()
   const portrait = aspect < 1
   const halfHeight = Math.tan(THREE.MathUtils.degToRad(fovDeg / 2))
   // Use the same 30,000 km field for terrestrial arrivals. Back up for larger planets.
   const span = Math.max(30_000 / KM_PER_UNIT, planetRadius * 4)
   const depth = span / viewSpan(1, fovDeg, aspect)
-  // Offset parallel to the image plane, preserving the exact scale at the target.
-  // Reserve room for the near limb with wide lenses.
-  const shift = Math.atan2(planetRadius * (fovDeg > 70 ? 0.48 : 0.72), depth)
-  const radius = depth / Math.cos(shift)
-  // Retain the authored hemisphere and roll when the star fits beside it.
-  // The off-axis look keeps the same field width at the planet's center.
   if (home && !portrait) {
-    const preferred = { ...home, radius, lookYaw: shift, lookPitch: 0 }
+    // Keep the complete authored aim. Only the distance changes to match the shared field.
+    const radius = depth / (Math.cos(home.lookYaw) * Math.cos(home.lookPitch))
+    const preferred = { ...home, radius }
     const camera = new THREE.PerspectiveCamera(fovDeg, aspect)
     if (orbitUp === 'z') camera.up.set(0, 0, 1)
     new CameraController(preferred, { orbitUp }).applyToCamera(camera)
-    const star = toStar.clone().applyQuaternion(camera.quaternion.invert())
-    const x = star.x / (-star.z * aspect * halfHeight)
-    const y = star.y / (-star.z * halfHeight)
-    if (star.z < 0 && x > -0.9 && x < -0.25 && Math.abs(y) < 0.8) return preferred
+    const star = toStar.clone().applyQuaternion(camera.quaternion.clone().invert())
+    const halfField = -star.z * halfHeight
+    // Leave clearance around Earth's limb and the top and bottom of the frame.
+    if (star.z < 0 && star.x < -0.55 * halfField && Math.abs(star.y) < 0.8 * halfField) {
+      // On narrower screens orbit just enough to bring the Sun inside the left
+      // edge. Rotate the position and aim together so Earth stays centered.
+      const turn = Math.atan2(-star.x, -star.z) - Math.atan(0.92 * aspect * halfHeight)
+      if (turn <= 0) return preferred
+      const axis = new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion)
+      camera.position.sub(home.target).applyAxisAngle(axis, turn).add(home.target)
+      camera.rotateY(turn)
+      return CameraController.stateFromPose(
+        { position: camera.position, quaternion: camera.quaternion, target: home.target },
+        orbitUp,
+      )
+    }
   }
+  // Keep Earth centered in the adaptive view too. For other planets, offset
+  // parallel to the image plane, reserving room for the near limb with wide lenses.
+  const shift = home ? 0 : Math.atan2(planetRadius * (fovDeg > 70 ? 0.48 : 0.72), depth)
+  const radius = depth / Math.cos(shift)
   const starAngle = Math.atan(0.74 * halfHeight * (portrait ? 1 : Math.min(aspect, 1.8)))
   // In portrait, put the star above the planet. In landscape, put it to the left.
+  const outward = toStar.clone().normalize().negate()
+  const up = north.clone().projectOnPlane(outward).normalize()
   const axis = portrait ? outward.clone().cross(up).normalize() : up.clone().negate()
   const position = outward
     .clone()

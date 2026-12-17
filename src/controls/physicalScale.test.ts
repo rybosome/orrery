@@ -55,17 +55,32 @@ for (const { name, up, pole, radius, distance, star } of cases) {
   })
 }
 
-it('preserves Earth’s original viewing angle and roll while making room for the Sun', () => {
+it('keeps the complete Earth home orientation when the Sun already fits', () => {
   const home = SOL_HOME_POSES.get('EARTH')!
   const sun = new Vector3(26.499, -132.757, -57.557)
   const pose = faceStarPose(sun, 0.006371, cases[0].pole, 50, 1.6, 'z', home)
-  expect(pose).toMatchObject({ yaw: home.yaw, pitch: home.pitch, lookRoll: home.lookRoll })
-  expect(viewSpan(pose.radius * Math.cos(pose.lookYaw), 50, 1.6)).toBeCloseTo(0.03, 8)
-  // Across the orbit, the fixed home view would put the Sun behind the camera.
-  const opposite = sun.clone().negate()
-  expect(faceStarPose(opposite, 0.006371, cases[0].pole, 50, 1.6, 'z', home)).toEqual(
-    faceStarPose(opposite, 0.006371, cases[0].pole, 50, 1.6, 'z'),
-  )
+  expect(pose).toEqual({ ...home, radius: pose.radius })
+})
+
+it.each([0.45, 1, 4 / 3, 1.6, 2.3])('keeps Earth centered and the Sun in frame at aspect %s', (aspect) => {
+  const camera = new PerspectiveCamera(50, aspect, 1e-5, 10_000)
+  camera.up.set(0, 0, 1)
+  const home = SOL_HOME_POSES.get('EARTH')!
+  // Check arrival and the opposite side of the orbit, when the Sun would be behind the home camera.
+  for (const sign of [1, -1]) {
+    const sun = new Vector3(26.499, -132.757, -57.557).multiplyScalar(sign)
+    const pose = faceStarPose(sun, 0.006371, cases[0].pole, camera.fov, aspect, 'z', home)
+    new CameraController(pose).applyToCamera(camera)
+    camera.updateMatrixWorld()
+    const earth = new Vector3().project(camera)
+    expect(Math.hypot(earth.x, earth.y)).toBeLessThan(0.005)
+    const depth = -new Vector3().applyMatrix4(camera.matrixWorldInverse).z
+    expect(viewSpan(depth, camera.fov, aspect) * KM_PER_UNIT).toBeCloseTo(30_000, 6)
+    const star = sun.project(camera)
+    expect(Math.abs(star.z)).toBeLessThan(1)
+    expect(Math.max(Math.abs(star.x), Math.abs(star.y))).toBeLessThan(0.93)
+    expect(aspect < 1 ? star.y : -star.x).toBeGreaterThan(0.5)
+  }
 })
 
 it('fits the Neptune orbit in portrait with the shared range', () => {
