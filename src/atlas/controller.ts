@@ -27,7 +27,7 @@ export function mountChart({ canvas, anchor, home, onSelect, report }: AtlasOpti
   let hover: Pick | null = null
   let selection: Target | null = null
   let hits: ReturnType<typeof drawChart>['hits'] = []
-  let view = overview(),
+  let view = overview(home),
     goal = view,
     from = view,
     start = 0,
@@ -74,9 +74,9 @@ export function mountChart({ canvas, anchor, home, onSelect, report }: AtlasOpti
       const t = fade(0, 1, f)
       const span = from.span * (goal.span / from.span) ** t
       // Follow the same solar-to-galactic curve during a long return trip.
-      const a = overview(from.span),
-        b = overview(goal.span),
-        at = overview(span)
+      const a = overview(home, from.span),
+        b = overview(home, goal.span),
+        at = overview(home, span)
       view = {
         span,
         x: at.x + (from.x - a.x) * (1 - t) + (goal.x - b.x) * t,
@@ -104,13 +104,13 @@ export function mountChart({ canvas, anchor, home, onSelect, report }: AtlasOpti
   }
   function fit() {
     select(null)
-    move(overview(), clamp(Math.abs(Math.log(view.span / nearby)) * 215, 260, 1600))
+    move(overview(home), clamp(Math.abs(Math.log(view.span / nearby)) * 215, 260, 1600))
   }
   function magnify(amount: number, immediate = false, pointer?: Point) {
     if (!amount) return
     const unit = Math.min(w, h)
     const focus = pointer && unit ? { x: (pointer.x - w / 2) / unit, y: (pointer.y - h / 2) / unit } : undefined
-    const next = zoom(goal, amount, focus)
+    const next = zoom(home, goal, amount, focus)
     if (!next) {
       report('Local detail ends here. Use the target to return to both systems.')
       return
@@ -124,12 +124,11 @@ export function mountChart({ canvas, anchor, home, onSelect, report }: AtlasOpti
     move(pan(view, -dx * ly, -dy * ly))
   }
   function center(target: Target) {
-    const span =
-      target.kind === 'cluster'
-        ? clamp(target.distance * 0.5, 470, 12500)
-        : target.kind === 'system'
-          ? nearby
-          : clamp(view.span / 2, 12, 150)
+    if (target.kind === 'system') {
+      move(overview(home), 490)
+      return
+    }
+    const span = target.kind === 'cluster' ? clamp(target.distance * 0.5, 470, 12500) : clamp(view.span / 2, 12, 150)
     move({ x: target.x, y: target.y, span }, 490)
   }
   function coords(e: MouseEvent) {

@@ -3,24 +3,28 @@ import { expect, test, type Page, type Locator } from '@playwright/test'
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 
 async function openAtlas(page: Page) {
-  const launch = button(page, 'Star atlas')
+  const launch = button(page, 'Expand controls')
   await expect(launch).toBeVisible({ timeout: 60000 })
   await launch.click()
-  const map = page.locator('.atlasMap canvas')
+  const tabs = page.getByRole('tab')
+  await expect(tabs.first()).toHaveText('ATLAS')
+  await expect(tabs.first()).toHaveAttribute('aria-selected', 'true')
+  await expect(tabs.nth(1)).toHaveText('TIME')
+  const map = page.getByRole('tabpanel', { name: 'ATLAS' }).locator('canvas')
   await expect(map).toHaveAttribute('data-region', 'Solar neighborhood')
   return map
 }
 
-// The opening field is 55 ly across, centered on the pair.
-async function positions(canvas: Locator) {
+// The opening field is 55 ly across, centered on the current system.
+async function positions(canvas: Locator, fromTrappist = false) {
   const { x, y, width, height } = (await canvas.boundingBox())!
   const scale = Math.min(width, height) / 55
-  const dx = 10.442 * scale,
-    dy = 3.86 * scale
-  return {
-    sun: { x: x + width / 2 + dx, y: y + height / 2 + dy },
-    trappist: { x: x + width / 2 - dx, y: y + height / 2 - dy },
-  }
+  const dx = 20.885 * scale,
+    dy = 7.719 * scale
+  const center = { x: x + width / 2, y: y + height / 2 }
+  const sun = fromTrappist ? { x: center.x + dx, y: center.y + dy } : center
+  const trappist = fromTrappist ? center : { x: center.x - dx, y: center.y - dy }
+  return { sun, trappist }
 }
 
 async function isOrange(canvas: Locator, p: { x: number; y: number }) {
@@ -34,11 +38,14 @@ async function isOrange(canvas: Locator, p: { x: number; y: number }) {
   }, p)
 }
 
-// The distance badge only illuminates the midpoint while hovering over the destination.
+// Sample the distance badge half way from Sol to TRAPPIST-1.
 async function midpointInk(canvas: Locator) {
   return canvas.evaluate((el) => {
     const map = el as HTMLCanvasElement
-    const { data } = map.getContext('2d')!.getImageData(map.width / 2 - 42, map.height / 2 - 8, 84, 16)
+    const scale = Math.min(map.width, map.height) / 55
+    const { data } = map
+      .getContext('2d')!
+      .getImageData(map.width / 2 - 10.442 * scale - 42, map.height / 2 - 3.86 * scale - 8, 84, 16)
     let bright = 0
     for (let i = 1; i < data.length; i += 4) if (data[i] > 180) bright++
     return bright
@@ -53,17 +60,27 @@ test('the sky and atlas offer the same trip, with the destination reversed on ar
     if (r.url().includes('/static/atlas/')) layers.push(r.url())
   })
   await page.goto('/sol')
-  await expect(button(page, 'Star atlas')).toBeVisible({ timeout: 60000 })
+  await expect(button(page, 'Expand controls')).toBeVisible({ timeout: 60000 })
   await page.mouse.move(790, 340)
   await page.mouse.down()
   await page.mouse.move(423, 337, { steps: 6 })
   await page.mouse.up()
-  await button(page, 'Explore TRAPPIST-1 in the sky').click({ timeout: 10000 })
+  const marker = button(page, 'Explore TRAPPIST-1 in the sky')
+  const label = marker.getByText('TRAPPIST-1')
+  await expect(marker).toBeVisible()
+  await expect(label).toBeHidden()
+  await marker.hover()
+  await expect(label).toBeVisible()
+  await marker.click()
+  await expect(label).toBeHidden()
   const card = page.locator('.chartCallout section')
   const skyText = await card.innerText()
   const outbound = page.getByRole('link', { name: 'Travel to TRAPPIST-1 b' })
   await expect(outbound).toHaveAttribute('href', '/trappist-1')
   await button(page, 'Close details').click()
+  await expect(marker).not.toBeFocused()
+  await expect(marker).toHaveCSS('box-shadow', 'none')
+  await expect(label).toBeHidden()
   expect(layers).toHaveLength(0)
 
   const map = await openAtlas(page)
@@ -76,8 +93,11 @@ test('the sky and atlas offer the same trip, with the destination reversed on ar
   await page.mouse.move(trappist.x, trappist.y)
   await expect.poll(() => midpointInk(map)).toBeGreaterThan(40)
   await page.mouse.click(trappist.x, trappist.y)
-  await page.mouse.move(450, 480)
+  await page.mouse.move(500, 480)
+  await expect.poll(() => midpointInk(map)).toBeGreaterThan(40)
+  await button(page, 'Close details').click()
   await expect.poll(() => midpointInk(map)).toBeLessThan(40)
+  await page.mouse.click(trappist.x, trappist.y)
   await expect(card).toBeVisible()
   expect(await card.innerText()).toBe(skyText)
   await expect(page.locator('.chartCallout polyline')).toHaveAttribute('points', /^[\d.]+,[\d.]+ /)
@@ -93,10 +113,11 @@ test('the sky and atlas offer the same trip, with the destination reversed on ar
   await expect(page).toHaveURL(/\/trappist-1$/)
   await page.setViewportSize({ width: 390, height: 844 })
   const there = await openAtlas(page)
-  const reverse = await positions(there)
+  const reverse = await positions(there, true)
   expect(await isOrange(there, reverse.sun)).toBe(true)
   expect(await isOrange(there, reverse.trappist)).toBe(false)
   await page.mouse.click(reverse.sun.x, reverse.sun.y)
+  await expect(card).toContainText('Sol (our system)')
   const back = page.getByRole('link', { name: 'Travel to Earth' })
   await expect(back).toHaveAttribute('href', '/sol')
   const rect = (await card.boundingBox())!
@@ -106,29 +127,41 @@ test('the sky and atlas offer the same trip, with the destination reversed on ar
   await expect(page).toHaveURL(/\/sol$/)
 })
 
-test('one camera spans the neighborhood and disk, with separate pane and expanded guides', async ({ page }) => {
-  test.setTimeout(100_000)
+test('atlas preserves the guide and camera across sizes and recenters when reopened', async ({ page }) => {
+  test.setTimeout(150_000)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/sol')
   const map = await openAtlas(page)
-  await expect(button(page, 'Range rings')).toHaveAttribute('aria-pressed', 'true')
-  await button(page, 'Hide guides').click()
+  const guides = page.getByRole('combobox', { name: 'Chart guides' })
+  await expect(guides).toHaveValue('rings')
+  await guides.selectOption('grid')
   await button(page, 'Expand atlas').click()
-  await expect(button(page, 'Grid lines')).toHaveAttribute('aria-pressed', 'true')
+  await expect(guides).toHaveValue('grid')
+  await page.keyboard.press('g')
+  await expect(guides).toHaveValue('off')
   await map.hover()
   for (let i = 0; i < 17; i++) await page.mouse.wheel(i % 2 ? 200 : -135, 120)
   await expect(map).toHaveAttribute('data-region', 'Milky Way')
   await page.keyboard.press('Escape')
-  await expect(button(page, 'Hide guides')).toHaveAttribute('aria-pressed', 'true')
+  await expect(guides).toHaveValue('off')
   await expect(map).toHaveAttribute('data-region', 'Milky Way')
-  await button(page, 'Fit both systems').click()
+  await button(page, 'Center on current system').click()
   await expect(map).toHaveAttribute('data-region', 'Solar neighborhood')
   const { sun } = await positions(map)
   await page.mouse.click(sun.x, sun.y)
   await expect(page.getByText('Current system')).toBeVisible()
   await expect(page.locator('.chartCallout a')).toHaveCount(0)
   await page.keyboard.press('Escape')
+  await page.keyboard.press('ArrowRight')
+  await page.getByRole('tab', { name: 'TIME' }).click()
+  await expect(map).toHaveCount(0)
+  await page.getByRole('tab', { name: 'ATLAS' }).click()
+  await expect(map).toBeVisible()
+  await expect(guides).toHaveValue('off')
+  await page.mouse.click(sun.x, sun.y)
+  await expect(page.getByText('Current system')).toBeVisible()
+  await page.keyboard.press('Escape')
   await page.keyboard.press('Escape')
   await expect(map).toHaveCount(0)
-  await expect(button(page, 'Star atlas')).toBeFocused()
+  await expect(button(page, 'Expand controls')).toBeFocused()
 })

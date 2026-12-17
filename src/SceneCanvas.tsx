@@ -33,6 +33,7 @@ import { snapshotCameraToControllerState, type SceneSnapshotRestore } from './sn
 import type { SceneSnapshotV2 } from './snapshot/sceneSnapshotV2.js'
 
 import { SkyDestination, type SkyHandle } from './atlas/SkyDestination'
+import type { Guide } from './atlas/draw'
 import { systems } from './atlas/systems'
 
 const StarAtlas = lazy(() => import('./atlas/StarAtlas'))
@@ -45,7 +46,7 @@ function planetScaleSliderForMultiplier(multiplier: number): number {
   return THREE.MathUtils.clamp(Math.round(20 * Math.log10(multiplier)), 0, PLANET_SCALE_SLIDER_MAX)
 }
 
-type AdvancedPaneId = 'time' | 'scale' | 'guides' | 'orbits' | 'system' | 'rendering'
+type AdvancedPaneId = 'atlas' | 'time' | 'scale' | 'guides' | 'orbits' | 'system' | 'rendering'
 
 type AdvancedHelpTopicId =
   | 'zoom'
@@ -65,6 +66,7 @@ type AdvancedHelpTopicId =
   | 'j2000Axes'
 
 const ADVANCED_PANES: Array<{ id: AdvancedPaneId; tabLabel: string; title: string; summary: string }> = [
+  { id: 'atlas', tabLabel: 'ATLAS', title: 'Star atlas', summary: '' },
   {
     id: 'time',
     tabLabel: 'TIME',
@@ -325,24 +327,17 @@ export function SceneCanvas({
   const [sunPostprocessBloomResolutionScale, setSunPostprocessBloomResolutionScale] = useState(sunBloomResolutionScale)
 
   // Advanced tuning sliders (ephemeral, local state only)
-  const [advancedPane, setAdvancedPane] = useState<AdvancedPaneId>('time')
+  const homeSystem = systems.find((s) => s.scene === definition.id)
+  const destination = systems.find((s) => s !== homeSystem)
+  const panes = homeSystem ? ADVANCED_PANES : ADVANCED_PANES.filter((p) => p.id !== 'atlas')
+  const [atlasGuide, setAtlasGuide] = useState<Guide>('rings')
+  const [advancedPane, setAdvancedPane] = useState<AdvancedPaneId>(panes[0].id)
   const [advancedHelpTopic, setAdvancedHelpTopic] = useState<AdvancedHelpTopicId | null>(null)
   const [snapshotShareState, setSnapshotShareState] = useState(() => ({ ...INITIAL_SNAPSHOT_SHARE_STATE }))
 
   const controlsTabsId = useId()
 
-  const activeAdvancedPane = useMemo(() => {
-    const found = ADVANCED_PANES.find((p) => p.id === advancedPane)
-    if (found) return found
-
-    const fallback = ADVANCED_PANES[0]
-    if (fallback) return fallback
-
-    // Defensive fallback: keep the UI from crashing if the panes list ever
-    // becomes empty/conditional.
-    const label = advancedPane.toUpperCase()
-    return { id: advancedPane, tabLabel: label, title: label, summary: '' }
-  }, [advancedPane])
+  const activeAdvancedPane = panes.find((p) => p.id === advancedPane) ?? panes[0]
 
   const [cameraFovDeg, setCameraFovDeg] = useState(definition.viewer.cameraFovDeg)
 
@@ -448,13 +443,11 @@ export function SceneCanvas({
     twinkleEnabled,
   })
 
-  const [atlasOpen, setAtlasOpen] = useState(false)
-  const atlasButton = useRef<HTMLButtonElement>(null)
+  const controlsButton = useRef<HTMLButtonElement>(null)
   const skyDestination = useRef<SkyHandle>(null)
-  const homeSystem = systems.find((s) => s.scene === definition.id)
-  const destination = systems.find((s) => s !== homeSystem)
   // Control pane starts collapsed on all screen sizes.
   const [overlayOpen, setOverlayOpen] = useState(false)
+  const atlasOpen = overlayOpen && advancedPane === 'atlas'
   const [panModeEnabled, setPanModeEnabled] = useState(false)
   // New: Look mode toggle for touch - when enabled, 1-finger drag does free-look instead of orbit
   const [lookModeEnabled, setLookModeEnabled] = useState(false)
@@ -1569,10 +1562,8 @@ export function SceneCanvas({
           <div className="sceneOverlayHeader">
             <button
               className="sceneOverlayToggle"
-              onClick={() => {
-                setAtlasOpen(false)
-                setOverlayOpen((v) => !v)
-              }}
+              ref={controlsButton}
+              onClick={() => setOverlayOpen((v) => !v)}
               type="button"
               aria-expanded={overlayOpen}
               aria-controls="scene-overlay-body"
@@ -1583,34 +1574,10 @@ export function SceneCanvas({
 
             <div className="sceneOverlayHeaderTitle">CONTROLS</div>
 
-            {homeSystem && (
-              <button
-                className={`btn atlasLaunch ${atlasOpen ? 'btn--active' : ''}`}
-                ref={atlasButton}
-                type="button"
-                aria-expanded={atlasOpen}
-                aria-controls="star-atlas"
-                onClick={() => {
-                  setOverlayOpen(false)
-                  skyDestination.current?.dismiss()
-                  setAtlasOpen((v) => !v)
-                }}
-              >
-                <svg width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" viewBox="0 0 20 20">
-                  <circle cx="10" cy="10" r="6.5" />
-                  <ellipse cx="10" cy="10" rx="10" ry="3" transform="rotate(-35 10 10)" />
-                  <circle cx="10" cy="10" r="1" />
-                </svg>
-                Star atlas
-              </button>
-            )}
             <div className="sceneOverlayHeaderActions">
               <button
                 className="helpButton"
-                onClick={() => {
-                  setAtlasOpen(false)
-                  setHelpOpen(true)
-                }}
+                onClick={() => setHelpOpen(true)}
                 type="button"
                 aria-label="Orrery help"
                 title="Help (?)"
@@ -1643,7 +1610,7 @@ export function SceneCanvas({
             <div id="scene-overlay-body" className="sceneOverlayBody">
               <div className="advancedPanel">
                 <div className="advancedTabs" role="tablist" aria-label="Controls panes">
-                  {ADVANCED_PANES.map((pane) => {
+                  {panes.map((pane, index) => {
                     const tabId = `${controlsTabsId}-tab-${pane.id}`
                     const panelId = `${controlsTabsId}-panel-${pane.id}`
 
@@ -1658,6 +1625,21 @@ export function SceneCanvas({
                         aria-controls={panelId}
                         tabIndex={advancedPane === pane.id ? 0 : -1}
                         onClick={() => setAdvancedPane(pane.id)}
+                        onKeyDown={(event) => {
+                          const moves: Partial<Record<string, number>> = {
+                            ArrowRight: index + 1,
+                            ArrowLeft: index - 1,
+                            Home: 0,
+                            End: panes.length - 1,
+                          }
+                          const next = moves[event.key]
+                          if (next == null) return
+                          event.preventDefault()
+                          event.stopPropagation()
+                          const id = panes[(next + panes.length) % panes.length].id
+                          setAdvancedPane(id)
+                          document.getElementById(`${controlsTabsId}-tab-${id}`)?.focus()
+                        }}
                       >
                         {pane.tabLabel}
                       </button>
@@ -1665,10 +1647,33 @@ export function SceneCanvas({
                   })}
                 </div>
 
-                <div className="advancedPaneHeader">
-                  <div className="advancedPaneTitle">{activeAdvancedPane.title}</div>
-                  <div className="advancedPaneSummary">{activeAdvancedPane.summary}</div>
-                </div>
+                {atlasOpen && homeSystem ? (
+                  <div
+                    className="atlasPane"
+                    role="tabpanel"
+                    id={`${controlsTabsId}-panel-atlas`}
+                    aria-labelledby={`${controlsTabsId}-tab-atlas`}
+                  >
+                    <Suspense fallback={<div role="status">Opening star atlas…</div>}>
+                      <StarAtlas
+                        home={homeSystem}
+                        guide={atlasGuide}
+                        setGuide={setAtlasGuide}
+                        helpOpen={helpOpen}
+                        onHelp={() => setHelpOpen(true)}
+                        onClose={() => {
+                          setOverlayOpen(false)
+                          controlsButton.current?.focus()
+                        }}
+                      />
+                    </Suspense>
+                  </div>
+                ) : (
+                  <div className="advancedPaneHeader">
+                    <div className="advancedPaneTitle">{activeAdvancedPane.title}</div>
+                    <div className="advancedPaneSummary">{activeAdvancedPane.summary}</div>
+                  </div>
+                )}
 
                 {/* Pane: SCALE */}
                 {advancedPane === 'scale' ? (
@@ -2346,28 +2351,8 @@ export function SceneCanvas({
           ref={skyDestination}
           home={homeSystem}
           destination={destination}
-          onOpen={() => {
-            setAtlasOpen(false)
-            setOverlayOpen(false)
-          }}
+          onOpen={() => setOverlayOpen(false)}
         />
-      )}
-      {atlasOpen && homeSystem && (
-        <Suspense
-          fallback={
-            <div role="status" className="sceneBootNotice">
-              Opening star atlas…
-            </div>
-          }
-        >
-          <StarAtlas
-            home={homeSystem}
-            onClose={() => {
-              setAtlasOpen(false)
-              atlasButton.current?.focus()
-            }}
-          />
-        </Suspense>
       )}
       {/* Render HUD overlays */}
       {showRenderHud && <RenderHud stats={hudStats} />}

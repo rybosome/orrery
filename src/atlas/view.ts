@@ -1,4 +1,4 @@
-import { trappist, type Point } from './systems'
+import type { Point, System } from './systems'
 
 /** Light-years across the shorter viewport dimension. */
 export type View = Point & { span: number }
@@ -18,11 +18,11 @@ export function fade(a: number, b: number, n: number) {
   return t * t * (3 - 2 * t)
 }
 
-/** Keep both systems framed locally and reveal the center of the disk at large scales. */
-export function overview(span = nearby): View {
-  const pair = (1 - fade(nearby, 600, span)) * 0.5
+/** Start at the active system and converge on the same Galactic center from either scene. */
+export function overview(home: System, span = nearby): View {
+  const local = 1 - fade(nearby, 600, span)
   const disk = fade(5700, 109000, span) ** 0.72
-  return { span, x: trappist.x * pair, y: trappist.y * pair - centerDistance * disk }
+  return { span, x: home.x * local, y: home.y * local - centerDistance * disk }
 }
 
 /** Bound empty space at the catalog and galaxy edges. */
@@ -45,7 +45,7 @@ export function pan(view: View, dx: number, dy: number): View {
 }
 
 /** Return null at the local limit of detail away from the solar neighborhood. */
-export function zoom(view: View, delta: number, focus?: Point): View | null {
+export function zoom(home: System, view: View, delta: number, focus?: Point): View | null {
   const span = clamp(view.span * Math.exp(delta), 4, galaxy)
   // Below the opening scale, zoom into the point under the pointer.
   // Its offset is expressed in fractions of the shorter viewport dimension.
@@ -53,8 +53,8 @@ export function zoom(view: View, delta: number, focus?: Point): View | null {
     const deltaSpan = Math.min(view.span, nearby) - span
     return pan({ ...view, span }, focus.x * deltaSpan, focus.y * deltaSpan)
   }
-  const start = overview(view.span),
-    end = overview(span)
+  const start = overview(home, view.span),
+    end = overview(home, span)
   const dx = view.x - start.x,
     dy = view.y - start.y
   // Once panned far from the solar path, hold the point at the middle of the chart.

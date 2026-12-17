@@ -34,7 +34,8 @@ describe('HelpOverlay', () => {
     const html = renderToStaticMarkup(<HelpOverlay isOpen={true} definition={SOL_SCENE} onClose={() => {}} />)
 
     expect(html).toContain('Orrery Help')
-    expect(html).toContain('Solar System')
+    expect(html).toContain('Sol (our system)')
+    expect(html).toContain('ATLAS')
     expect(html).toContain('Sun, 8 planets, and 1 moon')
     expect(html).toContain('1950-01-01 to 2050-01-01 UTC')
     expect(html).toContain('J2000')

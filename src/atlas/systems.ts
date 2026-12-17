@@ -28,8 +28,8 @@ export const separation = 40.5
 export const sun: System = {
   kind: 'system',
   scene: 'sol',
-  name: 'Sun',
-  title: 'Solar System',
+  name: 'Sol',
+  title: 'Sol (our system)',
   description: 'Eight planets orbit the Sun, from Mercury to Neptune.',
   arrival: 'Earth',
   x: 0,

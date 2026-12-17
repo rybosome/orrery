@@ -2,18 +2,18 @@
 
 Orrery is an interactive 3D planetary-system viewer that runs real [SPICE](https://naif.jpl.nasa.gov/naif/toolkit.html) ephemeris calculations directly in the browser. Powered by [`tspice`](https://github.com/rybosome/tspice) (a TypeScript/WebAssembly wrapper for NASA's SPICE toolkit), Three.js, and React, it renders real orbital geometry while clearly separating measured observations from modeling assumptions and artistic interpretation.
 
-[Explore the Solar System](https://orrery.ryboso.me/sol) · [Explore TRAPPIST-1](https://orrery.ryboso.me/trappist-1)
+[Explore Sol (our system)](https://orrery.ryboso.me/sol) · [Explore TRAPPIST-1](https://orrery.ryboso.me/trappist-1)
 
 ![Earth and Sun in Orrery](public/orrery-earth-lighting.png)
 
 ## Scenes
 
-- **Solar System (`/sol`)** — The Sun, eight planets, and Earth's Moon from 1950 to 2050 UTC, computed from unmodified NASA NAIF generic kernels.
+- **Sol (`/sol`)** — The Sun, eight planets, and Earth's Moon from 1950 to 2050 UTC, computed from unmodified NASA NAIF generic kernels.
 - **TRAPPIST-1 (`/trappist-1`)** — The nearby ultra-cool dwarf star and its seven rocky exoplanets from 2015 to 2019 UTC, driven by a custom eight-body SPICE kernel pack fit to transit-timing observations (Agol et al. 2021). Selecting any body opens **Research & art**, separating telescope measurements, orbital and spin assumptions, and artistic interpretation such as _The Drowned Ring_ on b and _The Crossing_ on c. See [What we know about TRAPPIST-1](custom-kernels/trappist-1/README.md).
 
 In either scene, click or tap any body to focus it and inspect live SPICE state vectors and physical properties. Expand **Controls** to scrub or play time, toggle orbit paths, labels, or reference axes, switch between `planetary` (true-to-scale) and `solar` (system-wide) presets, or generate a shareable snapshot link under **Controls → System**. Press `?` in the viewer for full camera controls and keyboard shortcuts.
 
-Open the [**Star atlas**](docs/star-atlas.md) beside **Controls** to explore the solar neighborhood and zoom out to the Milky Way. Select the orange marker in the chart or the sky to travel between systems. The [atlas notes](docs/star-atlas.md#sources-and-adaptations) cover projection, catalog sampling, image credits and licenses.
+Open [**Controls → Atlas**](docs/star-atlas.md) to explore the solar neighborhood and zoom out to the Milky Way. Select the orange marker in the chart or the sky to travel between systems. The [atlas notes](docs/star-atlas.md#sources-and-adaptations) cover projection, catalog sampling, image credits and licenses.
 
 ## Running locally
 
@@ -61,6 +61,6 @@ A few core conventions tie the codebase together:
 
 ## Data & credits
 
-- **NAIF Generic Kernels:** The Solar System scene ships unmodified kernels from NASA's Navigation and Ancillary Information Facility (`naif0012.tls`, `pck00011.tpc`, `de432s.bsp`) under `public/static/kernels/naif/`, redistributed in accordance with [NAIF's rules](https://naif.jpl.nasa.gov/naif/rules.html).
+- **NAIF Generic Kernels:** The Sol scene ships unmodified kernels from NASA's Navigation and Ancillary Information Facility (`naif0012.tls`, `pck00011.tpc`, `de432s.bsp`) under `public/static/kernels/naif/`, redistributed in accordance with [NAIF's rules](https://naif.jpl.nasa.gov/naif/rules.html).
 - **TRAPPIST-1 kernels:** Validated custom kernel pack under `public/static/kernels/trappist-1/`; see [the TRAPPIST-1 release notes](custom-kernels/trappist-1/release.md) for sources, checksums, and coverage.
 - **Image credits:** Full attribution for textures, icons, and artwork is maintained in [CREDITS.md](CREDITS.md) (generated from [assets/attribution.json](assets/attribution.json)).

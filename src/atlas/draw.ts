@@ -58,6 +58,7 @@ export function drawChart(ctx: CanvasRenderingContext2D, chart: Chart) {
   const hits: Hit[] = []
   const avoid: Box[] = [
     [0, 0, 181, 53],
+    [w - 155, 0, w, 53],
     [w - 62, h - 133, w, h],
     [0, h - 49, 145, h],
   ]
@@ -104,7 +105,7 @@ export function drawChart(ctx: CanvasRenderingContext2D, chart: Chart) {
   }
   function drawGuides() {
     if (guide === 'off') return
-    const { x, y } = project(guide === 'rings' && selection ? selection : home)
+    const { x, y } = project(home)
     const step = interval((wide ? 158 : 118) / pp),
       gap = pp * step
     ctx.save()
@@ -113,7 +114,7 @@ export function drawChart(ctx: CanvasRenderingContext2D, chart: Chart) {
       for (let i = Math.ceil(-x / gap); x + i * gap < w; i++) {
         const u = x + i * gap
         line(u, 0, u, h, i ? '#80dcb326' : '#94ebce57')
-        if (u > 190 && u < w - 45) text(format(i * step), u + 4, 13, '#85c7ae', 10)
+        if (u > 190 && u < w - 155) text(format(i * step), u + 4, 13, '#85c7ae', 10)
         for (let j = Math.ceil(-y / gap); y + j * gap < h; j++) {
           const v = y + j * gap
           line(u - 2, v, u + 2, v, '#9bf6cd55')
@@ -227,7 +228,7 @@ export function drawChart(ctx: CanvasRenderingContext2D, chart: Chart) {
     const d = Math.hypot(a.x - b.x, a.y - b.y)
     const split = fade(18, 36, d)
     if (split > 0) {
-      if (hover && hover !== 'neighborhood' && hover.kind === 'system' && hover !== home) {
+      if (systems.some((system) => system !== home && (hover === system || selection === system))) {
         ctx.setLineDash([3, 5])
         line(a.x, a.y, b.x, b.y, '#9eedbcbd')
         ctx.setLineDash([])
@@ -253,7 +254,7 @@ export function drawChart(ctx: CanvasRenderingContext2D, chart: Chart) {
     circle(x, y, 3, mint, mint)
     line(x, y + (top > y ? 10 : -10), left + 10, top > y ? top : top + 43, mint)
     box(left, top, width, 43, hover === 'neighborhood' ? mint : '#5c997d')
-    text(wide ? 'Solar neighborhood' : 'Sun + TRAPPIST-1', left + 10, top + 13, mint, wide ? 12 : 11, 'left', 600)
+    text(wide ? 'Solar neighborhood' : 'Sol + TRAPPIST-1', left + 10, top + 13, mint, wide ? 12 : 11, 'left', 600)
     text(view.span > 52000 ? '40.5 ly ≈ 0.04% of disk' : '40.5 ly apart  ↗', left + 10, top + 30, colorOfLabel, 10)
     ctx.restore()
     const area: Box = [left, top, left + width, top + 43]

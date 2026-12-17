@@ -6,7 +6,6 @@ import './destination.css'
 
 export type SkyHandle = {
   update: (camera: PerspectiveCamera, bodies: readonly Object3D[]) => void
-  dismiss: () => void
 }
 
 /** Track the other system in the same render pass as the planet labels. */
@@ -28,7 +27,6 @@ export function SkyDestination({
   useImperativeHandle(
     ref,
     () => ({
-      dismiss: () => setShow(false),
       update(camera, bodies) {
         const root = overlay.current!,
           button = trigger.current!
@@ -81,22 +79,24 @@ export function SkyDestination({
         hidden
         ref={trigger}
         aria-expanded={show}
-        aria-label={`Explore ${destination.title} in the sky`}
-        onClick={() => {
+        aria-label={`Explore ${destination.name} in the sky`}
+        onClick={(event) => {
+          // Keep keyboard return focus, but don't leave a pointer-activated sky marker focused.
+          if (event.detail) event.currentTarget.blur()
           onOpen()
           setShow(!show)
         }}
       >
-        <span className="labelBox">{destination.title}</span>
+        <span className="labelBox">{destination.name}</span>
       </button>
       {show && (
         <Callout
           target={destination}
           home={home}
           anchor={anchor}
-          onClose={() => {
+          onClose={(event) => {
             setShow(false)
-            trigger.current?.focus()
+            if (!event.detail) trigger.current?.focus()
           }}
         />
       )}

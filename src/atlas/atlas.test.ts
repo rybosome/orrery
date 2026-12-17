@@ -32,37 +32,40 @@ describe('sky directions', () => {
 })
 
 describe('atlas motion', () => {
-  it('can traverse both ways through every intermediate scale on the same path', () => {
-    let v = overview()
+  it.each([sun, trappist])('centers $name and follows the same zoom path in both directions', (home) => {
+    let v = overview(home)
+    expect(v).toEqual({ x: home.x, y: home.y, span: nearby })
     for (let i = 0; i < 17; i++) {
-      const next = zoom(v, step)!
+      const next = zoom(home, v, step)!
       expect(next.span).toBeGreaterThan(v.span)
-      expect(next.x).toBeCloseTo(overview(next.span).x)
-      expect(next.y).toBeCloseTo(overview(next.span).y)
+      expect(next.x).toBeCloseTo(overview(home, next.span).x)
+      expect(next.y).toBeCloseTo(overview(home, next.span).y)
       v = next
     }
-    expect(v).toEqual({ x: 0, y: -centerDistance, span: galaxy })
+    expect(v.x).toBeCloseTo(0)
+    expect(v.y).toBe(-centerDistance)
+    expect(v.span).toBe(galaxy)
     while (v.span > nearby) {
-      v = zoom(v, -step)!
-      expect(v.x).toBeCloseTo(overview(v.span).x)
-      expect(v.y).toBeCloseTo(overview(v.span).y)
+      v = zoom(home, v, -step)!
+      expect(v.x).toBeCloseTo(overview(home, v.span).x)
+      expect(v.y).toBeCloseTo(overview(home, v.span).y)
     }
-    expect(zoom(v, -50)?.span).toBe(4)
+    expect(zoom(home, v, -50)?.span).toBe(4)
   })
 
   it('keeps a star under the pointer when zooming in for a closer look', () => {
-    const v = overview()
+    const v = overview(sun)
     const offset = { x: (trappist.x - v.x) / v.span, y: (trappist.y - v.y) / v.span }
-    const next = zoom(v, -step, offset)!
+    const next = zoom(sun, v, -step, offset)!
     expect((trappist.x - next.x) / next.span).toBeCloseTo(offset.x)
     expect((trappist.y - next.y) / next.span).toBeCloseTo(offset.y)
   })
 
   it('bounds panning and stops short of imaginary local detail in a distant arm', () => {
-    const v = pan(overview(20000), 1e7, 0)
+    const v = pan(overview(sun, 20000), 1e7, 0)
     expect(v.x).toBeLessThan(40000)
-    expect(zoom(v, -step)).toBeNull()
-    expect(zoom(v, step)?.span).toBeGreaterThan(v.span)
+    expect(zoom(sun, v, -step)).toBeNull()
+    expect(zoom(sun, v, step)?.span).toBeGreaterThan(v.span)
   })
 
   it('handles pixel, line and pinch deltas consistently', () => {

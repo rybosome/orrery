@@ -39,7 +39,7 @@ export const RATE_LADDER = [
 /** The Solar System package shipped by the viewer. */
 export const SOL_SCENE = {
   id: 'sol',
-  title: 'Solar System',
+  title: 'Sol',
   kernelPack: kernels
     .custom({ origin: 'static/kernels/naif/', pathBase: 'naif/' })
     .pick(['lsk/naif0012.tls', 'pck/pck00011.tpc', 'spk/planets/de432s.bsp']),

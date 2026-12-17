@@ -1,5 +1,4 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { InfoOverlay } from '../ui/InfoOverlay'
 import { Callout } from './Callout'
 import { mountChart } from './controller'
 import type { Guide } from './draw'
@@ -8,7 +7,7 @@ import { step } from './view'
 import './atlas.css'
 
 const guides: Guide[] = ['rings', 'grid', 'off']
-const labels = { rings: 'Range rings', grid: 'Grid lines', off: 'Hide guides' }
+const labels = { rings: 'Rings', grid: 'Grid', off: 'Off' }
 
 function GuideIcon({ guide }: { guide: Guide }) {
   return (
@@ -28,14 +27,24 @@ function GuideIcon({ guide }: { guide: Guide }) {
   )
 }
 
-/** A single continuous chart, with independent compact and expanded guide preferences. */
-export default function StarAtlas({ home, onClose }: { home: System; onClose: () => void }) {
+/** The same chart and guide setting fill the tab and the expanded view. */
+export default function StarAtlas({
+  home,
+  guide,
+  setGuide,
+  helpOpen,
+  onHelp,
+  onClose,
+}: {
+  home: System
+  guide: Guide
+  setGuide: (guide: Guide) => void
+  helpOpen: boolean
+  onHelp: () => void
+  onClose: () => void
+}) {
   const [expanded, expand] = useState(false)
-  const [preferences, setPreferences] = useState<{ pane: Guide; full: Guide }>({ pane: 'rings', full: 'grid' })
-  const size = expanded ? 'full' : 'pane',
-    guide = preferences[size]
   const [selection, setSelection] = useState<Target | null>(null)
-  const [help, setHelp] = useState(false)
   const [message, report] = useState('')
   const canvas = useRef<HTMLCanvasElement>(null)
   const chart = useRef<ReturnType<typeof mountChart> | null>(null)
@@ -44,7 +53,6 @@ export default function StarAtlas({ home, onClose }: { home: System; onClose: ()
     const el = canvas.current!
     const controller = mountChart({ canvas: el, anchor, home, onSelect: setSelection, report })
     chart.current = controller
-    el.focus({ preventScroll: true })
     return () => {
       controller.dispose()
       chart.current = null
@@ -58,17 +66,15 @@ export default function StarAtlas({ home, onClose }: { home: System; onClose: ()
     const id = setTimeout(() => report(''), 3600)
     return () => clearTimeout(id)
   }, [message])
-  function chooseGuide(next: Guide) {
-    setPreferences((prev) => ({ ...prev, [size]: next }))
-  }
   function deselect() {
     chart.current?.select(null)
     canvas.current?.focus({ preventScroll: true })
   }
   useEffect(() => {
-    if (help) return
+    if (helpOpen) return
     const key = (e: KeyboardEvent) => {
       if (e.altKey || e.metaKey || e.ctrlKey || e.defaultPrevented) return
+      if (e.target instanceof HTMLSelectElement && e.key.startsWith('Arrow')) return
       const api = chart.current!
       switch (e.key.toLowerCase()) {
         case 'escape':
@@ -99,13 +105,13 @@ export default function StarAtlas({ home, onClose }: { home: System; onClose: ()
           api.fit()
           break
         case 'g':
-          setPreferences((prev) => ({ ...prev, [size]: guides[(guides.indexOf(guide) + 1) % guides.length] }))
+          setGuide(guides[(guides.indexOf(guide) + 1) % guides.length])
           break
         case 'f':
           expand((v) => !v)
           break
         case '?':
-          setHelp(true)
+          onHelp()
           break
         default:
           return
@@ -114,159 +120,115 @@ export default function StarAtlas({ home, onClose }: { home: System; onClose: ()
     }
     document.addEventListener('keydown', key)
     return () => document.removeEventListener('keydown', key)
-  }, [help, onClose, selection, expanded, guide, size])
+  }, [helpOpen, onHelp, onClose, selection, expanded, guide, setGuide])
   return (
-    <>
-      <section id="star-atlas" aria-label="Star atlas" className={`panel starAtlas ${expanded ? 'atlasExpanded' : ''}`}>
-        <div className="atlasHeader">
-          <h2>Star atlas</h2>
-          <div className="atlasGuides" role="group" aria-label="Chart guides">
+    <div className={`atlasMap ${expanded ? 'atlasExpanded' : ''}`}>
+      <div className="atlasTools">
+        <label className="atlasGuide">
+          <GuideIcon guide={guide} />
+          <select
+            aria-label="Chart guides"
+            title="Chart guides (G)"
+            value={guide}
+            onChange={(e) => setGuide(e.currentTarget.value as Guide)}
+          >
             {guides.map((g) => (
-              <button
-                key={g}
-                type="button"
-                className="btn"
-                aria-label={labels[g]}
-                title={labels[g]}
-                aria-pressed={guide === g}
-                onClick={() => chooseGuide(g)}
-              >
-                <GuideIcon guide={g} />
-              </button>
+              <option key={g} value={g}>
+                {labels[g]}
+              </option>
             ))}
-          </div>
-          <button
-            type="button"
-            className="btn"
-            title={expanded ? 'Restore atlas (F)' : 'Expand atlas (F)'}
-            aria-label={expanded ? 'Restore atlas' : 'Expand atlas'}
-            onClick={() => expand(!expanded)}
-          >
-            <svg
-              width="17"
-              height="17"
-              viewBox="0 0 20 20"
-              aria-hidden="true"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="1.5"
-            >
-              <path d={expanded ? 'M7 2v5H2m11-5v5h5M7 18v-5H2m11 5v-5h5' : 'M2 7V2h5m6 0h5v5M2 13v5h5m6 0h5v-5'} />
-            </svg>
-          </button>
-          <button
-            type="button"
-            className="btn atlasHelp"
-            aria-label="Atlas help"
-            title="Atlas help (?)"
-            onClick={() => setHelp(true)}
-          >
+          </select>
+        </label>
+        {expanded && (
+          <button className="helpButton" type="button" aria-label="Orrery help" title="Help (?)" onClick={onHelp}>
             ?
           </button>
-          <button
-            type="button"
-            className="btn atlasClose"
-            aria-label="Close atlas"
-            title="Close atlas"
-            onClick={onClose}
+        )}
+        <button
+          type="button"
+          className="btn"
+          title={expanded ? 'Restore atlas (F)' : 'Expand atlas (F)'}
+          aria-label={expanded ? 'Restore atlas' : 'Expand atlas'}
+          onClick={() => expand(!expanded)}
+        >
+          <svg
+            width="17"
+            height="17"
+            viewBox="0 0 20 20"
+            aria-hidden="true"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.5"
           >
-            ×
-          </button>
+            <path d={expanded ? 'M7 2v5H2m11-5v5h5M7 18v-5H2m11 5v-5h5' : 'M2 7V2h5m6 0h5v5M2 13v5h5m6 0h5v-5'} />
+          </svg>
+        </button>
+      </div>
+      <canvas
+        ref={canvas}
+        tabIndex={0}
+        aria-label="Star map. Drag or use arrows to pan. Scroll, pinch or use plus and minus to zoom."
+      />
+      {systems.map((s) => (
+        <button
+          key={s.scene}
+          type="button"
+          className="btn atlasKeyboard"
+          onClick={() => {
+            chart.current?.center(s)
+            chart.current?.select(s)
+          }}
+        >
+          Inspect {s.title}
+        </button>
+      ))}
+      <div className="atlasZoom">
+        <button
+          type="button"
+          className="btn"
+          aria-label="Zoom in"
+          title="Zoom in (+)"
+          onClick={() => chart.current?.magnify(-step)}
+        >
+          +
+        </button>
+        <button
+          type="button"
+          className="btn"
+          aria-label="Zoom out"
+          title="Zoom out (-)"
+          onClick={() => chart.current?.magnify(step)}
+        >
+          −
+        </button>
+        <button
+          type="button"
+          className="btn"
+          aria-label="Center on current system"
+          title="Center on current system (0)"
+          onClick={() => chart.current?.fit()}
+        >
+          <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none">
+            <circle cx="10" cy="10" r="6" />
+            <circle cx="10" cy="10" r="2" />
+            <path d="M10 1v5m0 8v5M1 10h5m8 0h5" />
+          </svg>
+        </button>
+      </div>
+      {selection && (
+        <Callout
+          target={selection}
+          home={home}
+          anchor={anchor}
+          onClose={deselect}
+          onCenter={() => chart.current?.center(selection)}
+        />
+      )}
+      {message && (
+        <div className="atlasNotice panel" role="status">
+          {message}
         </div>
-        <div className="atlasMap">
-          <canvas
-            ref={canvas}
-            tabIndex={0}
-            aria-label="Star map. Drag or use arrows to pan. Scroll, pinch or use plus and minus to zoom."
-          />
-          {systems.map((s) => (
-            <button
-              key={s.scene}
-              type="button"
-              className="btn atlasKeyboard"
-              onClick={() => {
-                chart.current?.center(s)
-                chart.current?.select(s)
-              }}
-            >
-              Inspect {s.title}
-            </button>
-          ))}
-          <div className="atlasZoom">
-            <button
-              type="button"
-              className="btn"
-              aria-label="Zoom in"
-              title="Zoom in (+)"
-              onClick={() => chart.current?.magnify(-step)}
-            >
-              +
-            </button>
-            <button
-              type="button"
-              className="btn"
-              aria-label="Zoom out"
-              title="Zoom out (-)"
-              onClick={() => chart.current?.magnify(step)}
-            >
-              −
-            </button>
-            <button
-              type="button"
-              className="btn"
-              aria-label="Fit both systems"
-              title="Fit both systems (0)"
-              onClick={() => chart.current?.fit()}
-            >
-              <svg aria-hidden="true" width="18" height="18" viewBox="0 0 20 20" stroke="currentColor" fill="none">
-                <circle cx="10" cy="10" r="6" />
-                <circle cx="10" cy="10" r="2" />
-                <path d="M10 1v5m0 8v5M1 10h5m8 0h5" />
-              </svg>
-            </button>
-          </div>
-          {selection && (
-            <Callout
-              target={selection}
-              home={home}
-              anchor={anchor}
-              onClose={deselect}
-              onCenter={() => chart.current?.center(selection)}
-            />
-          )}
-          {message && (
-            <div className="atlasNotice panel" role="status">
-              {message}
-            </div>
-          )}
-        </div>
-      </section>
-      <InfoOverlay isOpen={help} title="Star atlas" onClose={() => setHelp(false)}>
-        <p>
-          Drag or use the arrow keys to pan. Scroll vertically or pinch to zoom. The target button fits both systems.
-          Select the shared marker in the Milky Way to return.
-        </p>
-        <p>
-          Orange marks the other system. Select its star to travel. Other stars and clusters give context. Rings follow
-          your selection. The grid starts at your home system.
-        </p>
-        <p>F expands the chart, G changes guides and 0 fits both systems. Escape steps back.</p>
-        <p>
-          Looking down from Galactic north, the disk projection shows a 22.3 light-year gap. The true separation is 40.5
-          light-years. The sample is incomplete. Brightness, haze and spiral structure are illustrative.
-        </p>
-        <p>
-          Projected stars from{' '}
-          <a href="https://github.com/astronexus/HYG-Database/blob/main/hyg/README.md">David Nash, HYG 4.1</a> (
-          <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Clusters from{' '}
-          <a href="https://doi.org/10.26093/cds/vizier/bc-n1/lbbe">Hunt &amp; Reffert (2023)</a> via VizieR.
-        </p>
-        <p>
-          <a href="https://www.esa.int/media/the-best-milky-way-map-by-gaia">Milky Way illustration</a> © ESA/Gaia/DPAC,
-          Stefan Payne-Wardenaar. Green adaptation under{' '}
-          <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/">CC BY-SA 3.0 IGO</a>.
-        </p>
-      </InfoOverlay>
-    </>
+      )}
+    </div>
   )
 }

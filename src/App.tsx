@@ -33,7 +33,7 @@ function App() {
         ) : (
           <section className="sceneRouteError">
             <h2>Unknown scene</h2>
-            <a href={buildScenePath(DEFAULT_SCENE.id, import.meta.env.BASE_URL)}>Open the Solar System</a>
+            <a href={buildScenePath(DEFAULT_SCENE.id, import.meta.env.BASE_URL)}>Open Sol (our system)</a>
           </section>
         )}
       </main>

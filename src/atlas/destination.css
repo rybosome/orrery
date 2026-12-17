@@ -1,14 +1,3 @@
-.atlasLaunch.btn {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  padding: 0 9px;
-  height: 28px;
-  font: bold var(--font-size-sm) var(--font-mono);
-  letter-spacing: 0.5px;
-  text-transform: uppercase;
-  white-space: nowrap;
-}
 .skyDestination,
 .chartCallout,
 .chartCallout > svg {
@@ -47,7 +36,14 @@
   transform: rotate(45deg);
   box-shadow: 0 0 12px #ffbc7844;
 }
-.skyMarker[aria-expanded='false']:after {
+.skyMarker:focus:not(:focus-visible) {
+  box-shadow: none;
+}
+.skyMarker:not(:is(:hover, :focus-visible)) .labelBox,
+.skyMarker[aria-expanded='true'] .labelBox {
+  display: none;
+}
+.skyMarker:where([aria-expanded='false']):where(:hover, :focus-visible):after {
   content: '';
   position: absolute;
   top: 18px;
@@ -84,9 +80,6 @@
 }
 .skyMarker:is(:hover, :focus-visible) .labelBox {
   border-color: var(--phosphor-bright);
-}
-.skyMarker[aria-expanded='true'] .labelBox {
-  display: none;
 }
 .chartCallout {
   container: callout / size;
@@ -146,9 +139,24 @@
 .chartCallout .panel > .btn:hover {
   background: var(--active-bg);
 }
+.chartShortDistance {
+  display: none;
+}
+@container callout (max-height: 345px) and (max-width: 680px) {
+  .chartShortDistance {
+    display: block;
+    font: 11px var(--font-mono);
+  }
+  .chartCalloutHead:has(.chartShortDistance) + .chartDistance {
+    display: none;
+  }
+  .chartCallout .panel > .btn {
+    margin-top: 3px;
+  }
+}
 /* A short, narrow chart has no room beside the pair. Keep the marker
    and its leader visible above or below a compact card. */
-@container callout (max-height: 425px) and (max-width: 680px) {
+@container callout (max-height: 465px) and (max-width: 680px) {
   .chartCallout .panel {
     padding: 5px 9px;
   }
@@ -161,32 +169,6 @@
   .chartCallout .panel > .btn {
     min-height: 26px;
     padding-block: 4px;
-  }
-}
-@media (max-width: 383px) {
-  .sceneOverlayHeader .sceneOverlayHeaderTitle {
-    display: none;
-  }
-}
-@media (max-width: 460px) {
-  .sceneOverlayHeader .atlasLaunch {
-    margin-right: auto;
-    padding: 0 6px;
-  }
-  .sceneOverlayHeader,
-  .sceneOverlayHeader .sceneOverlayHeaderActions {
-    gap: 6px;
-  }
-  .sceneOverlay .sceneOverlayButton.mobileOnly {
-    padding-inline: 7px;
-  }
-}
-@media (max-width: 355px) {
-  .atlasLaunch svg {
-    display: none;
-  }
-  .sceneOverlay .sceneOverlayButton.mobileOnly {
-    padding-inline: 4px;
   }
 }
 @media (prefers-reduced-motion: no-preference) {

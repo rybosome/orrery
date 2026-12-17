@@ -111,20 +111,45 @@ export function HelpOverlay({ isOpen, definition, onClose }: HelpOverlayProps) {
               , a TypeScript wrapper for NASA's SPICE toolkit.
             </p>
             <p>
-              Currently viewing <strong>{definition.title}</strong> ({bodySummary}).
+              You’re viewing <strong>{definition.id === 'sol' ? 'Sol (our system)' : definition.title}</strong>. The
+              scene includes {definition.id === 'sol' ? 'the ' : ''}
+              {bodySummary}.
             </p>
           </section>
 
           <section className="helpSection">
-            <h3 className="helpSectionTitle">Visiting another system</h3>
+            <h3 className="helpSectionTitle">Star atlas &amp; travel</h3>
             <p>
-              Open <strong>Star atlas</strong> beside Controls, or select a labeled star system in the sky. An orange
-              marker shows where you can travel. Select it to see the destination and start the trip.
+              Open <strong>Controls → Atlas</strong> to find the other system, or look for the orange diamond in the
+              sky. Hover over the diamond to see its name. Click or tap either orange marker, then choose{' '}
+              <strong>Travel</strong>.
             </p>
             <p>
-              Drag the chart to pan. Scroll or pinch to zoom from nearby stars out to the Milky Way. Choose the shared
-              neighborhood marker to zoom back in.
+              Drag or use the arrow keys to pan. Scroll, pinch or press + and − to zoom. In the Milky Way, select the
+              shared neighborhood marker to return.
             </p>
+            <p>
+              The rings and grid measure from your current system. <strong>G</strong> changes guides, <strong>F</strong>{' '}
+              switches size and <strong>0</strong> recenters the map. Escape steps back.
+            </p>
+            <details>
+              <summary>Map distances, sources and credits</summary>
+              <p>
+                Looking down from Galactic north, the disk projection shows a 22.3 light-year gap. The true separation
+                is 40.5 light-years. The sample is incomplete. Brightness, haze and spiral structure are illustrative.
+              </p>
+              <p>
+                Projected stars from{' '}
+                <a href="https://github.com/astronexus/HYG-Database/blob/main/hyg/README.md">David Nash, HYG 4.1</a> (
+                <a href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>). Clusters from{' '}
+                <a href="https://doi.org/10.26093/cds/vizier/bc-n1/lbbe">Hunt &amp; Reffert (2023)</a> via VizieR.
+              </p>
+              <p>
+                <a href="https://www.esa.int/media/the-best-milky-way-map-by-gaia">Milky Way illustration</a> ©
+                ESA/Gaia/DPAC, Stefan Payne-Wardenaar. Green adaptation under{' '}
+                <a href="https://creativecommons.org/licenses/by-sa/3.0/igo/">CC BY-SA 3.0 IGO</a>.
+              </p>
+            </details>
           </section>
 
           <section className="helpSection">
@@ -259,6 +284,9 @@ export function HelpOverlay({ isOpen, definition, onClose }: HelpOverlayProps) {
               <strong>?</strong> tips):
             </p>
             <ul className="helpControlList">
+              <li>
+                <strong>ATLAS</strong> opens the neighborhood map and travel controls.
+              </li>
               <li>
                 <strong>TIME:</strong> UTC/ET clock, timeline scrubber, playback direction, speed ladder, and time
                 quantum.
