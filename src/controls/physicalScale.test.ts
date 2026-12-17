@@ -1,6 +1,7 @@
 import { PerspectiveCamera, Vector3 } from 'three'
 import { describe, expect, it } from 'vitest'
 
+import { SOL_HOME_POSES } from '../scenes/solHomePresets.js'
 import { CameraController } from './CameraController.js'
 import {
   CAMERA_LIMITS,
@@ -53,6 +54,19 @@ for (const { name, up, pole, radius, distance, star } of cases) {
     })
   })
 }
+
+it('preserves Earth’s original viewing angle and roll while making room for the Sun', () => {
+  const home = SOL_HOME_POSES.get('EARTH')!
+  const sun = new Vector3(26.499, -132.757, -57.557)
+  const pose = faceStarPose(sun, 0.006371, cases[0].pole, 50, 1.6, 'z', home)
+  expect(pose).toMatchObject({ yaw: home.yaw, pitch: home.pitch, lookRoll: home.lookRoll })
+  expect(viewSpan(pose.radius * Math.cos(pose.lookYaw), 50, 1.6)).toBeCloseTo(0.03, 8)
+  // Across the orbit, the fixed home view would put the Sun behind the camera.
+  const opposite = sun.clone().negate()
+  expect(faceStarPose(opposite, 0.006371, cases[0].pole, 50, 1.6, 'z', home)).toEqual(
+    faceStarPose(opposite, 0.006371, cases[0].pole, 50, 1.6, 'z'),
+  )
+})
 
 it('fits the Neptune orbit in portrait with the shared range', () => {
   const camera = new PerspectiveCamera(50, 0.43)

@@ -18,9 +18,14 @@ test('the unmodified arrivals show both stars with a common physical ruler', asy
     expect(box?.width).toBeCloseTo(height / 6, 0)
     // The left third contains the star. Measure the bright disk, excluding its halo.
     let lit = 0
-    for (let x = 0; x < width / 3; x++) {
-      const i = 4 * (Math.floor(height / 2) * width + x)
-      if (data[i] > 235 && data[i + 1] > 220) lit++
+    // Earth's authored orientation places the Sun just below the midline.
+    for (let y = Math.floor(height / 4); y < (3 * height) / 4; y++) {
+      let run = 0
+      for (let x = 0; x < width / 3; x++) {
+        const i = 4 * (y * width + x)
+        run = data[i] > 235 && data[i + 1] > 220 ? run + 1 : 0
+        lit = Math.max(lit, run)
+      }
     }
     diameters.push(lit)
   }

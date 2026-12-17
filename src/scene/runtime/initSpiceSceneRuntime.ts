@@ -463,6 +463,7 @@ async function buildSceneRuntime(
               next.cameraFovDeg,
               camera.aspect,
               controller.orbitUp,
+              arrival ? homePreset : undefined,
             )
         } else if (framing === 'system' || typeof framing === 'object') {
           const extentKm =

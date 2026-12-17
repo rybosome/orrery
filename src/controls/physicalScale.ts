@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 
 import { interval } from '../utils/interval.js'
-import { CameraController, type OrbitUp } from './CameraController.js'
+import { CameraController, type CameraControllerState, type OrbitUp } from './CameraController.js'
 
 export const KM_PER_UNIT = 1_000_000
 export const LIGHT_KM_S = 299_792.458
@@ -22,6 +22,7 @@ export function faceStarPose(
   fovDeg: number,
   aspect: number,
   orbitUp: OrbitUp,
+  home?: CameraControllerState,
 ) {
   const outward = toStar.clone().normalize().negate()
   const up = north.clone().projectOnPlane(outward).normalize()
@@ -34,6 +35,18 @@ export function faceStarPose(
   // Reserve room for the near limb with wide lenses.
   const shift = Math.atan2(planetRadius * (fovDeg > 70 ? 0.48 : 0.72), depth)
   const radius = depth / Math.cos(shift)
+  // Retain the authored hemisphere and roll when the star fits beside it.
+  // The off-axis look keeps the same field width at the planet's center.
+  if (home && !portrait) {
+    const preferred = { ...home, radius, lookYaw: shift, lookPitch: 0 }
+    const camera = new THREE.PerspectiveCamera(fovDeg, aspect)
+    if (orbitUp === 'z') camera.up.set(0, 0, 1)
+    new CameraController(preferred, { orbitUp }).applyToCamera(camera)
+    const star = toStar.clone().applyQuaternion(camera.quaternion.invert())
+    const x = star.x / (-star.z * aspect * halfHeight)
+    const y = star.y / (-star.z * halfHeight)
+    if (star.z < 0 && x > -0.9 && x < -0.25 && Math.abs(y) < 0.8) return preferred
+  }
   const starAngle = Math.atan(0.74 * halfHeight * (portrait ? 1 : Math.min(aspect, 1.8)))
   // In portrait, put the star above the planet. In landscape, put it to the left.
   const axis = portrait ? outward.clone().cross(up).normalize() : up.clone().negate()
