@@ -1,5 +1,5 @@
 import * as THREE from 'three'
-import type { CameraController } from '../controls/CameraController.js'
+import type { CameraController, CameraControllerState } from '../controls/CameraController.js'
 import { pickFirstIntersection } from './pick.js'
 
 export type SelectionOverlayTarget = {
@@ -11,7 +11,10 @@ export type SelectionOverlayTarget = {
 export type SceneInteractions = {
   cancelFocusTween: () => void
   selectBody: (bodyId: string | null) => void
-  focusOn: (nextTarget: THREE.Vector3, opts?: { radius?: number; immediate?: boolean }) => void
+  focusOn: (
+    nextTarget: THREE.Vector3,
+    opts?: { radius?: number; immediate?: boolean; pose?: CameraControllerState },
+  ) => void
   dispose: () => void
 }
 
@@ -255,19 +258,30 @@ export function installSceneInteractions(args: {
     invalidate()
   }
 
-  const focusOn = (nextTarget: THREE.Vector3, opts?: { radius?: number; immediate?: boolean }) => {
+  const focusOn: SceneInteractions['focusOn'] = (nextTarget, opts) => {
     cancelFocusTween()
 
     const startTarget = controller.target.clone()
     const endTarget = nextTarget.clone()
 
     const startRadius = controller.radius
-    const endRadius = opts?.radius ?? startRadius
+    const pose = opts?.pose
+    const start = controller.snapshot()
+    const endRadius = THREE.MathUtils.clamp(
+      pose?.radius ?? opts?.radius ?? startRadius,
+      controller.minRadius,
+      controller.maxRadius,
+    )
+    const duration = pose ? Math.min(1200, 440 + 50 * Math.abs(Math.log2(endRadius / startRadius))) : focusTweenMs
 
-    const immediate = Boolean(opts?.immediate)
+    const immediate = opts?.immediate || window.matchMedia('(prefers-reduced-motion: reduce)').matches
 
     // Skip tiny moves to avoid scheduling unnecessary animation frames.
-    if (immediate || (startTarget.distanceToSquared(endTarget) < 1e-16 && Math.abs(endRadius - startRadius) < 1e-9)) {
+    if (
+      immediate ||
+      (!pose && startTarget.distanceToSquared(endTarget) < 1e-16 && Math.abs(endRadius - startRadius) < 1e-9)
+    ) {
+      if (pose) controller.restore(pose)
       controller.target.copy(endTarget)
       controller.radius = endRadius
       controller.applyToCamera(camera)
@@ -280,11 +294,24 @@ export function installSceneInteractions(args: {
 
     const step = () => {
       const now = performance.now()
-      const t = THREE.MathUtils.clamp((now - startTime) / focusTweenMs, 0, 1)
+      const t = THREE.MathUtils.clamp((now - startTime) / duration, 0, 1)
       const eased = easeInOutCubic(t)
 
-      controller.target.copy(startTarget).lerp(endTarget, eased)
-      controller.radius = THREE.MathUtils.lerp(startRadius, endRadius, eased)
+      if (pose) {
+        // A constant number of doublings per step keeps long trips legible.
+        controller.radius = startRadius * (endRadius / startRadius) ** eased
+        // Follow the departure planet until the field is wide enough to pan.
+        const pan = endRadius > startRadius ? (controller.radius - startRadius) / (endRadius - startRadius) : eased
+        controller.target.copy(startTarget).lerp(endTarget, pan)
+        for (const key of ['yaw', 'pitch', 'lookYaw', 'lookPitch', 'lookRoll'] as const) {
+          const delta = pose[key] - start[key]
+          controller[key] = start[key] + Math.atan2(Math.sin(delta), Math.cos(delta)) * eased
+        }
+        if (t >= 1) controller.restore(pose)
+      } else {
+        controller.target.copy(startTarget).lerp(endTarget, eased)
+        controller.radius = THREE.MathUtils.lerp(startRadius, endRadius, eased)
+      }
       controller.applyToCamera(camera)
       renderOnce()
 

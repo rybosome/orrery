@@ -297,14 +297,15 @@ export function HelpOverlay({ isOpen, definition, onClose }: HelpOverlayProps) {
                 quantum.
               </li>
               <li>
-                <strong>SCALE:</strong> <strong>planetary</strong> and <strong>solar</strong> presets,{' '}
-                <strong>Planet Scale</strong> and <strong>Star Scale</strong> sliders, zoom, and camera FOV. Scaling
-                only changes rendered body sizes—SPICE positions stay accurate.
+                <strong>SCALE</strong> includes the planetary and solar presets, body sizes, zoom distance and field of
+                view. <strong>Fit system</strong> shows all planets from above at true size with their orbital paths.
+                Dots mark distant planets when distance guides are on.
               </li>
               <li>
-                <strong>GUIDES:</strong> <strong>Focus</strong> body selector, <strong>Focus {starLabel}</strong>{' '}
-                (brings {starLabel} into view), labels, label occlusion, body-fixed axes, and{' '}
-                {definition.coordinates.frame} axes.
+                <strong>GUIDES</strong> lets you choose a target. <strong>Face the star</strong> frames {starLabel} and
+                your target at true size. The scale bar measures distance at the target. Choose a light travel time to
+                see how many planets lie within that distance of the star. Toggle distance rings or a grid, labels,
+                label occlusion, body-fixed axes and {definition.coordinates.frame} axes here.
               </li>
               <li>
                 <strong>ORBITS:</strong> Orbit path lines and sampling quality.

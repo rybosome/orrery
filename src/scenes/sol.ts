@@ -1,5 +1,7 @@
+import { Vector3 } from 'three'
 import { kernels } from '@rybosome/tspice'
 
+import { CAMERA_LIMITS } from '../controls/physicalScale.js'
 import { J2000_FRAME } from '../spice/types.js'
 import {
   DEFAULT_RESUME_RATE_DAY_SEC_PER_SEC,
@@ -11,7 +13,8 @@ import { SOL_BODIES } from './solBodies.js'
 import { SOL_HOME_POSES } from './solHomePresets.js'
 import { SOLAR_SCALE_CAMERA_STATE } from './solScalePresets.js'
 
-const homeRadii = [...SOL_HOME_POSES.values()].map((pose) => pose.radius)
+// Mean J2000 obliquity, matching the ECLIPJ2000 plane in the J2000 frame.
+const obliquity = (84_381.448 / 3600) * (Math.PI / 180)
 
 /**
  * Rate ladder (simulation seconds per wall-clock second).
@@ -67,10 +70,8 @@ export const SOL_SCENE = {
       planetary: { focusId: 'EARTH', planetMultiplier: 1, starMultiplier: 1 },
       solar: { focusId: 'SUN', planetMultiplier: 800, starMultiplier: 12, cameraPose: SOLAR_SCALE_CAMERA_STATE },
     },
-    radiusLimits: {
-      minRadius: Math.min(...homeRadii) * 0.25,
-      maxRadius: Math.max(...homeRadii) * 20_000,
-    },
+    orbitalNorth: new Vector3(0, -Math.sin(obliquity), Math.cos(obliquity)),
+    radiusLimits: CAMERA_LIMITS,
     ambientLightIntensity: 0.45,
   },
 } satisfies SceneDefinition

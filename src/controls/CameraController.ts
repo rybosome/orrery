@@ -160,7 +160,9 @@ export class CameraController {
     if (up === this.orbitUp) return this.restore(state)
     const camera = new THREE.PerspectiveCamera()
     camera.up.set(0, 0, 1)
-    new CameraController(state, { orbitUp: up }).applyToCamera(camera)
+    new CameraController(state, { orbitUp: up, minRadius: this.minRadius, maxRadius: this.maxRadius }).applyToCamera(
+      camera,
+    )
     this.restore(
       CameraController.stateFromPose(
         { position: camera.position, quaternion: camera.quaternion, target: state.target },

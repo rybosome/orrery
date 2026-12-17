@@ -1,16 +1,16 @@
 import { lazy, Suspense, useCallback, useEffect, useId, useMemo, useRef, useState, type ChangeEvent } from 'react'
 import * as THREE from 'three'
 import type { SpiceAsync } from '@rybosome/tspice'
-import type { CameraController, CameraControllerState } from './controls/CameraController.js'
+import type { CameraController } from './controls/CameraController.js'
 import { normalizeColorHex } from './normalizeColorHex.js'
 import { HexColorInput } from './ui/HexColorInput.js'
 import { useKeyboardControls } from './controls/useKeyboardControls.js'
-import { computeBodyRadiusWorld } from './scene/bodyScaling.js'
+import { createDistanceGuides } from './scene/DistanceGuides.js'
+import { formatKm, KM_PER_UNIT, LIGHT_LANDMARKS, lightTime } from './controls/physicalScale.js'
 import { createTimeStore, useTimeStoreSelector } from './time/timeStore.js'
 import { computeDefaultResumeRateSecPerSecForZoomSlider } from './time/defaultPlaybackRate.js'
 import { usePlaybackTicker } from './time/usePlaybackTicker.js'
 import { PlaybackControls } from './ui/PlaybackControls.js'
-import { computeOrbitAnglesToKeepPointInView, isDirectionWithinFov } from './controls/sunFocus.js'
 
 import { HelpOverlay } from './ui/HelpOverlay.js'
 import { InfoOverlay } from './ui/InfoOverlay.js'
@@ -21,7 +21,7 @@ import { installSceneInteractions, type SceneInteractions } from './interaction/
 import { RenderHud, type RenderHudStats } from './renderer/RenderHud.js'
 import { createThreeRuntime, type ThreeRuntime } from './renderer/createThreeRuntime.js'
 import { parseSceneCanvasRuntimeConfigFromLocationSearch } from './runtimeConfig/sceneCanvasRuntimeConfig.js'
-import { initSpiceSceneRuntime, type SpiceSceneRuntime } from './scene/runtime/initSpiceSceneRuntime.js'
+import { initSpiceSceneRuntime, type Framing, type SpiceSceneRuntime } from './scene/runtime/initSpiceSceneRuntime.js'
 import type { SceneDefinition } from './scenes/sceneDefinition.js'
 import { applySnapshotView, captureSnapshotView } from './snapshot/sceneSnapshotAdapter.js'
 import {
@@ -112,7 +112,7 @@ const ADVANCED_HELP: Record<AdvancedHelpTopicId, { title: string; short: string;
     body: [
       "Zoom controls the camera's distance from the current target.",
       'It is equivalent to using the scroll wheel (desktop) or pinch gesture (touch).',
-      'Zoom limits are set by the current scene.',
+      'All systems share the same logarithmic range. The scale bar measures distance in the plane through the camera target.',
     ],
   },
   cameraFov: {
@@ -128,9 +128,10 @@ const ADVANCED_HELP: Record<AdvancedHelpTopicId, { title: string; short: string;
     title: 'Scale presets',
     short: 'Switch between close-up planetary views and a system-wide view.',
     body: [
-      'Planetary: true-to-scale body sizes and a close-up camera view on a planet.',
-      'Solar: enlarged body sizes and a wide system overview centered on the star.',
-      'Presets only affect rendered sizes and camera framing; SPICE positions are unchanged.',
+      'Planetary frames the initial planet and its star at true size.',
+      'Solar enlarges the bodies for a wide view around the star.',
+      'Fit system shows all planets at true size from above the orbital plane. Dots mark distant planets when distance guides are on.',
+      'All three views keep the orbital distances from SPICE.',
     ],
   },
   planetScale: {
@@ -270,7 +271,6 @@ export function SceneCanvas({
   const bodiesById = useMemo(() => new Map(definition.bodies.map((body) => [body.id, body])), [definition])
   const starId = definition.primaryLight.bodyId
   const starLabel = bodiesById.get(starId)?.style.label ?? starId
-  const surfaceHome = bodiesById.get(definition.viewer.initialFocusId)?.focusLongitudeRad != null
   const initialScalePreset = definition.viewer.initialScalePreset ?? 'planetary'
   const initialScale = definition.viewer.scalePresets[initialScalePreset]
   const [timeStore] = useState(() => createTimeStore(definition.time))
@@ -369,6 +369,9 @@ export function SceneCanvas({
   // Occlusion toggle for labels (advanced, default off)
   const [labelOcclusionEnabled, setLabelOcclusionEnabled] = useState(false)
 
+  const [distanceGuide, setDistanceGuide] = useState<Guide>(snapshot?.guides.distanceGuide ?? 'off')
+  const [scaleBar, setScaleBar] = useState(snapshot?.guides.scaleBar ?? true)
+
   // Sky effects.
   const [animatedSky, setAnimatedSky] = useState(animatedSkyDefault)
 
@@ -384,14 +387,14 @@ export function SceneCanvas({
   const [planetScaleSlider, setPlanetScaleSlider] = useState(() =>
     planetScaleSliderForMultiplier(initialScale.planetMultiplier),
   )
-  const [scalePreset, setScalePreset] = useState(() => {
-    if (!surfaceHome) return initialScalePreset
+  const [scalePreset, setScalePreset] = useState<'solar' | 'planetary' | null>(() => {
     const overview = definition.viewer.scalePresets.solar
     if (
       snapshot?.scale.sunScaleMultiplier === overview.starMultiplier &&
       snapshot.scale.planetScaleMultiplier === overview.planetMultiplier
     )
       return 'solar'
+    if (snapshot?.focusBody === starId) return null
     return initialScalePreset
   })
 
@@ -420,7 +423,7 @@ export function SceneCanvas({
 
   // Keep renderer units consistent across the app. This matches the value used
   // inside the renderer effect.
-  const kmToWorld = 1 / 1_000_000
+  const kmToWorld = 1 / KM_PER_UNIT
 
   // The renderer/bootstrap `useEffect` is mounted once, so capture the initial
   // runtime config it needs without having to re-run on UI toggles.
@@ -458,16 +461,12 @@ export function SceneCanvas({
   const focusOnOriginRef = useRef<(() => void) | null>(null)
   const selectedBodyIdRef = useRef<string | undefined>(undefined)
   const selectBodyRef = useRef<SceneInteractions['selectBody'] | null>(null)
-  const initialControllerStateRef = useRef<CameraControllerState | null>(null)
   const skipAutoZoomForNextFocusBodyRef = useRef<string | null>(null)
-  const initialPlanetaryRadiusRef = useRef<number | null>(null)
 
-  // Track current focus body for keyboard reset logic.
+  // Async snapshot and preset changes must read the active focus.
   const focusBodyRef = useRef<string | null>(focusBody)
   focusBodyRef.current = focusBody
 
-  // Per-body reset presets (used by keyboard Reset / R).
-  const resetControllerStateByBodyRef = useRef(new Map(definition.viewer.homePoses))
   // Ref for resetting look offset (used by keyboard Escape and focus changes)
   const resetLookOffsetRef = useRef<(() => void) | null>(null)
   panModeEnabledRef.current = panModeEnabled
@@ -490,18 +489,12 @@ export function SceneCanvas({
   const zoomSliderPendingValueRef = useRef<number | null>(null)
   const zoomSliderRafRef = useRef<number | null>(null)
 
-  const formatZoomSliderPercent = (v: number) => {
-    const s = v.toFixed(1).replace(/\.0$/, '')
-    return `${s}%`
-  }
-
   const zoomSliderForRadius = useCallback((radius: number, minRadius: number, maxRadius: number) => {
     const r = THREE.MathUtils.clamp(radius, minRadius, maxRadius)
     const minL = Math.log(minRadius)
     const maxL = Math.log(maxRadius)
     const t = (Math.log(r) - minL) / (maxL - minL)
-    // Use half-steps for smoother dragging without overloading the controller.
-    return THREE.MathUtils.clamp(Math.round(t * 200) / 2, 0, 100)
+    return THREE.MathUtils.clamp(t * 100, 0, 100)
   }, [])
 
   const radiusForZoomSlider = useCallback((slider: number, minRadius: number, maxRadius: number) => {
@@ -510,6 +503,9 @@ export function SceneCanvas({
     const t = THREE.MathUtils.clamp(slider, 0, 100) / 100
     return Math.exp(minL + t * (maxL - minL))
   }, [])
+
+  const { minRadius, maxRadius } = definition.viewer.radiusLimits
+  const zoomDistance = formatKm(radiusForZoomSlider(zoomSlider, minRadius, maxRadius) * KM_PER_UNIT)
 
   const getDefaultResumeRateSecPerSec = useCallback(() => {
     const controller = controllerRef.current
@@ -527,15 +523,17 @@ export function SceneCanvas({
 
     // Poll occasionally so the slider stays in sync with wheel/pinch/keyboard zoom
     // without re-rendering every animation frame.
-    const interval = window.setInterval(() => {
+    const syncZoom = () => {
       const controller = controllerRef.current
       if (!controller) return
 
       if (zoomSliderDraggingRef.current) return
 
       const next = zoomSliderForRadius(controller.radius, controller.minRadius, controller.maxRadius)
-      setZoomSlider((prev) => (Math.abs(prev - next) >= 0.5 ? next : prev))
-    }, 200)
+      setZoomSlider(next)
+    }
+    syncZoom()
+    const interval = window.setInterval(syncZoom, 200)
 
     return () => {
       window.clearInterval(interval)
@@ -604,19 +602,22 @@ export function SceneCanvas({
   )
 
   const refocusBody = useCallback(
-    (scale?: { planetMultiplier: number; starMultiplier: number }) => {
+    (scale?: { planetMultiplier: number; starMultiplier: number }, framing?: Framing) => {
       const ui = latestUiRef.current
+      const chart = framing === 'system' || typeof framing === 'object'
       void updateSceneRef.current?.(
         {
           ...ui,
+          focusBody: chart ? starId : ui.focusBody,
+          orbitPathsEnabled: chart || ui.orbitPathsEnabled,
           etSec: timeStore.getState().etSec,
           planetScaleMultiplier: scale?.planetMultiplier ?? ui.planetScaleMultiplier,
           sunScaleMultiplier: scale?.starMultiplier ?? ui.sunScaleMultiplier,
         },
-        { refocus: true },
+        { refocus: true, framing },
       )
     },
-    [timeStore],
+    [timeStore, starId],
   )
 
   const applyScalePreset = useCallback(
@@ -639,7 +640,6 @@ export function SceneCanvas({
       const settings = definition.viewer.scalePresets[preset]
       setPlanetScaleSlider(planetScaleSliderForMultiplier(settings.planetMultiplier))
       setSunScaleMultiplier(settings.starMultiplier)
-      controller.setRadiusLimits(definition.viewer.radiusLimits)
       setFocusBody(settings.focusId)
 
       if (settings.cameraPose) {
@@ -647,16 +647,8 @@ export function SceneCanvas({
           skipAutoZoomForNextFocusBodyRef.current = settings.focusId
         }
         controller.restore(settings.cameraPose)
-      } else if (bodiesById.get(settings.focusId)?.focusLongitudeRad != null) {
-        // A focus change samples the meridian automatically. Re-selecting the
-        // preset on the same body needs a fresh sample at the requested scale.
-        if (focusBodyRef.current === settings.focusId) refocusBody(settings)
-      } else if (initialPlanetaryRadiusRef.current != null) {
-        controller.radius = THREE.MathUtils.clamp(
-          initialPlanetaryRadiusRef.current,
-          controller.minRadius,
-          controller.maxRadius,
-        )
+      } else if (focusBodyRef.current === settings.focusId) {
+        refocusBody(settings)
       }
 
       // Keep slider UI in-sync immediately (no need to wait for the overlay polling interval).
@@ -665,7 +657,7 @@ export function SceneCanvas({
       controller.applyToCamera(camera)
       invalidateRef.current?.()
     },
-    [bodiesById, definition.viewer, refocusBody, zoomSliderForRadius],
+    [definition.viewer, refocusBody, zoomSliderForRadius],
   )
 
   // Enable keyboard controls (disabled in e2e mode)
@@ -679,124 +671,25 @@ export function SceneCanvas({
     focusOnOrigin: () => focusOnOriginRef.current?.(),
     toggleHelp: () => setHelpOpen((open) => !open),
     resetLookOffset: () => resetLookOffsetRef.current?.(),
-    refocusBody: surfaceHome ? refocusBody : undefined,
-    initialControllerStateRef,
-    resetControllerStateByBodyRef,
-    focusBodyRef,
+    refocusBody,
     toggleLabels: () => setLabelsEnabled((v) => !v),
     getDefaultResumeRateSecPerSec,
     enabled: !isE2e && spiceClient != null && !atlasOpen,
   })
-  const refocusSun = async () => {
-    const controller = controllerRef.current
-    const camera = cameraRef.current
-    if (!controller || !camera || !spiceClient) return
 
-    // If a focus animation is in-flight, stop it so our manual camera move
-    // isn't immediately overwritten.
-    cancelFocusTweenRef.current?.()
-
-    // If the current focus IS the sun, this button shouldn't do anything.
-    if (focusBody === starId) return
-
-    try {
-      const etSec = timeStore.getState().etSec
-      const focusMeta = bodiesById.get(focusBody)
-      const star = bodiesById.get(starId)
-      if (!focusMeta || !star) return
-      const relativeStar = await spiceClient.kit.getState({
-        target: String(star.body),
-        observer: String(focusMeta.body),
-        at: etSec,
-        frame: definition.coordinates.frame,
-      })
-      if (controllerRef.current !== controller || focusBodyRef.current !== focusBody) return
-
-      const sunPosOrbit = controller.toOrbitFrame(new THREE.Vector3(...relativeStar.position).multiplyScalar(kmToWorld))
-
-      if (sunPosOrbit.lengthSq() < 1e-12) return
-
-      const sunDir = sunPosOrbit.clone().normalize()
-
-      // Compute current forward direction (camera -> target) derived from yaw/pitch.
-      const cosPitch = Math.cos(controller.pitch)
-      const currentOffsetDir = new THREE.Vector3(
-        cosPitch * Math.cos(controller.yaw),
-        cosPitch * Math.sin(controller.yaw),
-        Math.sin(controller.pitch),
-      )
-      const currentForwardDir = currentOffsetDir.multiplyScalar(-1).normalize()
-
-      // No additional Sun margin: just ensure the Sun isn't hidden directly
-      // behind the focused body.
-      const marginRad = sunOcclusionMarginRad
-
-      // Ensure the Sun's center is offset from screen center by more than the
-      // focused body's angular radius, so it can't be fully occluded.
-      const radiusWorld = (() => {
-        if (!focusMeta) return undefined
-
-        const base = computeBodyRadiusWorld({
-          radiusKm: focusMeta.style.radiusKm,
-          kmToWorld,
-          mode: 'true',
-        })
-
-        // Keep occlusion math consistent with the rendered body size.
-        return focusBody === starId ? base * sunScaleMultiplier : base * planetScaleMultiplier
-      })()
-
-      const bodyAngRad =
-        radiusWorld && controller.radius > 1e-12
-          ? Math.asin(THREE.MathUtils.clamp(radiusWorld / controller.radius, 0, 1))
-          : 0
-      const minSeparationRad = bodyAngRad + marginRad
-
-      // If we're zoomed in too far, it may be geometrically impossible to place
-      // the Sun outside the body's projected disk while still staying in-frame.
-      // In that case, zoom out just enough to make it possible.
-      const halfV = THREE.MathUtils.degToRad(cameraFovDeg) / 2
-      const halfH = Math.atan(Math.tan(halfV) * (camera.aspect || 1))
-      const half = Math.min(halfV, halfH)
-      const maxOffAxis = Math.max(0, half - marginRad)
-      const maxDesiredOffAxis = maxOffAxis * 0.8
-
-      if (radiusWorld != null && minSeparationRad > maxDesiredOffAxis && maxDesiredOffAxis > marginRad + 1e-6) {
-        const maxBodyAng = maxDesiredOffAxis - marginRad
-        const minRadiusForBodyAng = radiusWorld / Math.sin(maxBodyAng)
-        controller.radius = Math.max(controller.radius, minRadiusForBodyAng)
-      }
-
-      const sunAngle = currentForwardDir.angleTo(sunDir)
-      const sunInFov = isDirectionWithinFov({
-        cameraForwardDir: currentForwardDir,
-        dirToPoint: sunDir,
-        cameraFovDeg,
-        cameraAspect: camera.aspect,
-        marginRad,
-      })
-      const sunNotOccluded = sunAngle >= minSeparationRad
-
-      if (!sunInFov || !sunNotOccluded) {
-        const angles = computeOrbitAnglesToKeepPointInView({
-          pointWorld: sunPosOrbit,
-          cameraFovDeg,
-          cameraAspect: camera.aspect,
-          desiredOffAxisRad: minSeparationRad,
-          marginRad,
-        })
-
-        if (angles) {
-          controller.yaw = angles.yaw
-          controller.pitch = angles.pitch
-        }
-      }
-
-      controller.applyToCamera(camera)
-      invalidateRef.current?.()
-    } catch (err) {
-      console.warn('refocusSun failed', err)
+  const frameView = (framing: Framing) => {
+    const chart = framing === 'system' || typeof framing === 'object'
+    if (chart) {
+      setFocusBody(starId)
+      setOrbitPathsEnabled(true)
+      if (distanceGuide === 'off') setDistanceGuide('rings')
     }
+    setScalePreset(chart ? null : 'planetary')
+    setSunScaleMultiplier(1)
+    setPlanetScaleSlider(0)
+    refocusBody({ starMultiplier: 1, planetMultiplier: 1 }, framing)
+    setOverlayOpen(false)
+    controlsButton.current?.focus()
   }
 
   // Start the playback ticker (handles time advancement)
@@ -821,6 +714,8 @@ export function SceneCanvas({
     orbitPathsEnabled,
     labelsEnabled,
     labelOcclusionEnabled,
+    distanceGuide,
+    scaleBar,
 
     ambientLightIntensity,
     sunLightIntensity,
@@ -842,6 +737,8 @@ export function SceneCanvas({
     orbitPathsEnabled,
     labelsEnabled,
     labelOcclusionEnabled,
+    distanceGuide,
+    scaleBar,
 
     ambientLightIntensity,
     sunLightIntensity,
@@ -867,6 +764,8 @@ export function SceneCanvas({
         showBodyFixedAxes,
         labelsEnabled,
         labelOcclusionEnabled,
+        distanceGuide,
+        scaleBar,
       },
       orbitPaths: {
         enabled: orbitPathsEnabled,
@@ -904,6 +803,8 @@ export function SceneCanvas({
     showBodyFixedAxes,
     labelsEnabled,
     labelOcclusionEnabled,
+    distanceGuide,
+    scaleBar,
     orbitPathsEnabled,
     orbitLineWidthPx,
     orbitSamplesPerOrbit,
@@ -980,6 +881,8 @@ export function SceneCanvas({
           setShowBodyFixedAxes(next.showBodyFixedAxes)
           setLabelsEnabled(next.labelsEnabled)
           setLabelOcclusionEnabled(next.labelOcclusionEnabled)
+          setDistanceGuide(next.distanceGuide ?? 'off')
+          setScaleBar(next.scaleBar ?? true)
         },
 
         applyOrbitPaths: (next) => {
@@ -1070,6 +973,10 @@ export function SceneCanvas({
     return unsubscribe
   }, [timeStore])
 
+  useEffect(() => {
+    invalidateRef.current?.()
+  }, [distanceGuide, scaleBar])
+
   // Update scene when UI state changes (focus, axes toggles, camera options)
   useEffect(() => {
     if (!sceneReadyRef.current) return
@@ -1150,7 +1057,8 @@ export function SceneCanvas({
     // Focus helpers are only enabled in interactive mode, but we keep the
     // variables in outer scope so scene updates can cancel tweens / adjust zoom.
     let cancelFocusTween: (() => void) | undefined
-    let focusOn: ((nextTarget: THREE.Vector3, opts?: { radius?: number; immediate?: boolean }) => void) | undefined
+    let focusOn: SceneInteractions['focusOn'] | undefined
+    let distanceGuides: ReturnType<typeof createDistanceGuides> | undefined
 
     let interactions: SceneInteractions | null = null
     let spiceSceneRuntime: SpiceSceneRuntime | null = null
@@ -1202,11 +1110,7 @@ export function SceneCanvas({
     invalidateRef.current = three.invalidate
     renderOnceRef.current = three.renderOnce
 
-    // Capture the initial radius (planetary default) so switching back to the
-    // planetary scale preset can reliably restore the original zoom.
-    if (initialPlanetaryRadiusRef.current == null) {
-      initialPlanetaryRadiusRef.current = three.controller.radius
-    }
+    three.controller.setRadiusLimits(definition.viewer.radiusLimits)
 
     // Expose resetLookOffset to keyboard controls
     resetLookOffsetRef.current = () => {
@@ -1272,6 +1176,7 @@ export function SceneCanvas({
       interactions?.dispose()
       interactions = null
 
+      distanceGuides?.dispose()
       three.dispose()
       rendererRuntimeRef.current = null
 
@@ -1309,7 +1214,6 @@ export function SceneCanvas({
           cancelFocusTween,
           focusOn,
           resetLookOffset: () => three.controller.resetLookOffset(),
-          initialControllerStateRef,
           skipAutoZoomForNextFocusBodyRef,
           selectedBodyIdRef,
           invalidate: three.invalidate,
@@ -1327,8 +1231,8 @@ export function SceneCanvas({
 
         updateSceneRef.current = runtime.updateScene
 
-        // Surface framing needs the viewport aspect before the first focus.
-        if (surfaceHome) three.resize()
+        // Compose for the actual viewport before the first focus.
+        three.resize()
         const bootSnapshot = initRuntimeConfigRef.current.snapshot
         if (bootSnapshot) {
           await applySceneSnapshot(bootSnapshot)
@@ -1336,6 +1240,24 @@ export function SceneCanvas({
           await runtime.updateScene({ etSec: timeStore.getState().etSec, ...latestUiRef.current }, { required: true })
         }
         signal.throwIfAborted()
+
+        const star = pickables.find((mesh) => mesh.userData.bodyId === definition.primaryLight.bodyId)
+        if (!isE2e && star) {
+          const planetIds = new Set(definition.bodies.filter((body) => body.kind === 'planet').map((body) => body.id))
+          const planets = pickables.filter((mesh) => planetIds.has(mesh.userData.bodyId))
+          distanceGuides = createDistanceGuides(container, three.scene, definition.viewer.orbitalNorth, planets)
+          three.setBeforeRender(() => {
+            const ui = latestUiRef.current
+            distanceGuides?.update(
+              three.camera,
+              three.controller.target,
+              star.position,
+              ui.distanceGuide,
+              ui.scaleBar,
+              ui.sunScaleMultiplier !== 1 || ui.planetScaleMultiplier !== 1,
+            )
+          })
+        }
 
         three.resize()
         three.controller.applyToCamera(three.camera)
@@ -1504,7 +1426,7 @@ export function SceneCanvas({
     })()
 
     return disposeSession
-  }, [applySceneSnapshot, surfaceHome, timeStore])
+  }, [applySceneSnapshot, timeStore])
 
   // Swap the background elements in-place when toggled.
   useEffect(() => {
@@ -1684,12 +1606,12 @@ export function SceneCanvas({
                     aria-labelledby={`${controlsTabsId}-tab-scale`}
                   >
                     <div className="controlsSection">
-                      <div className="advancedSlider">
+                      <div className="advancedSlider scaleChoices">
                         <span className="advancedSliderLabel advancedControlLabel">
                           <span>Presets</span>
                           <AdvancedHelpButton topic="scalePresets" onOpen={setAdvancedHelpTopic} />
                         </span>
-                        <div style={{ flex: 1, display: 'flex', gap: 6 }}>
+                        <div className="distanceActions">
                           <button
                             className={`advancedTab ${scalePreset === 'planetary' ? 'advancedTabActive' : ''}`}
                             type="button"
@@ -1708,8 +1630,15 @@ export function SceneCanvas({
                           >
                             solar
                           </button>
+                          <button
+                            type="button"
+                            className="advancedTab"
+                            onClick={() => frameView('system')}
+                            title="Fit all orbits at true size"
+                          >
+                            Fit system
+                          </button>
                         </div>
-                        <span className="advancedSliderValue" />
                       </div>
                     </div>
 
@@ -1756,7 +1685,9 @@ export function SceneCanvas({
                         type="range"
                         min={0}
                         max={100}
-                        step={0.5}
+                        step={0.1}
+                        aria-label="Camera distance"
+                        aria-valuetext={zoomDistance}
                         value={zoomSlider}
                         onChange={handleZoomSliderInput}
                         onPointerDown={() => {
@@ -1776,7 +1707,7 @@ export function SceneCanvas({
                         }}
                         onKeyUp={() => flushZoomSlider()}
                       />
-                      <span className="advancedSliderValue">{formatZoomSliderPercent(zoomSlider)}</span>
+                      <span className="advancedSliderValue">{zoomDistance}</span>
                     </div>
 
                     <div className="advancedDivider" />
@@ -1939,23 +1870,63 @@ export function SceneCanvas({
                         )}
                       </div>
 
-                      <button
-                        className={`asciiBtn asciiBtnWide ${focusBody === starId ? 'asciiBtnDisabled' : ''}`}
-                        type="button"
-                        onClick={refocusSun}
-                        disabled={focusBody === starId}
-                        title={`Refocus on ${starLabel}`}
-                      >
-                        <span className="asciiBtnBracket">[</span>
-                        <span className="asciiBtnContent">
-                          {focusBody === starId ? 'Focused on' : 'Focus'} {starLabel}
-                        </span>
-                        <span className="asciiBtnBracket">]</span>
-                      </button>
+                      <div className="distanceActions">
+                        <button
+                          className="advancedTab"
+                          type="button"
+                          onClick={() => frameView('faceStar')}
+                          disabled={focusBody === starId}
+                          title={`Show ${starLabel} and the focused body at true size`}
+                        >
+                          Face the star
+                        </button>
+                        {bodiesById.get(focusBody)?.focusLongitudeRad != null && (
+                          <button className="advancedTab" type="button" onClick={() => frameView('surface')}>
+                            Surface
+                          </button>
+                        )}
+                      </div>
                     </div>
 
                     <div className="advancedDivider" />
-
+                    <label className="asciiCheckbox">
+                      <input
+                        className="asciiCheckboxInput"
+                        type="checkbox"
+                        checked={scaleBar}
+                        onChange={(e) => setScaleBar(e.target.checked)}
+                      />
+                      <span className="asciiCheckboxBox" aria-hidden="true" />
+                      <span className="asciiCheckboxLabel">Scale bar at focus</span>
+                    </label>
+                    <div className="distanceActions" role="group" aria-label="Distance guides">
+                      <span>Distances</span>
+                      {(['off', 'rings', 'grid'] as const).map((mode) => (
+                        <button
+                          key={mode}
+                          type="button"
+                          className={`advancedTab ${distanceGuide === mode ? 'advancedTabActive' : ''}`}
+                          aria-pressed={distanceGuide === mode}
+                          onClick={() => setDistanceGuide(mode)}
+                        >
+                          {mode}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="distanceActions" role="group" aria-label="Star-centered light travel distances">
+                      {LIGHT_LANDMARKS.map((lightSeconds) => (
+                        <button
+                          key={lightSeconds}
+                          type="button"
+                          className="advancedTab"
+                          onClick={() => frameView({ lightSeconds })}
+                          title={`Frame a radius of ${lightTime(lightSeconds)} around ${starLabel} at true size`}
+                        >
+                          {lightTime(lightSeconds)}
+                        </button>
+                      ))}
+                    </div>
+                    <div className="advancedDivider" />
                     <label className="asciiCheckbox">
                       <input
                         className="asciiCheckboxInput"

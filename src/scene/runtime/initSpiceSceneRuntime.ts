@@ -1,6 +1,8 @@
 import * as THREE from 'three'
 import type { SpiceAsync, StateVector } from '@rybosome/tspice'
 
+import { chartPose, faceStarPose, LIGHT_KM_S } from '../../controls/physicalScale.js'
+import type { SceneInteractions } from '../../interaction/installSceneInteractions.js'
 import { normalizeColorHex } from '../../normalizeColorHex.js'
 import { computeOrbitAnglesToKeepPointInView, isDirectionWithinFov } from '../../controls/sunFocus.js'
 import { createSpiceClient } from '../../spice/createSpiceClient.js'
@@ -45,9 +47,14 @@ export type SceneUiState = {
   sunEmissiveColor: string
 }
 
+export type Framing = 'faceStar' | 'surface' | 'system' | { lightSeconds: number }
+
 export type SpiceSceneRuntime = {
   spice: SpiceAsync
-  updateScene: (next: SceneUiState, options?: { required?: boolean; refocus?: boolean }) => Promise<void>
+  updateScene: (
+    next: SceneUiState,
+    options?: { required?: boolean; refocus?: boolean; framing?: Framing },
+  ) => Promise<void>
   startBackgroundLoads: () => void
   afterRender: () => void
   onDrawingBufferResize: (bufferSize: { width: number; height: number }) => void
@@ -77,12 +84,10 @@ type SpiceSceneRuntimeOptions = {
   computeFocusRadius: (radiusWorld: number) => number
 
   cancelFocusTween: (() => void) | undefined
-  focusOn: ((nextTarget: THREE.Vector3, opts?: { radius?: number; immediate?: boolean }) => void) | undefined
+  focusOn: SceneInteractions['focusOn'] | undefined
 
   /** Called during auto-focus for non-home presets. */
   resetLookOffset: (() => void) | undefined
-
-  initialControllerStateRef: { current: CameraControllerState | null }
 
   /**
    * When set to a body id, the next focus change to that body will skip the
@@ -128,7 +133,6 @@ async function buildSceneRuntime(
     cancelFocusTween,
     focusOn,
     resetLookOffset,
-    initialControllerStateRef,
     skipAutoZoomForNextFocusBodyRef,
     selectedBodyIdRef,
     invalidate,
@@ -355,7 +359,14 @@ async function buildSceneRuntime(
 
   const ORBIT_MIN_POINTS_PER_ORBIT = 32
 
-  const updateScene: SpiceSceneRuntime['updateScene'] = async (next, { required = false, refocus = false } = {}) => {
+  // Retain a requested composition if a newer playback sample supersedes this one.
+  let request: { body: string; framing?: Framing } | undefined
+  let resizeComposition: (() => void) | undefined
+  const updateScene: SpiceSceneRuntime['updateScene'] = async (
+    next,
+    { required = false, refocus = false, framing: requested } = {},
+  ) => {
+    if (refocus) request = { body: next.focusBody, framing: requested }
     const token = ++sceneUpdateToken
 
     try {
@@ -380,6 +391,9 @@ async function buildSceneRuntime(
         if (token !== sceneUpdateToken) return
       }
 
+      const reframe = request?.body === next.focusBody
+      const framing = reframe ? request?.framing : undefined
+      request = undefined
       const skipAutoZoomForFocusBody = skipAutoZoomForNextFocusBodyRef?.current ?? null
 
       const shouldSkipAutoZoomForFocusBody =
@@ -395,12 +409,13 @@ async function buildSceneRuntime(
         shouldAutoZoomOnFocusChange({
           isE2e,
           nextFocusBody: next.focusBody,
-          lastAutoZoomFocusBody: refocus ? undefined : lastAutoZoomFocusBody,
+          lastAutoZoomFocusBody: reframe ? undefined : lastAutoZoomFocusBody,
           skipAutoZoomForFocusBody,
         })
 
       const homePreset = shouldAutoZoomThisTick ? definition.viewer.homePoses.get(next.focusBody) : undefined
 
+      if (shouldAutoZoomThisTick || shouldSkipAutoZoomForFocusBody) resizeComposition = undefined
       if (shouldSkipAutoZoomForFocusBody) {
         cancelFocusTween?.()
 
@@ -411,10 +426,6 @@ async function buildSceneRuntime(
           immediate: true,
         })
 
-        if (!initialControllerStateRef.current) {
-          initialControllerStateRef.current = controller.snapshot()
-        }
-
         lastAutoZoomFocusBody = next.focusBody
         if (skipAutoZoomForNextFocusBodyRef) skipAutoZoomForNextFocusBodyRef.current = null
       } else if (shouldAutoZoomThisTick) {
@@ -422,7 +433,7 @@ async function buildSceneRuntime(
 
         // Clear look offset when auto-focusing a new body.
         // Home presets supply their own look offset, so don't wipe it.
-        if (!homePreset) {
+        if (!homePreset && (!framing || framing === 'surface')) {
           resetLookOffset?.()
         }
       }
@@ -434,15 +445,69 @@ async function buildSceneRuntime(
       const sunDirKm = rebasePositionKm(starPosKm, focusPosKm)
 
       if (shouldAutoZoomThisTick) {
-        // Home preset beats the normal auto-zoom + sun-in-view heuristics.
-        if (homePreset) {
-          controller.restore(homePreset)
-          controller.applyToCamera(camera)
-
-          // Capture the initial camera view (after first focus logic runs)
-          // so keyboard Reset (R) can return exactly to the page-load view.
-          if (!initialControllerStateRef.current) {
-            initialControllerStateRef.current = controller.snapshot()
+        const { orbitalNorth, initialFocusId } = definition.viewer
+        const arrival =
+          next.focusBody === initialFocusId &&
+          next.focusBody !== starId &&
+          next.planetScaleMultiplier === 1 &&
+          next.sunScaleMultiplier === 1
+        let compose: (() => CameraControllerState) | undefined
+        if (focusBodyMeta && (framing === 'faceStar' || (!framing && arrival))) {
+          // Sample once so a running clock never takes control away from the user.
+          const direction = new THREE.Vector3(...sunDirKm)
+          compose = () =>
+            faceStarPose(
+              direction,
+              focusBodyMeta.radiusKm * kmToWorld,
+              orbitalNorth,
+              next.cameraFovDeg,
+              camera.aspect,
+              controller.orbitUp,
+            )
+        } else if (framing === 'system' || typeof framing === 'object') {
+          const extentKm =
+            framing === 'system'
+              ? Math.max(
+                  ...bodies.map((body) =>
+                    body.lastState ? Math.hypot(...rebasePositionKm(body.lastState.position, starPosKm)) : 0,
+                  ),
+                ) * 2.5
+              : (framing.lightSeconds * LIGHT_KM_S) / 0.45
+          compose = () => chartPose(orbitalNorth, extentKm, camera, controller.orbitUp)
+          // The origin is changing from the planet to the star. Start the flight
+          // at the same physical position, outside the stellar surface.
+          const previous = lastAutoZoomFocusBody && bodiesById.get(lastAutoZoomFocusBody)
+          if (previous && previous.lastState) {
+            const origin = rebasePositionKm(previous.lastState.position, starPosKm)
+            controller.target.addScaledVector(new THREE.Vector3(...origin), kmToWorld)
+            controller.applyToCamera(camera)
+          }
+        }
+        const preset = compose?.() ?? homePreset
+        if (preset) {
+          if (framing && focusOn) focusOn(preset.target, { pose: preset })
+          else {
+            controller.restore(preset)
+            controller.applyToCamera(camera)
+          }
+          if (compose) {
+            let pose = preset
+            resizeComposition = () => {
+              // An untouched composition follows viewport rotation. Free cameras stay free.
+              if (
+                camera.fov !== next.cameraFovDeg ||
+                !controller.target.equals(pose.target) ||
+                (['radius', 'yaw', 'pitch', 'lookYaw', 'lookPitch', 'lookRoll'] as const).some(
+                  (key) => controller[key] !== pose[key],
+                )
+              ) {
+                resizeComposition = undefined
+                return
+              }
+              pose = compose()
+              controller.restore(pose)
+              controller.applyToCamera(camera)
+            }
           }
 
           lastAutoZoomFocusBody = next.focusBody
@@ -539,12 +604,6 @@ async function buildSceneRuntime(
               radius: nextRadius,
               immediate: true,
             })
-
-            // Capture the initial camera view (after first focus logic runs)
-            // so keyboard Reset (R) can return exactly to the page-load view.
-            if (!initialControllerStateRef.current) {
-              initialControllerStateRef.current = controller.snapshot()
-            }
           }
 
           lastAutoZoomFocusBody = next.focusBody
@@ -688,6 +747,7 @@ async function buildSceneRuntime(
 
   const onDrawingBufferResize = ({ width, height }: { width: number; height: number }) => {
     orbitPaths?.setResolution(width, height)
+    resizeComposition?.()
   }
 
   resources.add(() => {

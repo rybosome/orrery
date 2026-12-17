@@ -27,6 +27,7 @@ export type ThreeRuntime = {
   invalidate: () => void
   resize: () => void
 
+  setBeforeRender: (fn: () => void) => void
   setAfterRender: (fn: ((args: { nowMs: number }) => void) | null) => void
   setOnDrawingBufferResize: (fn: ((bufferSize: { width: number; height: number }) => void) | null) => void
 
@@ -150,14 +151,20 @@ export function createThreeRuntime(args: {
     controller.applyToCamera(camera)
   }
 
-  const syncCameraNear = () => {
+  const syncCameraClipping = () => {
     // When zooming/focusing on very small bodies, the orbit radius can dip
     // below the default near plane. If `near > (cameraDistance - bodyRadius)`
     // the body will clip and it feels like we "zoomed inside".
-    const desiredNear = Math.min(DEFAULT_NEAR, Math.max(MIN_NEAR, controller.radius * NEAR_RADIUS_FRACTION))
+    const desiredNear = Math.max(
+      controller.radius * 1e-5,
+      Math.min(DEFAULT_NEAR, Math.max(MIN_NEAR, controller.radius * NEAR_RADIUS_FRACTION)),
+    )
+    // At Neptune, bodies across the system can be another 9,000 units away.
+    const desiredFar = 10_000 + Math.max(0, controller.radius - 500)
 
-    // Only touch the projection matrix when the effective near plane changes.
-    if (Math.abs(camera.near - desiredNear) > 1e-9) {
+    // Only touch the projection matrix when clipping changes.
+    if (Math.abs(camera.near - desiredNear) > 1e-9 || camera.far !== desiredFar) {
+      camera.far = desiredFar
       camera.near = desiredNear
       camera.updateProjectionMatrix()
     }
@@ -248,10 +255,12 @@ export function createThreeRuntime(args: {
   const fpsBuffer: number[] = []
 
   let focus = isE2e ? null : createOpticalFocus(canvas)
+  let beforeRender: (() => void) | undefined
   const renderOnce = (timeMs?: number) => {
     if (disposed) return
 
-    syncCameraNear()
+    syncCameraClipping()
+    beforeRender?.()
 
     const nowMs = timeMs ?? performance.now()
     const timeSec = nowMs * 0.001
@@ -461,6 +470,7 @@ export function createThreeRuntime(args: {
       selectionOverlay.dispose()
     }
 
+    beforeRender = undefined
     afterRender = null
     drawingBufferResize.set(null)
 
@@ -485,6 +495,9 @@ export function createThreeRuntime(args: {
     invalidate,
     resize,
 
+    setBeforeRender: (fn) => {
+      beforeRender = fn
+    },
     setAfterRender: (fn) => {
       afterRender = fn
     },

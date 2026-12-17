@@ -1,6 +1,6 @@
 import { useEffect, useRef } from 'react'
 import type * as THREE from 'three'
-import type { CameraController, CameraControllerState } from './CameraController.js'
+import type { CameraController } from './CameraController.js'
 import type { TimeStore } from '../time/timeStore.js'
 
 /** Orbit step equivalent in radians (used to derive speed) */
@@ -39,19 +39,7 @@ export interface KeyboardControlsOptions {
   /** Reset the free-look offset (recenter view) */
   resetLookOffset?: () => void
   /** Recompute a time-dependent home view from the current scene sample. */
-  refocusBody?: () => void
-  /** Snapshot of the initial controller state (used for Reset / R). */
-  initialControllerStateRef?: React.RefObject<CameraControllerState | null>
-
-  /**
-   * Optional per-focus-body reset states.
-   *
-   * When provided, Reset (R/Home) will prefer the entry keyed by
-   * `String(focusBodyRef.current)`.
-   */
-  resetControllerStateByBodyRef?: React.RefObject<Map<string, CameraControllerState> | null>
-  /** Current focus body (used to choose per-body reset state). */
-  focusBodyRef?: React.RefObject<string | number | null>
+  refocusBody: () => void
 
   /**
    * Provides a zoom-dependent default rate (sim seconds per wall-clock second)
@@ -111,9 +99,6 @@ export function useKeyboardControls({
   toggleLabels,
   resetLookOffset,
   refocusBody,
-  initialControllerStateRef,
-  resetControllerStateByBodyRef,
-  focusBodyRef,
   getDefaultResumeRateSecPerSec,
   timeStore,
   enabled = true,
@@ -387,19 +372,7 @@ export function useKeyboardControls({
         case 'Home':
           e.preventDefault()
           cancelFocusTweenRef.current?.()
-          {
-            if (refocusBody) return refocusBody()
-            const focusKey = focusBodyRef?.current != null ? String(focusBodyRef.current).toUpperCase() : undefined
-
-            const perBody = resetControllerStateByBodyRef?.current ?? null
-            const perBodyState = focusKey ? perBody?.get(focusKey) : undefined
-            const fallback = initialControllerStateRef?.current ?? null
-            const next = perBodyState ?? fallback
-
-            if (!next) return
-            controller.restore(next)
-            doInvalidate()
-          }
+          refocusBody()
           break
 
         // Toggle labels
@@ -453,15 +426,5 @@ export function useKeyboardControls({
       window.removeEventListener('blur', stopMotion)
       stopMotion()
     }
-  }, [
-    enabled,
-    timeStore,
-    controllerRef,
-    cameraRef,
-    canvasRef,
-    refocusBody,
-    initialControllerStateRef,
-    resetControllerStateByBodyRef,
-    focusBodyRef,
-  ])
+  }, [enabled, timeStore, controllerRef, cameraRef, canvasRef, refocusBody])
 }
