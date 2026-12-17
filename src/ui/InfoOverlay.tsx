@@ -18,24 +18,33 @@ export function InfoOverlay({ isOpen, title, children, onClose }: InfoOverlayPro
   const dialogRef = useRef<HTMLDivElement | null>(null)
   const titleId = useId()
 
-  // Close on Escape
+  // Close on Escape without triggering underlying canvas shortcuts
   useEffect(() => {
     if (!isOpen) return
 
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose()
+      if (e.key === 'Escape') {
+        e.preventDefault()
+        e.stopPropagation()
+        onClose()
+      }
     }
 
     document.addEventListener('keydown', handleKeyDown)
     return () => document.removeEventListener('keydown', handleKeyDown)
   }, [isOpen, onClose])
 
-  // Focus the close button on open
+  // Auto-focus close button on open and restore previous focus on close
   useEffect(() => {
     if (!isOpen || !dialogRef.current) return
 
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
     const closeButton = dialogRef.current.querySelector<HTMLButtonElement>('.infoCloseButton')
     closeButton?.focus()
+
+    return () => {
+      if (previousFocus?.isConnected) previousFocus.focus()
+    }
   }, [isOpen])
 
   const handleBackdropClick = useCallback(
