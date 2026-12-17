@@ -1,6 +1,6 @@
 # Art direction for the seven TRAPPIST-1 planets
 
-**TRAPPIST-1 b has an approved visual benchmark.** The six other worlds are proposals for concept studies. This guide adapts [rybosome’s original planetary appearance plan](https://gist.github.com/rybosome/ff21be6b5b062e47592c7037686a154e). Use the [planet art workflow](README.md) to develop and review each world.
+**TRAPPIST-1 b and c have approved artwork.** The other five worlds are proposals for concept studies. This guide adapts [rybosome’s original planetary appearance plan](https://gist.github.com/rybosome/ff21be6b5b062e47592c7037686a154e). Use the [planet art workflow](README.md) to develop and review each world.
 
 ## One star, seven surfaces
 
@@ -10,7 +10,7 @@ Use a consistent spacecraft camera treatment. Compare equal-sized disks against 
 
 Orrery’s [body frames](../../custom-kernels/trappist-1/README.md) assume synchronous rotation and zero tilt. At the model epoch, longitude zero faces the star. North is +Z and east runs from +X toward +Y. Anchor any persistent ice margin or cloud concentration to this geography. A camera move should reveal a different part of the climate pattern.
 
-## Approved direction
+## Approved directions
 
 ### TRAPPIST-1 b — The Drowned Ring
 
@@ -20,11 +20,15 @@ Crowd the older uplands with intersecting craters. Leave long, quieter stretches
 
 Light A3 from the right. Grazing rays should pick out successive flow edges and leave the limb sharp. Keep the rocks matte and the lava solid, with no visible glow or haze. The volcanic history and copper hue are inventions. Current thermal observations do not establish eruptions or mineral colors.
 
+### TRAPPIST-1 c — The Crossing
+
+The **Bleached Desert** brief became [The Crossing in its original mixed palette](trappist-1c/approved/mixed.png). Preserve the open passage between two dark ridges. The eye should be able to follow the warm buff plain in the west through that gap into the paler northern and southeastern basins. Keep the faint crescent of an older crater just below center. Its warmer floor should still be visible under full illumination.
+
+In the [regional study](trappist-1c/approved/crossing-study.png), the old rim disappears under a younger step. A still younger impact interrupts the step and scatters debris over its foot. Leave the surrounding rock quiet enough to read that sequence. The [worked example](trappist-1c/README.md) explains how impacts, gravity and exposed rock could give c a desert palette without assuming wind or water.
+
 ## Proposed directions
 
-### TRAPPIST-1 c — The Bleached Desert
-
-Make c the pale companion to b. Stretch buff mineral plains across broad, worn impact basins. Leave gray-brown bedrock exposed in terraces and a few dark cuts. Keep the limb clean and let low light reveal the basin walls. The desert palette carries no assumption of sand, wind or a wetter past.
+**The Long Throw** remains unassigned. This alternative from c’s studies features a broad, asymmetric fan of impact debris. Consider how much of a planet’s surface would be visible before adopting it. For example, [observations of h](https://doi.org/10.3847/1538-3881/aeb943) still allow a nitrogen and methane atmosphere. Keep a hazy interpretation open alongside the exposed-rock study below.
 
 ### TRAPPIST-1 d — The Boundary World
 

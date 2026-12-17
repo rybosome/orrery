@@ -71,9 +71,12 @@ await bundle.body.cancel()
 
 for (const path of [
   ...trappistPack.kernels.map((kernel) => `/static/kernels/${kernel}`),
-  '/static/textures/planets/trappist-1b-albedo-4k.jpg',
-  '/static/textures/planets/trappist-1b-normal-4k.jpg',
-  '/static/textures/planets/trappist-1b-roughness-4k.png',
+  ...['b', 'c'].flatMap((planet) =>
+    ['albedo-4k.jpg', 'normal-4k.jpg', 'roughness-4k.png'].flatMap((channel) => {
+      const file = `trappist-1${planet}-${channel}`
+      return [`/static/textures/planets/${file}`, `/static/mips/${file}.png`]
+    }),
+  ),
 ]) {
   const expected = await readFile(new URL(`../dist${path}`, import.meta.url))
   const served = Buffer.from(await (await get(path)).arrayBuffer())

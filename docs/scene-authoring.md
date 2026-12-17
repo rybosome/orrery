@@ -33,6 +33,8 @@ For detailed 2:1 maps, `surface.highDetail` opts into a 96 × 48 sphere with cla
 
 Set `focusLongitudeRad` on a body with a fixed frame to show a specific meridian when it gains focus. Provide the east longitude in the body frame **after** any texture alignment. The camera looks toward the equator with north up, fitting the disk to 80% of the shorter viewport dimension. This pose is computed once from the current spin and scale. A home pose or an explicit snapshot pose takes precedence.
 
+For example, [TRAPPIST-1 b and c](../src/scenes/trappist1.ts) both face 90°W in their source atlases. Adding 37° for b and 51° for c brings their landmarks to 53°W and 39°W respectively. Test the default focus, a switch between the two and a shared view of the second planet. A shared view can change which maps the renderer loads first.
+
 ## Validate and release
 
 - Run `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, and `pnpm e2e`.

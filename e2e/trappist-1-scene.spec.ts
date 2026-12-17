@@ -1,15 +1,34 @@
-import { expect, test } from '@playwright/test'
+import { expect, test, type Page } from '@playwright/test'
 
 import { decodeSnapshotDocument } from '../src/snapshot/sceneSnapshotCodec.js'
 import type { SceneSnapshotV2 } from '../src/snapshot/sceneSnapshotV2.js'
 import pack from '../custom-kernels/trappist-1/pack.json' with { type: 'json' }
 
-test('TRAPPIST-1 opens on b at physical scale and a generated share restores a different focus', async ({ page }) => {
+async function shareView(page: Page) {
+  await page.getByRole('button', { name: /Create snapshot URL/ }).click()
+  const link = await page.locator('.advancedSnapshotUrlValue').innerText()
+  const decoded = decodeSnapshotDocument(new URL(link).pathname.split('/').pop()!)
+  if (!decoded.ok) throw new Error(decoded.error.message)
+  return { link, camera: (decoded.document as SceneSnapshotV2).camera }
+}
+
+test('TRAPPIST-1 opens on b, restores a shared view of c and can return to b', async ({ page }) => {
+  // Allow one minute per scene load on CI's software renderer. Keep the individual startup checks at 25s.
+  test.setTimeout(120_000)
   await page.setViewportSize({ width: 900, height: 650 })
   const loaded = new Set<string>()
   page.on('response', (response) => {
-    if (response.ok()) loaded.add(new URL(response.url()).pathname)
+    if (response.ok() || response.status() === 304) loaded.add(new URL(response.url()).pathname)
   })
+  const expectSurfaces = async (initialFocus: 'b' | 'c') => {
+    // Both surfaces refine to 4K. Only the initial focus needs the tiny first frame.
+    const paths = ['albedo-4k.jpg', 'normal-4k.jpg', 'roughness-4k.png'].flatMap((channel) => [
+      `/static/mips/trappist-1${initialFocus}-${channel}.png`,
+      `/static/textures/planets/trappist-1b-${channel}`,
+      `/static/textures/planets/trappist-1c-${channel}`,
+    ])
+    await expect.poll(() => paths.filter((path) => !loaded.has(path))).toEqual([])
+  }
   await page.goto('/trappist-1')
   await expect(page).toHaveTitle('Orrery | TRAPPIST-1')
   const expand = page.getByRole('button', { name: 'Expand controls' })
@@ -23,9 +42,6 @@ test('TRAPPIST-1 opens on b at physical scale and a generated share restores a d
     ...'bcdefgh'.split('').map((k) => 'TRAPPIST-1 ' + k),
   ])
   for (const path of pack.kernels) expect(loaded.has('/static/kernels/' + path)).toBe(true)
-  for (const name of ['albedo-4k.jpg', 'normal-4k.jpg', 'roughness-4k.png']) {
-    expect(loaded.has('/static/textures/planets/trappist-1b-' + name)).toBe(true)
-  }
   await page.getByRole('tab', { name: 'ORBITS', exact: true }).click()
   await expect(page.getByRole('checkbox', { name: 'Orbit Paths' })).not.toBeChecked()
   await page.getByRole('tab', { name: 'SCALE', exact: true }).click()
@@ -35,23 +51,33 @@ test('TRAPPIST-1 opens on b at physical scale and a generated share restores a d
   await page.getByTitle('Planetary scale preset').click()
   await page.getByRole('tab', { name: 'GUIDES', exact: true }).click()
   await expect(focus).toHaveValue('b')
-  await focus.selectOption('e')
+  await focus.selectOption('c')
+  await expectSurfaces('b')
   await page.getByRole('tab', { name: 'TIME', exact: true }).click()
   await page.getByTitle('Step forward 60s').click()
   const time = await page.locator('.playbackTimeValue').last().innerText()
   await page.getByRole('tab', { name: 'SYSTEM', exact: true }).click()
-  await page.getByRole('button', { name: /Create snapshot URL/ }).click()
-  const link = await page.locator('.advancedSnapshotUrlValue').innerText()
+  const { link, camera } = await shareView(page)
+  expect(camera.orbitUp).toBe('y')
+  expect(camera.radius).toBeCloseTo(0.02, 4)
   expect(new URL(link).pathname).toMatch(/^\/trappist-1\/s\/[A-Za-z0-9_-]+$/)
 
+  loaded.clear()
   await page.goto(link)
   await expect(expand).toBeVisible({ timeout: 25_000 })
   await expand.click()
   await page.getByRole('tab', { name: 'GUIDES', exact: true }).click()
-  await expect(focus).toHaveValue('e')
+  await expect(focus).toHaveValue('c')
   await page.getByRole('tab', { name: 'TIME', exact: true }).click()
   await expect(page.locator('.playbackTimeValue').last()).toHaveText(time)
   await expect(page.getByText('Invalid shared snapshot URL', { exact: false })).toHaveCount(0)
+  await page.getByRole('tab', { name: 'SYSTEM', exact: true }).click()
+  expect((await shareView(page)).camera).toEqual(camera)
+  await page.getByRole('tab', { name: 'GUIDES', exact: true }).click()
+  await focus.selectOption('b')
+  await expectSurfaces('c')
+  await page.getByRole('tab', { name: 'SYSTEM', exact: true }).click()
+  expect((await shareView(page)).camera.radius).toBeCloseTo(0.0204, 4)
 })
 
 test('TRAPPIST-1 e keeps its illuminated hemisphere when focus moves to the host', async ({ page }) => {
@@ -72,13 +98,7 @@ test('dragging orbits b on independent axes and Reset restores the ring', async 
   await page.goto('/trappist-1')
   await page.getByRole('button', { name: 'Expand controls' }).click({ timeout: 25000 })
   await page.getByRole('tab', { name: 'SYSTEM', exact: true }).click()
-  const capture = async () => {
-    await page.getByRole('button', { name: /Create snapshot URL/ }).click()
-    const link = await page.locator('.advancedSnapshotUrlValue').innerText()
-    const decoded = decodeSnapshotDocument(new URL(link).pathname.split('/').pop()!)
-    if (!decoded.ok) throw new Error(decoded.error.message)
-    return (decoded.document as SceneSnapshotV2).camera
-  }
+  const capture = async () => (await shareView(page)).camera
   const drag = async (dx: number, dy: number) => {
     await page.mouse.move(800, 300)
     await page.mouse.down()

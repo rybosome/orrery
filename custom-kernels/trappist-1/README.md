@@ -18,13 +18,15 @@ Webb also measured infrared light as the inner planets moved **behind** the star
 
 **Rotation.** We assume each planet turns once per orbit, with no tilt, so roughly the same side faces the star. [Calculations of tidal forces](https://doi.org/10.1051/0004-6361/201731620) make this plausible. [Other simulations of d, e and f](https://doi.org/10.1093/mnras/stz2113) allow more complicated spins. Timing a transit cannot tell us which part of the surface faces the star.
 
-**Air and rock.** [Gillon and colleagues (2026)](https://doi.org/10.1038/s41550-026-02806-9) tracked the heat from b and c as they orbited. The contrast between day and night makes a thick atmosphere that carries heat around either planet unlikely. On b we chose to show bare rock with little haze. The measurements leave room for other possibilities, including a thin atmosphere.
+**Air and rock.** [Gillon and colleagues (2026)](https://doi.org/10.1038/s41550-026-02806-9) tracked the heat from b and c as they orbited. The contrast between day and night makes a thick atmosphere that carries heat around either planet unlikely. On b and c we chose to show exposed rock with little haze. The measurements leave room for other possibilities, including a thin atmosphere.
 
 ## What did we imagine?
 
 **The Drowned Ring on b.** In our imagined history, impacts left craters in copper-colored rock. Lava filled the low ground, buried parts of the old surface and cooled into dark plains. A broken arc of the older crust rises above the plains. Later impacts cut new craters into them. We chose the colors, drew the terrain and placed the arc in the daylight so you can see it when the scene opens. [How we made the surface](../../public/static/textures/planets/README.md#trappist-1-b--the-drowned-ring)
 
-**The other planets and the sky.** Each planet from c to h has one flat base color to help you tell them apart. Green on e tells us nothing about vegetation, and pale gray on h tells us nothing about ice. We chose the warmth of the starlight and the glow around the star. We also chose how to turn the [Milky Way](#procedural-sky) in the frame and generated the background stars.
+**The Crossing on c.** Look for a pale plain running through a gap in a dark ridge. Just below the ridge, a faint arc traces part of an old crater. We imagined impacts spreading pale crushed rock across the lowlands. Later, the crust buckled and pushed one edge of the ridge over the rim. [How we made the surface](../../docs/planet-art/trappist-1c/README.md)
+
+**The other planets and the sky.** Each planet from d to h has one flat base color to help you tell them apart. Green on e tells us nothing about vegetation, and pale gray on h tells us nothing about ice. We chose the warmth of the starlight and the glow around the star. We also chose how to turn the [Milky Way](#procedural-sky) in the frame and generated the background stars.
 
 ## Technical references
 
@@ -56,8 +58,12 @@ The orbit model leaves the roll around that sightline free. We place the project
 
 Open `/trappist-1` in a running Orrery deployment. The scene opens on the [Drowned Ring](../../public/static/textures/planets/README.md#trappist-1-b--the-drowned-ring) on b at the midpoint of validated playback, with physical sizes and orbit guides hidden. Horizontal drags orbit around +Y, the system’s north axis. The system preset enlarges the planets by about 32× and the star by 5×. The planetary preset returns to b and restores physical sizes.
 
-Press **R** while focused on b to recenter the ring at the current playback time. Its geography and the solid colors used for c–h are artistic interpretations. The surface alignment leaves the SPICE spin model unchanged.
+Choose **Guides → Focus → TRAPPIST-1 c** to see The Crossing, or [open the saved view of c][crossing]. Press **R** while focused on b or c to recenter the artwork at the current playback time. Both surfaces have north up when centered. The texture alignment leaves the SPICE spin model unchanged.
 
 The [scene definition](../../src/scenes/trappist1.ts) uses the central radii from Agol et al. (2021). Table 6 reports the planet radii in units of 10⁸ cm (1,000 km). Table 7 gives the stellar radius as 0.1192 nominal solar radii, converted with 695,700 km per solar radius. [Paper](https://doi.org/10.3847/PSJ/abd022) · [Authors’ source tables](https://github.com/ericagol/TRAPPIST1_Spitzer/blob/0a417ab77425a016eed2b492efa8a556631ac152/tex/refining_trappist1_ttvs.tex)
 
 ![TRAPPIST-1 b in Orrery at physical scale with orbit paths hidden](../../docs/trappist-1b.png)
+
+![TRAPPIST-1 c in Orrery with the pale plains crossing between two broken ridges](../../docs/trappist-1c.png)
+
+[crossing]: https://orrery.ryboso.me/trappist-1/s/dVPLbtswEPwX9ioLJCVRj1vTJmiKBDFiF0VR9EBLa5swRaokldgI8u9dyilqJyl00s4-ZnaHT6SVPThJmicSpNtAIM1PmuD3KyFOdmr0pKEp5ZSyjJdC0JLSoqJZQg7ykTQcoTrPRFnnomKCsoQMKrRb0rCU1oxnlPOiyivBS5gxkRBt7e5HrJzlacE4qwsmspIVVclglmHbmDA_tpjxNBcFq2nGq4oVQvAcc_gx595qTZoq5aKueZYVOCcvqcApZUKsW6nwbSANOZBnpKTlAVzUCGEBLWkKQUVeC1GlmOxkAIzOwU0YTcjvUZow9sffFDX5AMP0JxD1rRtXt8pcHnvlNe5DoPyUVTxndf03Q-5fMgRSq3kl6ilDcFxDZKTMhjRrqT0kpFMO2qCsQcqDHD10kbdvpYZI-3ikK_vwGbCmiCRGs4jo7aiDGrSK8uLytTSo8Q2CzTaj6gCv-UT81j5-xYvSj_sYeKEQoxe2O1ypPXRniJYr0P7SyJVGXmfRu7bVo0fe5yiOm04wl2E7jYTXxcrAd9WF7XwfrVLgeNkPGjxe4S5WokqGl-7lfmmD1HOrTMBODFnTuJkDnqSPnaVRPR6wW-wOpAlujEp2h-WjMru4uxNx92A6cF_GE5JuCk2HwE79SoEJN2qzDdcmgPEqYE-a5kgE9_0a4JMzRnPZK-_VA5xA6OMT4JPVFo9APqzXclUKMoFz68PgbAveX-4H60eHbI-bOAOX1sCtjFaW-HujdvCm_gLfQ7_cOkCVGtW902VKWQTUuwn4stDU76fc_3vy_0kAb_UYnTqZ7GitB1xGdCsYuMb5JDg5DMqHGUOua9uOPhprglry_Ac

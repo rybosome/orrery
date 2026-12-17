@@ -31,14 +31,30 @@ describe('authored scene definitions', () => {
     })
   })
 
-  it('places the Drowned Ring under the focus camera on b alone', () => {
+  it.each([
+    { id: 'b', radiusKm: 7119, longitude: -53, normalScale: 1.7 },
+    { id: 'c', radiusKm: 6995, longitude: -39, normalScale: 1.75 },
+  ])('centers the approved atlas view on TRAPPIST-1 $id', ({ id, radiusKm, longitude, normalScale }) => {
+    const body = getSceneDefinition('trappist-1')!.bodies.find((body) => body.id === id)!
+    expect(body.style.radiusKm).toBe(radiusKm)
+    expect(body.focusLongitudeRad).toBeCloseTo((longitude * Math.PI) / 180)
+    expect(body.style.appearance.textureLongitudeOffsetRad! - Math.PI / 2).toBeCloseTo(body.focusLongitudeRad!)
+    const prefix = `static/textures/planets/trappist-1${id}`
+    expect(body.style.appearance.surface).toMatchObject({
+      highDetail: true,
+      texture: { url: `${prefix}-albedo-4k.jpg`, color: '#ffffff' },
+      normalTexture: { url: `${prefix}-normal-4k.jpg` },
+      normalScale,
+      roughnessTexture: { url: `${prefix}-roughness-4k.png` },
+      roughness: 1,
+      nightAlbedo: 0.04,
+      terminatorTwilight: 0.12,
+    })
+  })
+
+  it('requires a body-fixed frame to focus a chosen longitude', () => {
     const scene = getSceneDefinition('trappist-1')!
-    const detailed = scene.bodies.filter((body) => body.style.appearance.surface.highDetail)
-    expect(detailed.map((body) => body.id)).toEqual(['b'])
-    const b = detailed[0]
-    expect(b.focusLongitudeRad).toBeCloseTo((-53 * Math.PI) / 180)
-    expect(b.style.appearance.textureLongitudeOffsetRad! - Math.PI / 2).toBeCloseTo(b.focusLongitudeRad!)
-    expect(b.style.appearance.surface.texture?.color).toBe('#ffffff')
+    const b = scene.bodies.find((body) => body.id === 'b')!
     expect(() =>
       validateSceneDefinition({
         ...scene,
