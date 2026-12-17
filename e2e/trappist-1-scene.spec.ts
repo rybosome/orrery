@@ -77,7 +77,7 @@ test('TRAPPIST-1 opens on b, restores a shared view of c and can return to b', a
   await focus.selectOption('b')
   await expectSurfaces('c')
   await page.getByRole('tab', { name: 'SYSTEM', exact: true }).click()
-  expect((await shareView(page)).camera.radius).toBeCloseTo(0.0204, 4)
+  expect((await shareView(page)).camera.radius).toBeCloseTo(0.03257, 5)
 })
 
 test('TRAPPIST-1 e keeps its illuminated hemisphere when focus moves to the host', async ({ page }) => {
@@ -93,7 +93,7 @@ test('TRAPPIST-1 e keeps its illuminated hemisphere when focus moves to the host
   expect(Math.abs(planet.dark - star.dark)).toBeLessThanOrEqual(3)
 })
 
-test('dragging orbits b on independent axes and Reset restores the ring', async ({ page }) => {
+test('dragging orbits b on independent axes and Reset restores the star view', async ({ page }) => {
   await page.setViewportSize({ width: 1000, height: 650 })
   await page.goto('/trappist-1')
   await page.getByRole('button', { name: 'Expand controls' }).click({ timeout: 25000 })
@@ -109,7 +109,7 @@ test('dragging orbits b on independent axes and Reset restores the ring', async 
   expect(home.orbitUp).toBe('y')
   expect(home.pitch).toBeCloseTo(0)
   expect(home.lookRoll).toBeCloseTo(0)
-  expect(home.radius).toBeCloseTo(0.0204, 4)
+  expect(home.radius).toBeCloseTo(0.03257, 5)
   await drag(80, 0)
   const horizontal = await capture()
   expect(horizontal.yaw).toBeLessThan(home.yaw)

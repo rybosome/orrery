@@ -44,6 +44,8 @@ const viewFields = {
     showBodyFixedAxes: boolean,
     labelsEnabled: boolean,
     labelOcclusionEnabled: boolean,
+    distanceGuide: (v: unknown) => v === undefined || v === 'rings' || v === 'grid' || v === 'off',
+    scaleBar: (v: unknown) => v === undefined || boolean(v),
   },
   orbitPaths: {
     enabled: boolean,

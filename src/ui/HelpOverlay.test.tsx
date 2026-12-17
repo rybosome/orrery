@@ -39,7 +39,7 @@ describe('HelpOverlay', () => {
     expect(html).toContain('Sun, 8 planets, and 1 moon')
     expect(html).toContain('1950-01-01 to 2050-01-01 UTC')
     expect(html).toContain('J2000')
-    expect(html).toContain('Focus Sun')
+    expect(html).toContain('Face the star')
     expect(html).toContain('Selection Inspector')
     expect(html).toContain('Create snapshot URL')
 
@@ -57,7 +57,7 @@ describe('HelpOverlay', () => {
     expect(html).toContain('TRAPPIST-1 and 7 planets')
     expect(html).toContain('2015-09-18 to 2019-10-28 UTC')
     expect(html).toContain('TRAPPIST1_AGOL')
-    expect(html).toContain('Focus TRAPPIST-1')
+    expect(html).toContain('frames TRAPPIST-1')
     expect(html).toContain('Inspect')
     expect(html).toContain('Research &amp; art')
   })

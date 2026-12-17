@@ -1,3 +1,4 @@
+import { interval } from '../utils/interval.js'
 import { systems, separation, projectedSeparation, type Target, type System, type Point } from './systems'
 import { clamp, fade, centerDistance, type View } from './view'
 import { drawLayers } from './layers'
@@ -23,11 +24,6 @@ const mint = '#91ffb0'
 const colorOfLabel = '#c4f8d6'
 const distance = new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 })
 const format = (v: number) => distance.format(v || 0)
-function interval(n: number) {
-  const power = 10 ** Math.floor(Math.log10(n))
-  return (n >= power * 5 ? 5 : n >= power * 2 ? 2 : 1) * power
-}
-
 /** The only warm mark is the route to a different system. */
 export function markerColor(point: System, home: System) {
   return point === home ? mint : '#ffbc78'

@@ -1,6 +1,7 @@
 import { kernels } from '@rybosome/tspice'
 import { MathUtils, Vector3 } from 'three'
 
+import { CAMERA_LIMITS } from '../controls/physicalScale.js'
 import model from '../../custom-kernels/trappist-1/model/model.json'
 import pack from '../../custom-kernels/trappist-1/pack.json'
 import type { CameraControllerState } from '../controls/CameraController.js'
@@ -133,7 +134,8 @@ export const TRAPPIST1_SCENE = {
       planetary: { focusId: 'b', planetMultiplier: 1, starMultiplier: 1 },
       solar: { focusId: host.modelBody, planetMultiplier: 10 ** 1.5, starMultiplier: 5, cameraPose: overview },
     },
-    radiusLimits: { minRadius: 0.006, maxRadius: 180 },
+    orbitalNorth: new Vector3(0, 1, 0),
+    radiusLimits: CAMERA_LIMITS,
     ambientLightIntensity: 0.42,
   },
 } satisfies SceneDefinition

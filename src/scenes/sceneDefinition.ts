@@ -1,3 +1,4 @@
+import type { Vector3 } from 'three'
 import type { KernelPack } from '@rybosome/tspice'
 
 import type { CameraControllerState, OrbitUp } from '../controls/CameraController.js'
@@ -50,6 +51,8 @@ export interface SceneDefinition {
   viewer: {
     /** Orbit north in the kernel frame. Defaults to Sol's +Z. */
     orbitUp?: OrbitUp
+    /** Unit normal to the star-centered distance guides in the scene frame. */
+    orbitalNorth: Vector3
     sky?: ProceduralSky
     initialFocusId: string
     initialScalePreset?: 'planetary' | 'solar'
@@ -126,6 +129,7 @@ export function validateSceneDefinition(scene: SceneDefinition): void {
   }
 
   const { primaryLight, viewer, time, kernelPack } = scene
+  if (!(Math.abs(viewer.orbitalNorth.lengthSq() - 1) < 1e-6)) fail('Expected a unit orbital pole')
   if (viewer.sky) {
     const { seed, galacticNorth } = viewer.sky
     if (!Number.isSafeInteger(seed)) fail('Invalid sky seed')
