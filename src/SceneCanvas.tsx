@@ -70,7 +70,7 @@ const ADVANCED_PANES: Array<{ id: AdvancedPaneId; tabLabel: string; title: strin
     id: 'scale',
     tabLabel: 'SCALE',
     title: 'SCALE',
-    summary: 'Scale presets and zoom range controls.',
+    summary: 'Scale presets, body scaling, zoom, and camera FOV.',
   },
   {
     id: 'guides',
@@ -105,7 +105,7 @@ const ADVANCED_HELP: Record<AdvancedHelpTopicId, { title: string; short: string;
     body: [
       "Zoom controls the camera's distance from the current target.",
       'It is equivalent to using the scroll wheel (desktop) or pinch gesture (touch).',
-      'The available zoom range depends on the current scale preset.',
+      'Zoom limits are set by the current scene.',
     ],
   },
   cameraFov: {
@@ -119,11 +119,11 @@ const ADVANCED_HELP: Record<AdvancedHelpTopicId, { title: string; short: string;
   },
   scalePresets: {
     title: 'Scale presets',
-    short: 'Quickly switch between common scale + zoom ranges.',
+    short: 'Switch between close-up planetary views and a system-wide view.',
     body: [
-      'Planetary: realistic-ish body sizes and a tighter zoom range (good for close-up planet/moon views).',
-      'Solar: heavily exaggerated body sizes and a much larger zoom range (good for seeing planets at AU-scale distances).',
-      'Presets only affect rendering + camera zoom limits; SPICE data is unchanged.',
+      'Planetary: true-to-scale body sizes and a close-up camera view on a planet.',
+      'Solar: enlarged body sizes and a wide system overview centered on the star.',
+      'Presets only affect rendered sizes and camera framing; SPICE positions are unchanged.',
     ],
   },
   planetScale: {
@@ -201,7 +201,7 @@ const ADVANCED_HELP: Record<AdvancedHelpTopicId, { title: string; short: string;
   },
   bodyFixedAxes: {
     title: 'Body-fixed axes',
-    short: 'Axes that rotate with the selected body.',
+    short: 'Axes that rotate with the focused body.',
     body: [
       'Shows a local coordinate frame that rotates with the focused body.',
       'Useful for understanding rotation/orientation compared to inertial axes.',
@@ -1574,8 +1574,8 @@ export function SceneCanvas({
                 className="helpButton"
                 onClick={() => setHelpOpen(true)}
                 type="button"
-                aria-label="What is this?"
-                title="What is this?"
+                aria-label="Orrery help"
+                title="Help (?)"
               >
                 ?
               </button>
@@ -2320,7 +2320,7 @@ export function SceneCanvas({
         ) : null}
       </InfoOverlay>
 
-      <HelpOverlay isOpen={helpOpen} onClose={() => setHelpOpen(false)} />
+      <HelpOverlay isOpen={helpOpen} definition={definition} onClose={() => setHelpOpen(false)} />
     </div>
   )
 }

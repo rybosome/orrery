@@ -1,21 +1,55 @@
 import { useCallback, useEffect, useRef } from 'react'
+import type { SceneDefinition, SceneTimeDefinition } from '../scenes/sceneDefinition.js'
 
 /** Props for {@link HelpOverlay}. */
 export interface HelpOverlayProps {
   isOpen: boolean
+  definition: SceneDefinition
   onClose: () => void
 }
 
+/** Summarize the primary star and companion body counts in a scene. */
+export function summarizeSceneBodies(definition: SceneDefinition): string {
+  const star =
+    definition.bodies.find((b) => b.id === definition.primaryLight.bodyId) ??
+    definition.bodies.find((b) => b.kind === 'star')
+  const starLabel = star?.style.label ?? 'the star'
+
+  let planets = 0
+  let moons = 0
+  for (const body of definition.bodies) {
+    if (body.kind === 'planet') planets += 1
+    else if (body.kind === 'moon') moons += 1
+  }
+
+  const parts = [starLabel]
+  if (planets > 0) parts.push(`${planets} ${planets === 1 ? 'planet' : 'planets'}`)
+  if (moons > 0) parts.push(`${moons} ${moons === 1 ? 'moon' : 'moons'}`)
+
+  if (parts.length === 1) return parts[0]!
+  if (parts.length === 2) return `${parts[0]} and ${parts[1]}`
+  return `${parts.slice(0, -1).join(', ')}, and ${parts[parts.length - 1]}`
+}
+
+/** Format a scene's UTC coverage window as a concise date range. */
+export function formatSceneTimeRange(time: Pick<SceneTimeDefinition, 'minUtc' | 'maxUtc'>): string {
+  const startDate = time.minUtc.length >= 10 ? time.minUtc.slice(0, 10) : time.minUtc
+  const endDate = time.maxUtc.length >= 10 ? time.maxUtc.slice(0, 10) : time.maxUtc
+  return `${startDate} to ${endDate} UTC`
+}
+
 /** Modal help dialog describing the viewer and its controls. */
-export function HelpOverlay({ isOpen, onClose }: HelpOverlayProps) {
+export function HelpOverlay({ isOpen, definition, onClose }: HelpOverlayProps) {
   const dialogRef = useRef<HTMLDivElement | null>(null)
 
-  // Close on Escape key
+  // Close on Escape key without triggering underlying canvas shortcuts
   useEffect(() => {
     if (!isOpen) return
 
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === 'Escape') {
+        e.preventDefault()
+        e.stopPropagation()
         onClose()
       }
     }
@@ -24,12 +58,17 @@ export function HelpOverlay({ isOpen, onClose }: HelpOverlayProps) {
     return () => document.removeEventListener('keydown', handleKeyDown)
   }, [isOpen, onClose])
 
-  // Focus trap and auto-focus on open
+  // Auto-focus close button on open and restore previous focus on close
   useEffect(() => {
     if (!isOpen || !dialogRef.current) return
 
+    const previousFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null
     const closeButton = dialogRef.current.querySelector<HTMLButtonElement>('.helpCloseButton')
     closeButton?.focus()
+
+    return () => {
+      if (previousFocus?.isConnected) previousFocus.focus()
+    }
   }, [isOpen])
 
   const handleBackdropClick = useCallback(
@@ -43,12 +82,17 @@ export function HelpOverlay({ isOpen, onClose }: HelpOverlayProps) {
 
   if (!isOpen) return null
 
+  const starLabel = definition.bodies.find((b) => b.id === definition.primaryLight.bodyId)?.style.label ?? 'the star'
+  const bodySummary = summarizeSceneBodies(definition)
+  const timeRange = formatSceneTimeRange(definition.time)
+  const hasResearch = definition.bodies.some((b) => b.research != null)
+
   return (
     <div className="helpBackdrop" onClick={handleBackdropClick} role="presentation">
       <div ref={dialogRef} className="helpDialog" role="dialog" aria-modal="true" aria-labelledby="help-title">
         <div className="helpHeader">
           <h2 id="help-title" className="helpTitle">
-            What is this?
+            Orrery Help
           </h2>
           <button className="helpCloseButton" onClick={onClose} type="button" aria-label="Close help">
             ×
@@ -57,41 +101,40 @@ export function HelpOverlay({ isOpen, onClose }: HelpOverlayProps) {
 
         <div className="helpContent">
           <section className="helpSection">
-            <h3 className="helpSectionTitle">About Orrery</h3>
+            <h3 className="helpSectionTitle">About</h3>
             <p>
-              Explore planetary systems in 3D with{' '}
+              Orrery is an interactive 3D viewer for exploring planetary systems using real ephemeris data. Positions
+              and orientations are computed in the browser with{' '}
               <a href="https://github.com/rybosome/tspice" target="_blank" rel="noopener noreferrer">
                 tspice
               </a>
-              , a TypeScript wrapper for NASA's SPICE toolkit. SPICE is the system NASA uses to calculate precise
-              positions of planets, moons, and spacecraft.
+              , a TypeScript wrapper for NASA's SPICE toolkit.
             </p>
             <p>
-              This viewer is a demo interface and testbed for the tspice library—it shows what's possible when you bring
-              accurate space mission data to the web.
+              Currently viewing <strong>{definition.title}</strong> ({bodySummary}).
             </p>
           </section>
 
           <section className="helpSection">
-            <h3 className="helpSectionTitle">Controls</h3>
+            <h3 className="helpSectionTitle">Camera &amp; selection</h3>
             <div className="helpControls">
               <div className="helpControlGroup">
-                <h4 className="helpControlGroupTitle">Desktop camera</h4>
+                <h4 className="helpControlGroupTitle">Desktop mouse &amp; trackpad</h4>
                 <ul className="helpControlList">
                   <li>
-                    <strong>LMB drag:</strong> Orbit around target
+                    <strong>Left-drag:</strong> Orbit around the target
                   </li>
                   <li>
-                    <strong>RMB drag:</strong> Free-look (adjust view angle)
+                    <strong>Right-drag:</strong> Free-look (turn camera in place)
                   </li>
                   <li>
-                    <strong>Shift+LMB / MMB:</strong> Pan
+                    <strong>Shift + Left-drag / Middle-drag:</strong> Pan
                   </li>
                   <li>
-                    <strong>Shift+RMB drag:</strong> Roll (tilt camera)
+                    <strong>Shift + Right-drag:</strong> Roll (tilt camera)
                   </li>
                   <li>
-                    <strong>Scroll wheel:</strong> Zoom in/out
+                    <strong>Scroll / trackpad:</strong> Zoom in or out
                   </li>
                 </ul>
               </div>
@@ -99,48 +142,42 @@ export function HelpOverlay({ isOpen, onClose }: HelpOverlayProps) {
                 <h4 className="helpControlGroupTitle">Touch devices</h4>
                 <ul className="helpControlList">
                   <li>
-                    <strong>1-finger drag:</strong> Orbit (default), Pan (with Pan toggle), or Free-look (with Look
-                    toggle)
+                    <strong>1-finger drag:</strong> Orbit (default), Pan, or Free-look
                   </li>
                   <li>
                     <strong>2-finger drag:</strong> Pan
                   </li>
                   <li>
-                    <strong>Pinch:</strong> Zoom
+                    <strong>Pinch:</strong> Zoom in or out
                   </li>
                   <li>
-                    <strong>2-finger twist:</strong> Roll (rotate view)
+                    <strong>2-finger twist:</strong> Roll (tilt camera)
                   </li>
                 </ul>
                 <p>
-                  Use the <strong>Look</strong> toggle to make 1-finger drag do free-look instead of orbit. Use the{' '}
-                  <strong>Pan</strong> toggle to make 1-finger drag pan instead of orbit. Priority: Look &gt; Pan &gt;
-                  Orbit.
+                  On touch and narrow screens, use the <strong>Look</strong> and <strong>Pan</strong> toggles in the{' '}
+                  <strong>CONTROLS</strong> header to switch what 1-finger drag does. If both are active, Look takes
+                  priority over Pan.
                 </p>
               </div>
               <div className="helpControlGroup">
-                <h4 className="helpControlGroupTitle">Selection</h4>
+                <h4 className="helpControlGroupTitle">Selecting &amp; inspecting bodies</h4>
                 <p>
-                  Click or tap any planet to select it and center the view. Use the <strong>Focus</strong> dropdown to
-                  jump to a specific body. In TRAPPIST-1, you can also choose <strong>Inspect</strong> beside the
-                  dropdown. Open <strong>Research &amp; art</strong> to see what astronomers measured, what we assumed
-                  and which details we imagined.
+                  Click or tap any body to select it, center the view, and open the Selection Inspector (use{' '}
+                  <strong>+</strong> / <strong>−</strong> for physical properties and state vectors). Click or tap empty
+                  space to deselect.
                 </p>
-              </div>
-              <div className="helpControlGroup">
-                <h4 className="helpControlGroupTitle">Scaling tips</h4>
-                <ul className="helpControlList">
-                  <li>
-                    <strong>Star size</strong> can help when focusing outer planets (keeps the star visible and easier
-                    to spot at long distances).
-                  </li>
-                  <li>
-                    <strong>Planet size</strong> can help when focusing the star (makes nearby planets big enough to
-                    click).
-                  </li>
-                </ul>
                 <p>
-                  These sliders only affect how bodies are rendered—they don't change the underlying SPICE positions.
+                  You can also jump to any body from the <strong>Focus</strong> dropdown under{' '}
+                  <strong>CONTROLS → GUIDES</strong>.
+                  {hasResearch ? (
+                    <>
+                      {' '}
+                      Choose <strong>Inspect</strong> beside the Focus dropdown to inspect the focused body, and open{' '}
+                      <strong>Research &amp; art</strong> to see what astronomers measured, what the model assumes, and
+                      which visual details are artistic interpretation.
+                    </>
+                  ) : null}
                 </p>
               </div>
             </div>
@@ -150,18 +187,10 @@ export function HelpOverlay({ isOpen, onClose }: HelpOverlayProps) {
             <h3 className="helpSectionTitle">Keyboard shortcuts</h3>
             <div className="helpControls">
               <div className="helpControlGroup">
-                <h4 className="helpControlGroupTitle">UI</h4>
-                <ul className="helpControlList">
-                  <li>
-                    <strong>?:</strong> Toggle help
-                  </li>
-                </ul>
-              </div>
-              <div className="helpControlGroup">
                 <h4 className="helpControlGroupTitle">Camera</h4>
                 <ul className="helpControlList">
                   <li>
-                    <strong>Arrow keys:</strong> Orbit (yaw/pitch)
+                    <strong>Arrow keys:</strong> Orbit (yaw / pitch)
                   </li>
                   <li>
                     <strong>Shift + Arrow keys:</strong> Pan
@@ -170,22 +199,19 @@ export function HelpOverlay({ isOpen, onClose }: HelpOverlayProps) {
                     <strong>W / A / S / D:</strong> Pan (alternate)
                   </li>
                   <li>
-                    <strong>+ / − (or =):</strong> Zoom in/out
+                    <strong>+ / = and −:</strong> Zoom in / out
                   </li>
                   <li>
-                    <strong>Q / E:</strong> Roll left/right
+                    <strong>Q / E:</strong> Roll left / right
                   </li>
                   <li>
-                    <strong>F or C:</strong> Focus/center view
+                    <strong>F or C:</strong> Center on focused body (undo pan)
                   </li>
                   <li>
-                    <strong>Esc:</strong> Recenter view (reset look offset)
+                    <strong>Esc:</strong> Reset free-look &amp; roll (or close open dialogs)
                   </li>
                   <li>
-                    <strong>R or Home:</strong> Reset view
-                  </li>
-                  <li>
-                    <strong>L:</strong> Toggle body labels
+                    <strong>R or Home:</strong> Reset camera to the current body's default view
                   </li>
                 </ul>
               </div>
@@ -193,10 +219,21 @@ export function HelpOverlay({ isOpen, onClose }: HelpOverlayProps) {
                 <h4 className="helpControlGroupTitle">Time</h4>
                 <ul className="helpControlList">
                   <li>
-                    <strong>Space:</strong> Play/pause
+                    <strong>Space:</strong> Play / pause
                   </li>
                   <li>
-                    <strong>[ / ]:</strong> Step time backward/forward
+                    <strong>[ / ]:</strong> Step time backward / forward
+                  </li>
+                </ul>
+              </div>
+              <div className="helpControlGroup">
+                <h4 className="helpControlGroupTitle">View &amp; UI</h4>
+                <ul className="helpControlList">
+                  <li>
+                    <strong>L:</strong> Toggle body labels
+                  </li>
+                  <li>
+                    <strong>?:</strong> Toggle this help dialog
                   </li>
                 </ul>
               </div>
@@ -204,18 +241,45 @@ export function HelpOverlay({ isOpen, onClose }: HelpOverlayProps) {
           </section>
 
           <section className="helpSection">
+            <h3 className="helpSectionTitle">Controls panel</h3>
+            <p>
+              Expand <strong>CONTROLS</strong> in the corner for full scene settings (many controls also have inline{' '}
+              <strong>?</strong> tips):
+            </p>
+            <ul className="helpControlList">
+              <li>
+                <strong>TIME:</strong> UTC/ET clock, timeline scrubber, playback direction, speed ladder, and time
+                quantum.
+              </li>
+              <li>
+                <strong>SCALE:</strong> <strong>planetary</strong> and <strong>solar</strong> presets,{' '}
+                <strong>Planet Scale</strong> and <strong>Star Scale</strong> sliders, zoom, and camera FOV. Scaling
+                only changes rendered body sizes—SPICE positions stay accurate.
+              </li>
+              <li>
+                <strong>GUIDES:</strong> <strong>Focus</strong> body selector, <strong>Focus {starLabel}</strong>{' '}
+                (brings {starLabel} into view), labels, label occlusion, body-fixed axes, and{' '}
+                {definition.coordinates.frame} axes.
+              </li>
+              <li>
+                <strong>ORBITS:</strong> Orbit path lines and sampling quality.
+              </li>
+              <li>
+                <strong>SYSTEM:</strong> Background sky and Render HUD toggles, plus{' '}
+                <strong>Create snapshot URL</strong> to share the exact current view and settings.
+              </li>
+              <li>
+                <strong>RENDERING:</strong> Star emission, lighting, and bloom tuning.
+              </li>
+            </ul>
+          </section>
+
+          <section className="helpSection">
             <h3 className="helpSectionTitle">Data &amp; limitations</h3>
             <p>
-              This demo uses a bundled set of SPICE kernel data (ephemeris files). The available bodies and time ranges
-              are limited to what's included in these pre-packaged kernels—you can't upload custom data or access the
-              full SPICE catalog.
-            </p>
-            <p>
-              For full flexibility with SPICE data, check out the{' '}
-              <a href="https://github.com/rybosome/tspice" target="_blank" rel="noopener noreferrer">
-                tspice library on GitHub
-              </a>
-              .
+              <strong>{definition.title}</strong> runs on bundled SPICE kernels covering {timeRange} in the{' '}
+              <code>{definition.coordinates.frame}</code> frame. Available bodies and dates are limited to these
+              packaged kernels—uploading custom kernels isn't supported in the viewer.
             </p>
           </section>
         </div>
