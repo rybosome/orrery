@@ -1,6 +1,6 @@
 # Recreate the evidence
 
-From `custom-kernels/kepler-47` with Python 3.12, NumPy 2.2.6, SciPy 1.15.3 and Astropy 7.1.0, run in order. The first two commands populate an external cache on first use, verify every download and compare derived files with Git. Add `--write` to regenerate them.
+From `custom-kernels/kepler-47` with curl, Python 3.12, NumPy 2.2.6, SciPy 1.15.3 and Astropy 7.1.0, run in order. The first two commands populate an external cache on first use, verify every download and compare derived files with Git. Add `--write` to regenerate them.
 
 ```sh
 cache=$(mktemp -d)

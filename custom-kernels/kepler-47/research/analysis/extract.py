@@ -5,7 +5,7 @@ import csv
 import hashlib
 import io
 from pathlib import Path
-from urllib.request import urlopen
+import subprocess
 
 RESULTS = Path(__file__).resolve().parents[1] / "results"
 BASE = "https://content.cld.iop.org/journals/1538-3881/157/5/174/revision1/"
@@ -24,8 +24,7 @@ def fetch(cache, filename, url, digest):
     path = cache / filename
     if not path.exists():
         cache.mkdir(parents=True, exist_ok=True)
-        with urlopen(url, timeout=60) as response:
-            data = response.read()
+        data = subprocess.check_output(["curl", "-fsSL", "--max-time", "60", url])
     else:
         data = path.read_bytes()
     if hashlib.sha256(data).hexdigest() != digest:
