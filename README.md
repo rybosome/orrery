@@ -17,11 +17,10 @@ Open [**Controls → Atlas**](docs/star-atlas.md) to explore the solar neighborh
 
 ### Comparing distances
 
-Open [Sol](https://orrery.ryboso.me/sol) and [TRAPPIST-1](https://orrery.ryboso.me/trappist-1) at the same window size. Earth and b share a 50° lens and a 30,000 km field across the shorter dimension at the planet’s center. Both stars and planets are at true size. The scale bar measures distance at the camera target.
+Open [Sol](https://orrery.ryboso.me/sol) and [TRAPPIST-1](https://orrery.ryboso.me/trappist-1) at the same window size. Earth and b share a 50° lens and a 30,000 km field across the shorter dimension at the planet’s center. Both stars and planets are at true size. The zoom slider uses the same logarithmic range in both systems.
 
 - **Guides → Face the star** frames the focused body with its star at the current time. **Surface** returns to the detailed views of b, c and d.
-- **Guides → 1 light-min** shows the same distance from each star. Count the planets inside the bright dashed circle. The smaller dashed rings or grid adapt to zoom. The solid lines trace orbital paths.
-- **Scale → Fit system** frames the outermost planet. Dots mark planets smaller than three pixels when distance guides are on. The zoom slider uses the same logarithmic range in both systems.
+- Turn on **Guides → Scale bar at focus** to measure distances at the camera target in kilometers and light travel time.
 
 ## Running locally
 

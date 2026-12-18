@@ -51,7 +51,7 @@ export interface SceneDefinition {
   viewer: {
     /** Orbit north in the kernel frame. Defaults to Sol's +Z. */
     orbitUp?: OrbitUp
-    /** Unit normal to the star-centered distance guides in the scene frame. */
+    /** Unit normal to the orbital plane for framing a planet with its star. */
     orbitalNorth: Vector3
     sky?: ProceduralSky
     initialFocusId: string

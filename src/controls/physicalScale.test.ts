@@ -3,15 +3,7 @@ import { describe, expect, it } from 'vitest'
 
 import { SOL_HOME_POSES } from '../scenes/solHomePresets.js'
 import { CameraController } from './CameraController.js'
-import {
-  CAMERA_LIMITS,
-  chartPose,
-  faceStarPose,
-  guideInterval,
-  KM_PER_UNIT,
-  lightTime,
-  viewSpan,
-} from './physicalScale.js'
+import { CAMERA_LIMITS, faceStarPose, KM_PER_UNIT, lightTime, viewSpan } from './physicalScale.js'
 
 const cases = [
   {
@@ -83,18 +75,6 @@ it.each([0.45, 1, 4 / 3, 1.6, 2.3])('keeps Earth centered and the Sun in frame a
   }
 })
 
-it('fits the Neptune orbit in portrait with the shared range', () => {
-  const camera = new PerspectiveCamera(50, 0.43)
-  const pose = chartPose(cases[0].pole, 4.55e9 * 2.5, camera, 'z')
-  expect(pose.radius).toBeLessThan(CAMERA_LIMITS.maxRadius)
-  expect(viewSpan(pose.radius, camera.fov, camera.aspect) * KM_PER_UNIT).toBeCloseTo(4.55e9 * 2.5)
-})
-
-it('keeps guide intervals readable at different physical scales', () => {
-  expect([0.006, 24, 150, 6900].map((seconds) => lightTime(guideInterval(seconds)))).toEqual([
-    '5 light-ms',
-    '20 light-s',
-    '2 light-min',
-    '1 light-h',
-  ])
+it('formats the scale bar in light travel units at different zoom levels', () => {
+  expect([0.005, 20, 120, 3600].map(lightTime)).toEqual(['5 light-ms', '20 light-s', '2 light-min', '1 light-h'])
 })

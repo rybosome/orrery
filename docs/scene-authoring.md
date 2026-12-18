@@ -31,7 +31,7 @@ Use one primary light body per scene. Stellar surface color, emission, and bloom
 
 For detailed 2:1 maps, `surface.highDetail` opts into a 96 × 48 sphere with clamped latitude and up to 16× anisotropy. Check the limb and both poles with the real renderer. The default 48 × 24 sphere and texture sampling remain available for less detailed bodies.
 
-Set `viewer.orbitalNorth` to the unit normal of the orbital plane in the kernel frame. The camera and star-centered guides use this vector, independently of the controller’s `orbitUp`. Use the shared `CAMERA_LIMITS` so each slider position maps to the same physical distance across systems.
+Set `viewer.orbitalNorth` to the unit normal of the orbital plane in the kernel frame. The camera uses this vector to orient the planet and star together, independently of the controller’s `orbitUp`. Use the shared `CAMERA_LIMITS` so each slider position maps to the same physical distance across systems.
 
 At true size, the initial planet faces its star on arrival, on reset and when selected again. The camera samples the star direction once. Playback leaves the camera inertial. The shorter field spans 30,000 km at the target or four planetary radii for larger bodies. Explicit snapshot poses take precedence.
 
