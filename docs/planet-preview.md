@@ -6,6 +6,8 @@ The [planet art workflow](planet-art/README.md) shows how to compare the preview
 
 The [TRAPPIST-1 d workflow](../tools/planet-art/trappist-1d/README.md) compares the same maps under neutral light, the warm star with white tint, and the warm star with the scene tint. It also measures resolution changes at a fixed camera and tests the actual viewer with a restored share link.
 
+For [TRAPPIST-1 e](planet-art/trappist-1e/README.md), [follow the reflection of the star](#inspect-the-breakwater) across the water and check how each cloud layer hides it.
+
 ## Try it with Mars
 
 After `pnpm install`, run this from the repository root.
@@ -67,9 +69,46 @@ pnpm planet:preview --body JUPITER --albedo /path/to/color.jpg --optics /path/to
 
 **Shipped** uses the viewer’s whole-frame bloom, exposure and tone curve. **Calibrated** sends the material’s linear output directly to sRGB. The saved PNG still has 8-bit display values. ET seconds drive the material updater, including Earth’s cloud drift. Body rotation belongs to the live SPICE viewer. For fixed-weather maps, the same location looks the same at every ET.
 
+For bodies with separate meshes for clouds or rings, **Surface only** hides the child layers. Jupiter and TRAPPIST-1 e have their own layer controls.
+
+### Inspect the Breakwater
+
+```sh
+pnpm planet:preview --body e --phase 52
+```
+
+The opening view matches the [W9 benchmark](planet-art/trappist-1e/benchmark.jpg) with north up and the star on the right. The preview loads all eight global maps and six maps of the strait. In the [live scene](../custom-kernels/trappist-1/README.md) those details load in stages as you approach. The weather stays fixed throughout playback.
+
+Switch **Layer** or pass `--layer` to inspect the same shoreline under different conditions.
+
+| Layer                  | What to look for                                                                                        |
+| ---------------------- | ------------------------------------------------------------------------------------------------------- |
+| `all`                  | Both decks of clouds above the ice shelf, islands and southern continent.                               |
+| `upper`, `lower`       | Keep one deck and its shadow. The high cloud crosses the narrow passage.                                |
+| `cloudless`, `clear`   | Remove both decks. `cloudless` keeps the ocean reflection. `clear` removes it too. Both retain the air. |
+| `noGlint`, `noShadows` | Keep both decks. Disable either the reflection or the shadows they cast.                                |
+| `intrinsic`, `water`   | Inspect the surface color or liquid mask. Ice should be dark in the mask.                               |
+
+Select **Neutral light** (`--display neutral`) for a calibrated view under near-white light with no scene tint. To hold the star still as you orbit, use `window.planetPreview.setView({ sunLongitude: 0.483092, sunLatitude: 0 })`. Watch the glint pass under clouds and vanish as it reaches the ice. For a closer look, frame the [strait](planet-art/trappist-1e/approved/H3.png) on a 3:2 canvas with the same light.
+
+```js
+window.planetPreview.setView({
+  longitude: -44.85,
+  latitude: -8.7,
+  distance: 1.479919,
+  fov: 27.278079,
+  sunLongitude: 0.483092,
+  sunLatitude: 0,
+})
+```
+
+See [e’s production tools](../tools/planet-art/trappist-1e/README.md) to rebuild the maps. Reload the page after replacing the complete set.
+
+### Inspect Jupiter
+
 The Jupiter preview defaults to the shipped June 2019 weather. `ORRERY_JUPITER_DIR` in the environment or `.env.local` selects the local weather release. Use `--level preview`, `--level medium` or `--level full` to pin one pair. Each level contains `color.jpg` and `optics.png` or `optics.jpg`. Explicit paths take precedence. Color is decoded from sRGB and multiplied by the material’s linear scale, adjustable with `--color-scale`. Optics uses linear data for either file type. Both images need 2:1 proportions and matching geographic registration. They may have different resolutions. A regional sRGB atlas can accompany the pair via `--wake FILE` or a manifest entry for `full/wake.jpg`. The atlas has its own UV layout with clamped edges.
 
-Select `--layer all`, `deep`, `upper`, `haze`, `clear` (no haze), `intrinsic`, `coverage` or `opticalDepth`. The last two show the stored fields. For other bodies, **Surface only** hides child layers and rings. Freeze and release work as in the surface preview. Write **all selected files** on each bake, including after a failed export. The maps reload together once all filenames change and the 180 ms watcher has settled.
+Select `--layer all`, `deep`, `upper`, `haze`, `clear` (no haze), `intrinsic`, `coverage` or `opticalDepth`. The last two show the stored fields. Freeze and release work as in the surface preview. Write **all selected files** on each bake, including after a failed export. The maps reload together once all filenames change and the 180 ms watcher has settled.
 
 ### Inspect mutual shadows
 

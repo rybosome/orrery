@@ -53,6 +53,14 @@ async function waitForShell(path) {
 
 // Detect protected previews before requesting any deep links.
 await waitForShell('/')
+const systemNotes = await readFile(new URL('../custom-kernels/trappist-1/README.md', import.meta.url), 'utf8')
+const savedViews = ['crossing', 'cleft', 'breakwater'].map((name) => {
+  const link = systemNotes.split('\n').find((line) => line.startsWith('[' + name + ']: '))
+  assert.ok(link, 'Missing saved view for ' + name)
+  const path = new URL(link.split(' ')[1]).pathname
+  assert.match(path, /^\/trappist-1\/s\/[\w-]+$/)
+  return path
+})
 await Promise.all(
   [
     '/sol',
@@ -62,6 +70,7 @@ await Promise.all(
     '/sol/s/invalid',
     '/trappist-1',
     '/trappist-1/s/invalid',
+    ...savedViews,
   ].map(waitForShell),
 )
 
@@ -81,6 +90,22 @@ for (const path of [
   ),
   '/static/textures/planets/saturn-ring-coverage.png',
   '/static/textures/planets/uranus-ring-coverage.png',
+  ...[
+    'albedo.jpg',
+    'normal.jpg',
+    'roughness.png',
+    'water.png',
+    'low.png',
+    'high.png',
+    'low-normal.jpg',
+    'high-normal.jpg',
+  ].flatMap((channel) => [
+    '/static/textures/planets/trappist-1e-' + channel,
+    '/static/mips/trappist-1e-' + channel + '.png',
+  ]),
+  ...['albedo.jpg', 'normal.jpg', 'water.png', 'low.png', 'high.png', 'high-normal.jpg'].map(
+    (channel) => '/static/textures/planets/trappist-1e-strait-' + channel,
+  ),
   ...trappistPack.kernels.map((kernel) => `/static/kernels/${kernel}`),
   ...['b', 'c', 'd'].flatMap((planet) =>
     ['albedo-4k.jpg', 'normal-4k.jpg', 'roughness-4k.png'].flatMap((channel) => {

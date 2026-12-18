@@ -34,10 +34,21 @@ function spiceAssets(): Plugin {
   }
 }
 
+// The liquid mask is small but still belongs to the complete startup group.
+// The six square regional maps only load on approach and need no previews.
+function startupMap(source: string) {
+  if (!source.includes('/trappist-1e-')) return mip(source)
+  return mip(source, { width: 512, format: source.endsWith('-albedo.jpg') ? 'srgb' : ['linear', 'linear', 'linear'] })
+}
+
 function previewMaps(): Plugin {
   const folder = 'static/textures/planets/'
   const paths = readdirSync('public/' + folder)
-    .filter((file) => /\.(jpg|png)$/.test(file) && statSync('public/' + folder + file).size > 500_000)
+    .filter((file) => {
+      if (!/\.(jpg|png)$/.test(file)) return false
+      if (file.startsWith('trappist-1e-')) return !file.startsWith('trappist-1e-strait-')
+      return statSync('public/' + folder + file).size > 500_000
+    })
     .map((file) => [folder + file, 'static/mips/' + file + '.png'] as const)
   return {
     name: 'preview-textures',
@@ -50,13 +61,13 @@ function previewMaps(): Plugin {
         const entry = paths.find(([, path]) => req.url === '/' + path)
         if (!entry) return next()
         const [source, path] = entry
-        if (!cache.has(path)) cache.set(path, mip(source))
+        if (!cache.has(path)) cache.set(path, startupMap(source))
         res.setHeader('Content-Type', 'image/png')
         res.end(cache.get(path))
       })
     },
     generateBundle() {
-      for (const [source, fileName] of paths) this.emitFile({ type: 'asset', fileName, source: mip(source) })
+      for (const [source, fileName] of paths) this.emitFile({ type: 'asset', fileName, source: startupMap(source) })
     },
   }
 }

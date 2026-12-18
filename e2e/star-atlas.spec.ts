@@ -139,7 +139,8 @@ test('the sky and atlas offer the same trip, with the destination reversed on ar
 })
 
 test('atlas preserves the guide and camera across sizes and recenters when reopened', async ({ page }) => {
-  test.setTimeout(150_000)
+  // CI redraws the software-rendered scene behind both atlas sizes on each wheel event.
+  test.setTimeout(process.env.CI ? 210_000 : 150_000)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.goto('/sol')
   const map = await openAtlas(page)

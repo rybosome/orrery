@@ -1,6 +1,6 @@
 # Making a planetary surface for Orrery
 
-[Saturn · Honey and pearl](saturn/README.md) · [Jupiter · a wake in motion](jupiter/README.md) · [Seven TRAPPIST-1 briefs](trappist-1.md) · [How b was made](trappist-1b/README.md) · [How c was made](trappist-1c/README.md) · [How d was made](trappist-1d/README.md) · [Live material preview](../planet-preview.md)
+[Saturn · Honey and pearl](saturn/README.md) · [Jupiter · a wake in motion](jupiter/README.md) · [Seven TRAPPIST-1 briefs](trappist-1.md) · [How b was made](trappist-1b/README.md) · [How c was made](trappist-1c/README.md) · [How d was made](trappist-1d/README.md) · [How e was made](trappist-1e/README.md) · [Live material preview](../planet-preview.md)
 
 ![The approved concept for b, the displaced Cycles globe and an Orrery material preview with the 4K export](trappist-1b/benchmark.jpg)
 
@@ -11,6 +11,10 @@ The first question for a new body is what someone should recognize when the disk
 On d the dark plain changes direction around a small piece of brighter crust. The first discovery on approach is the old crater open to the plain. Farther north the bronze flecks become visible.
 
 ![The Cleft in the approved C4b illustration and a matched Cycles render](trappist-1d/benchmark.jpg)
+
+On e the dark water between the ice and the clouds stays visible down to a thumbnail. As you approach, a single white point splits into two shores. A channel threads between them past the rocks that hold the ice in place.
+
+![The Breakwater in the approved W9 illustration and a matched Cycles render](trappist-1e/benchmark.jpg)
 
 ## 1. Gather evidence and agree on a benchmark
 
@@ -46,6 +50,8 @@ Estimate visible ground scale before adding detail. For a diameter `D` and an im
 
 The [b pipeline](../../tools/planet-art/trappist-1b/README.md) and [c pipeline](../../tools/planet-art/trappist-1c/README.md) share camera, capture, packing and comparison techniques. Replace the geology, controls, survey locations, dimensions, material response and review captions to suit the new body.
 
+For a wet world, trace both paths of the light. The star must illuminate liquid water and the reflection must reach the camera. In [e’s pipeline](../../tools/planet-art/trappist-1e/README.md) each path crosses two cloud layers. Move the camera until the reflection passes under a cloud and then across a coastline. Check the incident shadow first, then the cloud in front of the camera. Use a separate liquid mask so blue ice stays out of the reflection.
+
 For a close approach, divide the width of ground in frame by the survey spacing. On c the 175 km view had only 551 samples across a render 2,160 pixels wide. A smaller survey nested in the first raised that to about 2,390 samples. [Compare elevations across the overlap](../../tools/planet-art/trappist-1c/registration.py) by projecting the same points into both grids. Then inspect the join in a wider shot with light from both sides. On d, [test each edge against its immediate parent](../../tools/planet-art/trappist-1d/joins.py) and [render the transitions](../../tools/planet-art/trappist-1d/edgeviews.py) with the same stellar direction. Check both the alignment and the change in sharpness across the blend.
 
 ## 4. Inspect every meaningful revision
@@ -73,6 +79,7 @@ The [extended capture script](../../tools/planet-art/trappist-1b/preview.mjs) dr
 | Close-up and low oblique pass                                | Soft regional detail, tiled grain, steps at inset boundaries or conflicting geological ages.                |
 | Untextured clay                                              | A painted feature has no corresponding shape or shadow.                                                     |
 | Distant disk, compressed maps in Three.js and the real scene | The landmark vanishes, the wrong hemisphere faces the camera or a fallback color replaces a failed load.    |
+| Clear sky, separate cloud layers and moving reflection       | The shore moves with the clouds, the reflection shines through them or sea ice lights up like open water.   |
 
 Build a comparison sheet with the approved image, previous best, candidate and relevant photographic reference. Match disk diameter, camera and phase for like-for-like views. Keep exposure fixed for that comparison. Record any crop, projection or lighting mismatch that prevents a direct comparison.
 

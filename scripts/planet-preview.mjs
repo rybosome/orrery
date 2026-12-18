@@ -40,6 +40,8 @@ pnpm planet:preview --body SATURN [--albedo FILE --optics FILE --beam FILE]
 pnpm planet:preview --body JUPITER [--albedo FILE --optics FILE] [--wake FILE] [--color-scale 1.2]
   [--level full|medium|preview] [--display shipped|calibrated] [--et 0] [--phase 40]
   [--layer all|deep|upper|haze|clear|intrinsic|coverage|opticalDepth]
+pnpm planet:preview --body e --phase 52 [--display shipped|calibrated|neutral]
+  [--layer all|upper|lower|cloudless|clear|noGlint|noShadows|intrinsic|water]
   [--port N] [--no-open | --capture DIR]`)
   process.exit(0)
 }
@@ -102,6 +104,8 @@ async function main() {
     if (values.normal || values['roughness-map'] || values.roughness || values['normal-scale'])
       throw new Error('Surface overrides require the standalone --albedo preview')
     if (Boolean(values.albedo) !== Boolean(values.optics)) throw new Error('Supply both --albedo and --optics')
+    if (body === 'E' && (values.optics || values.level || values['color-scale']))
+      throw new Error('TRAPPIST-1 e uses the complete set of shipped surface and cloud maps')
     if (!values.albedo && body === 'JUPITER') {
       const dir = loadEnv('development', process.cwd(), 'ORRERY_').ORRERY_JUPITER_DIR
       if (dir) {

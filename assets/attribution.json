@@ -9,6 +9,20 @@
       "url": "https://eoimages.gsfc.nasa.gov/images/imagerecords/57000/57730/land_ocean_ice_2048.png"
     },
     {
+      "id": "breakwater-concepts",
+      "creator": "Orrery",
+      "credit": "Original generated studies for The Breakwater on TRAPPIST-1 e. The depicted atmosphere, water and land are speculative.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/orrery/blob/main/docs/planet-art/trappist-1e/README.md"
+    },
+    {
+      "id": "breakwater-planet",
+      "creator": "Orrery",
+      "credit": "The Breakwater. Original procedural terrain, weather, materials and renders of TRAPPIST-1 e.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/orrery/tree/main/tools/planet-art/trappist-1e"
+    },
+    {
       "id": "cleft-concepts",
       "creator": "Orrery",
       "credit": "Original generated concept art for The Cleft on TRAPPIST-1 d. The globe, low pass and regional studies are speculative.",
@@ -729,6 +743,114 @@
       "modifications": "Paired the three regional studies with views of the displaced terrain."
     },
     {
+      "path": "docs/planet-art/trappist-1e/approved/Clear.png",
+      "sha256": "af29343e8238c076ce2a542873cce706e4fbb97198e05360aa34be97bc0d4329",
+      "origin": "original",
+      "sources": [
+        "breakwater-concepts"
+      ],
+      "description": "The Breakwater · unobscured ocean study"
+    },
+    {
+      "path": "docs/planet-art/trappist-1e/approved/H3.png",
+      "sha256": "e81b29a22401c0c50b56ecdb7ed77d3f20612990b4f4b87d3e177b795fe70722",
+      "origin": "original",
+      "sources": [
+        "breakwater-concepts"
+      ],
+      "description": "The Breakwater · weather above the channel"
+    },
+    {
+      "path": "docs/planet-art/trappist-1e/approved/O2.png",
+      "sha256": "09cc4c4cb6f4e80d7c9c2b4513b8385d76af003e54d3cf955df7d4abb75fe1db",
+      "origin": "original",
+      "sources": [
+        "breakwater-concepts"
+      ],
+      "description": "The Breakwater · flight over the islands"
+    },
+    {
+      "path": "docs/planet-art/trappist-1e/approved/Q9.png",
+      "sha256": "fee207728570d0767dab24165e345ace611b777f80ee405e9e246ca38901f083",
+      "origin": "original",
+      "sources": [
+        "breakwater-concepts"
+      ],
+      "description": "The Breakwater · quarter-phase check"
+    },
+    {
+      "path": "docs/planet-art/trappist-1e/approved/R3.png",
+      "sha256": "9b1578ff708075b596560b1a2d6ab1ff8c839a90f2cdca30c131a698d913f6e0",
+      "origin": "original",
+      "sources": [
+        "breakwater-concepts"
+      ],
+      "description": "The Breakwater · divided shelf"
+    },
+    {
+      "path": "docs/planet-art/trappist-1e/approved/S2.png",
+      "sha256": "94c445475bac861e44e0472895f5a516824621a8e5bb893d242fe67304372bc1",
+      "origin": "original",
+      "sources": [
+        "breakwater-concepts"
+      ],
+      "description": "The Breakwater · three floes"
+    },
+    {
+      "path": "docs/planet-art/trappist-1e/approved/W9.png",
+      "sha256": "434fb89a68300c432da18fd12d0e3c6c7bab6a098a78b56643e4c9adf9d16d41",
+      "origin": "original",
+      "sources": [
+        "breakwater-concepts"
+      ],
+      "description": "The Breakwater · approved globe"
+    },
+    {
+      "path": "docs/planet-art/trappist-1e/benchmark.jpg",
+      "sha256": "fc8655d52c3acdb3bf9bba1953f1d979b26a98629ffc52f6fb84181396ebfe8b",
+      "origin": "derived",
+      "sources": [
+        "breakwater-concepts",
+        "breakwater-planet"
+      ],
+      "description": "TRAPPIST-1 e global comparison",
+      "modifications": "Aligned the approved W9 globe with the matched Cycles render."
+    },
+    {
+      "path": "docs/planet-art/trappist-1e/gray.png",
+      "sha256": "f5550ca2f1d9f250f111894cbe1a848fc42f9e4ea82af7cdb1a1cf85a189116b",
+      "origin": "derived",
+      "sources": [
+        "terrain",
+        "crossing-terrain",
+        "cleft-terrain",
+        "breakwater-planet"
+      ],
+      "description": "Matched views of TRAPPIST-1 b, c, d and e",
+      "modifications": "Reduced renders of the four planets to grayscale at 150 pixels per disk for two phases."
+    },
+    {
+      "path": "docs/planet-art/trappist-1e/layers.jpg",
+      "sha256": "4155c8d95b916a0c8b1acf987b0d3e3e5c51475d7a2159ff74b3478893a21829",
+      "origin": "derived",
+      "sources": [
+        "breakwater-planet"
+      ],
+      "description": "TRAPPIST-1 e lighting and material comparisons",
+      "modifications": "Arranged renders of the same model under different viewing and lighting conditions."
+    },
+    {
+      "path": "docs/planet-art/trappist-1e/study.jpg",
+      "sha256": "86bfa0d71901d578651d9044e52a790eb06e7e6fce479a3b7258f1f4f57dbec6",
+      "origin": "derived",
+      "sources": [
+        "breakwater-concepts",
+        "breakwater-planet"
+      ],
+      "description": "TRAPPIST-1 e regional studies",
+      "modifications": "Paired the approved illustrations with the corresponding Cycles renders."
+    },
+    {
       "path": "docs/saturn.png",
       "description": "Saturn v06 in Sol. Northern portrait.",
       "origin": "derived",
@@ -773,6 +895,16 @@
       ],
       "description": "Orrery screenshot of TRAPPIST-1 d",
       "modifications": "Captured the 4K surface at physical scale in the TRAPPIST-1 scene."
+    },
+    {
+      "path": "docs/trappist-1e.png",
+      "sha256": "1e55a989e0da954d0dcaa4b44fb5ee699dfdff8ec610c3d91378446fbd13381f",
+      "origin": "derived",
+      "sources": [
+        "breakwater-planet"
+      ],
+      "description": "Orrery screenshot of TRAPPIST-1 e",
+      "modifications": "Captured the focused planet with its two cloud layers in the TRAPPIST-1 scene."
     },
     {
       "path": "e2e/before-after/issue-155-after.png",
@@ -1319,6 +1451,146 @@
       ],
       "description": "TRAPPIST-1 d roughness map",
       "generatedBy": "tools/planet-art/trappist-1d/rebuild.sh"
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1e-albedo.jpg",
+      "sha256": "5a07ef12425c8f9b578bdcca5f85df041107e5282b95827605ee2b1a557c85a3",
+      "origin": "original",
+      "sources": [
+        "breakwater-planet"
+      ],
+      "description": "TRAPPIST-1 e global unlit sRGB albedo (4096 × 2048)",
+      "generatedBy": "tools/planet-art/trappist-1e/rebuild.sh"
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1e-high-normal.jpg",
+      "sha256": "e68257afa34397e3d652a9fac7a64113732982b554bc6dd33f985ea553ec878d",
+      "origin": "original",
+      "sources": [
+        "breakwater-planet"
+      ],
+      "description": "TRAPPIST-1 e global upper cloud normals (4096 × 2048)",
+      "generatedBy": "tools/planet-art/trappist-1e/rebuild.sh"
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1e-high.png",
+      "sha256": "b9a6b48bc5d7a561d9558092168037426e9a2ef11cae25929fcdf7e385705dc1",
+      "origin": "original",
+      "sources": [
+        "breakwater-planet"
+      ],
+      "description": "TRAPPIST-1 e global upper cloud opacity, height and optical body (4096 × 2048)",
+      "generatedBy": "tools/planet-art/trappist-1e/rebuild.sh"
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1e-low-normal.jpg",
+      "sha256": "414412197f8c83200f428596b40f42f381e0c9c48ff4c3efdac4d8d0b0068104",
+      "origin": "original",
+      "sources": [
+        "breakwater-planet"
+      ],
+      "description": "TRAPPIST-1 e global lower cloud normals (2048 × 1024)",
+      "generatedBy": "tools/planet-art/trappist-1e/rebuild.sh"
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1e-low.png",
+      "sha256": "890f92d8524a40f4bfac9272661fcc9eaefc6770b0c3ea3080826761601209cb",
+      "origin": "original",
+      "sources": [
+        "breakwater-planet"
+      ],
+      "description": "TRAPPIST-1 e global lower cloud opacity, height and optical body (4096 × 2048)",
+      "generatedBy": "tools/planet-art/trappist-1e/rebuild.sh"
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1e-normal.jpg",
+      "sha256": "d210baa3ca96f2a6e10cd764adf54b23185c2a14c900888c92a894c05f2dddd5",
+      "origin": "original",
+      "sources": [
+        "breakwater-planet"
+      ],
+      "description": "TRAPPIST-1 e global tangent normals (4096 × 2048)",
+      "generatedBy": "tools/planet-art/trappist-1e/rebuild.sh"
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1e-roughness.png",
+      "sha256": "2cce82cbd9dc6cc197d1830cde30ce645526ece4a0831bc09014cb30cfa968f7",
+      "origin": "original",
+      "sources": [
+        "breakwater-planet"
+      ],
+      "description": "TRAPPIST-1 e global linear roughness (2048 × 1024)",
+      "generatedBy": "tools/planet-art/trappist-1e/rebuild.sh"
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1e-strait-albedo.jpg",
+      "sha256": "ba1ab128b221ac36797b64761f306d5af22b82c8ac51aca5bcdcc3658fd9235d",
+      "origin": "original",
+      "sources": [
+        "breakwater-planet"
+      ],
+      "description": "TRAPPIST-1 e strait unlit sRGB albedo (2048 × 2048)",
+      "generatedBy": "tools/planet-art/trappist-1e/rebuild.sh"
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1e-strait-high-normal.jpg",
+      "sha256": "c38735ed0c122e2784607fd53f4b5e2182027d00e9e3b51443b9039da15abef6",
+      "origin": "original",
+      "sources": [
+        "breakwater-planet"
+      ],
+      "description": "TRAPPIST-1 e strait upper cloud normals (2048 × 2048)",
+      "generatedBy": "tools/planet-art/trappist-1e/rebuild.sh"
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1e-strait-high.png",
+      "sha256": "36d2b70e5146b7fbc7103dcb47c1262906c0cf6e951e01b41e8858baab19825a",
+      "origin": "original",
+      "sources": [
+        "breakwater-planet"
+      ],
+      "description": "TRAPPIST-1 e strait upper cloud opacity, height and optical body (2048 × 2048)",
+      "generatedBy": "tools/planet-art/trappist-1e/rebuild.sh"
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1e-strait-low.png",
+      "sha256": "7375685dac9164e6eba8393bcc8ba8c1a7bba303870fcd58b17410ca33dc7231",
+      "origin": "original",
+      "sources": [
+        "breakwater-planet"
+      ],
+      "description": "TRAPPIST-1 e strait lower cloud opacity, height and optical body (2048 × 2048)",
+      "generatedBy": "tools/planet-art/trappist-1e/rebuild.sh"
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1e-strait-normal.jpg",
+      "sha256": "c1786651be6866557f91e0b76aafb6306ae047ad3c50035eb1e0967d633c1c41",
+      "origin": "original",
+      "sources": [
+        "breakwater-planet"
+      ],
+      "description": "TRAPPIST-1 e strait tangent normals (2048 × 2048)",
+      "generatedBy": "tools/planet-art/trappist-1e/rebuild.sh"
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1e-strait-water.png",
+      "sha256": "186079e33dbc56666ba1942c72ee5c0c8105638ec295a928cbcb6030fa66834f",
+      "origin": "original",
+      "sources": [
+        "breakwater-planet"
+      ],
+      "description": "TRAPPIST-1 e strait liquid water coverage (2048 × 2048)",
+      "generatedBy": "tools/planet-art/trappist-1e/rebuild.sh"
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1e-water.png",
+      "sha256": "ed53a2ccb2fa6caa8763f5d7156fad53151f66ab8655750b45310129b182ff3e",
+      "origin": "original",
+      "sources": [
+        "breakwater-planet"
+      ],
+      "description": "TRAPPIST-1 e global liquid water coverage (4096 × 2048)",
+      "generatedBy": "tools/planet-art/trappist-1e/rebuild.sh"
     },
     {
       "path": "public/static/textures/planets/uranus-ring-coverage.png",

@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 
+import { createWetBody } from './WetBody.js'
 import { isTextureCacheClearedError, loadTextureCached } from './loadTextureCached.js'
 import { createSaturn } from './Saturn.js'
 import { createGiantClouds, type GiantLayer } from './GiantClouds.js'
@@ -423,8 +424,11 @@ export function createBodyMesh(options: CreateBodyMeshOptions): {
   /** Include visible material beyond the figure when testing detail visibility. */
   detailExtentKm?: number
   detail?: ReturnType<typeof createGiantMaps>
+  getWetSurveyLoaded?: () => boolean
+  setWetDisplay?: (mode: number, calibrated: boolean, neutral: boolean) => void
   setGiantDisplay?: (layer: GiantLayer, calibrated: boolean) => void
 } {
+  if (options.appearance.wet) return createWetBody(options, options.appearance.wet)
   const giant = options.appearance.giantClouds
   if (giant?.maps.preview.beam) return createSaturn(options, giant)
   if (giant) return createGiantClouds(options, giant)

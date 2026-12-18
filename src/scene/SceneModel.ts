@@ -193,6 +193,8 @@ export interface BodyAppearanceStyle {
   /** Optional oblate figure. Latitudes on its maps are planetographic. */
   figure?: { meanRadiusKm: number; equatorialRadiusKm: number; polarRadiusKm: number }
 
+  /** Ocean with liquid coverage, two cloud elevations and a registered regional survey. */
+  wet?: import('./WetBody.js').WetAppearance
   surface: BodySurfaceStyle
 
   /** Fixed right-handed rotation in radians around body-local +Z (north). */
