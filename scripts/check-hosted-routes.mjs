@@ -41,11 +41,11 @@ async function checkShell(path) {
   assert.ok((await response.text()).includes(entry), `${path} should serve this deployment’s app shell`)
 }
 
-// Pages can serve the new shell at / before every deep link has updated.
-async function waitForShell(path) {
+// Pages can serve the new shell before its deep links and hashed assets propagate.
+async function waitForDeployment(check) {
   for (let attempt = 1; ; attempt++) {
     try {
-      await checkShell(path)
+      await check()
       return
     } catch (error) {
       if (attempt === 12) throw error
@@ -53,6 +53,8 @@ async function waitForShell(path) {
     }
   }
 }
+
+const waitForShell = (path) => waitForDeployment(() => checkShell(path))
 
 // Detect protected previews before requesting any deep links.
 await waitForShell('/')
@@ -83,9 +85,11 @@ await Promise.all(
   ].map(waitForShell),
 )
 
-const bundle = await get(entry)
-assert.match(bundle.headers.get('content-type') ?? '', /javascript/i)
-await bundle.body.cancel()
+await waitForDeployment(async () => {
+  const bundle = await get(entry)
+  await bundle.body.cancel()
+  assert.match(bundle.headers.get('content-type') ?? '', /javascript/i)
+})
 
 for (const path of [
   '/static/textures/planets/jupiter-2019/full/color.jpg',
@@ -134,8 +138,10 @@ for (const kernel of keplerPack.kernels) {
   const expected = await readFile(new URL(`../public${path}`, import.meta.url))
   const hash = createHash('sha256').update(expected).digest('hex').slice(0, 20)
   for (const url of [path, `/static/immutable/${hash}/${basename(kernel)}`]) {
-    const served = Buffer.from(await (await get(url)).arrayBuffer())
-    assert.ok(served.equals(expected), `${url} should match the checked-in kernel bytes`)
+    await waitForDeployment(async () => {
+      const served = Buffer.from(await (await get(url)).arrayBuffer())
+      assert.ok(served.equals(expected), `${url} should match the checked-in kernel bytes`)
+    })
   }
 }
 
