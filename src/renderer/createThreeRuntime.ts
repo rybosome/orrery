@@ -27,7 +27,6 @@ export type ThreeRuntime = {
   invalidate: () => void
   resize: () => void
 
-  setBeforeRender: (fn: () => void) => void
   setAfterRender: (fn: ((args: { nowMs: number }) => void) | null) => void
   setOnDrawingBufferResize: (fn: ((bufferSize: { width: number; height: number }) => void) | null) => void
 
@@ -255,12 +254,10 @@ export function createThreeRuntime(args: {
   const fpsBuffer: number[] = []
 
   let focus = isE2e ? null : createOpticalFocus(canvas)
-  let beforeRender: (() => void) | undefined
   const renderOnce = (timeMs?: number) => {
     if (disposed) return
 
     syncCameraClipping()
-    beforeRender?.()
 
     const nowMs = timeMs ?? performance.now()
     const timeSec = nowMs * 0.001
@@ -470,7 +467,6 @@ export function createThreeRuntime(args: {
       selectionOverlay.dispose()
     }
 
-    beforeRender = undefined
     afterRender = null
     drawingBufferResize.set(null)
 
@@ -495,9 +491,6 @@ export function createThreeRuntime(args: {
     invalidate,
     resize,
 
-    setBeforeRender: (fn) => {
-      beforeRender = fn
-    },
     setAfterRender: (fn) => {
       afterRender = fn
     },

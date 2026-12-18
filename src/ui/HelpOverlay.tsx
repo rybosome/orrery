@@ -298,14 +298,13 @@ export function HelpOverlay({ isOpen, definition, onClose }: HelpOverlayProps) {
               </li>
               <li>
                 <strong>SCALE</strong> includes the planetary and solar presets, body sizes, zoom distance and field of
-                view. <strong>Fit system</strong> shows all planets from above at true size with their orbital paths.
-                Dots mark distant planets when distance guides are on.
+                view.
               </li>
               <li>
                 <strong>GUIDES</strong> lets you choose a target. <strong>Face the star</strong> frames {starLabel} and
-                your target at true size. The scale bar measures distance at the target. Choose a light travel time to
-                see how many planets lie within that distance of the star. Toggle distance rings or a grid, labels,
-                label occlusion, body-fixed axes and {definition.coordinates.frame} axes here.
+                your target at true size. Turn on <strong>Scale bar at focus</strong> to measure distance at the target.
+                You can also toggle labels, label occlusion, body-fixed axes and {definition.coordinates.frame} axes
+                here.
               </li>
               <li>
                 <strong>ORBITS:</strong> Orbit path lines and sampling quality.
