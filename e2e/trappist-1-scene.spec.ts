@@ -18,8 +18,9 @@ for (const [planet, radius] of [
   ['e', 0.01679],
 ] as const) {
   test(`TRAPPIST-1 opens on b, restores a shared view of ${planet} and can return to b`, async ({ page }) => {
-    // Allow one minute per scene load on CI's software renderer. Keep the individual startup checks at 25s.
-    test.setTimeout(120_000)
+    // The two navigations, preset switches and several live frames of e run on SwiftShader.
+    // Each cold start still has its own 25s deadline.
+    test.setTimeout(process.env.CI && planet === 'e' ? 240_000 : 120_000)
     await page.setViewportSize({ width: 900, height: 650 })
     const loaded = new Set<string>()
     page.on('response', (response) => {
