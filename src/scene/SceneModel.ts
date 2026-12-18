@@ -93,6 +93,9 @@ export interface BodySurfaceStyle {
    */
   terminatorTwilight?: number
 
+  /** Opt into cloud twilight spanning the horizon. Magnitude of negative N·L at the dark edge. */
+  twilightBelowHorizon?: number
+
   /**
    * Optional, subtle procedural albedo modulation for macro/detail variation
    * without obvious tiling or additional texture assets.
@@ -185,6 +188,11 @@ export function isAerosolAppearanceLayer(layer: BodyLayerStyle): layer is Aeroso
 
 /** Composite appearance style (surface + optional rings + optional layers). */
 export interface BodyAppearanceStyle {
+  /** Opaque cloud boundary with its own upper deck and haze response. */
+  giantClouds?: import('./GiantClouds.js').GiantAppearance
+  /** Optional oblate figure. Latitudes on its maps are planetographic. */
+  figure?: { meanRadiusKm: number; equatorialRadiusKm: number; polarRadiusKm: number }
+
   surface: BodySurfaceStyle
 
   /** Fixed right-handed rotation in radians around body-local +Z (north). */
@@ -224,13 +232,10 @@ export interface SceneRingsStyle {
   innerRadiusRatio: number
   /** Outer radius relative to the parent body's radius. */
   outerRadiusRatio: number
-  /** Ring texture URL/path (typically RGBA PNG). */
+  /** Horizontal strip of linear coverage from inner to outer edge. */
   textureUrl: string
   /** Optional material tint color. */
   color?: string
-
-  /** Optional baseline opacity applied across the whole annulus (0..1). */
-  baseOpacity?: number
 }
 
 /**

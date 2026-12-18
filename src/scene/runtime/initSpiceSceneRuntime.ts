@@ -19,7 +19,12 @@ import type { TimeStore } from '../../time/timeStore.js'
 import { computeViewerScrubRangeEt } from '../../time/viewerTimeBounds.js'
 import { installTspiceViewerE2eApi } from '../../e2eHooks/index.js'
 import type { CameraController, CameraControllerState } from '../../controls/CameraController.js'
-import { bodyFixedFocusPose, shouldAutoZoomOnFocusChange, surfaceViewDistance } from './focusAutoZoom.js'
+import {
+  bodyFixedFocusPose,
+  daylightFocusPose,
+  shouldAutoZoomOnFocusChange,
+  surfaceViewDistance,
+} from './focusAutoZoom.js'
 import { createSceneResources } from './sceneResources.js'
 
 export type SceneUiState = {
@@ -172,7 +177,8 @@ async function buildSceneRuntime(
     const bodyId = body.id
 
     const priority = isE2e || bodyId === args.initialFocusId || bodyId === starId
-    const { mesh, dispose, ready, update } = createBodyMesh({
+    const { mesh, dispose, ready, update, detail } = createBodyMesh({
+      invalidate,
       bodyId,
       appearance: body.style.appearance,
       deferTexturesUntil: priority ? undefined : firstFrame,
@@ -207,10 +213,15 @@ async function buildSceneRuntime(
       hasEmission: Boolean(body.style.appearance.emission),
       bodyFixedFrame: body.bodyFixedFrame,
       focusLongitudeRad: body.focusLongitudeRad,
+      daylightPhaseDeg: body.daylightPhaseDeg,
+      outerRingRadiusRatio: body.style.appearance.rings?.outerRadiusRatio,
+      // Keep scale, ephemerides and ring units tied to the mean radius.
+      extentKm: body.style.appearance.figure?.equatorialRadiusKm ?? body.style.radiusKm,
       radiusKm: body.style.radiusKm,
       mesh,
       axes,
       update,
+      detail,
       ready,
       priority,
 
@@ -292,7 +303,28 @@ async function buildSceneRuntime(
 
   let latestLabelOverlayOptions: LabelOverlayUpdateOptions | null = null
 
+  // Sample the actual drawing buffer after camera changes, including paused orbits.
+  // Deterministic screenshots stay on the complete startup set they waited for.
+  const adaptive = isE2e ? [] : bodies.filter((body) => body.detail)
+  const frustum = new THREE.Frustum()
+  const projection = new THREE.Matrix4()
+  const boundsWorld = new THREE.Sphere()
+  const memory = (globalThis.navigator as (Navigator & { deviceMemory?: number }) | undefined)?.deviceMemory
+  let drawingHeight = 0
   const afterRender = () => {
+    if (adaptive.length && latestLabelOverlayOptions && drawingHeight > 0) {
+      frustum.setFromProjectionMatrix(projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse))
+      for (const { detail, bodyId, mesh, extentKm, radiusKm } of adaptive) {
+        const radius = mesh.scale.x * (extentKm / radiusKm)
+        boundsWorld.set(mesh.position, radius)
+        let diameter = 0
+        if (mesh.visible && mesh.parent && frustum.intersectsSphere(boundsWorld)) {
+          const tangent = Math.sqrt(Math.max(0, camera.position.distanceToSquared(mesh.position) - radius * radius))
+          diameter = tangent > 0 ? (drawingHeight * camera.projectionMatrix.elements[5] * radius) / tangent : Infinity
+        }
+        detail!.setView(diameter, latestLabelOverlayOptions.focusBodyId === bodyId, memory !== undefined && memory <= 2)
+      }
+    }
     if (labelOverlay && latestLabelOverlayOptions) {
       // Keep selection in sync even when simulation time is paused.
       labelOverlay.update({
@@ -307,7 +339,9 @@ async function buildSceneRuntime(
     label: b.label,
     kind: b.kind,
     mesh: b.mesh,
-    radiusKm: b.radiusKm,
+    radiusKm: b.extentKm,
+    oblate: b.extentKm > b.radiusKm,
+    outerRingRadiusRatio: b.outerRingRadiusRatio,
   }))
   let lastAutoZoomFocusBody: string | undefined
 
@@ -458,13 +492,30 @@ async function buildSceneRuntime(
           compose = () =>
             faceStarPose(
               direction,
-              focusBodyMeta.radiusKm * kmToWorld,
+              focusBodyMeta.extentKm * kmToWorld,
               orbitalNorth,
               next.cameraFovDeg,
               camera.aspect,
               controller.orbitUp,
               arrival ? homePreset : undefined,
             )
+        } else if (!framing && focusBodyMeta?.daylightPhaseDeg != null && focusBodyMeta.lastBodyFixedRotation) {
+          // Keep this sample for resize. The shared SPICE matrix is scratch-backed.
+          const pole = new THREE.Vector3(0, 0, 1).transformDirection(mat3ToMatrix4(focusBodyMeta.lastBodyFixedRotation))
+          const toStar = new THREE.Vector3(...sunDirKm)
+          const phaseDeg = focusBodyMeta.daylightPhaseDeg
+          const unit = kmToWorld * next.planetScaleMultiplier
+          compose = () =>
+            daylightFocusPose({
+              toStar,
+              pole,
+              phaseDeg,
+              radiusWorld: focusBodyMeta.extentKm * unit,
+              ringRadiusWorld: focusBodyMeta.radiusKm * unit * (focusBodyMeta.outerRingRadiusRatio ?? 0),
+              fovDeg: next.cameraFovDeg,
+              aspect: camera.aspect,
+              orbitUp: controller.orbitUp,
+            })
         }
         const preset = compose?.() ?? homePreset
         if (preset) {
@@ -497,7 +548,7 @@ async function buildSceneRuntime(
         } else {
           if (focusBodyMeta) {
             let radiusWorld = computeBodyRadiusWorld({
-              radiusKm: focusBodyMeta.radiusKm,
+              radiusKm: focusBodyMeta.extentKm,
               kmToWorld,
               mode: 'true',
             })
@@ -705,7 +756,7 @@ async function buildSceneRuntime(
       for (const body of bodies) {
         if (!body.update || !body.lastState) continue
         direction.set(...rebasePositionKm(starPosKm, body.lastState.position)).normalize()
-        body.update({ sunDirWorld: direction, etSec: next.etSec })
+        body.update({ sunDirWorld: direction, etSec: next.etSec, sunLightIntensity: next.sunLightIntensity })
       }
 
       // Record label overlay inputs so we can update it on camera movement.
@@ -729,6 +780,7 @@ async function buildSceneRuntime(
   }
 
   const onDrawingBufferResize = ({ width, height }: { width: number; height: number }) => {
+    drawingHeight = height
     orbitPaths?.setResolution(width, height)
     resizeComposition?.()
   }

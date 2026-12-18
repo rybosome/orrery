@@ -70,6 +70,8 @@ assert.match(bundle.headers.get('content-type') ?? '', /javascript/i)
 await bundle.body.cancel()
 
 for (const path of [
+  '/static/textures/planets/saturn-ring-coverage.png',
+  '/static/textures/planets/uranus-ring-coverage.png',
   ...trappistPack.kernels.map((kernel) => `/static/kernels/${kernel}`),
   ...['b', 'c'].flatMap((planet) =>
     ['albedo-4k.jpg', 'normal-4k.jpg', 'roughness-4k.png'].flatMap((channel) => {

@@ -46,6 +46,10 @@ function planetScaleSliderForMultiplier(multiplier: number): number {
   return THREE.MathUtils.clamp(Math.round(20 * Math.log10(multiplier)), 0, PLANET_SCALE_SLIDER_MAX)
 }
 
+function planetMultiplierForSlider(value: number): number {
+  return value >= PLANET_SCALE_SLIDER_MAX ? PLANET_SCALE_MAX : 10 ** (value / 20)
+}
+
 type AdvancedPaneId = 'atlas' | 'time' | 'scale' | 'guides' | 'orbits' | 'system' | 'rendering'
 
 type AdvancedHelpTopicId =
@@ -383,9 +387,9 @@ export function SceneCanvas({
   // Planet visual scale multiplier (applies to all non-Sun bodies, including the Moon).
   // Uses a log-scale slider so the range can go "absurdly" large without being fiddly.
   // This is ephemeral (not persisted) and only affects rendered radii.
-  const [planetScaleSlider, setPlanetScaleSlider] = useState(() =>
-    planetScaleSliderForMultiplier(initialScale.planetMultiplier),
-  )
+  // Keep exact preset and snapshot scales. Round only the slider position.
+  // A log-step round trip would turn the Solar preset's 800× into 794.328×.
+  const [planetScaleMultiplier, setPlanetScaleMultiplier] = useState(initialScale.planetMultiplier)
   const [scalePreset, setScalePreset] = useState<'solar' | 'planetary' | null>(() => {
     const overview = definition.viewer.scalePresets.solar
     if (
@@ -396,11 +400,6 @@ export function SceneCanvas({
     if (snapshot?.focusBody === starId) return null
     return initialScalePreset
   })
-
-  const planetScaleMultiplier = useMemo(
-    () => Math.min(PLANET_SCALE_MAX, Math.pow(10, planetScaleSlider / 20)),
-    [planetScaleSlider],
-  )
 
   // HUD stats state - updated on render frames when HUD is enabled
   const [hudStats, setHudStats] = useState<RenderHudStats | null>(null)
@@ -634,7 +633,7 @@ export function SceneCanvas({
       }
 
       const settings = definition.viewer.scalePresets[preset]
-      setPlanetScaleSlider(planetScaleSliderForMultiplier(settings.planetMultiplier))
+      setPlanetScaleMultiplier(settings.planetMultiplier)
       setSunScaleMultiplier(settings.starMultiplier)
       setFocusBody(settings.focusId)
 
@@ -676,7 +675,7 @@ export function SceneCanvas({
   const frameView = (framing: Framing) => {
     setScalePreset('planetary')
     setSunScaleMultiplier(1)
-    setPlanetScaleSlider(0)
+    setPlanetScaleMultiplier(1)
     refocusBody({ starMultiplier: 1, planetMultiplier: 1 }, framing)
     setOverlayOpen(false)
     controlsButton.current?.focus()
@@ -857,7 +856,7 @@ export function SceneCanvas({
         applyScale: (next) => {
           setCameraFovDeg(next.cameraFovDeg)
           setSunScaleMultiplier(next.sunScaleMultiplier)
-          setPlanetScaleSlider(planetScaleSliderForMultiplier(next.planetScaleMultiplier))
+          setPlanetScaleMultiplier(next.planetScaleMultiplier)
         },
 
         applyGuides: (next) => {
@@ -1610,8 +1609,8 @@ export function SceneCanvas({
                         min={0}
                         max={PLANET_SCALE_SLIDER_MAX}
                         step={1}
-                        value={planetScaleSlider}
-                        onChange={(e) => setPlanetScaleSlider(Number(e.target.value))}
+                        value={planetScaleSliderForMultiplier(planetScaleMultiplier)}
+                        onChange={(e) => setPlanetScaleMultiplier(planetMultiplierForSlider(Number(e.target.value)))}
                       />
                       <span className="advancedSliderValue">{formatScaleMultiplier(planetScaleMultiplier)}×</span>
                     </div>

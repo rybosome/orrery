@@ -57,4 +57,36 @@ describe('body appearance', () => {
     expect(body.mesh.material.emissiveIntensity).toBe(3)
     body.dispose()
   })
+
+  it('keeps the fallback, neutral loaded tint and cloud twilight independent of rocky shading', async () => {
+    const surface = {
+      color: '#f4a261',
+      texture: { url: 'test', color: '#ffffff' },
+      nightAlbedo: 0.008,
+      terminatorTwilight: 0.14,
+    }
+    const clouds = createBodyMesh({
+      bodyId: 'GAS',
+      appearance: { surface: { ...surface, twilightBelowHorizon: 0.04 } },
+    })
+    const rock = createBodyMesh({ bodyId: 'ROCK', appearance: { surface } })
+    try {
+      const material = clouds.mesh.material
+      expect(material.color.getHexString()).toBe('f4a261')
+      await Promise.all([clouds.ready, rock.ready])
+      expect(material.color.getHexString()).toBe('ffffff')
+      expect(material.customProgramCacheKey()).not.toBe(rock.mesh.material.customProgramCacheKey())
+      const shader = { ...THREE.ShaderLib.standard, uniforms: {} } as Parameters<typeof material.onBeforeCompile>[0]
+      material.onBeforeCompile(shader, {} as THREE.WebGLRenderer)
+      expect(shader.uniforms.uTwilightBelowHorizon.value).toBe(0.04)
+      const start = shader.fragmentShader.indexOf('diffuseColor.rgb *= mix( uNightAlbedo')
+      expect(start).toBeGreaterThan(0)
+      expect(start).toBeLessThan(shader.fragmentShader.indexOf('#include <lights_physical_fragment>'))
+      clouds.update?.({ etSec: 0, sunDirWorld: new THREE.Vector3(0, 3, 0) })
+      expect(shader.uniforms.uSunDirWorld.value.toArray()).toEqual([0, 1, 0])
+    } finally {
+      clouds.dispose()
+      rock.dispose()
+    }
+  })
 })

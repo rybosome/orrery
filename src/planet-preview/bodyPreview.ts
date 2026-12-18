@@ -1,0 +1,322 @@
+import * as THREE from 'three'
+import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
+import { createStarPostprocessing } from '../renderer/createStarPostprocessing.js'
+import { parseSceneCanvasRuntimeConfigFromLocationSearch } from '../runtimeConfig/sceneCanvasRuntimeConfig.js'
+import { createBodyMesh } from '../scene/BodyMesh.js'
+import type { GiantLayer } from '../scene/GiantClouds.js'
+import type { BodyAppearanceStyle } from '../scene/SceneModel.js'
+import { SOL_SCENE } from '../scenes/sol.js'
+import { TRAPPIST1_SCENE } from '../scenes/trappist1.js'
+
+type Body = ReturnType<typeof createBodyMesh>
+type Lighting = {
+  etSec: number
+  phase: number
+  sunLongitude?: number
+  sunLatitude?: number
+  display: 'calibrated' | 'shipped'
+  layer: GiantLayer
+}
+type View = Lighting & {
+  longitude: number
+  latitude: number
+  distance: number
+  fov: number
+  offsetX: number
+  offsetY: number
+}
+type Config = Lighting & {
+  body: string
+  level: 'preview' | 'medium' | 'full'
+  colorScale?: number
+  files: Record<string, string>
+}
+
+const status = document.querySelector('#status')!
+const error = document.querySelector('#error')!
+const phase = document.querySelector<HTMLInputElement>('#phase')!
+const time = document.querySelector<HTMLInputElement>('#time')!
+const display = document.querySelector<HTMLSelectElement>('#display')!
+const layer = document.querySelector<HTMLSelectElement>('#layer')!
+const freeze = document.querySelector<HTMLButtonElement>('#freeze')!
+const compare = document.querySelector<HTMLInputElement>('#compare')!
+const canvas = document.querySelector('canvas')!
+const preset = new URLSearchParams(location.search).get('view')
+document.body.classList.toggle('capture', !!preset)
+
+function fail(reason: unknown) {
+  error.textContent = String(reason)
+  document.body.dataset.state = 'error'
+}
+
+function polar(longitude: number, latitude: number) {
+  const lon = THREE.MathUtils.degToRad(longitude)
+  const lat = THREE.MathUtils.degToRad(latitude)
+  return new THREE.Vector3(Math.cos(lon) * Math.cos(lat), Math.sin(lon) * Math.cos(lat), Math.sin(lat))
+}
+
+function start(config: Config) {
+  const sceneConfig = [SOL_SCENE, TRAPPIST1_SCENE].find((entry) =>
+    entry.bodies.some((body) => body.id.toUpperCase() === config.body),
+  )
+  const target = sceneConfig?.bodies.find((body) => body.id.toUpperCase() === config.body)
+  if (!sceneConfig || !target) throw new Error('Unknown body ' + config.body)
+  const { id: bodyId } = target
+  const appearance: BodyAppearanceStyle = target.style.appearance
+  const { figure, rings, giantClouds } = appearance
+  const radius = figure ? figure.equatorialRadiusKm / figure.meanRadiusKm : 1
+  const giant = !!config.files.optics || !!giantClouds
+  document.querySelector('h1')!.textContent = target.style.label ?? target.id
+  const files = giant ? { level: config.level, ...config.files } : config.files
+  for (const [key, value] of Object.entries(files)) {
+    const name = document.createElement('dt')
+    name.textContent = key
+    const file = document.createElement('dd')
+    file.textContent = value
+    document.querySelector('dl')!.append(name, file)
+  }
+  const layers = giant
+    ? {
+        deep: 'Deep cloud',
+        upper: 'Upper cloud',
+        haze: 'Haze',
+        clear: 'No haze',
+        intrinsic: 'Intrinsic color',
+        coverage: 'Coverage',
+        opticalDepth: 'Optical depth',
+      }
+    : { clear: 'Surface only' }
+  for (const [key, label] of Object.entries(layers)) layer.add(new Option(label, key))
+
+  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: !!preset })
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
+  renderer.setClearColor(0x000000, 1)
+  renderer.autoClear = false
+  const scene = new THREE.Scene()
+  const camera = new THREE.PerspectiveCamera(35, 1, 0.0001, 500)
+  camera.up.set(0, 0, 1)
+  camera.position.set(0, -4.3, 0)
+  const orbit = new OrbitControls(camera, canvas)
+  orbit.enablePan = false
+  orbit.minDistance = 1.001 * radius
+  orbit.maxDistance = 400 * radius
+  const { primaryLight, viewer } = sceneConfig
+  const light = new THREE.PointLight(primaryLight.color, primaryLight.intensity, 0, 0)
+  scene.add(light, new THREE.AmbientLight(0xffffff, viewer.ambientLightIntensity))
+  const defaults = parseSceneCanvasRuntimeConfigFromLocationSearch('')
+  let post: ReturnType<typeof createStarPostprocessing>
+  let current: Body | undefined
+  let reference: Body | undefined
+  let displayed: Body | undefined
+  const revisions = new WeakMap<Body, number>()
+  let updating = false
+  const initial: View = {
+    longitude: preset === 'far' ? 90 : -90,
+    latitude: rings ? 18 : 0,
+    distance: preset === 'detail' ? 1.6 : 4.3 * Math.max(1, (rings?.outerRadiusRatio ?? 0) / radius),
+    fov: 35,
+    offsetX: 0,
+    offsetY: 0,
+    etSec: config.etSec,
+    layer: config.layer,
+    display: config.display,
+    phase: preset === 'full' ? 0 : preset === 'grazing' ? 105 : config.phase,
+  }
+  let state = initial
+
+  function draw() {
+    const body = compare.checked ? reference : current
+    if (updating || !body) return
+    if (displayed !== body) {
+      if (displayed) scene.remove(displayed.mesh)
+      scene.add(body.mesh)
+      displayed = body
+    }
+    const calibrated = state.display === 'calibrated'
+    body.setGiantDisplay?.(state.layer, calibrated)
+    if (!giant) for (const child of body.mesh.children) child.visible = state.layer === 'all'
+    const up = new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion)
+    const direction =
+      state.sunLongitude === undefined
+        ? camera.position.clone().normalize().applyAxisAngle(up, THREE.MathUtils.degToRad(state.phase))
+        : polar(state.sunLongitude, state.sunLatitude ?? 0)
+    light.position.copy(direction).multiplyScalar(1e6)
+    body.update?.({ sunDirWorld: direction, etSec: state.etSec, sunLightIntensity: light.intensity })
+    const angle =
+      state.sunLongitude === undefined ? state.phase : THREE.MathUtils.radToDeg(camera.position.angleTo(direction))
+    phase.value = String(angle)
+    document.querySelector('#degrees')!.textContent = angle.toFixed(1) + '°'
+    renderer.setRenderTarget(null)
+    renderer.clear()
+    if (calibrated) renderer.render(scene, camera)
+    else {
+      post ??= createStarPostprocessing(renderer, scene, camera, {
+        mode: defaults.sunPostprocessMode,
+        exposure: defaults.sunExposure,
+        toneMap: defaults.sunToneMap,
+        bloom: {
+          threshold: defaults.sunBloomThreshold,
+          strength: defaults.sunBloomStrength,
+          radius: defaults.sunBloomRadius,
+          resolutionScale: defaults.sunBloomResolutionScale,
+        },
+      })
+      post?.render()
+    }
+  }
+
+  function project() {
+    const { clientWidth: width, clientHeight: height } = canvas
+    camera.aspect = width / height
+    if (state.offsetX || state.offsetY) camera.setViewOffset(width, height, state.offsetX, state.offsetY, width, height)
+    else camera.clearViewOffset()
+  }
+
+  function setView(changes: Partial<View>) {
+    const next = { ...state, ...changes }
+    if ('phase' in changes && !('sunLongitude' in changes)) {
+      next.sunLongitude = next.sunLatitude = undefined
+    }
+    if (!Array.from(layer.options).some((option) => option.value === next.layer))
+      throw new Error('Layer unavailable for this body: ' + next.layer)
+    if (!['calibrated', 'shipped'].includes(next.display)) throw new Error('Unknown display ' + next.display)
+    if (
+      Object.values(next).some((value) => typeof value === 'number' && !Number.isFinite(value)) ||
+      Math.abs(next.latitude) > 90 ||
+      Math.abs(next.sunLatitude ?? 0) > 90 ||
+      Math.abs(next.phase) > 180 ||
+      next.distance < 1.001 ||
+      next.distance > 400 ||
+      next.fov <= 0 ||
+      next.fov >= 180 ||
+      (next.sunLatitude !== undefined && next.sunLongitude === undefined)
+    )
+      throw new Error('Invalid preview geometry')
+    state = next
+    layer.value = next.layer
+    display.value = next.display
+    time.value = String(next.etSec)
+    camera.fov = next.fov
+    camera.position.copy(polar(next.longitude, next.latitude)).multiplyScalar(next.distance * radius)
+    project()
+    updating = true
+    orbit.update()
+    updating = false
+    draw()
+    return {
+      ...state,
+      position: camera.position.toArray(),
+      light: light.position.clone().normalize().toArray(),
+      radius,
+      revision: displayed && revisions.get(displayed),
+      width: canvas.width,
+      height: canvas.height,
+      maxTextureSize: renderer.capabilities.maxTextureSize,
+    }
+  }
+  orbit.addEventListener('change', () => {
+    if (updating) return
+    const { x, y, z } = camera.position
+    state = {
+      ...state,
+      longitude: THREE.MathUtils.radToDeg(Math.atan2(y, x)),
+      latitude: THREE.MathUtils.radToDeg(Math.atan2(z, Math.hypot(x, y))),
+      distance: camera.position.length() / radius,
+    }
+    draw()
+  })
+  const resize = new ResizeObserver(() => {
+    const { clientWidth: width, clientHeight: height } = canvas
+    if (!width || !height) return
+    renderer.setSize(width, height, false)
+    post?.resize(width, height)
+    project()
+    draw()
+  })
+  resize.observe(canvas)
+  renderer.setSize(canvas.clientWidth, canvas.clientHeight, false)
+  phase.oninput = () => setView({ phase: phase.valueAsNumber })
+  time.onchange = () => setView({ etSec: time.valueAsNumber || 0 })
+  display.onchange = () => setView({ display: display.value as View['display'] })
+  layer.onchange = () => setView({ layer: layer.value as GiantLayer })
+  compare.onchange = draw
+  document.querySelector('#reset')!.addEventListener('click', () => setView(initial))
+  freeze.onclick = () => {
+    const old = reference
+    reference = old ? undefined : current
+    compare.checked = false
+    compare.disabled = !reference
+    freeze.textContent = reference ? 'Release reference' : 'Freeze reference'
+    draw()
+    if (old && old !== current) old.dispose()
+  }
+  setView(initial)
+  Object.assign(window, { planetPreview: { setView } })
+
+  let latest = 0
+  async function reload(revision: number) {
+    latest = revision
+    document.body.dataset.state = 'loading'
+    const pair = config.files.optics
+      ? {
+          color: '/maps/albedo?v=' + revision,
+          optics: '/maps/optics?v=' + revision,
+          wake: config.files.wake ? '/maps/wake?v=' + revision : undefined,
+        }
+      : giantClouds?.maps[config.level]
+    const next = createBodyMesh({
+      bodyId,
+      appearance: pair
+        ? {
+            ...appearance,
+            surface: { ...appearance.surface, highDetail: true },
+            giantClouds: {
+              ...giantClouds,
+              maps: { preview: pair },
+              colorScale: config.colorScale ?? giantClouds?.colorScale ?? 1.2,
+            },
+          }
+        : appearance,
+    })
+    try {
+      await Promise.all([next.ready, next.detail?.ready])
+      if (revision !== latest) return
+      if (!giant && appearance.surface.texture?.url && !next.mesh.material.map)
+        throw new Error('Failed to load body texture')
+      revisions.set(next, revision)
+      const old = current
+      current = next
+      draw()
+      if (old && old !== reference) old.dispose()
+      freeze.disabled = false
+      status.textContent = 'Updated ' + new Date().toLocaleTimeString()
+      error.textContent = ''
+      document.body.dataset.state = 'ready'
+      document.body.dataset.revision = String(revision)
+    } catch (reason) {
+      if (revision !== latest) return
+      fail(String(reason) + (current ? '. Keeping previous bake.' : ''))
+    } finally {
+      if (current !== next) next.dispose()
+    }
+  }
+
+  import.meta.hot?.on('planet:reload', reload)
+  void reload(0)
+  window.addEventListener('pagehide', (event) => {
+    if (event.persisted) return
+    latest++
+    resize.disconnect()
+    orbit.dispose()
+    current?.dispose()
+    if (reference && reference !== current) reference.dispose()
+    post?.dispose()
+    renderer.dispose()
+  })
+}
+
+try {
+  start(await (await fetch('/maps/config')).json())
+} catch (reason) {
+  fail(reason)
+}

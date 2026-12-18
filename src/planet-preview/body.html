@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Body preview · Orrery</title>
+    <link rel="stylesheet" href="./preview.css" />
+  </head>
+  <body>
+    <main>
+      <canvas aria-label="Body preview"></canvas>
+      <header><strong>ORRERY</strong> / Body preview</header>
+    </main>
+    <aside>
+      <section>
+        <h1>Appearance</h1>
+        <dl></dl>
+        <output id="status">Loading…</output>
+        <div id="notice" role="status">
+          <div id="error"></div>
+          <div id="warning"></div>
+        </div>
+      </section>
+      <section>
+        <h2>Lighting and layers</h2>
+        <label for="phase">Phase <output id="degrees"></output></label>
+        <input id="phase" type="range" min="-180" max="180" step="any" />
+        <label for="time">ET seconds</label>
+        <input id="time" type="number" step="any" />
+        <label for="display">Display</label>
+        <select id="display">
+          <option value="shipped">Shipped</option>
+          <option value="calibrated">Calibrated</option>
+        </select>
+        <label for="layer">Layer</label>
+        <select id="layer">
+          <option value="all">All layers</option>
+        </select>
+      </section>
+      <section>
+        <button id="freeze" disabled>Freeze reference</button>
+        <label><input type="checkbox" id="compare" disabled /> Show reference</label>
+        <button id="reset">Reset view</button>
+      </section>
+      <footer>Drag to orbit · Scroll to zoom</footer>
+    </aside>
+    <script type="module" src="./bodyPreview.ts"></script>
+  </body>
+</html>

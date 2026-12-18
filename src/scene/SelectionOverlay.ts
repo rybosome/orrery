@@ -577,9 +577,10 @@ export function createSelectionOverlay(opts?: CreateSelectionOverlayOptions): Se
       object.position.copy(tmpTargetPos)
       object.quaternion.copy(tmpTargetQuat)
 
-      // Body meshes are uniformly scaled by radiusWorld.
+      // Oblate geometry extends past the parent's uniform mean-radius scale.
       target.getWorldScale(tmpScale)
-      const r = maxComponent(tmpScale)
+      const extent = target instanceof THREE.Mesh ? (target.geometry.boundingSphere?.radius ?? 1) : 1
+      const r = maxComponent(tmpScale) * extent
       if (Number.isFinite(r) && r > 0) {
         lastBodyRadiusWorld = r
       }

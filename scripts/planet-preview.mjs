@@ -1,13 +1,21 @@
-import { constants, watch } from 'node:fs'
-import { mkdir, open, realpath, writeFile } from 'node:fs/promises'
+import { constants, existsSync, watch } from 'node:fs'
+import { mkdir, open, readFile, realpath, writeFile } from 'node:fs/promises'
 import { basename, dirname, join, resolve } from 'node:path'
 import { parseArgs } from 'node:util'
-import { createServer } from 'vite'
+import { createServer, loadEnv } from 'vite'
 
-const pagePath = '/src/planet-preview/index.html'
 const string = { type: 'string' }
 const { values } = parseArgs({
   options: {
+    body: string,
+    optics: string,
+    wake: string,
+    'color-scale': string,
+    level: string,
+    display: string,
+    layer: string,
+    et: string,
+    port: string,
     albedo: string,
     normal: string,
     'roughness-map': string,
@@ -20,16 +28,23 @@ const { values } = parseArgs({
   },
 })
 
+const body = values.body?.trim().toUpperCase()
+const pagePath = body ? '/src/planet-preview/body.html' : '/src/planet-preview/index.html'
+
 if (values.help) {
   console.log(`pnpm planet:preview --albedo FILE [--normal FILE] [--roughness-map FILE]
-  [--normal-scale 0.25] [--roughness 0.9] [--phase 65] [--no-open | --capture DIR]`)
+  [--normal-scale 0.25] [--roughness 0.9] [--phase 65] [--no-open | --capture DIR]
+pnpm planet:preview --body JUPITER [--albedo FILE --optics FILE] [--wake FILE] [--color-scale 1.2]
+  [--level full|medium|preview] [--display shipped|calibrated] [--et 0] [--phase 40]
+  [--layer all|deep|upper|haze|clear|intrinsic|coverage|opticalDepth]
+  [--port N] [--no-open | --capture DIR]`)
   process.exit(0)
 }
 
-function numeric(key, fallback, max) {
+function numeric(key, fallback, max, min = 0) {
   if (values[key] === undefined) return fallback
   const value = Number(values[key])
-  if (!values[key].trim() || !Number.isFinite(value) || value < 0 || value > max)
+  if (!values[key].trim() || !Number.isFinite(value) || value < min || value > max)
     throw new Error(`Invalid --${key}: ${values[key]}`)
   return value
 }
@@ -75,16 +90,55 @@ async function capture(url, directory) {
 }
 
 async function main() {
-  if (!values.albedo) throw new Error('Supply --albedo FILE. See --help for options.')
+  if (!body && !values.albedo) throw new Error('Supply --albedo FILE or --body ID. See --help for options.')
+  const port = numeric('port', undefined, 65535, 1)
+  if (port && !Number.isInteger(port)) throw new Error('Expected integer port')
+  const level = values.level ?? 'full'
+  if (!['preview', 'medium', 'full'].includes(level)) throw new Error('Invalid --level')
+  if (body) {
+    if (values.normal || values['roughness-map'] || values.roughness || values['normal-scale'])
+      throw new Error('Surface overrides require the standalone --albedo preview')
+    if (Boolean(values.albedo) !== Boolean(values.optics)) throw new Error('Supply both --albedo and --optics')
+    if (!values.albedo && body === 'JUPITER') {
+      const dir = loadEnv('development', process.cwd(), 'ORRERY_').ORRERY_JUPITER_DIR
+      if (dir) {
+        values.albedo = join(dir, level, 'color.jpg')
+        const manifest = join(dir, 'manifest.json')
+        const hashes = existsSync(manifest) ? JSON.parse(await readFile(manifest, 'utf8')).hashes : undefined
+        const png = join(dir, level, 'optics.png')
+        const jpeg = join(dir, level, 'optics.jpg')
+        values.optics = hashes?.[level + '/optics.jpg'] || (!existsSync(png) && existsSync(jpeg)) ? jpeg : png
+        const wake = join(dir, level, 'wake.jpg')
+        if (hashes ? hashes[level + '/wake.jpg'] : existsSync(wake)) values.wake ??= wake
+      }
+    }
+    if (values.wake && !values.optics) throw new Error('--wake requires a color and optics pair')
+  } else if (
+    values.wake ||
+    values.optics ||
+    values.level ||
+    values.layer ||
+    values.display ||
+    values.et ||
+    values['color-scale']
+  ) {
+    throw new Error('Use --body ID for cloud optics and display controls')
+  }
   if (values.capture === '') throw new Error('Supply a capture directory.')
   const config = {
-    phase: numeric('phase', 65, 180),
+    body,
+    level,
+    display: values.display ?? 'shipped',
+    layer: values.layer ?? 'all',
+    colorScale: numeric('color-scale', undefined, Infinity, Number.MIN_VALUE),
+    etSec: numeric('et', 0, Infinity, -Infinity),
+    phase: numeric('phase', body ? 40 : 65, 180, body ? -180 : 0),
     roughness: numeric('roughness', 0.9, 1),
     normalScale: numeric('normal-scale', 0.25, Infinity),
     files: {},
   }
   const maps = new Map()
-  for (const key of ['albedo', 'normal', 'roughness-map']) {
+  for (const key of ['albedo', 'normal', 'roughness-map', 'optics', 'wake']) {
     if (values[key] === undefined) continue
     const input = resolve(values[key])
     if (!/\.(png|jpe?g)$/i.test(input)) throw new Error(`Expected PNG or JPEG: ${input}`)
@@ -96,11 +150,18 @@ async function main() {
 
   const server = await createServer({
     configFile: false,
-    publicDir: false,
+    publicDir: body ? 'public' : false,
     appType: 'mpa',
     cacheDir: 'node_modules/.vite-planet-preview',
     optimizeDeps: { entries: [pagePath.slice(1)] },
-    server: { host: '127.0.0.1', cors: false, watch: null, open: !values.capture && !values['no-open'] && pagePath },
+    server: {
+      port,
+      strictPort: !!port,
+      host: '127.0.0.1',
+      cors: false,
+      watch: null,
+      open: !values.capture && !values['no-open'] && pagePath,
+    },
     plugins: [
       {
         name: 'planet-preview',
@@ -139,12 +200,19 @@ async function main() {
   try {
     if (!values.capture) {
       const paths = new Set([...maps.values()].map((image) => image.path))
+      const changed = new Set()
       for (const dir of new Set([...paths].map(dirname))) {
         watchers.push(
           watch(dir, (_, name) => {
             if (name && !paths.has(join(dir, name))) return
+            if (name) changed.add(join(dir, name))
+            // Hold a new giant revision until all filenames have changed.
+            if (values.optics && name && changed.size < paths.size) return
             clearTimeout(timer)
-            timer = setTimeout(() => server.ws.send('planet:reload', ++revision), 180)
+            timer = setTimeout(() => {
+              changed.clear()
+              server.ws.send('planet:reload', ++revision)
+            }, 180)
           }),
         )
       }

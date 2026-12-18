@@ -3,163 +3,75 @@ import * as THREE from 'three'
 import { isTextureCacheClearedError, loadTextureCached } from './loadTextureCached.js'
 
 export type CreateRingMeshOptions = {
-  /** Inner radius in parent-local units (e.g. multiples of planet radius when parent is unit sphere). */
+  /** Inner and outer edges in units of the parent's mean radius. */
   innerRadius: number
-  /** Outer radius in parent-local units (e.g. multiples of planet radius when parent is unit sphere). */
   outerRadius: number
-  /** Number of radial segments (default tuned for demo quality). */
   segments?: number
-
-  /**
-   * Optional texture URL/path.
-   *
-   * If relative, it's resolved against Vite's `BASE_URL`.
-   */
+  /** Linear coverage strip from inner to outer edge, independent of tint. */
   textureUrl?: string
-
-  /** Material tint color (useful for grayscale ring textures). */
   color?: THREE.ColorRepresentation
-
-  /**
-   * Baseline opacity applied across the entire ring (0..1).
-   *
-   * Some ring textures (e.g. Uranus) only provide alpha for a narrow band near
-   * the inner radius, which can make the ring read like a single ultra-thin
-   * strip. `baseOpacity` clamps the final alpha so the annulus remains faintly
-   * visible without affecting ring textures that rely on alpha for gaps.
-   */
-  baseOpacity?: number
 }
 
-/** Create a textured ring mesh (with optional async texture loading + disposal helpers). */
-export function createRingMesh(options: CreateRingMeshOptions): {
-  mesh: THREE.Mesh
-  dispose: () => void
-  ready: Promise<void>
-} {
-  const geometry = new THREE.RingGeometry(options.innerRadius, options.outerRadius, options.segments ?? 192)
-
-  // `THREE.RingGeometry` ships with planar UVs (x/y mapped into [0, 1]).
-  // Our ring textures are authored as a radial strip (U = radius) that should wrap
-  // around the ring (V = angle), so we override UVs to be polar.
-  //
-  // u: radial fraction (inner -> outer)
-  // v: angular fraction (atan2)
-  const position = geometry.attributes.position
-  const uvs = new Float32Array(position.count * 2)
-  const radiusRange = options.outerRadius - options.innerRadius
+/** Sample a thin equatorial annulus with independent tint and radial coverage. */
+export function createRingMesh(options: CreateRingMeshOptions) {
+  // At Saturn's A ring, 1024 sides put the maximum chord error below 0.65 km.
+  const geometry = new THREE.RingGeometry(options.innerRadius, options.outerRadius, options.segments ?? 1024)
+  const { position, uv } = geometry.attributes
+  const span = options.outerRadius - options.innerRadius
   for (let i = 0; i < position.count; i++) {
-    const x = position.getX(i)
-    const y = position.getY(i)
-    const r = Math.sqrt(x * x + y * y)
-
-    // Clamp for numeric stability (and to handle any future geometry changes).
-    const u = radiusRange === 0 ? 0 : THREE.MathUtils.clamp((r - options.innerRadius) / radiusRange, 0, 1)
-
-    // Map angle to [0, 1].
-    const v = (Math.atan2(y, x) + Math.PI) / (2 * Math.PI)
-
-    uvs[i * 2 + 0] = u
-    uvs[i * 2 + 1] = v
+    const radius = Math.hypot(position.getX(i), position.getY(i))
+    const u = (radius - options.innerRadius) / span
+    // One row. No angle or seam, so the GPU's mip footprint only sees radial change.
+    uv.setXY(i, THREE.MathUtils.clamp(u, 0, 1), 0.5)
   }
 
-  geometry.setAttribute('uv', new THREE.BufferAttribute(uvs, 2))
-
-  let disposed = false
-
-  let map: THREE.Texture | undefined
-  let mapRelease: (() => void) | undefined
-  const ready: Promise<void> = options.textureUrl
-    ? loadTextureCached(options.textureUrl, { colorSpace: THREE.SRGBColorSpace })
-        .then(({ texture: tex, release }) => {
-          if (disposed) {
-            release()
-            return
-          }
-
-          // U (radius) should clamp; V (angle) should repeat.
-          tex.wrapS = THREE.ClampToEdgeWrapping
-          tex.wrapT = THREE.RepeatWrapping
-          tex.needsUpdate = true
-
-          map = tex
-          mapRelease = release
-        })
-        .catch((err) => {
-          if (disposed || isTextureCacheClearedError(err)) return
-          console.warn('Failed to load ring texture', options.textureUrl, err)
-        })
-    : Promise.resolve()
-
   const material = new THREE.MeshStandardMaterial({
-    color: new THREE.Color(options.color ?? '#ffffff'),
+    color: options.color ?? '#ffffff',
     transparent: true,
     side: THREE.DoubleSide,
     depthWrite: false,
     roughness: 0.95,
     metalness: 0,
-    map: map ?? null,
+    // Avoid flashing a solid annulus before the profile arrives or on a failed request.
+    visible: !options.textureUrl,
   })
-
-  const disposeMap = () => {
-    const release = mapRelease
-    const tex = map
-
-    // Clear references first so disposal is idempotent and re-entrancy safe.
-    map = undefined
-    mapRelease = undefined
-
-    // Ensure the material no longer references the texture.
-    material.map = null
-    material.needsUpdate = true
-
-    if (release) {
-      release()
-      return
-    }
-
-    tex?.dispose()
-  }
-
-  // If `baseOpacity` is provided, enable a shader-side alpha clamp.
-  const baseOpacityEnabled = options.baseOpacity !== undefined
-  const baseOpacity = THREE.MathUtils.clamp(options.baseOpacity ?? 0, 0, 1)
-
-  if (baseOpacityEnabled) {
-    material.onBeforeCompile = (shader) => {
-      shader.uniforms.baseOpacity = { value: baseOpacity }
-
-      // NOTE: `output_fragment` was deprecated in r154; newer builds use
-      // `opaque_fragment`. Patch whichever include is present.
-      const outputInclude = shader.fragmentShader.includes('#include <opaque_fragment>')
-        ? '#include <opaque_fragment>'
-        : '#include <output_fragment>'
-
-      shader.fragmentShader = shader.fragmentShader
-        .replace('#include <common>', '#include <common>\nuniform float baseOpacity;')
-        .replace(outputInclude, `diffuseColor.a = max(diffuseColor.a, baseOpacity);\n${outputInclude}`)
-    }
-
-    // Ensure shader program cache differs when this feature is enabled.
-    // The baseOpacity value itself is a uniform (so it doesn't need to affect the cache key).
-    material.customProgramCacheKey = () => 'ring-baseOpacity-enabled'
-  }
-
   const mesh = new THREE.Mesh(geometry, material)
+  let disposed = false
+  let releaseMap: (() => void) | undefined
+  const ready = options.textureUrl
+    ? loadTextureCached(options.textureUrl, { colorSpace: THREE.NoColorSpace })
+        .then(({ texture, release }) => {
+          if (disposed) {
+            release()
+            return
+          }
+          // Linear green stores 1 - transmission. Each generated mip averages
+          // the blocked fraction, so unresolved rings fade with projected width.
+          texture.wrapS = texture.wrapT = THREE.ClampToEdgeWrapping
+          texture.generateMipmaps = true
+          texture.minFilter = THREE.LinearMipmapLinearFilter
+          texture.magFilter = THREE.LinearFilter
+          releaseMap = release
+          material.alphaMap = texture
+          material.visible = true
+          material.needsUpdate = true
+        })
+        .catch((err) => {
+          if (disposed || isTextureCacheClearedError(err)) return
+          console.warn('Failed to load ring coverage', options.textureUrl, err)
+        })
+    : Promise.resolve()
 
   return {
     mesh,
+    ready,
     dispose: () => {
+      if (disposed) return
       disposed = true
-      disposeMap()
+      material.alphaMap = null
+      releaseMap?.()
       geometry.dispose()
       material.dispose()
     },
-    ready: ready.then(() => {
-      if (disposed) return
-      if (!map) return
-      material.map = map
-      material.needsUpdate = true
-    }),
   }
 }

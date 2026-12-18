@@ -1,3 +1,5 @@
+import { deflateRawSync, inflateRawSync } from 'node:zlib'
+
 import { expect, test } from '@playwright/test'
 import { PNG } from 'pngjs'
 
@@ -73,4 +75,45 @@ test('the optional scale bar follows presets and survives a shared view', async 
   await expect(page.getByRole('checkbox', { name: 'Scale bar at focus' })).toBeChecked()
   await page.getByText('Scale bar at focus').click()
   await expect(page.locator('.distanceScale')).toBeHidden()
+})
+
+test('Solar keeps the exact 800× preset and an off-step scale survives sharing', async ({ page }) => {
+  test.setTimeout(90000)
+  const share = async () => {
+    await page.getByRole('tab', { name: 'SYSTEM' }).click()
+    await page.getByRole('button', { name: /Create snapshot URL/ }).click()
+    const url = await page.locator('.advancedSnapshotUrlValue').innerText()
+    return JSON.parse(inflateRawSync(Buffer.from(url.split('/').at(-1)!, 'base64url')).toString())
+  }
+  const expand = page.getByRole('button', { name: 'Expand controls' })
+  await page.goto('/sol')
+  await expand.click({ timeout: 25000 })
+  await page.getByRole('tab', { name: 'SCALE' }).click()
+  await page.getByTitle('Solar scale preset').click()
+  const solar = await share()
+  expect(solar.scale.planetScaleMultiplier).toBe(800)
+  solar.scale.planetScaleMultiplier = 637.25
+  await page.goto('/sol/s/' + deflateRawSync(JSON.stringify(solar)).toString('base64url'))
+  await expand.click({ timeout: 25000 })
+  const restored = await share()
+  expect(restored.scale).toEqual(solar.scale)
+  expect(restored.camera.radius).toBeCloseTo(solar.camera.radius, 8)
+})
+
+test('giant labels fit the focused disk and its rings on both screen orientations', async ({ page }) => {
+  test.setTimeout(90000)
+  await page.goto('/sol')
+  await page.getByRole('button', { name: 'Expand controls' }).click({ timeout: 25000 })
+  await page.getByRole('tab', { name: 'GUIDES' }).click()
+  await page.getByText('Labels', { exact: true }).click()
+  const focus = page.getByRole('combobox', { name: 'Focus' })
+  for (const body of ['Jupiter', 'Saturn', 'Uranus', 'Neptune']) {
+    await focus.selectOption(body.toUpperCase())
+    const label = page.locator('.labelBox').filter({ hasText: body })
+    await expect(label).toBeVisible()
+    await page.setViewportSize({ width: 390, height: 844 })
+    await expect(label).toBeInViewport({ ratio: 1 })
+    await page.setViewportSize({ width: 1024, height: 680 })
+    await expect(label).toBeInViewport({ ratio: 1 })
+  }
 })

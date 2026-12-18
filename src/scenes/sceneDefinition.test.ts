@@ -52,6 +52,32 @@ describe('authored scene definitions', () => {
     })
   })
 
+  it('opts only the four Sol giants into a daylight portrait', () => {
+    const portraits = SOL_SCENE.bodies.filter((b) => b.daylightPhaseDeg != null)
+    expect(portraits.map((b) => b.id)).toEqual(['JUPITER', 'SATURN', 'URANUS', 'NEPTUNE'])
+    for (const body of portraits) {
+      expect(body.daylightPhaseDeg).toBe(40)
+      expect(SOL_SCENE.viewer.homePoses.has(body.id)).toBe(false)
+    }
+    expect(getSceneDefinition('trappist-1')!.bodies.some((b) => b.daylightPhaseDeg != null)).toBe(false)
+  })
+
+  it('rejects missing poles, competing focus directions and invalid daylight phases', () => {
+    for (const change of [
+      { bodyFixedFrame: undefined },
+      { focusLongitudeRad: 0 },
+      { daylightPhaseDeg: 0 },
+      { daylightPhaseDeg: 120 },
+    ]) {
+      expect(() =>
+        validateSceneDefinition({
+          ...SOL_SCENE,
+          bodies: SOL_SCENE.bodies.map((b) => (b.id === 'JUPITER' ? { ...b, ...change } : b)),
+        }),
+      ).toThrow('Invalid daylight focus')
+    }
+  })
+
   it('requires a body-fixed frame to focus a chosen longitude', () => {
     const scene = getSceneDefinition('trappist-1')!
     const b = scene.bodies.find((body) => body.id === 'b')!

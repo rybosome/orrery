@@ -127,3 +127,13 @@ body.capture {
 .capture header {
   display: none;
 }
+select,
+input[type='number'] {
+  font: inherit;
+  width: 100%;
+  box-sizing: border-box;
+  padding: 7px;
+  background: #202937;
+  border: 1px solid #39475c;
+  border-radius: 6px;
+}

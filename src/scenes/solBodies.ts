@@ -2,6 +2,9 @@ import type { SceneBodyDefinition } from './sceneDefinition.js'
 
 const DAY_SEC = 86_400
 
+// Approximate fill for legacy cloud maps. The full scattering material owns its light response.
+const giantTwilight = { nightAlbedo: 0.008, twilightBelowHorizon: 0.04, terminatorTwilight: 0.14 }
+
 function orbitGuide(periodDays: number, center = 'SUN'): NonNullable<SceneBodyDefinition['orbitGuide']> {
   const periodSec = periodDays * DAY_SEC
   return {
@@ -208,12 +211,16 @@ export const SOL_BODIES: readonly SceneBodyDefinition[] = [
     naifIds: { body: 599, barycenter: 5 },
     kind: 'planet',
     bodyFixedFrame: 'IAU_JUPITER',
+    daylightPhaseDeg: 40,
     style: {
       radiusKm: 69_911,
       appearance: {
+        figure: { meanRadiusKm: 69_911, equatorialRadiusKm: 71_492, polarRadiusKm: 66_854 },
         surface: {
           color: '#f4a261',
+          ...giantTwilight,
           texture: {
+            color: '#ffffff',
             url: 'static/textures/planets/jupiter.png',
           },
         },
@@ -228,20 +235,24 @@ export const SOL_BODIES: readonly SceneBodyDefinition[] = [
     naifIds: { body: 699, barycenter: 6 },
     kind: 'planet',
     bodyFixedFrame: 'IAU_SATURN',
+    daylightPhaseDeg: 40,
     style: {
       radiusKm: 58_232,
       appearance: {
+        figure: { meanRadiusKm: 58_232, equatorialRadiusKm: 60_268, polarRadiusKm: 54_364 },
         surface: {
           color: '#f6bd60',
+          ...giantTwilight,
           texture: {
+            color: '#ffffff',
             url: 'static/textures/planets/saturn.png',
           },
         },
         rings: {
-          // Roughly matches the main C/A ring span in units of Saturn radii.
-          innerRadiusRatio: 1.28,
-          outerRadiusRatio: 2.33,
-          textureUrl: 'static/textures/planets/saturn-rings.png',
+          // C through A. Ring dimensions use the parent mean radius, independent of flattening.
+          innerRadiusRatio: 74_491 / 58_232,
+          outerRadiusRatio: 136_770 / 58_232,
+          textureUrl: 'static/textures/planets/saturn-ring-coverage.png',
           color: '#d7c7a0',
         },
       },
@@ -255,26 +266,25 @@ export const SOL_BODIES: readonly SceneBodyDefinition[] = [
     naifIds: { body: 799, barycenter: 7 },
     kind: 'planet',
     bodyFixedFrame: 'IAU_URANUS',
+    daylightPhaseDeg: 40,
     style: {
       radiusKm: 25_362,
       appearance: {
+        figure: { meanRadiusKm: 25_362, equatorialRadiusKm: 25_559, polarRadiusKm: 24_973 },
         surface: {
           color: '#8ecae6',
+          ...giantTwilight,
           texture: {
+            color: '#ffffff',
             url: 'static/textures/planets/uranus.png',
           },
         },
         rings: {
-          // Uranus' main rings are narrow and dark.
-          // Radii are rough (in units of Uranus radii) but visually match the main ring region.
-          innerRadiusRatio: 1.55,
-          outerRadiusRatio: 2.05,
-          textureUrl: 'static/textures/planets/uranus-rings.png',
+          // Narrow main rings from Six through Epsilon, with transparent margins.
+          innerRadiusRatio: 41_500 / 25_362,
+          outerRadiusRatio: 51_500 / 25_362,
+          textureUrl: 'static/textures/planets/uranus-ring-coverage.png',
           color: '#6b7280',
-          // The Uranus rings texture only contains strong alpha for a narrow band
-          // near the inner edge; clamp alpha so the full annulus reads as a
-          // faint, thicker ring system.
-          baseOpacity: 0.4,
         },
       },
       label: 'Uranus',
@@ -287,12 +297,16 @@ export const SOL_BODIES: readonly SceneBodyDefinition[] = [
     naifIds: { body: 899, barycenter: 8 },
     kind: 'planet',
     bodyFixedFrame: 'IAU_NEPTUNE',
+    daylightPhaseDeg: 40,
     style: {
       radiusKm: 24_622,
       appearance: {
+        figure: { meanRadiusKm: 24_622, equatorialRadiusKm: 24_764, polarRadiusKm: 24_341 },
         surface: {
           color: '#4361ee',
+          ...giantTwilight,
           texture: {
+            color: '#ffffff',
             url: 'static/textures/planets/neptune.png',
           },
         },

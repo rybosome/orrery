@@ -25,6 +25,8 @@ export interface SceneBodyDefinition extends SceneBody {
   naifIds?: { body: number; barycenter?: number }
   /** Optional east longitude for a north-up equatorial view when focusing this body. */
   focusLongitudeRad?: number
+  /** Daylight portrait on focus, measured from the current direction toward the star. */
+  daylightPhaseDeg?: number
   orbitGuide?: { center: BodyRef; spanSec: number; resampleEverySec: number; periodSec?: number }
 }
 
@@ -101,7 +103,29 @@ export function validateSceneDefinition(scene: SceneDefinition): void {
     if (body.focusLongitudeRad != null && (!body.bodyFixedFrame || !Number.isFinite(body.focusLongitudeRad))) {
       fail(`Invalid body-fixed focus longitude for "${body.id}"`)
     }
-    const { textureLongitudeOffsetRad, emission } = body.style.appearance
+    if (
+      body.daylightPhaseDeg != null &&
+      (!isPositive(body.daylightPhaseDeg) ||
+        body.daylightPhaseDeg >= 90 ||
+        !body.bodyFixedFrame ||
+        body.kind === 'star' ||
+        body.focusLongitudeRad != null ||
+        scene.viewer.homePoses.has(body.id))
+    ) {
+      fail(`Invalid daylight focus for "${body.id}"`)
+    }
+    const { textureLongitudeOffsetRad, emission, figure } = body.style.appearance
+    if (
+      figure &&
+      (!body.bodyFixedFrame ||
+        figure.meanRadiusKm !== body.style.radiusKm ||
+        !isPositive(figure.polarRadiusKm) ||
+        !isPositive(figure.equatorialRadiusKm) ||
+        figure.polarRadiusKm > figure.meanRadiusKm ||
+        figure.equatorialRadiusKm < figure.meanRadiusKm)
+    ) {
+      fail(`Invalid oblate figure for "${body.id}"`)
+    }
     if (textureLongitudeOffsetRad != null && !Number.isFinite(textureLongitudeOffsetRad)) {
       fail(`Invalid texture longitude offset for "${body.id}"`)
     }

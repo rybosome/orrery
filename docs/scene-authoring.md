@@ -39,6 +39,16 @@ Set `focusLongitudeRad` on a body with a fixed frame to show a specific meridian
 
 For example, [TRAPPIST-1 b and c](../src/scenes/trappist1.ts) both face 90°W in their source atlases. Adding 37° for b and 51° for c brings their landmarks to 53°W and 39°W respectively. Test the default focus, a switch between the two and a shared view of the second planet. A shared view can change which maps the renderer loads first.
 
+For a three-quarter portrait set `daylightPhaseDeg` between 0° and 90° on a body with a fixed frame, leaving its home pose and focus longitude unset. On ordinary focus or reset, Sol's four giants use 40° with sunlight from the right. The disk fits 76% of the shorter dimension or shrinks to keep the projected rings within 86% of both dimensions. The camera retains the sampled light and pole when an untouched view resizes. Playback, free orbit, explicit share poses and **Face the star** remain independent.
+
+### Giant figures and rings
+
+Keep the mean radius in the scene and specify the equatorial and polar radii of the one-bar figure separately. Use the radii in the bundled NAIF PCK. The mesh has its own oblate vertices, normal-based planetographic latitude, and a north pole along local +Z. Ring radii remain multiples of the mean radius. Collision bounds and label placement use the equatorial extent.
+
+The two radial textures encode azimuthally averaged coverage. [Rebuild both profiles](../scripts/ring-coverage.mjs) with the PDS table listed there. Check the Encke gap from above and below, then view the narrow Uranian rings edge-on and from far away. Linear filtering averages coverage across gaps. The approximation omits mutual shadows and absolute visible ring photometry.
+
+Use white texture tint for calibrated maps. The surface color remains available while waiting for a texture. For an opaque atmospheric boundary, the [full-body preview](planet-preview.md) can exercise intrinsic color, coverage, in-scatter, optical depth and matched texture groups. The reference optical coefficients and optional atlas bounds in the shader are calibrated for Jupiter and require a new fit for each atmosphere.
+
 ## Validate and release
 
 - Run `pnpm lint`, `pnpm typecheck`, `pnpm test`, `pnpm build`, and `pnpm e2e`.
