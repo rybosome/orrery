@@ -1,6 +1,9 @@
 import * as THREE from 'three'
 
 import { isTextureCacheClearedError, loadTextureCached } from './loadTextureCached.js'
+import { createGiantClouds, type GiantLayer } from './GiantClouds.js'
+import type { createGiantMaps } from './giantMaps.js'
+import { createBodyGeometry } from './bodyFigure.js'
 import { createRingMesh } from './RingMesh.js'
 import {
   isAtmosphereAppearanceLayer,
@@ -15,12 +18,13 @@ export type CreateBodyMeshOptions = {
   bodyId?: string
 
   /** Optionally postpone surface and layer maps until the first positioned frame. */
+  invalidate?: () => void
   deferTexturesUntil?: Promise<void>
   refine?: { firstFrame: Promise<void>; invalidate: () => void }
   appearance: BodyAppearanceStyle
 }
 
-export type BodyMeshUpdate = (args: { sunDirWorld: THREE.Vector3; etSec: number }) => void
+export type BodyMeshUpdate = (args: { sunDirWorld: THREE.Vector3; etSec: number; sunLightIntensity?: number }) => void
 
 function stableHash01(input: string): number {
   // Deterministic (no RNG): keep e2e snapshots stable.
@@ -410,14 +414,12 @@ export function createBodyMesh(options: CreateBodyMeshOptions): {
   dispose: () => void
   ready: Promise<void>
   update?: BodyMeshUpdate
+  detail?: ReturnType<typeof createGiantMaps>
+  setGiantDisplay?: (layer: GiantLayer, calibrated: boolean) => void
 } {
-  // Unit sphere geometry - scale is applied via mesh.scale
+  if (options.appearance.giantClouds) return createGiantClouds(options, options.appearance.giantClouds)
   const highDetail = options.appearance.surface.highDetail === true
-  const segments = highDetail ? 96 : 48
-  const geometry = new THREE.SphereGeometry(1, segments, segments / 2)
-  // Three.js spheres have their poles on ±Y, but SPICE IAU_* body-fixed frames use +Z as
-  // the north pole. Rotate the geometry so the mesh's local +Z corresponds to geographic north.
-  geometry.rotateX(Math.PI / 2)
+  const geometry = createBodyGeometry(options.appearance)
 
   let disposed = false
 
@@ -734,13 +736,11 @@ export function createBodyMesh(options: CreateBodyMeshOptions): {
 
   const ringResult = options.appearance.rings
     ? createRingMesh({
-        // Parent body is a unit sphere scaled by radius, so rings are specified
-        // in planet-radius units.
+        // Rings inherit the mean radius, independently of the figure.
         innerRadius: options.appearance.rings.innerRadiusRatio,
         outerRadius: options.appearance.rings.outerRadiusRatio,
         textureUrl: options.appearance.rings.textureUrl,
         color: options.appearance.rings.color,
-        baseOpacity: options.appearance.rings.baseOpacity,
       })
     : undefined
 
@@ -788,8 +788,7 @@ export function createBodyMesh(options: CreateBodyMeshOptions): {
     rimPower: { value: number }
     sunBias: { value: number }
   }) => {
-    const geo = new THREE.SphereGeometry(1, 48, 24)
-    geo.rotateX(Math.PI / 2)
+    const geo = createBodyGeometry(options.appearance, true)
     extraGeometriesToDispose.push(geo)
 
     const material = new THREE.ShaderMaterial({
@@ -869,7 +868,15 @@ export function createBodyMesh(options: CreateBodyMeshOptions): {
     const uNightAlbedo = { value: nightAlbedo }
     const uTerminatorTwilight = { value: terminatorTwilight }
 
-    const restoreTerminatorDarkening = composeOnBeforeCompile(material, 'restoreTerminatorDarkening', (shader) => {
+    // r160 copies diffuseColor into the physical material before lights_fragment_begin.
+    // Attenuate the cloud deck before that copy, preserving the original rocky path
+    // and giving the two distinct programs separate cache keys.
+    const belowHorizon = surface.twilightBelowHorizon
+    const cloud = belowHorizon != null
+    const lightsChunk = cloud ? '#include <lights_physical_fragment>' : '#include <lights_fragment_begin>'
+    const key = cloud ? 'cloudTwilight' : 'restoreTerminatorDarkening'
+    const restoreTerminatorDarkening = composeOnBeforeCompile(material, key, (shader) => {
+      if (cloud) shader.uniforms.uTwilightBelowHorizon = { value: THREE.MathUtils.clamp(belowHorizon, 0, 1) }
       shader.uniforms.uSunDirWorld = { value: uSunDirWorld }
       shader.uniforms.uNightAlbedo = uNightAlbedo
       shader.uniforms.uTerminatorTwilight = uTerminatorTwilight
@@ -893,6 +900,7 @@ export function createBodyMesh(options: CreateBodyMeshOptions): {
               'uniform vec3 uSunDirWorld;',
               'uniform float uNightAlbedo;',
               'uniform float uTerminatorTwilight;',
+              ...(cloud ? ['uniform float uTwilightBelowHorizon;'] : []),
             ].join('\n'),
             warnKey: 'terminator-darkening:uniforms',
           },
@@ -908,7 +916,7 @@ export function createBodyMesh(options: CreateBodyMeshOptions): {
             warnKey: 'terminator-darkening:geometry-normal',
           },
           {
-            needle: '#include <lights_fragment_begin>',
+            needle: lightsChunk,
             marker: markerLights,
             replacement: [
               markerLights,
@@ -919,11 +927,13 @@ export function createBodyMesh(options: CreateBodyMeshOptions): {
               '\t\t// is stable and not affected by bump/normal maps.',
               '\t\t// `nonPerturbedNormal` is provided by <normal_fragment_begin> (and also handles FLAT_SHADED).',
               '\t\tfloat ndotl = dot( tspiceGeometryNormal, sunDirView );',
-              '\t\tfloat dayFactor = smoothstep( 0.0, uTerminatorTwilight, ndotl );',
+              cloud
+                ? '\t\tfloat dayFactor = smoothstep( -uTwilightBelowHorizon, max(0.0001, uTerminatorTwilight), ndotl );'
+                : '\t\tfloat dayFactor = smoothstep( 0.0, uTerminatorTwilight, ndotl );',
               '\t\tdiffuseColor.rgb *= mix( uNightAlbedo, 1.0, dayFactor );',
               '\t}',
               '',
-              '#include <lights_fragment_begin>',
+              lightsChunk,
             ].join('\n'),
             warnKey: 'terminator-darkening:lights',
           },
@@ -1279,8 +1289,7 @@ export function createBodyMesh(options: CreateBodyMeshOptions): {
     const uTwilight = { value: Math.max(0.0001, clouds.twilight ?? 0.12) }
     const uCloudsNightMultiplier = { value: clouds.nightMultiplier ?? 0 }
     // Clouds shell
-    const cloudsGeo = new THREE.SphereGeometry(1, 48, 24)
-    cloudsGeo.rotateX(Math.PI / 2)
+    const cloudsGeo = createBodyGeometry(options.appearance, true)
     if (clouds.alignWithSurface !== false && textureLongitudeOffset !== 0) cloudsGeo.rotateZ(textureLongitudeOffset)
     extraGeometriesToDispose.push(cloudsGeo)
     const newCloudsMaterial = new THREE.MeshStandardMaterial({

@@ -156,6 +156,13 @@
       "url": "https://science.nasa.gov/photojournal/mosaic-of-saturns-rings/"
     },
     {
+      "id": "saturn-uvis",
+      "creator": "J. E. Colwell, R. G. Jerousek, T. M. Becker and L. W. Esposito",
+      "credit": "Cassini Orbiter Saturn UVIS Ring Stellar Occultations 3.0, CO-SR-UVIS-HSP-2/4-OCC-V3.0, NASA Planetary Data System, 2020. β Cru ingress, 24 December 2008.",
+      "rights": "NASA",
+      "url": "https://pds-rings.seti.org/holdings/volumes/COUVIS_8xxx/COUVIS_8001/data/UVIS_HSP_2008_359_BETCRU_I_TAU10KM.LBL"
+    },
+    {
       "id": "sun",
       "creator": "NASA SVS",
       "credit": "NASA/Goddard Space Flight Center Scientific Visualization Studio. Solar Cycle 23, SOHO/MDI synoptic frame 02004.",
@@ -182,6 +189,13 @@
       "credit": "Epsilon Ring of Uranus (PIA01983).",
       "rights": "JPL",
       "url": "https://www.jpl.nasa.gov/images/pia01983-epsilon-ring-of-uranus/"
+    },
+    {
+      "id": "uranus-ring-table",
+      "creator": "NASA PDS Ring-Moon Systems Node",
+      "credit": "Vital Statistics for Uranus’s Rings. Narrow ring parameters after P. D. Nicholson et al., The rings of Uranus (2018).",
+      "rights": "NASA",
+      "url": "https://pds-rings.seti.org/uranus/uranus_rings_table.html"
     },
     {
       "id": "venus",
@@ -594,6 +608,17 @@
       "modifications": "Resized to 256 × 128 and exported as PNG."
     },
     {
+      "path": "public/static/textures/planets/saturn-ring-coverage.png",
+      "origin": "derived",
+      "sources": [
+        "saturn-uvis"
+      ],
+      "description": "Saturn ring coverage",
+      "modifications": "Converted 10 km UV normal optical depths to linear blocked fractions. Integrated them from 74,491 to 136,770 km into a 4096 × 1 profile.",
+      "generatedBy": "scripts/ring-coverage.mjs",
+      "sha256": "72ed839f81a6272d008a15df13cd94bfa025b8f3d60939575df68849ec94217c"
+    },
+    {
       "path": "public/static/textures/planets/saturn-rings.png",
       "sha256": "f6b9f164df24be92e0df7d753250f538fc1ad61934a9ecefe71f3e929084ec00",
       "origin": "derived",
@@ -712,6 +737,17 @@
       ],
       "description": "TRAPPIST-1 d roughness map",
       "generatedBy": "tools/planet-art/trappist-1d/rebuild.sh"
+    },
+    {
+      "path": "public/static/textures/planets/uranus-ring-coverage.png",
+      "origin": "derived",
+      "sources": [
+        "uranus-ring-table"
+      ],
+      "description": "Uranus ring coverage",
+      "modifications": "Integrated representative normal blocked fractions for ten circularized narrow rings into a 4096 × 1 profile.",
+      "generatedBy": "scripts/ring-coverage.mjs",
+      "sha256": "7f80794dd030e557a4d699c656a067ba103b6b4fd9cbd5492a46c5bc4f374b0f"
     },
     {
       "path": "public/static/textures/planets/uranus-rings.png",

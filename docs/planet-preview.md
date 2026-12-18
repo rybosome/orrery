@@ -54,3 +54,44 @@ pnpm planet:preview --albedo public/static/textures/planets/mercury.jpg --captur
 `full.png` uses 0° phase and `grazing.png` uses 105°. `far.png` shows the opposite hemisphere and `detail.png` moves closer to the original hemisphere, both at the requested phase. Finish the export before starting capture since each view reads the maps from disk.
 
 The preview uses a neutral white point light and ambient fill. Check final assets in their intended scene for stellar color, viewing distance and postprocessing.
+
+## Check the whole body
+
+Use a scene body ID to inspect its actual figure, material, light, layers and rings. This preview uses a black background and a body-fixed camera. No ephemeris kernels are required.
+
+```sh
+pnpm planet:preview --body SATURN
+pnpm planet:preview --body EARTH --phase=-34 --et 86400 --display calibrated
+pnpm planet:preview --body JUPITER --albedo /path/to/color.jpg --optics /path/to/optics.png
+```
+
+**Shipped** uses the viewer’s whole-frame bloom, exposure and tone curve. **Calibrated** sends the material’s linear output directly to sRGB. The saved PNG still has 8-bit display values. ET seconds drive the material updater, including Earth’s cloud drift. Body rotation belongs to the live SPICE viewer. For fixed-weather maps, the same location looks the same at every ET.
+
+The Jupiter preview uses the scene fallback until given a color and optics pair. `ORRERY_JUPITER_DIR` in the environment or `.env.local` selects the local weather release. Use `--level preview`, `--level medium` or `--level full` to pin one pair. Each level contains `color.jpg` and `optics.png` or `optics.jpg`. Explicit paths take precedence. Color is decoded from sRGB and multiplied by the material’s linear scale, adjustable with `--color-scale`. Optics uses linear data for either file type. Both images need 2:1 proportions and matching geographic registration. They may have different resolutions. A regional sRGB atlas can accompany the pair via `--wake FILE` or a manifest entry for `full/wake.jpg`. The atlas has its own UV layout with clamped edges.
+
+Select `--layer all`, `deep`, `upper`, `haze`, `clear` (no haze), `intrinsic`, `coverage` or `opticalDepth`. The last two show the stored fields. For other bodies, **Surface only** hides child layers and rings. Freeze and release work as in the surface preview. Write **all selected files** on each bake, including after a failed export. The maps reload together once all filenames change and the 180 ms watcher has settled.
+
+### Repeat a camera
+
+Use `--capture DIR` for the standard set or `--no-open --port 4351` to serve a sequence to browser automation. Append `?view=review` to the printed URL to hide controls. Wait for `body[data-state="ready"]` or inspect `#error` on `body[data-state="error"]`. Then set the view in the page.
+
+```js
+const geometry = window.planetPreview.setView({
+  longitude: 90,
+  latitude: -18,
+  distance: 4.3,
+  fov: 35,
+  phase: -30,
+  etSec: 0,
+  display: 'calibrated',
+  layer: 'all',
+  offsetX: 0,
+  offsetY: 0,
+})
+```
+
+Longitudes increase eastward. Latitude is planetocentric and the vertical field of view is in degrees. Distance is measured from the center in equatorial radii, between 1.001 and 400. Offsets move the crop center in CSS pixels right and down. A signed phase places the light on the right for positive angles. Supply `sunLongitude` and `sunLatitude` in degrees to hold the light fixed in body coordinates. Setting `phase` again restores camera-relative lighting. Calls retain omitted fields and return the actual position and normalized light direction, canvas dimensions and displayed revision.
+
+### Filter a map
+
+The optional second argument to `mip` in [planet-mips.mjs](../scripts/planet-mips.mjs) selects area averaging. For example, `mip(path, { width: 256, format: 'srgb' })` averages in linear light, weighted by opacity. For packed data use `format: ['opacity', { opticalDepth: 0.08 }, 'linear']` when green stores the depth divided by 0.08. It averages transmission before recovering depth. Use `'transmission'` for a channel already storing transmitted fraction. The original one-argument path preserves approved rocky startup maps. Weather releases contain their own filtered levels from the high-precision authoring pipeline.

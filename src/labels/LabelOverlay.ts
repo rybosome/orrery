@@ -24,6 +24,8 @@ export interface LabelBody {
   kind: SceneBodyDefinition['kind']
   mesh: THREE.Mesh
   radiusKm: number
+  oblate?: boolean
+  outerRingRadiusRatio?: number
 }
 
 /** Construction options for {@link LabelOverlay}. */
@@ -49,6 +51,7 @@ interface LabelState {
   body: LabelBody
   screenPos: THREE.Vector2
   screenRadius: number
+  ringHalfHeight?: number
   visible: boolean
   priority: number
   placement: LabelPlacement | null
@@ -191,13 +194,18 @@ function computePlacement(
   corner: Corner,
   labelWidth: number,
   labelHeight: number,
+  figure?: { maxX: number; ringHalfHeight: number },
 ): LabelPlacement {
   // Anchor point on body edge
   const dirX = corner === 'NE' || corner === 'SE' ? 1 : -1
   const dirY = corner === 'NE' || corner === 'NW' ? -1 : 1
 
-  const anchorX = screenPos.x + dirX * screenRadius * 0.7
-  const anchorY = screenPos.y + dirY * screenRadius * 0.7
+  // On portrait displays trade horizontal space for height while keeping
+  // the anchor outside the projected figure and any ring.
+  const dx = Math.min(screenRadius * 0.7, figure?.maxX ?? Infinity)
+  const dy = figure ? Math.max(figure.ringHalfHeight, Math.sqrt(screenRadius ** 2 - dx ** 2)) : screenRadius * 0.7
+  const anchorX = screenPos.x + dirX * dx
+  const anchorY = screenPos.y + dirY * dy
 
   // Label position
   const labelX = anchorX + dirX * LABEL_OFFSET_PX
@@ -220,11 +228,8 @@ function generateLeaderPoints(
   placement: LabelPlacement,
   labelWidth: number,
   labelHeight: number,
+  limbRadius = 0,
 ): string {
-  // Start at body center
-  const startX = screenPos.x
-  const startY = screenPos.y
-
   // End at label edge (center of the edge closest to body)
   let endX: number
   let endY: number
@@ -251,6 +256,11 @@ function generateLeaderPoints(
   // Create elbow point
   const elbowX = placement.anchorX
   const elbowY = endY
+  const dx = elbowX - screenPos.x
+  const dy = elbowY - screenPos.y
+  const t = limbRadius / Math.max(1, Math.hypot(dx, dy))
+  const startX = screenPos.x + t * dx
+  const startY = screenPos.y + t * dy
 
   return `${startX},${startY} ${elbowX},${elbowY} ${endX},${endY}`
 }
@@ -283,6 +293,14 @@ function placeLabelsGreedy(labels: LabelState[], containerWidth: number, contain
     const labelHeight = 20 + LABEL_PADDING_Y * 2
 
     let bestPlacement: LabelPlacement | null = null
+    // Keep the entire box inside a small viewport, using the gap beyond
+    // the ring for the label where the full leader would be too long.
+    const figure = label.body.oblate
+      ? {
+          maxX: Math.max(0, containerWidth / 2 - labelWidth - LABEL_OFFSET_PX - 2),
+          ringHalfHeight: Math.min(label.ringHalfHeight ?? 0, containerHeight / 2 - labelHeight - LABEL_OFFSET_PX - 2),
+        }
+      : undefined
 
     // Try each corner
     for (const corner of PLACEMENT_CANDIDATES) {
@@ -292,6 +310,7 @@ function placeLabelsGreedy(labels: LabelState[], containerWidth: number, contain
         corner,
         labelWidth,
         labelHeight,
+        figure,
       )
 
       const rect: Rect = {
@@ -431,7 +450,29 @@ export class LabelOverlay {
       // Compute apparent radius
       const scaleMultiplier = body.id === 'SUN' ? sunScaleMultiplier : planetScaleMultiplier
       const radiusWorld = body.radiusKm * this.kmToWorld * scaleMultiplier
-      state.screenRadius = computeApparentRadiusPx(worldPos, radiusWorld, this.camera, height)
+      if (body.oblate) {
+        // Bound the figure by its equatorial sphere. Its tangent has sin(angle) = R / d.
+        const d = worldPos.distanceTo(this.camera.position)
+        const focal = (height * this.camera.projectionMatrix.elements[5]) / 2
+        state.screenRadius = d <= radiusWorld ? Infinity : (focal * radiusWorld) / Math.sqrt(d ** 2 - radiusWorld ** 2)
+        if (state.screenRadius >= MIN_APPARENT_RADIUS_PX && body.outerRingRadiusRatio) {
+          // Project the actual tilted ring. Its near side can extend far past the globe.
+          let halfHeight = 0
+          const rim = new THREE.Vector3()
+          for (let i = 0; i < 48; i++) {
+            const theta = (i * Math.PI) / 24
+            rim
+              .set(Math.cos(theta), Math.sin(theta), 0)
+              .multiplyScalar(body.outerRingRadiusRatio)
+              .applyMatrix4(body.mesh.matrixWorld)
+              .project(this.camera)
+            halfHeight = Math.max(halfHeight, (Math.abs(rim.y - ndc.y) * height) / 2)
+          }
+          state.ringHalfHeight = halfHeight
+        }
+      } else {
+        state.screenRadius = computeApparentRadiusPx(worldPos, radiusWorld, this.camera, height)
+      }
 
       // Filter by apparent size
       if (state.screenRadius < MIN_APPARENT_RADIUS_PX) {
@@ -481,7 +522,13 @@ export class LabelOverlay {
 
       // Update leader line
       state.leaderElement.style.display = ''
-      const points = generateLeaderPoints(state.screenPos, placement, labelWidth, labelHeight)
+      const points = generateLeaderPoints(
+        state.screenPos,
+        placement,
+        labelWidth,
+        labelHeight,
+        state.body.oblate ? state.screenRadius : 0,
+      )
       state.leaderElement.setAttribute('points', points)
     }
   }

@@ -2,7 +2,80 @@ import * as THREE from 'three'
 import { describe, expect, test } from 'vitest'
 
 import { CameraController } from '../../controls/CameraController.js'
-import { bodyFixedFocusPose, shouldAutoZoomOnFocusChange, surfaceViewDistance } from './focusAutoZoom.js'
+import { CAMERA_LIMITS, KM_PER_UNIT } from '../../controls/physicalScale.js'
+import { SOL_SCENE } from '../../scenes/sol.js'
+import {
+  bodyFixedFocusPose,
+  daylightFocusPose,
+  shouldAutoZoomOnFocusChange,
+  surfaceViewDistance,
+} from './focusAutoZoom.js'
+
+describe('daylight portraits', () => {
+  test.each([0.43, 1, 1.52, 3.7])('fits the disk and projected rings at aspect %s', (aspect) => {
+    const toStar = new THREE.Vector3(-3, -4, 0)
+    for (const body of SOL_SCENE.bodies) {
+      const phaseDeg = body.daylightPhaseDeg
+      if (phaseDeg == null) continue
+      for (const { planetMultiplier } of Object.values(SOL_SCENE.viewer.scalePresets)) {
+        const { radiusKm, appearance } = body.style
+        const radiusWorld = ((appearance.figure?.equatorialRadiusKm ?? radiusKm) * planetMultiplier) / KM_PER_UNIT
+        const ringRadiusWorld = (radiusKm * planetMultiplier * (appearance.rings?.outerRadiusRatio ?? 0)) / KM_PER_UNIT
+        for (const fovDeg of [30, 50, 90]) {
+          for (const latitude of [-90, -82, -26, 0, 26, 82, 89.99999]) {
+            const pole = new THREE.Vector3(0, 0, 1).applyAxisAngle(
+              new THREE.Vector3(0.8, -0.6, 0),
+              THREE.MathUtils.degToRad(latitude),
+            )
+            const pose = daylightFocusPose({
+              toStar,
+              pole,
+              phaseDeg,
+              radiusWorld,
+              ringRadiusWorld,
+              fovDeg,
+              aspect,
+              orbitUp: 'z',
+            })
+            const camera = new THREE.PerspectiveCamera(fovDeg, aspect, Math.min(0.01, pose.radius / 10), 10_000)
+            camera.up.set(0, 0, 1)
+            new CameraController(pose, CAMERA_LIMITS).applyToCamera(camera)
+            camera.updateMatrixWorld()
+            const center = new THREE.Vector3().project(camera)
+            expect(Math.hypot(center.x, center.y)).toBeLessThan(1e-9)
+            expect(THREE.MathUtils.radToDeg(camera.position.angleTo(toStar))).toBeCloseTo(phaseDeg, 7)
+            const light = toStar.clone().transformDirection(camera.matrixWorldInverse)
+            expect(light.x).toBeGreaterThan(0)
+            expect(light.y).toBeCloseTo(0, 8)
+            const disk =
+              Math.tan(Math.asin(radiusWorld / camera.position.length())) /
+              (Math.tan(THREE.MathUtils.degToRad(fovDeg / 2)) * Math.min(1, aspect))
+            expect(disk).toBeLessThanOrEqual(0.760001)
+            if (!ringRadiusWorld) {
+              expect(disk).toBeCloseTo(0.76, 8)
+              continue
+            }
+            // Independently project points around the actual equator through the camera.
+            const rim = new THREE.Vector3(0.8, -0.6, 0).multiplyScalar(ringRadiusWorld)
+            let extent = 0
+            let depth = 0
+            for (let i = 0; i < 720; i++) {
+              const point = rim
+                .clone()
+                .applyAxisAngle(pole, (i * Math.PI) / 360)
+                .project(camera)
+              extent = Math.max(extent, Math.abs(point.x), Math.abs(point.y))
+              depth = Math.max(depth, Math.abs(point.z))
+            }
+            expect(depth).toBeLessThan(1)
+            expect(extent).toBeLessThanOrEqual(0.860001)
+            if (aspect <= 1) expect(extent).toBeCloseTo(0.86, 3)
+          }
+        }
+      }
+    }
+  })
+})
 
 describe('focusAutoZoom', () => {
   test('keeps a surface in frame at physical and enlarged scales on narrow screens', () => {
