@@ -1,5 +1,7 @@
 import type { SceneBodyDefinition } from './sceneDefinition.js'
 
+import { jupiterClouds, jupiterResearch } from './jupiter.js'
+
 const DAY_SEC = 86_400
 
 // Approximate fill for legacy cloud maps. The full scattering material owns its light response.
@@ -211,19 +213,14 @@ export const SOL_BODIES: readonly SceneBodyDefinition[] = [
     naifIds: { body: 599, barycenter: 5 },
     kind: 'planet',
     bodyFixedFrame: 'IAU_JUPITER',
+    research: jupiterResearch,
     daylightPhaseDeg: 40,
     style: {
       radiusKm: 69_911,
       appearance: {
         figure: { meanRadiusKm: 69_911, equatorialRadiusKm: 71_492, polarRadiusKm: 66_854 },
-        surface: {
-          color: '#f4a261',
-          ...giantTwilight,
-          texture: {
-            color: '#ffffff',
-            url: 'static/textures/planets/jupiter.png',
-          },
-        },
+        surface: { color: '#f4a261', highDetail: true },
+        giantClouds: jupiterClouds,
       },
       label: 'Jupiter',
     },

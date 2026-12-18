@@ -1,6 +1,6 @@
 # Making a planetary surface for Orrery
 
-[Seven TRAPPIST-1 briefs](trappist-1.md) · [How b was made](trappist-1b/README.md) · [How c was made](trappist-1c/README.md) · [How d was made](trappist-1d/README.md) · [Live material preview](../planet-preview.md)
+[Jupiter · a wake in motion](jupiter/README.md) · [Seven TRAPPIST-1 briefs](trappist-1.md) · [How b was made](trappist-1b/README.md) · [How c was made](trappist-1c/README.md) · [How d was made](trappist-1d/README.md) · [Live material preview](../planet-preview.md)
 
 ![The approved concept for b, the displaced Cycles globe and an Orrery material preview with the 4K export](trappist-1b/benchmark.jpg)
 

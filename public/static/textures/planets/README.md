@@ -2,7 +2,16 @@
 
 This directory contains runtime textures used by Orrery.
 
-Older demo textures are **256×128** PNGs. Earth, Mars, the Moon and TRAPPIST-1 b, c and d also use higher-resolution maps.
+Older demo textures are **256×128** PNGs. Earth, Mars, the Moon, Jupiter and TRAPPIST-1 b, c and d also use higher-resolution maps.
+
+## Jupiter · June 2019
+
+The [approved weather](../../../../docs/planet-art/jupiter/README.md) uses a fixed Hubble OPAL rotation in the IAU_JUPITER frame. The [production tools](../../../../tools/planet-art/jupiter/README.md) derive six files under `jupiter-2019/`. Credit NASA, ESA, A. A. Simon, M. H. Wong, the OPAL team and STScI/MAST, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+
+- The preview pair is 256 × 128. Medium and full color have widths of 2048 and 4096. Multiply the sRGB-decoded linear values by 1.20.
+- The optical files carry linear coverage, haze and convection. Medium and full both sample `medium/optics.jpg`.
+- The 2048-square `full/wake.jpg` contains two 2:1 surveys. The upper half spans 40–88° E and 30–6° S. The lower half spans 48–60° E and 20–14° S. The shader blends the surveys into the global map in planetographic coordinates.
+- The original `jupiter.png` remains available to older links and the preview test fixture.
 
 ## TRAPPIST-1 b · The Drowned Ring
 

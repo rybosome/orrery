@@ -14,6 +14,7 @@ ajv.addFormat('uri', (value) => {
 })
 const valid = ajv.compile(schema)
 const policies = {
+  'CC BY 4.0': '[CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)',
   'CC BY-SA 3.0 IGO': '[CC BY-SA 3.0 IGO](https://creativecommons.org/licenses/by-sa/3.0/igo/)',
   Orrery: 'Orrery project work (no separate license granted here)',
   NASA: '[NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/)',

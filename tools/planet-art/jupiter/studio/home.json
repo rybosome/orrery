@@ -1,0 +1,60 @@
+{
+  "camera": {
+    "target": [0, 0, 0],
+    "radius": 0.2352,
+    "yaw": 0.3802295988188513,
+    "pitch": 0.13752955933536865,
+    "lookYaw": 0,
+    "lookPitch": 0,
+    "lookRoll": 0
+  },
+  "player": {
+    "etSec": 0,
+    "rateSecPerSec": 0,
+    "quantumSec": 0.1,
+    "stepSec": 60,
+    "scrubMinEtSec": -1577879958.8160586,
+    "scrubMaxEtSec": 1577966349.1839423,
+    "playing": false,
+    "direction": "paused"
+  },
+  "scale": {
+    "cameraFovDeg": 50,
+    "sunScaleMultiplier": 1,
+    "planetScaleMultiplier": 1
+  },
+  "guides": {
+    "showJ2000Axes": false,
+    "showBodyFixedAxes": false,
+    "labelsEnabled": false,
+    "labelOcclusionEnabled": false,
+    "distanceGuide": "off",
+    "scaleBar": true
+  },
+  "orbitPaths": {
+    "enabled": false,
+    "lineWidthPx": 1.5,
+    "samplesPerOrbit": 512,
+    "maxTotalPoints": 10000
+  },
+  "system": {
+    "animatedSky": true,
+    "skyTwinkle": false,
+    "showRenderHud": false
+  },
+  "rendering": {
+    "ambientLightIntensity": 0.45,
+    "sunLightIntensity": 2.1,
+    "sunEmissiveIntensity": 10,
+    "sunEmissiveColor": "#ffcc55",
+    "sunPostprocessExposure": 1.5,
+    "sunPostprocessToneMap": "acesLike",
+    "sunPostprocessBloomThreshold": 1.5,
+    "sunPostprocessBloomStrength": 0.15,
+    "sunPostprocessBloomRadius": 0.05,
+    "sunPostprocessBloomResolutionScale": 1
+  },
+  "v": 2,
+  "sceneId": "sol",
+  "focusBodyId": "JUPITER"
+}

@@ -43,7 +43,8 @@ describe('HelpOverlay', () => {
     expect(html).toContain('Selection Inspector')
     expect(html).toContain('Create snapshot URL')
 
-    expect(html).not.toContain('Research &amp; art')
+    expect(html).toContain('such as Jupiter')
+    expect(html).toContain('Research &amp; art')
     expect(html).not.toContain('coming in a future update')
     expect(html).not.toContain('Sun size')
     expect(html).not.toContain('Planet size')

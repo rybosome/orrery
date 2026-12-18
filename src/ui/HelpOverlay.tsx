@@ -85,7 +85,7 @@ export function HelpOverlay({ isOpen, definition, onClose }: HelpOverlayProps) {
   const starLabel = definition.bodies.find((b) => b.id === definition.primaryLight.bodyId)?.style.label ?? 'the star'
   const bodySummary = summarizeSceneBodies(definition)
   const timeRange = formatSceneTimeRange(definition.time)
-  const hasResearch = definition.bodies.some((b) => b.research != null)
+  const example = definition.bodies.find((b) => b.research != null)
 
   return (
     <div className="helpBackdrop" onClick={handleBackdropClick} role="presentation">
@@ -212,12 +212,13 @@ export function HelpOverlay({ isOpen, definition, onClose }: HelpOverlayProps) {
                 <p>
                   You can also jump to any body from the <strong>Focus</strong> dropdown under{' '}
                   <strong>CONTROLS → GUIDES</strong>.
-                  {hasResearch ? (
+                  {example ? (
                     <>
                       {' '}
-                      Choose <strong>Inspect</strong> beside the Focus dropdown to inspect the focused body, and open{' '}
-                      <strong>Research &amp; art</strong> to see what astronomers measured, what the model assumes, and
-                      which visual details are artistic interpretation.
+                      Choose <strong>Inspect</strong> beside Focus. For bodies with notes, such as{' '}
+                      {example.style.label ?? example.id}, open <strong>Research &amp; art</strong> to see what
+                      astronomers measured, what the model assumes, and which visual details are artistic
+                      interpretation.
                     </>
                   ) : null}
                 </p>

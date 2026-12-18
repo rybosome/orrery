@@ -70,6 +70,12 @@ assert.match(bundle.headers.get('content-type') ?? '', /javascript/i)
 await bundle.body.cancel()
 
 for (const path of [
+  '/static/textures/planets/jupiter-2019/full/color.jpg',
+  '/static/textures/planets/jupiter-2019/full/wake.jpg',
+  '/static/textures/planets/jupiter-2019/medium/color.jpg',
+  '/static/textures/planets/jupiter-2019/medium/optics.jpg',
+  '/static/textures/planets/jupiter-2019/preview/color.jpg',
+  '/static/textures/planets/jupiter-2019/preview/optics.jpg',
   '/static/textures/planets/saturn-ring-coverage.png',
   '/static/textures/planets/uranus-ring-coverage.png',
   ...trappistPack.kernels.map((kernel) => `/static/kernels/${kernel}`),

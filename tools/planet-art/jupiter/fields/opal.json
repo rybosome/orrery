@@ -1,0 +1,172 @@
+{
+  "doi": "https://doi.org/10.17909/T9G593",
+  "credit": "NASA, ESA, A. A. Simon, M. H. Wong and the OPAL team",
+  "instrument": "HST WFC3/UVIS, OPAL Cycle 26, Jupiter, 26 June 2019, rotation A",
+  "shape": [1800, 3600],
+  "array": "From north at row 0 toward south. East longitude increasing from zero. 10 samples per planetographic degree.",
+  "matrixFilters": ["395n", "467m", "502n", "631n", "658n"],
+  "wavelengthNm": {
+    "395n": 395.52,
+    "467m": 468.26,
+    "502n": 500.96,
+    "547m": 544.75,
+    "631n": 630.43,
+    "658n": 658.4
+  },
+  "matrix": [
+    [0.03191183879971504, -0.03206891939043999, 0.2733297348022461],
+    [-0.015223291702568531, -0.01624172180891037, 0.7407811284065247],
+    [-0.09443691372871399, 0.7499815821647644, 0.04017452895641327],
+    [0.9337564706802368, 0.31256261467933655, -0.05314737930893898],
+    [0.1439918726682663, -0.014233587309718132, -0.001137997955083847]
+  ],
+  "fits": {
+    "2019a-395n.fits": {
+      "url": "https://archive.stsci.edu/hlsps/opal/cycle26/jupiter/hlsp_opal_hst_wfc3-uvis_jupiter-2019a_f395n_v1_globalmap.fits",
+      "id": "hlsp_opal_hst_wfc3-uvis_jupiter-2019a_f395n_v1_globalmap.fits",
+      "sha256": "2cbe91b8bab4773c7a54e1bc52590712658f98b95d5c3b3dcef2a9f7292879d7",
+      "scale": 0.00377,
+      "k": 0.85,
+      "positiveRows0Based": [101, 1698],
+      "header": {
+        "FILTER": "F395N",
+        "DATE-OBS": "2019-06-26T08:21:05",
+        "EXPTIME": 60.0,
+        "EXPSTART": 58660.34798468,
+        "EXPEND": 58660.67931521,
+        "DATA001": "IDUY09MOQ",
+        "DATA002": "IDUY10N6Q",
+        "DATA003": "IDUY11NMQ",
+        "DATA004": "IDUY12NVQ",
+        "DATA005": "IDUY13O6Q",
+        "DATA006": "IDUY14OFQ"
+      }
+    },
+    "2019a-467m.fits": {
+      "url": "https://archive.stsci.edu/hlsps/opal/cycle26/jupiter/hlsp_opal_hst_wfc3-uvis_jupiter-2019a_f467m_v1_globalmap.fits",
+      "id": "hlsp_opal_hst_wfc3-uvis_jupiter-2019a_f467m_v1_globalmap.fits",
+      "sha256": "1576bd1865c7da9198c8eacf7fee564d251f8569ed4c52c3410267abbc28533e",
+      "scale": 0.00383,
+      "k": 0.95,
+      "positiveRows0Based": [101, 1698],
+      "header": {
+        "FILTER": "F467M",
+        "DATE-OBS": "2019-06-26T08:24:44",
+        "EXPTIME": 7.2,
+        "EXPSTART": 58660.35051913,
+        "EXPEND": 58660.68174818,
+        "DATA001": "IDUY09MPQ",
+        "DATA002": "IDUY10N7Q",
+        "DATA003": "IDUY11NNQ",
+        "DATA004": "IDUY12NWQ",
+        "DATA005": "IDUY13O7Q",
+        "DATA006": "IDUY14OGQ"
+      }
+    },
+    "2019a-502n.fits": {
+      "url": "https://archive.stsci.edu/hlsps/opal/cycle26/jupiter/hlsp_opal_hst_wfc3-uvis_jupiter-2019a_f502n_v1_globalmap.fits",
+      "id": "hlsp_opal_hst_wfc3-uvis_jupiter-2019a_f502n_v1_globalmap.fits",
+      "sha256": "b89b1c4c49c9cf9b81559b2eb542818860b00b7efec6d00bf239e579f36b906d",
+      "scale": 0.00396,
+      "k": 0.95,
+      "positiveRows0Based": [101, 1698],
+      "header": {
+        "FILTER": "F502N",
+        "DATE-OBS": "2019-06-26T08:17:44",
+        "EXPTIME": 18.0,
+        "EXPSTART": 58660.34565802,
+        "EXPEND": 58660.67690818,
+        "DATA001": "IDUY09MNQ",
+        "DATA002": "IDUY10N5Q",
+        "DATA003": "IDUY11NLQ",
+        "DATA004": "IDUY12NUQ",
+        "DATA005": "IDUY13O5Q",
+        "DATA006": "IDUY14OEQ"
+      }
+    },
+    "2019a-547m.fits": {
+      "url": "https://archive.stsci.edu/hlsps/opal/cycle26/jupiter/hlsp_opal_hst_wfc3-uvis_jupiter-2019a_f547m_v1_globalmap.fits",
+      "id": "hlsp_opal_hst_wfc3-uvis_jupiter-2019a_f547m_v1_globalmap.fits",
+      "sha256": "54661cdf978c9471432800dbd312206ce90fc00e1b8724641a707cfc9d61d659",
+      "scale": 0.00366,
+      "k": 0.97,
+      "positiveRows0Based": [101, 1698],
+      "header": {
+        "FILTER": "F547M",
+        "DATE-OBS": "2019-06-26T08:40:00",
+        "EXPTIME": 2.88,
+        "EXPSTART": 58660.36112098,
+        "EXPEND": 58660.69234225,
+        "DATA001": "IDUY09MTQ",
+        "DATA002": "IDUY10NBQ",
+        "DATA003": "IDUY11NRQ",
+        "DATA004": "IDUY12O0Q",
+        "DATA005": "IDUY13OBQ",
+        "DATA006": "IDUY14OKQ"
+      }
+    },
+    "2019a-631n.fits": {
+      "url": "https://archive.stsci.edu/hlsps/opal/cycle26/jupiter/hlsp_opal_hst_wfc3-uvis_jupiter-2019a_f631n_v1_globalmap.fits",
+      "id": "hlsp_opal_hst_wfc3-uvis_jupiter-2019a_f631n_v1_globalmap.fits",
+      "sha256": "05e43d3aa40443ce6536a80cc32d1494dbeea36871167f47679225ad27f57b99",
+      "scale": 0.00397,
+      "k": 0.999,
+      "positiveRows0Based": [101, 1698],
+      "header": {
+        "FILTER": "F631N",
+        "DATE-OBS": "2019-06-26T08:14:11",
+        "EXPTIME": 24.0,
+        "EXPSTART": 58660.34319283,
+        "EXPEND": 58660.67445447,
+        "DATA001": "IDUY09MMQ",
+        "DATA002": "IDUY10N4Q",
+        "DATA003": "IDUY11NKQ",
+        "DATA004": "IDUY12NTQ",
+        "DATA005": "IDUY13O4Q",
+        "DATA006": "IDUY14ODQ"
+      }
+    },
+    "2019a-658n.fits": {
+      "url": "https://archive.stsci.edu/hlsps/opal/cycle26/jupiter/hlsp_opal_hst_wfc3-uvis_jupiter-2019a_f658n_v1_globalmap.fits",
+      "id": "hlsp_opal_hst_wfc3-uvis_jupiter-2019a_f658n_v1_globalmap.fits",
+      "sha256": "3a3f763ec4789be5e6c25ef7a834164309223e6bbedce14ee273cc2cdb39c936",
+      "scale": 0.00476,
+      "k": 0.999,
+      "positiveRows0Based": [101, 1698],
+      "header": {
+        "FILTER": "F658N",
+        "DATE-OBS": "2019-06-26T08:32:29",
+        "EXPTIME": 48.0,
+        "EXPSTART": 58660.35590135,
+        "EXPEND": 58660.68720892,
+        "DATA001": "IDUY09MRQ",
+        "DATA002": "IDUY10N9Q",
+        "DATA003": "IDUY11NPQ",
+        "DATA004": "IDUY12NYQ",
+        "DATA005": "IDUY13O9Q",
+        "DATA006": "IDUY14OIQ"
+      }
+    },
+    "2019a-q889n.fits": {
+      "url": "https://archive.stsci.edu/hlsps/opal/cycle26/jupiter/hlsp_opal_hst_wfc3-uvis_jupiter-2019a_fq889n_v1_globalmap.fits",
+      "id": "hlsp_opal_hst_wfc3-uvis_jupiter-2019a_fq889n_v1_globalmap.fits",
+      "sha256": "b38e6ef79fde9abbe3fa0f9c9bca48f35ca39eb47623fa1fa987f4ce72c57198",
+      "scale": 0.00091,
+      "k": 1.0,
+      "positiveRows0Based": [101, 1698],
+      "header": {
+        "FILTER": "FQ889N",
+        "DATE-OBS": "2019-06-26T08:28:10",
+        "EXPTIME": 318.0,
+        "EXPSTART": 58660.35290357,
+        "EXPEND": 58660.68473225,
+        "DATA001": "IDUY09MQQ",
+        "DATA002": "IDUY10N8Q",
+        "DATA003": "IDUY11NOQ",
+        "DATA004": "IDUY12NXQ",
+        "DATA005": "IDUY13O8Q",
+        "DATA006": "IDUY14OHQ"
+      }
+    }
+  }
+}
