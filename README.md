@@ -15,6 +15,12 @@ In either scene, click or tap any body to focus it and inspect live SPICE state 
 
 Open [**Controls → Atlas**](docs/star-atlas.md) to explore the solar neighborhood and zoom out to the Milky Way. Select the orange marker in the chart or the sky to travel between systems. The [atlas notes](docs/star-atlas.md#sources-and-adaptations) cover projection, catalog sampling, image credits and licenses.
 
+### Jupiter’s weather
+
+![Jupiter in Sol with a terracotta Great Red Spot and a folded cloud wake](docs/jupiter.png)
+
+Open **Controls → Guides → Focus → Jupiter**. The same June 2019 weather rotates through every date in the simulation. The Spot may be on the far side. See the [observations, approved view and comparison](docs/planet-art/jupiter/README.md) and the [rebuildable Blender and map pipeline](tools/planet-art/jupiter/README.md). Hubble OPAL data courtesy of NASA, ESA, A. A. Simon, M. H. Wong, the OPAL team and STScI/MAST.
+
 ### Comparing distances
 
 Open [Sol](https://orrery.ryboso.me/sol) and [TRAPPIST-1](https://orrery.ryboso.me/trappist-1) at the same window size. Earth and b share a 50° lens and a 30,000 km field across the shorter dimension at the planet’s center. Both stars and planets are at true size. The zoom slider uses the same logarithmic range in both systems.

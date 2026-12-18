@@ -1,0 +1,18 @@
+{
+  "spotW": 286.72850447589985,
+  "centralMeridianW": 300.72850447589985,
+  "phase": 40,
+  "distanceA": 4.6,
+  "exposure": 0.855,
+  "stations": {
+    "disk": [1500, 1500, 2, 0.0, 0.0, 2.08],
+    "thumb": [160, 160, 7, 0.0, 0.0, 2.08],
+    "wake": [1080, 465, 2, 0.014, -0.35, 0.96]
+  },
+  "hashes": {
+    "B3-wake.png": "5744b1f2a46bc98cbf2bdce1ac4f89afd00cd31b79fc1d4a2c805675ad4bce47",
+    "B3-thumb.png": "806178e1b21bdc1948eee052297d768ca450a4d9a11048a06c25d6c50b7421b9",
+    "B3-gray.png": "3f186df8c7d4ad9904f4b134b5f26e393b1fd33c4ee5dae207630689e4aed159",
+    "B3-disk.png": "b0bca1924fa51f2333f6ef481c643b48b6021226df6dce7a9062bc3891ce330c"
+  }
+}

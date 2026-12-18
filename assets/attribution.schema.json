@@ -23,7 +23,7 @@
         "id": { "$ref": "#/definitions/id" },
         "creator": { "$ref": "#/definitions/text" },
         "credit": { "$ref": "#/definitions/text" },
-        "rights": { "enum": ["Orrery", "NASA", "JPL", "USGS", "CC BY-SA 3.0 IGO"] },
+        "rights": { "enum": ["Orrery", "CC BY 4.0", "NASA", "JPL", "USGS", "CC BY-SA 3.0 IGO"] },
         "url": { "type": "string", "format": "uri", "pattern": "^https://[^\\s<>]+$" }
       }
     },

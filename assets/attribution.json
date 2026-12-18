@@ -79,6 +79,13 @@
       "url": "https://science.nasa.gov/3d-resources/jupiter/"
     },
     {
+      "id": "jupiter-weather",
+      "creator": "Orrery",
+      "credit": "Cloud reconstruction, atmospheric material and renders for the June 2019 Jupiter illustration.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/orrery/tree/main/tools/planet-art/jupiter"
+    },
+    {
       "id": "lights",
       "creator": "NASA Earth Observatory",
       "credit": "Black Marble 2016. NASA Earth Observatory image by Joshua Stevens, using Suomi NPP VIIRS data from Miguel Román, NASA GSFC.",
@@ -119,6 +126,13 @@
       "credit": "Fictional Neptune cloud map from NASA 3D Resources.",
       "rights": "NASA",
       "url": "https://science.nasa.gov/3d-resources/neptune/"
+    },
+    {
+      "id": "opal-jupiter-2019",
+      "creator": "NASA, ESA, A. A. Simon, M. H. Wong and the OPAL team",
+      "credit": "HST WFC3/UVIS OPAL, Jupiter, 26 June 2019, rotation A. High-level science products provided by STScI through MAST. The project reprojected and combined filter data, adjusted color and reconstructed clouds.",
+      "rights": "CC BY 4.0",
+      "url": "https://doi.org/10.17909/T9G593"
     },
     {
       "id": "preview",
@@ -199,6 +213,90 @@
     }
   ],
   "assets": [
+    {
+      "path": "docs/jupiter.png",
+      "description": "Jupiter in Sol at the approved camera.",
+      "origin": "derived",
+      "sources": [
+        "opal-jupiter-2019",
+        "jupiter-weather"
+      ],
+      "modifications": "Rendered the reconstructed atmosphere and cropped the interactive canvas.",
+      "sha256": "2eba031703d7b5b5658238d3008c3205716e14e1e463f526c9f33bf61bd7142b",
+      "generatedBy": "tools/planet-art/jupiter/studio/capture.cjs"
+    },
+    {
+      "path": "docs/planet-art/jupiter/approved/B3-disk.png",
+      "description": "Jupiter B3 visual benchmark, disk.",
+      "origin": "derived",
+      "sources": [
+        "opal-jupiter-2019",
+        "jupiter-weather"
+      ],
+      "modifications": "Combined visible filters, enhanced the terracotta core and wake, then relit the oblate disk at 40° phase.",
+      "sha256": "b0bca1924fa51f2333f6ef481c643b48b6021226df6dce7a9062bc3891ce330c",
+      "generatedBy": "tools/planet-art/jupiter/fields/benchmark.py"
+    },
+    {
+      "path": "docs/planet-art/jupiter/approved/B3-gray.png",
+      "description": "Jupiter B3 visual benchmark, gray.",
+      "origin": "derived",
+      "sources": [
+        "opal-jupiter-2019",
+        "jupiter-weather"
+      ],
+      "modifications": "Combined visible filters, enhanced the terracotta core and wake, then relit the oblate disk at 40° phase.",
+      "sha256": "3f186df8c7d4ad9904f4b134b5f26e393b1fd33c4ee5dae207630689e4aed159",
+      "generatedBy": "tools/planet-art/jupiter/fields/benchmark.py"
+    },
+    {
+      "path": "docs/planet-art/jupiter/approved/B3-thumb.png",
+      "description": "Jupiter B3 visual benchmark, thumb.",
+      "origin": "derived",
+      "sources": [
+        "opal-jupiter-2019",
+        "jupiter-weather"
+      ],
+      "modifications": "Combined visible filters, enhanced the terracotta core and wake, then relit the oblate disk at 40° phase.",
+      "sha256": "806178e1b21bdc1948eee052297d768ca450a4d9a11048a06c25d6c50b7421b9",
+      "generatedBy": "tools/planet-art/jupiter/fields/benchmark.py"
+    },
+    {
+      "path": "docs/planet-art/jupiter/approved/B3-wake.png",
+      "description": "Jupiter B3 visual benchmark, wake.",
+      "origin": "derived",
+      "sources": [
+        "opal-jupiter-2019",
+        "jupiter-weather"
+      ],
+      "modifications": "Combined visible filters, enhanced the terracotta core and wake, then relit the oblate disk at 40° phase.",
+      "sha256": "5744b1f2a46bc98cbf2bdce1ac4f89afd00cd31b79fc1d4a2c805675ad4bce47",
+      "generatedBy": "tools/planet-art/jupiter/fields/benchmark.py"
+    },
+    {
+      "path": "docs/planet-art/jupiter/cycles-wake.png",
+      "description": "Jupiter’s wake in Cycles.",
+      "origin": "derived",
+      "sources": [
+        "opal-jupiter-2019",
+        "jupiter-weather"
+      ],
+      "modifications": "Rendered the reconstructed cloud fields with a layered radiance material.",
+      "sha256": "a89773e94fba6711d452f1e3b4d49a449b8c949cd315e0de99dcdf98330ee5f5",
+      "generatedBy": "tools/planet-art/jupiter/studio/studio.py"
+    },
+    {
+      "path": "docs/planet-art/jupiter/wake.png",
+      "description": "Jupiter’s wake in Sol.",
+      "origin": "derived",
+      "sources": [
+        "opal-jupiter-2019",
+        "jupiter-weather"
+      ],
+      "modifications": "Rendered the reconstructed atmosphere and cropped a registered regional view.",
+      "sha256": "99ce8477c41f95d6e136467a1057258f9bcdc12f1d7cf8cd07fbac149f34a028",
+      "generatedBy": "tools/planet-art/jupiter/studio/capture.cjs"
+    },
     {
       "path": "docs/planet-art/trappist-1b/approved/A3-breach-study.png",
       "sha256": "034055595a3afdba30845c3e4a324893fc65d1df3e5745916ad23e7c7ef573e9",
@@ -431,6 +529,78 @@
         "earth"
       ],
       "description": "Earth surface"
+    },
+    {
+      "path": "public/static/textures/planets/jupiter-2019/full/color.jpg",
+      "description": "Jupiter, full detail. Unlit intrinsic color.",
+      "origin": "derived",
+      "sources": [
+        "opal-jupiter-2019",
+        "jupiter-weather"
+      ],
+      "modifications": "Registered visible and methane observations, repaired joins, modeled fine circulation and polar coverage, filtered and encoded as JPEG.",
+      "sha256": "c48d018c1fa637baada67ad4707d8fef3bc026f6d043e452ae13c57f70db0fb3",
+      "generatedBy": "tools/planet-art/jupiter/release.py"
+    },
+    {
+      "path": "public/static/textures/planets/jupiter-2019/full/wake.jpg",
+      "description": "Jupiter, full detail. Great Red Spot and hook survey atlas.",
+      "origin": "derived",
+      "sources": [
+        "opal-jupiter-2019",
+        "jupiter-weather"
+      ],
+      "modifications": "Registered visible and methane observations, repaired joins, modeled fine circulation and polar coverage, filtered and encoded as JPEG.",
+      "sha256": "ec7a32f5220d603911f6a2c28b03b777bfd854e35802499e148867bb4d900e57",
+      "generatedBy": "tools/planet-art/jupiter/release.py"
+    },
+    {
+      "path": "public/static/textures/planets/jupiter-2019/medium/color.jpg",
+      "description": "Jupiter, medium detail. Unlit intrinsic color.",
+      "origin": "derived",
+      "sources": [
+        "opal-jupiter-2019",
+        "jupiter-weather"
+      ],
+      "modifications": "Registered visible and methane observations, repaired joins, modeled fine circulation and polar coverage, filtered and encoded as JPEG.",
+      "sha256": "4cd29231dbb67467028ce3580971d4b39a2eb0a663f2502980efa3dd92b43070",
+      "generatedBy": "tools/planet-art/jupiter/release.py"
+    },
+    {
+      "path": "public/static/textures/planets/jupiter-2019/medium/optics.jpg",
+      "description": "Jupiter, medium detail. Upper cloud coverage, relative haze and convection.",
+      "origin": "derived",
+      "sources": [
+        "opal-jupiter-2019",
+        "jupiter-weather"
+      ],
+      "modifications": "Registered visible and methane observations, repaired joins, modeled fine circulation and polar coverage, filtered and encoded as JPEG.",
+      "sha256": "83900e9b3a3ac126a484d7d8eec5141a12bc2c91993149689e54ce0b50b167c9",
+      "generatedBy": "tools/planet-art/jupiter/release.py"
+    },
+    {
+      "path": "public/static/textures/planets/jupiter-2019/preview/color.jpg",
+      "description": "Jupiter, preview detail. Unlit intrinsic color.",
+      "origin": "derived",
+      "sources": [
+        "opal-jupiter-2019",
+        "jupiter-weather"
+      ],
+      "modifications": "Registered visible and methane observations, repaired joins, modeled fine circulation and polar coverage, filtered and encoded as JPEG.",
+      "sha256": "2e4b2fd0afbc274e1af9b07d19dd1eb0baeacfcdd3751694e4a968138403e52b",
+      "generatedBy": "tools/planet-art/jupiter/release.py"
+    },
+    {
+      "path": "public/static/textures/planets/jupiter-2019/preview/optics.jpg",
+      "description": "Jupiter, preview detail. Upper cloud coverage, relative haze and convection.",
+      "origin": "derived",
+      "sources": [
+        "opal-jupiter-2019",
+        "jupiter-weather"
+      ],
+      "modifications": "Registered visible and methane observations, repaired joins, modeled fine circulation and polar coverage, filtered and encoded as JPEG.",
+      "sha256": "361db0c0151c9d0c7875326ee3221830f6532bf10158facd0acedfdb3d0cad37",
+      "generatedBy": "tools/planet-art/jupiter/release.py"
     },
     {
       "path": "public/static/textures/planets/jupiter.png",

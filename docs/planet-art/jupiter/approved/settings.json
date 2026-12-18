@@ -1,0 +1,63 @@
+{
+  "frozenControl": "../v02/parameters.json",
+  "originalSha256": "d260ea8c817a8df78195d65b00715354cddf99ca0c06d8c3cc588b4d61f92b7c",
+  "spotW": 286.72850447589985,
+  "centralMeridianW": 300.72850447589985,
+  "phase": 40,
+  "distanceA": 4.6,
+  "exposure": 0.855,
+  "stations": {
+    "disk": [
+      1500,
+      1500,
+      2,
+      0.0,
+      0.0,
+      2.08
+    ],
+    "thumb": [
+      160,
+      160,
+      7,
+      0.0,
+      0.0,
+      2.08
+    ],
+    "wake": [
+      1080,
+      465,
+      2,
+      0.014,
+      -0.35,
+      0.96
+    ]
+  },
+  "coreDelta": [
+    -0.04600000008940697,
+    -0.39500001072883606,
+    -0.23399999737739563
+  ],
+  "treatments": {
+    "B1": "core",
+    "B2": "wake",
+    "B3": "both"
+  },
+  "hashes": {
+    "2019-wake-detail.png": "bcff1419d55167401b686be59056351aa4be779149430d4bec78dadb6af0e31f",
+    "B1-wake.png": "b3d8ab84cedc13e1452bfaa01c792dddaaa3b11883e8c42bba552bc57e53755c",
+    "B2-wake.png": "c28bbda9f1b07f59bc43a6da8b63a5d668432a0b50e4f914e65a50b14c5d2681",
+    "B3-wake.png": "5744b1f2a46bc98cbf2bdce1ac4f89afd00cd31b79fc1d4a2c805675ad4bce47",
+    "2019-thumb-detail.png": "9e2581b7da9e6089980cc53acf9dc893afd25ecf648224cd5294a7003bd265ee",
+    "2019-thumb-detail-gray.png": "f412ce8c732a405a847f0d9ae1ab06e117f046220e328b901419eb4fbc89a696",
+    "B1-thumb.png": "1a9ce93101988e3180682bf2dae172ed3371ca937ef410f999708a39bc3def01",
+    "B1-gray.png": "e09a2a05300f1048d48708974900a8a6d2846a8b8b777dfde96f6b073084c25e",
+    "B2-thumb.png": "d7ca18a363f784bc1f4787bf5aad620ac8ea807488f5398b904d9684a182d754",
+    "B2-gray.png": "346bfda96ece80a0a88df3428491fab039bee837bbf3dfbcaac3e7d7dad56516",
+    "B3-thumb.png": "806178e1b21bdc1948eee052297d768ca450a4d9a11048a06c25d6c50b7421b9",
+    "B3-gray.png": "3f186df8c7d4ad9904f4b134b5f26e393b1fd33c4ee5dae207630689e4aed159",
+    "2019-disk-detail.png": "b6da2fea452b6aa3ab022eef5e91ee099007c276958a7079417b47b54e5c9ecc",
+    "B1-disk.png": "e19bcdf2ad9fda72eb43989278004a82dc2cc84b9ff005a3a59b29260e662302",
+    "B2-disk.png": "90c39f54f102401514da8de94101da38faef8153afb7a9e92d4ad8dcabc79a62",
+    "B3-disk.png": "b0bca1924fa51f2333f6ef481c643b48b6021226df6dce7a9062bc3891ce330c"
+  }
+}
