@@ -32,17 +32,18 @@ describe('authored scene definitions', () => {
   })
 
   it.each([
-    { id: 'b', radiusKm: 7119, longitude: -53, normalScale: 1.7 },
-    { id: 'c', radiusKm: 6995, longitude: -39, normalScale: 1.75 },
-  ])('centers the approved atlas view on TRAPPIST-1 $id', ({ id, radiusKm, longitude, normalScale }) => {
+    { id: 'b', radiusKm: 7119, longitude: -53, normalScale: 1.7, tint: '#ffffff' },
+    { id: 'c', radiusKm: 6995, longitude: -39, normalScale: 1.75, tint: '#ffffff' },
+    { id: 'd', radiusKm: 5026, longitude: -46.124, normalScale: 1.6, tint: '#c6e2ff' },
+  ])('centers the approved atlas view on TRAPPIST-1 $id', ({ id, radiusKm, longitude, normalScale, tint }) => {
     const body = getSceneDefinition('trappist-1')!.bodies.find((body) => body.id === id)!
     expect(body.style.radiusKm).toBe(radiusKm)
-    expect(body.focusLongitudeRad).toBeCloseTo((longitude * Math.PI) / 180)
-    expect(body.style.appearance.textureLongitudeOffsetRad! - Math.PI / 2).toBeCloseTo(body.focusLongitudeRad!)
+    expect(body.focusLongitudeRad).toBeCloseTo((longitude * Math.PI) / 180, 8)
+    expect(body.style.appearance.textureLongitudeOffsetRad! - Math.PI / 2).toBeCloseTo(body.focusLongitudeRad!, 8)
     const prefix = `static/textures/planets/trappist-1${id}`
     expect(body.style.appearance.surface).toMatchObject({
       highDetail: true,
-      texture: { url: `${prefix}-albedo-4k.jpg`, color: '#ffffff' },
+      texture: { url: `${prefix}-albedo-4k.jpg`, color: tint },
       normalTexture: { url: `${prefix}-normal-4k.jpg` },
       normalScale,
       roughnessTexture: { url: `${prefix}-roughness-4k.png` },

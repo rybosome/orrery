@@ -37,7 +37,7 @@ At true size, the initial planet faces its star on arrival, on reset and when se
 
 Set `focusLongitudeRad` on a body with a fixed frame to show a specific meridian when it gains focus. Provide the east longitude in the body frame **after** any texture alignment. The camera looks toward the equator with north up, fitting the disk to 80% of the shorter viewport dimension. This pose is computed once from the current spin and scale. The **Surface** button also offers this view for the initial planet, whose arrival otherwise takes precedence.
 
-For example, [TRAPPIST-1 b and c](../src/scenes/trappist1.ts) both face 90°W in their source atlases. Adding 37° for b and 51° for c brings their landmarks to 53°W and 39°W respectively. Test the default focus, a switch between the two and a shared view of the second planet. A shared view can change which maps the renderer loads first.
+The [TRAPPIST-1 scene](../src/scenes/trappist1.ts) uses three atlases centered on 90°W. Rotate them east by 37° for b, 51° for c and 43.876° for d. Their focus meridians are 53°W, 39°W and 46.124°W respectively. Keep the source albedo unlit. Check any material tint under the actual scene light and postprocessing. A saved view can change which maps load first. Test a cold arrival on each textured body, compare the startup and final views and verify every full-size channel and its mip in [the hosted check](../scripts/check-hosted-routes.mjs).
 
 ## Validate and release
 

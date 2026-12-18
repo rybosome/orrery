@@ -12,73 +12,79 @@ async function shareView(page: Page) {
   return { link, camera: (decoded.document as SceneSnapshotV2).camera }
 }
 
-test('TRAPPIST-1 opens on b, restores a shared view of c and can return to b', async ({ page }) => {
-  // Allow one minute per scene load on CI's software renderer. Keep the individual startup checks at 25s.
-  test.setTimeout(120_000)
-  await page.setViewportSize({ width: 900, height: 650 })
-  const loaded = new Set<string>()
-  page.on('response', (response) => {
-    if (response.ok() || response.status() === 304) loaded.add(new URL(response.url()).pathname)
-  })
-  const expectSurfaces = async (initialFocus: 'b' | 'c') => {
-    // Both surfaces refine to 4K. Only the initial focus needs the tiny first frame.
-    const paths = ['albedo-4k.jpg', 'normal-4k.jpg', 'roughness-4k.png'].flatMap((channel) => [
-      `/static/mips/trappist-1${initialFocus}-${channel}.png`,
-      `/static/textures/planets/trappist-1b-${channel}`,
-      `/static/textures/planets/trappist-1c-${channel}`,
+for (const [planet, radius] of [
+  ['c', 0.02001],
+  ['d', 0.01438],
+] as const) {
+  test(`TRAPPIST-1 opens on b, restores a shared view of ${planet} and can return to b`, async ({ page }) => {
+    // Allow one minute per scene load on CI's software renderer. Keep the individual startup checks at 25s.
+    test.setTimeout(120_000)
+    await page.setViewportSize({ width: 900, height: 650 })
+    const loaded = new Set<string>()
+    page.on('response', (response) => {
+      if (response.ok() || response.status() === 304) loaded.add(new URL(response.url()).pathname)
+    })
+    const expectSurfaces = async (initialFocus: 'b' | 'c' | 'd') => {
+      // All three surfaces refine to 4K. Only the initial focus needs the tiny first frame.
+      const paths = ['albedo-4k.jpg', 'normal-4k.jpg', 'roughness-4k.png'].flatMap((channel) => [
+        `/static/mips/trappist-1${initialFocus}-${channel}.png`,
+        `/static/textures/planets/trappist-1b-${channel}`,
+        `/static/textures/planets/trappist-1c-${channel}`,
+        `/static/textures/planets/trappist-1d-${channel}`,
+      ])
+      await expect.poll(() => paths.filter((path) => !loaded.has(path))).toEqual([])
+    }
+    await page.goto('/trappist-1')
+    await expect(page).toHaveTitle('Orrery | TRAPPIST-1')
+    const expand = page.getByRole('button', { name: 'Expand controls' })
+    await expect(expand).toBeVisible({ timeout: 25_000 })
+    await expand.click()
+    await page.getByRole('tab', { name: 'GUIDES', exact: true }).click()
+    const focus = page.getByRole('combobox')
+    await expect(focus).toHaveValue('b')
+    await expect(focus.getByRole('option')).toHaveText([
+      'TRAPPIST-1',
+      ...'bcdefgh'.split('').map((k) => 'TRAPPIST-1 ' + k),
     ])
-    await expect.poll(() => paths.filter((path) => !loaded.has(path))).toEqual([])
-  }
-  await page.goto('/trappist-1')
-  await expect(page).toHaveTitle('Orrery | TRAPPIST-1')
-  const expand = page.getByRole('button', { name: 'Expand controls' })
-  await expect(expand).toBeVisible({ timeout: 25_000 })
-  await expand.click()
-  await page.getByRole('tab', { name: 'GUIDES', exact: true }).click()
-  const focus = page.getByRole('combobox')
-  await expect(focus).toHaveValue('b')
-  await expect(focus.getByRole('option')).toHaveText([
-    'TRAPPIST-1',
-    ...'bcdefgh'.split('').map((k) => 'TRAPPIST-1 ' + k),
-  ])
-  for (const path of pack.kernels) expect(loaded.has('/static/kernels/' + path)).toBe(true)
-  await page.getByRole('tab', { name: 'ORBITS', exact: true }).click()
-  await expect(page.getByRole('checkbox', { name: 'Orbit Paths' })).not.toBeChecked()
-  await page.getByRole('tab', { name: 'SCALE', exact: true }).click()
-  await expect(page.getByTitle('Planetary scale preset')).toHaveAttribute('aria-pressed', 'true')
-  await page.getByTitle('Solar scale preset').click()
-  await expect(page.getByTitle('Solar scale preset')).toHaveAttribute('aria-pressed', 'true')
-  await page.getByTitle('Planetary scale preset').click()
-  await page.getByRole('tab', { name: 'GUIDES', exact: true }).click()
-  await expect(focus).toHaveValue('b')
-  await focus.selectOption('c')
-  await expectSurfaces('b')
-  await page.getByRole('tab', { name: 'TIME', exact: true }).click()
-  await page.getByTitle('Step forward 60s').click()
-  const time = await page.locator('.playbackTimeValue').last().innerText()
-  await page.getByRole('tab', { name: 'SYSTEM', exact: true }).click()
-  const { link, camera } = await shareView(page)
-  expect(camera.orbitUp).toBe('y')
-  expect(camera.radius).toBeCloseTo(0.02, 4)
-  expect(new URL(link).pathname).toMatch(/^\/trappist-1\/s\/[A-Za-z0-9_-]+$/)
+    for (const path of pack.kernels) expect(loaded.has('/static/kernels/' + path)).toBe(true)
+    await page.getByRole('tab', { name: 'ORBITS', exact: true }).click()
+    await expect(page.getByRole('checkbox', { name: 'Orbit Paths' })).not.toBeChecked()
+    await page.getByRole('tab', { name: 'SCALE', exact: true }).click()
+    await expect(page.getByTitle('Planetary scale preset')).toHaveAttribute('aria-pressed', 'true')
+    await page.getByTitle('Solar scale preset').click()
+    await expect(page.getByTitle('Solar scale preset')).toHaveAttribute('aria-pressed', 'true')
+    await page.getByTitle('Planetary scale preset').click()
+    await page.getByRole('tab', { name: 'GUIDES', exact: true }).click()
+    await expect(focus).toHaveValue('b')
+    await focus.selectOption(planet)
+    await expectSurfaces('b')
+    await page.getByRole('tab', { name: 'TIME', exact: true }).click()
+    await page.getByTitle('Step forward 60s').click()
+    const time = await page.locator('.playbackTimeValue').last().innerText()
+    await page.getByRole('tab', { name: 'SYSTEM', exact: true }).click()
+    const { link, camera } = await shareView(page)
+    expect(camera.orbitUp).toBe('y')
+    expect(camera.radius).toBeCloseTo(radius, 5)
+    expect(new URL(link).pathname).toMatch(/^\/trappist-1\/s\/[A-Za-z0-9_-]+$/)
 
-  loaded.clear()
-  await page.goto(link)
-  await expect(expand).toBeVisible({ timeout: 25_000 })
-  await expand.click()
-  await page.getByRole('tab', { name: 'GUIDES', exact: true }).click()
-  await expect(focus).toHaveValue('c')
-  await page.getByRole('tab', { name: 'TIME', exact: true }).click()
-  await expect(page.locator('.playbackTimeValue').last()).toHaveText(time)
-  await expect(page.getByText('Invalid shared snapshot URL', { exact: false })).toHaveCount(0)
-  await page.getByRole('tab', { name: 'SYSTEM', exact: true }).click()
-  expect((await shareView(page)).camera).toEqual(camera)
-  await page.getByRole('tab', { name: 'GUIDES', exact: true }).click()
-  await focus.selectOption('b')
-  await expectSurfaces('c')
-  await page.getByRole('tab', { name: 'SYSTEM', exact: true }).click()
-  expect((await shareView(page)).camera.radius).toBeCloseTo(0.03257, 5)
-})
+    loaded.clear()
+    await page.goto(link)
+    await expect(expand).toBeVisible({ timeout: 25_000 })
+    await expand.click()
+    await page.getByRole('tab', { name: 'GUIDES', exact: true }).click()
+    await expect(focus).toHaveValue(planet)
+    await page.getByRole('tab', { name: 'TIME', exact: true }).click()
+    await expect(page.locator('.playbackTimeValue').last()).toHaveText(time)
+    await expect(page.getByText('Invalid shared snapshot URL', { exact: false })).toHaveCount(0)
+    await page.getByRole('tab', { name: 'SYSTEM', exact: true }).click()
+    expect((await shareView(page)).camera).toEqual(camera)
+    await page.getByRole('tab', { name: 'GUIDES', exact: true }).click()
+    await focus.selectOption('b')
+    await expectSurfaces(planet)
+    await page.getByRole('tab', { name: 'SYSTEM', exact: true }).click()
+    expect((await shareView(page)).camera.radius).toBeCloseTo(0.03257, 5)
+  })
+}
 
 test('TRAPPIST-1 e keeps its illuminated hemisphere when focus moves to the host', async ({ page }) => {
   await page.goto('/trappist-1?e2e=1')
