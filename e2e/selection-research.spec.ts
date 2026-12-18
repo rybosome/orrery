@@ -47,9 +47,8 @@ test('selection separates the model, sources and artwork', async ({ page }) => {
 })
 
 test('research follows the inspected body when focus changes', async ({ page }) => {
-  // Four focus states can take over a minute on CI's software renderer.
-  // Keep the startup and individual inspector checks at their existing limits.
-  test.setTimeout(120_000)
+  // CI renders five successive targets in software. Keep the separate 25s startup check.
+  test.setTimeout(90_000)
   const { controls, panel, read } = await selectTrappistB(page)
   await controls.click()
   await page.getByRole('tab', { name: 'GUIDES', exact: true }).click()
@@ -69,6 +68,15 @@ test('research follows the inspected body when focus changes', async ({ page }) 
   await expect(panel).toHaveAccessibleName('TRAPPIST-1 c')
   await expect(panel).toContainText('Imagined surface')
   await expect(panel).toContainText('The Crossing')
+  await focus.selectOption('d')
+  await inspect.click()
+  await expect(panel).toHaveAccessibleName('TRAPPIST-1 d')
+  await expect(panel).toContainText('Imagined surface')
+  await expect(panel).toContainText('The Cleft')
+  await expect(panel.getByRole('link', { name: /Piaulet-Ghorayeb/ })).toHaveAttribute(
+    'href',
+    'https://doi.org/10.3847/1538-4357/adf207',
+  )
   await focus.selectOption('star')
   await inspect.click()
   await expect(panel).toHaveAccessibleName('TRAPPIST-1')

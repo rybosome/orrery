@@ -13,9 +13,9 @@ const day = model.time.seconds_per_day
 const periods = model.spin.period_days
 type Planet = keyof typeof periods
 
-// Both source atlases center the approved view on 90°W. Move that meridian
+// The source atlases center the approved view on 90°W. Move that meridian
 // into daylight in the synchronous body frame, with the star on the right.
-function rockySurface(planet: Planet, focusLongitudeDeg: number, color: string, normalScale: number) {
+function rockySurface(planet: Planet, focusLongitudeDeg: number, color: string, normalScale: number, tint = '#ffffff') {
   const focusLongitudeRad = MathUtils.degToRad(focusLongitudeDeg)
   const prefix = `static/textures/planets/trappist-1${planet}`
   const appearance: BodyAppearanceStyle = {
@@ -23,7 +23,7 @@ function rockySurface(planet: Planet, focusLongitudeDeg: number, color: string, 
     surface: {
       color,
       highDetail: true,
-      texture: { url: `${prefix}-albedo-4k.jpg`, color: '#ffffff' },
+      texture: { url: `${prefix}-albedo-4k.jpg`, color: tint },
       normalTexture: { url: `${prefix}-normal-4k.jpg` },
       normalScale,
       roughnessTexture: { url: `${prefix}-roughness-4k.png` },
@@ -41,7 +41,7 @@ const solid = (color: string): BodyAppearanceStyle => ({ surface: { color, rough
 const planets: Record<Planet, { radiusKm: number; appearance: BodyAppearanceStyle; focusLongitudeRad?: number }> = {
   b: { radiusKm: 7119, ...rockySurface('b', -53, '#795644', 1.7) }, // The Drowned Ring
   c: { radiusKm: 6995, ...rockySurface('c', -39, '#d3aa82', 1.75) }, // The Crossing
-  d: { radiusKm: 5026, appearance: solid('#a89991') },
+  d: { radiusKm: 5026, ...rockySurface('d', -46.124, '#566575', 1.6, '#c6e2ff') }, // The Cleft
   e: { radiusKm: 5868, appearance: solid('#96aba6') },
   f: { radiusKm: 6664, appearance: solid('#bbad99') },
   g: { radiusKm: 7204, appearance: solid('#9cabb7') },

@@ -4,6 +4,8 @@ Frame a lava front, rebake it in Blender and inspect the change under the same l
 
 The [planet art workflow](planet-art/README.md) shows how to compare the preview with an approved concept, Blender renders and previous bakes. The [TRAPPIST-1 b example](../tools/planet-art/trappist-1b/README.md) includes automated polar, seam, close and distant views. The [TRAPPIST-1 c workflow](../tools/planet-art/trappist-1c/README.md#check-the-shipping-material) also tests the warm system light and the small textures loaded for the first frame.
 
+The [TRAPPIST-1 d workflow](../tools/planet-art/trappist-1d/README.md) compares the same maps under neutral light, the warm star with white tint, and the warm star with the scene tint. It also measures resolution changes at a fixed camera and tests the actual viewer with a restored share link.
+
 ## Try it with Mars
 
 After `pnpm install`, run this from the repository root.
