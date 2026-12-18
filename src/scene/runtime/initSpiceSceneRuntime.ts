@@ -176,7 +176,7 @@ async function buildSceneRuntime(
   const bodies = definition.bodies.map((body) => {
     const bodyId = body.id
 
-    const priority = isE2e || bodyId === args.initialFocusId || bodyId === starId
+    const priority = isE2e || bodyId === args.initialFocusId || body.kind === 'star'
     const { mesh, dispose, ready, update, detail, detailExtentKm } = createBodyMesh({
       invalidate,
       bodyId,
@@ -214,7 +214,7 @@ async function buildSceneRuntime(
       bodyId,
       label: body.style.label ?? body.id,
       kind: body.kind,
-      hasEmission: Boolean(body.style.appearance.emission),
+      emission: body.style.appearance.emission,
       bodyFixedFrame: body.bodyFixedFrame,
       focusLongitudeRad: body.focusLongitudeRad,
       daylightPhaseDeg: body.daylightPhaseDeg,
@@ -238,7 +238,7 @@ async function buildSceneRuntime(
 
   const bodiesById = new Map(bodies.map((body) => [body.bodyId, body]))
   const star = bodiesById.get(starId)
-  const starMaterial = star?.hasEmission ? star.mesh.material : undefined
+  const emitters = bodies.filter((b) => b.kind === 'star' && b.emission)
 
   const { spice: cachedSpice, dispose: disposeSpice } = await createSpiceClient(definition.kernelPack)
 
@@ -417,12 +417,17 @@ async function buildSceneRuntime(
       ambient.intensity = next.ambientLightIntensity
       light.intensity = next.sunLightIntensity
 
-      // Star glow tuning.
-      if (starMaterial) {
-        const intensity = THREE.MathUtils.clamp(next.sunEmissiveIntensity, 0, 50)
-        const color = normalizeColorHex(next.sunEmissiveColor)
-        if (color) starMaterial.emissive.set(color)
-        starMaterial.emissiveIntensity = intensity
+      // Preserve companion colors and relative emission as the primary glow changes.
+      const intensity = THREE.MathUtils.clamp(next.sunEmissiveIntensity, 0, 50)
+      for (const emitter of emitters) {
+        const material = emitter.mesh.material
+        if (emitter === star) {
+          const color = normalizeColorHex(next.sunEmissiveColor)
+          if (color) material.emissive.set(color)
+          material.emissiveIntensity = intensity
+        } else if (star?.emission?.intensity && emitter.emission) {
+          material.emissiveIntensity = (intensity * emitter.emission.intensity) / star.emission.intensity
+        }
       }
 
       // Only refetch SPICE if ET changes.
@@ -489,7 +494,7 @@ async function buildSceneRuntime(
         const { orbitalNorth, initialFocusId } = definition.viewer
         const arrival =
           next.focusBody === initialFocusId &&
-          next.focusBody !== starId &&
+          focusBodyMeta?.kind !== 'star' &&
           next.planetScaleMultiplier === 1 &&
           next.sunScaleMultiplier === 1
         let compose: (() => CameraControllerState) | undefined
@@ -506,9 +511,12 @@ async function buildSceneRuntime(
               controller.orbitUp,
               arrival ? homePreset : undefined,
             )
-        } else if (!framing && focusBodyMeta?.daylightPhaseDeg != null && focusBodyMeta.lastBodyFixedRotation) {
-          // Keep this sample for resize. The shared SPICE matrix is scratch-backed.
-          const pole = new THREE.Vector3(0, 0, 1).transformDirection(mat3ToMatrix4(focusBodyMeta.lastBodyFixedRotation))
+        } else if (!framing && focusBodyMeta?.daylightPhaseDeg != null) {
+          // Use orbital north for plain spheres without a modeled spin.
+          // Copy the pole for resize because the shared SPICE matrix is scratch-backed.
+          const pole = focusBodyMeta.lastBodyFixedRotation
+            ? new THREE.Vector3(0, 0, 1).transformDirection(mat3ToMatrix4(focusBodyMeta.lastBodyFixedRotation))
+            : orbitalNorth
           const toStar = new THREE.Vector3(...sunDirKm)
           const phaseDeg = focusBodyMeta.daylightPhaseDeg
           const unit = kmToWorld * next.planetScaleMultiplier
@@ -561,9 +569,13 @@ async function buildSceneRuntime(
             })
 
             // Match the rendered size when auto-zooming.
-            radiusWorld *= String(next.focusBody) === starId ? next.sunScaleMultiplier : next.planetScaleMultiplier
+            radiusWorld *= focusBodyMeta.kind === 'star' ? next.sunScaleMultiplier : next.planetScaleMultiplier
 
             let nextRadius = computeFocusRadius(radiusWorld)
+            // Plain spheres have no body-fixed portrait. Keep them inside a narrow viewport.
+            if (!focusBodyMeta.bodyFixedFrame) {
+              nextRadius = Math.max(nextRadius, surfaceViewDistance(radiusWorld, next.cameraFovDeg, camera.aspect))
+            }
 
             // Sample the requested meridian once on selection. Playback and
             // camera drags stay inertial, and restored snapshots retain their pose.
@@ -582,7 +594,7 @@ async function buildSceneRuntime(
                   controller.orbitUp,
                 ),
               )
-            } else if (String(next.focusBody) !== starId) {
+            } else if (focusBodyMeta.kind !== 'star') {
               // Otherwise bias the camera to keep the star in view.
               const sunPosOrbit = controller.toOrbitFrame(
                 new THREE.Vector3(sunDirKm[0] * kmToWorld, sunDirKm[1] * kmToWorld, sunDirKm[2] * kmToWorld),
@@ -698,12 +710,7 @@ async function buildSceneRuntime(
           mode: 'true',
         })
 
-        // Apply Sun scale multiplier (Sun only)
-        if (b.bodyId === starId) {
-          radiusWorld *= next.sunScaleMultiplier
-        } else {
-          radiusWorld *= next.planetScaleMultiplier
-        }
+        radiusWorld *= b.kind === 'star' ? next.sunScaleMultiplier : next.planetScaleMultiplier
 
         b.mesh.scale.setScalar(radiusWorld)
 

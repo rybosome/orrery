@@ -384,7 +384,7 @@ export function SceneCanvas({
   const twinkleEnabled = skyTwinkle && !isE2e
   const skyAnimationActive = spiceClient != null && (animatedSky || twinkleEnabled) && !isE2e
 
-  // Planet visual scale multiplier (applies to all non-Sun bodies, including the Moon).
+  // Planet visual scale multiplier (applies to all non-stellar bodies, including the Moon).
   // Uses a log-scale slider so the range can go "absurdly" large without being fiddly.
   // This is ephemeral (not persisted) and only affects rendered radii.
   // Keep exact preset and snapshot scales. Round only the slider position.
@@ -397,7 +397,7 @@ export function SceneCanvas({
       snapshot.scale.planetScaleMultiplier === overview.planetMultiplier
     )
       return 'solar'
-    if (snapshot?.focusBody === starId) return null
+    if (snapshot && bodiesById.get(snapshot.focusBody)?.kind === 'star') return null
     return initialScalePreset
   })
 
@@ -641,7 +641,8 @@ export function SceneCanvas({
         if (focusBodyRef.current !== settings.focusId) {
           skipAutoZoomForNextFocusBodyRef.current = settings.focusId
         }
-        controller.restore(settings.cameraPose)
+        const pose = settings.cameraPose
+        controller.restore(typeof pose === 'function' ? pose(camera.aspect, camera.fov) : pose)
       } else if (focusBodyRef.current === settings.focusId) {
         refocusBody(settings)
       }
@@ -1830,7 +1831,7 @@ export function SceneCanvas({
                           className="advancedTab"
                           type="button"
                           onClick={() => frameView('faceStar')}
-                          disabled={focusBody === starId}
+                          disabled={bodiesById.get(focusBody)?.kind === 'star'}
                           title={`Show ${starLabel} and the focused body at true size`}
                         >
                           Face the star

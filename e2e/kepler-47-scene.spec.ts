@@ -1,0 +1,126 @@
+import { expect, test, type Page } from '@playwright/test'
+
+import { decodeSnapshotDocument } from '../src/snapshot/sceneSnapshotCodec.js'
+import type { SceneSnapshotV2 } from '../src/snapshot/sceneSnapshotV2.js'
+
+test.use({ viewport: { width: 960, height: 640 } })
+
+const tab = (page: Page, name: string) => page.getByRole('tab', { name, exact: true }).click()
+const expand = (page: Page) => page.getByRole('button', { name: 'Expand controls' }).click({ timeout: 25000 })
+
+async function share(page: Page) {
+  await tab(page, 'SYSTEM')
+  await page.getByRole('button', { name: /Create snapshot URL/ }).click()
+  const link = await page.locator('.advancedSnapshotUrlValue').innerText()
+  const path = new URL(link).pathname
+  expect(path).toMatch(/^\/kepler-47\/s\/[\w-]+$/)
+  const decoded = decodeSnapshotDocument(path.split('/').pop()!)
+  if (!decoded.ok) throw new Error(decoded.error.message)
+  expect(decoded.document).toMatchObject({ v: 2, sceneId: 'kepler-47' })
+  return { link, view: decoded.document as SceneSnapshotV2 }
+}
+
+test('Kepler-47 loads on b, picks the planet, and restores distinct B and b links', async ({ page }) => {
+  test.setTimeout(150000)
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.goto('/kepler-47')
+  await expect(page).toHaveTitle('Orrery | Kepler-47')
+  await expect(page.getByRole('button', { name: 'Expand controls' })).toBeVisible({ timeout: 25000 })
+  await page.locator('.sceneCanvas').click()
+  await expect(page.getByRole('complementary')).toHaveAccessibleName('Kepler-47 b')
+  await page.reload()
+  await expand(page)
+  await tab(page, 'GUIDES')
+  const focus = page.getByRole('combobox', { name: 'Focus' })
+  await expect(focus).toHaveValue('planet-b')
+  await expect(focus.getByRole('option')).toHaveText([
+    'Kepler-47 A',
+    'Kepler-47 B',
+    'Kepler-47 b',
+    'Kepler-47 d',
+    'Kepler-47 c',
+  ])
+  const planet = await share(page)
+  expect(planet.view.focusBodyId).toBe('planet-b')
+  expect(planet.view.scale).toMatchObject({ planetScaleMultiplier: 1, sunScaleMultiplier: 1 })
+  await tab(page, 'ORBITS')
+  await page.getByText('Orbit Paths', { exact: true }).click()
+  await tab(page, 'SCALE')
+  await page.getByTitle('Solar scale preset').click()
+  await tab(page, 'GUIDES')
+  await page.getByText('Labels', { exact: true }).click()
+  await expect(focus).toHaveValue('star-a')
+  await expect(page.locator('.labelBox:visible')).toHaveCount(5)
+  await focus.selectOption('star-b')
+  await expect(page.getByRole('button', { name: 'Face the star' })).toBeDisabled()
+  await page.keyboard.press('r')
+  const companion = await share(page)
+  expect(companion.view.focusBodyId).toBe('star-b')
+  expect(companion.view.camera.radius).toBeCloseTo(4 * 0.338 * 0.6957 * 5, 5)
+  expect(companion.view.scale).toMatchObject({ planetScaleMultiplier: 100, sunScaleMultiplier: 5 })
+  for (const { link, view } of [companion, planet]) {
+    await page.goto(link)
+    await expand(page)
+    await tab(page, 'GUIDES')
+    await expect(focus).toHaveValue(view.focusBodyId)
+    await tab(page, 'ORBITS')
+    await expect(page.getByRole('checkbox', { name: 'Orbit Paths' })).toBeChecked({ checked: view.orbitPaths.enabled })
+    const saved = await share(page)
+    expect(saved.view.camera).toEqual(view.camera)
+    expect(saved.view.scale).toEqual(view.scale)
+  }
+  expect(errors).toEqual([])
+})
+
+test('Kepler-47 playback moves both ways and stops advancing at both survey limits', async ({ page }) => {
+  test.setTimeout(90000)
+  await page.goto('/kepler-47')
+  await expand(page)
+  await tab(page, 'TIME')
+  const slider = page.locator('.playbackSlider')
+  const time = async () => parseFloat(await page.locator('.playbackTimeValue').last().innerText())
+  const start = await time()
+  await page.getByTitle('Forward direction').click()
+  await expect.poll(time).toBeGreaterThan(start)
+  await page.getByTitle('Reverse direction').click()
+  await expect.poll(time).toBeLessThan(start)
+  await page.getByTitle('Pause', { exact: true }).click()
+  await slider.press('Home')
+  await page.getByTitle('Step back 60s').click()
+  await expect(page.locator('.playbackTimeMono')).toHaveText('2009-05-14T00:00:00')
+  await slider.press('End')
+  await page.getByTitle('Step forward 60s').click()
+  await expect(page.locator('.playbackTimeMono')).toHaveText('2013-05-11T00:00:00')
+  await tab(page, 'SCALE')
+  await page.getByTitle('Solar scale preset').click()
+  await page.getByTitle('Planetary scale preset').click()
+  await tab(page, 'GUIDES')
+  await expect(page.getByRole('combobox')).toHaveValue('planet-b')
+})
+
+test('Kepler-47 illumination is invariant when switching focus between either star and a planet', async ({ page }) => {
+  await page.goto('/kepler-47?e2e=1')
+  await page.waitForFunction(() => window.__tspice_viewer__rendered_scene)
+  const samples = await page.evaluate(async () => {
+    const probe = window.__tspice_viewer__e2e?.sampleBodyLighting
+    if (!probe) throw new Error('Missing lighting probe')
+    const values = []
+    for (const focus of ['planet-b', 'star-a', 'star-b']) values.push(await probe('planet-b', focus))
+    return values
+  })
+  for (const { lit, dark } of samples) {
+    expect(lit - dark).toBeGreaterThan(25)
+    expect(Math.abs(lit - samples[0].lit)).toBeLessThanOrEqual(3)
+    expect(Math.abs(dark - samples[0].dark)).toBeLessThanOrEqual(3)
+  }
+})
+
+test('the smaller sun is separately pickable above b on a narrow screen', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/kepler-47')
+  await expect(page.getByRole('button', { name: 'Expand controls' })).toBeVisible({ timeout: 25000 })
+  // Center of the orange disk at the fixed arrival epoch and viewport.
+  await page.mouse.click(304, 119)
+  await expect(page.getByRole('complementary')).toHaveAccessibleName('Kepler-47 B')
+})

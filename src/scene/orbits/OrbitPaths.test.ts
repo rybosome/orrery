@@ -43,10 +43,10 @@ describe('scene orbit guides', () => {
     })
 
     try {
-      const update = (etSec: number) =>
+      const update = (etSec: number, focusX = 8) =>
         orbits.update({
           etSec,
-          focusPosKm: [8, 0, 0],
+          focusPosKm: [focusX, 0, 0],
           centerPositions: new Map([['3', [12, 0, 0]]]),
           bodyVisibility: new Map(),
           settings: {
@@ -63,6 +63,9 @@ describe('scene orbit guides', () => {
       await vi.waitFor(() => expect(invalidate).toHaveBeenCalledTimes(2))
 
       expect(orbits.object.children.map((guide) => [guide.name, guide.position.x])).toEqual([['OrbitPath(outer)', 2]])
+      // Switching focus translates the existing path without resampling the orbit.
+      update(20, 22)
+      expect(orbits.object.children[0].position.x).toBe(-5)
       expect(getState.mock.calls.map(([query]) => query)).toEqual(
         [10, 14, 16, 20].map((at) => ({ target: '4', observer: '3', frame: 'ECLIPJ2000', at })),
       )

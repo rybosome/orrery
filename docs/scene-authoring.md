@@ -2,11 +2,12 @@
 
 Orrery loads one scene per navigation. A scene declares its SPICE kernels, coordinates, renderable bodies, primary light, playback coverage, and viewer defaults. The viewer reads the same definition for geometry, rendering, camera presets, and share restoration.
 
-The catalog contains Sol and TRAPPIST-1. Their definitions illustrate shared NAIF assets and a custom system pack.
+Sol uses shared NAIF assets. TRAPPIST-1 and Kepler-47 use custom system packs. Registration enables direct links independently of Star Atlas destinations.
 
 - [Sol definition](../src/scenes/sol.ts)
 - [Sol bodies and appearance](../src/scenes/solBodies.ts)
 - [TRAPPIST-1 definition](../src/scenes/trappist1.ts) and [kernel release](../custom-kernels/trappist-1/release.md)
+- [Kepler-47 definition](../src/scenes/kepler47.ts) and [kernel release](../custom-kernels/kepler-47/release.md)
 - [Scene contract and validator](../src/scenes/sceneDefinition.ts)
 - [Scene catalog](../src/scenes/sceneCatalog.ts)
 
@@ -27,9 +28,11 @@ For bodies with research notes, add `research` to the scene body definition. The
 
 Set each body’s surface color and optional textures, roughness, and atmosphere. Maps use a right-handed body-local frame with north at +Z. A positive `textureLongitudeOffsetRad` rotates the surface texture geometry around body-local +Z before the SPICE body-frame orientation is applied. Frame axes continue to show the SPICE orientation. Cloud maps inherit the same fixed alignment by default, and a drift rate of zero keeps authored cloud landmarks fixed.
 
-Use one primary light body per scene. Stellar surface color, emission, and bloom are declared on that body’s appearance. The point light follows its ephemeris position, while optional terminator effects receive the direction from each body to the star. The viewer uses constant visual light intensity.
+Mark each star with `kind: 'star'` and declare its surface color, emission and bloom. All stars use the stellar radius multiplier. Choose one as the primary light and the target of **Face the star**. The point light follows its ephemeris position, while optional terminator effects receive the direction from each body to the star. The viewer uses constant visual light intensity.
 
 For detailed 2:1 maps, `surface.highDetail` opts into a 96 × 48 sphere with clamped latitude and up to 16× anisotropy. Check the limb and both poles with the real renderer. The default 48 × 24 sphere and texture sampling remain available for less detailed bodies.
+
+A scale preset can supply a fixed camera pose or a function of viewport aspect and vertical field of view in degrees. Kepler-47 uses the latter to orient the long axis of the overview vertically on narrow screens. Saved links preserve the resulting pose.
 
 Set `viewer.orbitalNorth` to the unit normal of the orbital plane in the kernel frame. The camera uses this vector to orient the planet and star together, independently of the controller’s `orbitUp`. Use the shared `CAMERA_LIMITS` so each slider position maps to the same physical distance across systems.
 
@@ -41,7 +44,7 @@ The [TRAPPIST-1 scene](../src/scenes/trappist1.ts) uses three atlases centered o
 
 [The Breakwater on e](planet-art/trappist-1e/README.md) uses body-fixed longitude without an atlas offset. The observer starts at 51.516908°W for a 52° phase at initial playback. Keep the weather fixed to the same meridian as the ground. A separate liquid mask and cloud samples along both rays control the reflection. Eight global previews load together before the eight full maps. The six strait survey fields load only on approach. See the [camera and loading checks](../tools/planet-art/trappist-1e/viewer/README.md).
 
-For a three-quarter portrait set `daylightPhaseDeg` between 0° and 90° on a body with a fixed frame, leaving its home pose and focus longitude unset. On ordinary focus or reset, Sol's four giants use 40° with sunlight from the right. The disk fits 76% of the shorter dimension or shrinks to keep the projected rings within 86% of both dimensions. The camera retains the sampled light and pole when an untouched view resizes. Playback, free orbit, explicit share poses and **Face the star** remain independent.
+For a three-quarter portrait set `daylightPhaseDeg` between 0° and 90° on a planet, leaving its home pose and focus longitude unset. A fixed frame supplies the pole when available. For plain spheres such as Kepler-47 d and c, orbital north sets the camera roll. On ordinary focus or reset, Sol's four giants use 40° with sunlight from the right. The disk fits 76% of the shorter dimension or shrinks to keep the projected rings within 86% of both dimensions. The camera retains the sampled light and pole when an untouched view resizes. Playback, free orbit, explicit share poses and **Face the star** remain independent.
 
 ### Giant figures and rings
 

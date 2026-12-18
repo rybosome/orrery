@@ -22,7 +22,8 @@ export function summarizeSceneBodies(definition: SceneDefinition): string {
     else if (body.kind === 'moon') moons += 1
   }
 
-  const parts = [starLabel]
+  const stars = definition.bodies.filter((b) => b.kind === 'star').length
+  const parts = [stars > 1 ? `${stars} stars` : starLabel]
   if (planets > 0) parts.push(`${planets} ${planets === 1 ? 'planet' : 'planets'}`)
   if (moons > 0) parts.push(`${moons} ${moons === 1 ? 'moon' : 'moons'}`)
 

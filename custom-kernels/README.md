@@ -1,6 +1,6 @@
 # Custom SPICE kernels
 
-Use one workspace per planetary system. Start with the system README and add directories as they acquire content. The [TRAPPIST-1 workspace](trappist-1/README.md) records the initial sources and the handoff to scene and appearance authors.
+Use one workspace per planetary system. Start with the system README and add directories as they acquire content. The [TRAPPIST-1 workspace](trappist-1/README.md) records the initial sources and the handoff to scene and appearance authors. The [Kepler-47 workspace](kepler-47/README.md) follows a binary system from its published state vectors through validation and SPICE readback.
 
 | Path within a system workspace | Contents                                                                                                                                                               |
 | ------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------- |

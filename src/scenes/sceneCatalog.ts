@@ -1,4 +1,5 @@
 import { validateSceneDefinition, type SceneDefinition } from './sceneDefinition.js'
+import { KEPLER47_SCENE } from './kepler47.js'
 import { SOL_SCENE } from './sol.js'
 import { TRAPPIST1_SCENE } from './trappist1.js'
 
@@ -13,7 +14,7 @@ export function createSceneCatalog(definitions: readonly SceneDefinition[]): Rea
   return scenes
 }
 
-const SCENE_CATALOG = createSceneCatalog([SOL_SCENE, TRAPPIST1_SCENE])
+const SCENE_CATALOG = createSceneCatalog([SOL_SCENE, TRAPPIST1_SCENE, KEPLER47_SCENE])
 
 export const DEFAULT_SCENE: SceneDefinition = SOL_SCENE
 

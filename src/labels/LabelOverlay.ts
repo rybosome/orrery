@@ -450,7 +450,7 @@ export class LabelOverlay {
       state.screenPos.set(screenPos.x, screenPos.y)
 
       // Compute apparent radius
-      const scaleMultiplier = body.id === 'SUN' ? sunScaleMultiplier : planetScaleMultiplier
+      const scaleMultiplier = body.kind === 'star' ? sunScaleMultiplier : planetScaleMultiplier
       const radiusWorld = body.radiusKm * this.kmToWorld * scaleMultiplier
       if (body.oblate) {
         // Bound the figure by its equatorial sphere. Its tangent has sin(angle) = R / d.

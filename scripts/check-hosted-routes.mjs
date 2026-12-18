@@ -1,7 +1,10 @@
 import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
+import { basename } from 'node:path'
 import { setTimeout as delay } from 'node:timers/promises'
 
+import keplerPack from '../custom-kernels/kepler-47/pack.json' with { type: 'json' }
 import trappistPack from '../custom-kernels/trappist-1/pack.json' with { type: 'json' }
 import { V1_MARS_VIEW_PAYLOAD } from '../src/snapshot/fixtures/v1SolViews.ts'
 import { V2_SOL_MARS_VIEW_PAYLOAD } from '../src/snapshot/fixtures/v2SolViews.ts'
@@ -53,14 +56,17 @@ async function waitForShell(path) {
 
 // Detect protected previews before requesting any deep links.
 await waitForShell('/')
-const systemNotes = await readFile(new URL('../custom-kernels/trappist-1/README.md', import.meta.url), 'utf8')
-const savedViews = ['crossing', 'cleft', 'breakwater'].map((name) => {
-  const link = systemNotes.split('\n').find((line) => line.startsWith('[' + name + ']: '))
-  assert.ok(link, 'Missing saved view for ' + name)
-  const path = new URL(link.split(' ')[1]).pathname
-  assert.match(path, /^\/trappist-1\/s\/[\w-]+$/)
-  return path
-})
+async function savedViews(system, names) {
+  const notes = await readFile(new URL(`../custom-kernels/${system}/README.md`, import.meta.url), 'utf8')
+  return names.map((name) => {
+    const link = notes.split('\n').find((line) => line.startsWith('[' + name + ']: '))
+    assert.ok(link, 'Missing saved view for ' + name)
+    const path = new URL(link.split(' ')[1]).pathname
+    assert.ok(path.startsWith(`/${system}/s/`))
+    assert.match(path, /^\/[\w-]+\/s\/[\w-]+$/)
+    return path
+  })
+}
 await Promise.all(
   [
     '/sol',
@@ -70,7 +76,10 @@ await Promise.all(
     '/sol/s/invalid',
     '/trappist-1',
     '/trappist-1/s/invalid',
-    ...savedViews,
+    ...(await savedViews('trappist-1', ['crossing', 'cleft', 'breakwater'])),
+    '/kepler-47',
+    '/kepler-47/s/invalid',
+    ...(await savedViews('kepler-47', ['overview'])),
   ].map(waitForShell),
 )
 
@@ -117,6 +126,17 @@ for (const path of [
   const expected = await readFile(new URL(`../dist${path}`, import.meta.url))
   const served = Buffer.from(await (await get(path)).arrayBuffer())
   assert.ok(served.equals(expected), `${path} should match the built asset bytes`)
+}
+
+// Check the original files and the content-addressed URLs used by the production worker.
+for (const kernel of keplerPack.kernels) {
+  const path = `/static/kernels/${kernel}`
+  const expected = await readFile(new URL(`../public${path}`, import.meta.url))
+  const hash = createHash('sha256').update(expected).digest('hex').slice(0, 20)
+  for (const url of [path, `/static/immutable/${hash}/${basename(kernel)}`]) {
+    const served = Buffer.from(await (await get(url)).arrayBuffer())
+    assert.ok(served.equals(expected), `${url} should match the checked-in kernel bytes`)
+  }
 }
 
 const wasm = new Uint8Array(await (await get('/static/backend-wasm/dist/tspice_backend_wasm.wasm')).arrayBuffer())
