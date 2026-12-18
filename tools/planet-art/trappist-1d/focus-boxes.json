@@ -1,0 +1,28 @@
+{
+  "frames": ["../scene/focus.png", "focus.png"],
+  "width": 1280,
+  "height": 900,
+  "description": "Absolute differences between the RGB code values of matching focus frames before any scaling. Pixel centers are at half-integer coordinates. The disks below use Euclidean distance from the named center. Alpha is excluded. Differences alone do not establish image quality.",
+  "masks": {
+    "interior": {
+      "cx": 640,
+      "cy": 450,
+      "r": 333
+    },
+    "wedge": {
+      "cx": 778,
+      "cy": 410,
+      "r": 25
+    },
+    "bronze": {
+      "cx": 698,
+      "cy": 188,
+      "r": 21
+    },
+    "tail": {
+      "cx": 710,
+      "cy": 618,
+      "r": 60
+    }
+  }
+}

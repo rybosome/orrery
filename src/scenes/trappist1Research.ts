@@ -72,12 +72,23 @@ export const trappistResearch = {
     interpretation:
       'We call this landscape The Crossing. In our imagined history, impacts spread pale crushed rock across the lowlands. As the crust cooled, it buckled into a ridge that cuts across an older crater. Webb cannot see these features or their colors.',
   },
-  d: transitResearch(
-    'd',
-    269,
-    321,
-    'We used a single gray-brown color for planet d. The change from light to dark across the disk comes from the angle of the starlight.',
-  ),
+  d: {
+    artworkLabel: 'Imagined surface',
+    observations:
+      'Webb measured how much light planet d blocked during two crossings of its star. After accounting for bright patches on the star, astronomers found no clear signs of gases around the planet.',
+    observationSources: [
+      { label: 'Piaulet-Ghorayeb et al. (2025)', url: 'https://doi.org/10.3847/1538-4357/adf207' },
+      {
+        label: 'Webb observations',
+        url: 'https://science.nasa.gov/missions/webb/webb-narrows-atmospheric-possibilities-for-earth-sized-exoplanet-trappist-1-d/',
+      },
+    ],
+    assumptions:
+      'We use the timing of crossings to trace planet d’s orbit. A thin atmosphere could escape detection. High clouds could also hide gases below them. We chose to show an airless world.',
+    modelSources: [orbits, notes],
+    interpretation:
+      'We call the bend in the dark plain The Cleft. In our imagined history, lava cooled around a wedge of older rock. Farther north, an impact scattered bronze-colored fragments beside a crater. Webb cannot see these details.',
+  },
   e: transitResearch(
     'e',
     322,

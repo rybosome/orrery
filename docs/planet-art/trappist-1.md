@@ -1,6 +1,6 @@
 # Art direction for the seven TRAPPIST-1 planets
 
-**TRAPPIST-1 b and c have approved artwork.** The other five worlds are proposals for concept studies. This guide adapts [rybosome’s original planetary appearance plan](https://gist.github.com/rybosome/ff21be6b5b062e47592c7037686a154e). Use the [planet art workflow](README.md) to develop and review each world.
+**TRAPPIST-1 b, c and d have approved artwork.** The other four worlds are proposals for concept studies. This guide adapts [rybosome’s original planetary appearance plan](https://gist.github.com/rybosome/ff21be6b5b062e47592c7037686a154e). Use the [planet art workflow](README.md) to develop and review each world.
 
 ## One star, seven surfaces
 
@@ -26,13 +26,15 @@ The **Bleached Desert** brief became [The Crossing in its original mixed palette
 
 In the [regional study](trappist-1c/approved/crossing-study.png), the old rim disappears under a younger step. A still younger impact interrupts the step and scatters debris over its foot. Leave the surrounding rock quiet enough to read that sequence. The [worked example](trappist-1c/README.md) explains how impacts, gravity and exposed rock could give c a desert palette without assuming wind or water.
 
+### TRAPPIST-1 d — The Cleft
+
+The **Boundary World** study began with frost. In [the approved C4b globe](trappist-1d/approved/C4b-bronze.png), older pale rock meets dark volcanic plains. Follow the broad northern opening down to a narrow wedge, around the westward bend and back through a chain of southern steps. Keep the bronze exposure beside the northern crater small enough to disappear at a distance.
+
+The [overhead view](trappist-1d/approved/R4-sunken-rim.png) and [low approach](trappist-1d/approved/O2-low-pass.png) show the same broken rim and two detached remnants. The [northern study](trappist-1d/approved/N1-bronze.png) guides the terraces and scattered ejecta. The [worked example](trappist-1d/README.md) explains why the visible boundary follows rock type and why the illustration has a sharp limb.
+
 ## Proposed directions
 
 **The Long Throw** remains unassigned. This alternative from c’s studies features a broad, asymmetric fan of impact debris. Consider how much of a planet’s surface would be visible before adopting it. For example, [observations of h](https://doi.org/10.3847/1538-3881/aeb943) still allow a nitrogen and methane atmosphere. Keep a hazy interpretation open alongside the exposed-rock study below.
-
-### TRAPPIST-1 d — The Boundary World
-
-Give d a broken fringe of frost along the colder edge of a slate-colored dayside. Let pale patches reach farther into sheltered hollows and retreat across exposed ridges. A thin veil of haze could soften the edge, with rock still visible through it. This scenario depends on retained volatiles and an atmosphere capable of moving them.
 
 ### TRAPPIST-1 e — The Ocean Oasis
 

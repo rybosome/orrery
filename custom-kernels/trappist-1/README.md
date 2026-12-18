@@ -26,7 +26,9 @@ Webb also measured infrared light as the inner planets moved **behind** the star
 
 **The Crossing on c.** Look for a pale plain running through a gap in a dark ridge. Just below the ridge, a faint arc traces part of an old crater. We imagined impacts spreading pale crushed rock across the lowlands. Later, the crust buckled and pushed one edge of the ridge over the rim. [How we made the surface](../../docs/planet-art/trappist-1c/README.md)
 
-**The other planets and the sky.** Each planet from d to h has one flat base color to help you tell them apart. Green on e tells us nothing about vegetation, and pale gray on h tells us nothing about ice. We chose the warmth of the starlight and the glow around the star. We also chose how to turn the [Milky Way](#procedural-sky) in the frame and generated the background stars.
+**The Cleft on d.** A long dark plain narrows and turns around a pale wedge. In our imagined history, lava buried most of an old crater there. Farther north a younger impact exposed a few bronze-colored fragments. [Webb’s observations of two transits](https://doi.org/10.3847/1538-4357/adf207) left the atmosphere uncertain. The dry surface, sharp limb and colors are artistic choices. [How we made the surface](../../docs/planet-art/trappist-1d/README.md)
+
+**The other planets and the sky.** Each planet from e to h has one flat base color to help you tell them apart. Green on e tells us nothing about vegetation, and pale gray on h tells us nothing about ice. We chose the warmth of the starlight and the glow around the star. We also chose how to turn the [Milky Way](#procedural-sky) in the frame and generated the background stars.
 
 ## Technical references
 
@@ -58,7 +60,7 @@ The orbit model leaves the roll around that sightline free. We place the project
 
 Open `/trappist-1` in a running Orrery deployment. The scene opens on the [Drowned Ring](../../public/static/textures/planets/README.md#trappist-1-b--the-drowned-ring) on b at the midpoint of validated playback, with physical sizes and orbit guides hidden. Horizontal drags orbit around +Y, the system’s north axis. The system preset enlarges the planets by about 32× and the star by 5×. The planetary preset returns to b and restores physical sizes.
 
-Choose **Guides → Focus → TRAPPIST-1 c** to see The Crossing, or [open the saved view of c][crossing]. Press **R** while focused on b or c to recenter the artwork at the current playback time. Both surfaces have north up when centered. The texture alignment leaves the SPICE spin model unchanged.
+Use **Guides → Focus** to visit the other planets. Open a saved view of [The Crossing on c][crossing] or [The Cleft on d][cleft]. Select **Surface** to see b, c or d centered with north up. Press **R** to reset the current focus. On b this brings the star back into the frame. The texture alignment leaves the SPICE spin model unchanged.
 
 The [scene definition](../../src/scenes/trappist1.ts) uses the central radii from Agol et al. (2021). Table 6 reports the planet radii in units of 10⁸ cm (1,000 km). Table 7 gives the stellar radius as 0.1192 nominal solar radii, converted with 695,700 km per solar radius. [Paper](https://doi.org/10.3847/PSJ/abd022) · [Authors’ source tables](https://github.com/ericagol/TRAPPIST1_Spitzer/blob/0a417ab77425a016eed2b492efa8a556631ac152/tex/refining_trappist1_ttvs.tex)
 
@@ -66,4 +68,7 @@ The [scene definition](../../src/scenes/trappist1.ts) uses the central radii fro
 
 ![TRAPPIST-1 c in Orrery with the pale plains crossing between two broken ridges](../../docs/trappist-1c.png)
 
+![TRAPPIST-1 d in Orrery with a dark cleft winding between pale highlands](../../docs/trappist-1d.png)
+
+[cleft]: https://orrery.ryboso.me/trappist-1/s/dVTLbtswEPwX9qoIpB7U49a0bpsiQYzYRVEUPdDS2iZMkSofiY2g_96llKB5FT6RM5yd3R35nnRiACtIe0-8sDvwpP1JE_z9SogVvQyOtDSlrMirpqZ53WR5VvCaJ-Qk7kh7RlNW8bpkZcWbqqgob4qEjNJ3ewRZmrM8qzLaZDwredkwOGP4VBlz-BGfZ2lZIKHKasZqyitWw1mez4TlLMLSuqixbFVwzhiWQEY2M26MUqTN07rKWcOwclOURVmVWKRKiLEb6b-NpCUn8gc9KXECG_sEv4KOtCWnvGg4r1MkW-EBb5dgJ4wm5HcQ2odhPqYsIc7DOJ04oq6zYXMl9WLWKpoS7eNcUlZnBWuaR4Y4PjCw_6LJat5MDJ7hFKIjqXek3QrlICG9tNB5aTRaHkVw0EffrhMKou15UZ_M7UfAN2U0EfQqoldBeTkqGdtDo6irscdXCIrtguwBN3pP3N7cfc0ope-P8eLBQrw9N_3pkzxC_wxRYgPKLbTYKPT17Pa661Rw6Psl2kvnhe7gc6yKTZntljw0dC7QkbcB0NS0qKXw-8kYvCwhNXyXvd8vjzEMJQqIYVTgcFfX8SXOgmEgBnFcGy_U0kjtUYlhbzTO74SLG6Ky0HLANferw2mujeDhtL6T-hAn_GQEN6B7sF_CowuUsdPVtC5UGjYStL-Uu72_0B60kx41aVqgEdzKSyCb8hP0YpDOyVt4AmHYnwAfjDI4GPJuuxWbisdpBb00zo_WdODc4jgaFyy6nSfxDFwbDVciBl7g8VIe4NX7c_xshvXeAnapsLs3VCbKymO_O4-fH0b_bcrNvz-H_xDAGRVinqcozgG8xWHECICGC6xPvBXjiDE5Y-h1a7rgYvwmCNP_Fw
 [crossing]: https://orrery.ryboso.me/trappist-1/s/dVPLbtswEPwX9ioLJCVRj1vTJmiKBDFiF0VR9EBLa5swRaokldgI8u9dyilqJyl00s4-ZnaHT6SVPThJmicSpNtAIM1PmuD3KyFOdmr0pKEp5ZSyjJdC0JLSoqJZQg7ykTQcoTrPRFnnomKCsoQMKrRb0rCU1oxnlPOiyivBS5gxkRBt7e5HrJzlacE4qwsmspIVVclglmHbmDA_tpjxNBcFq2nGq4oVQvAcc_gx595qTZoq5aKueZYVOCcvqcApZUKsW6nwbSANOZBnpKTlAVzUCGEBLWkKQUVeC1GlmOxkAIzOwU0YTcjvUZow9sffFDX5AMP0JxD1rRtXt8pcHnvlNe5DoPyUVTxndf03Q-5fMgRSq3kl6ilDcFxDZKTMhjRrqT0kpFMO2qCsQcqDHD10kbdvpYZI-3ikK_vwGbCmiCRGs4jo7aiDGrSK8uLytTSo8Q2CzTaj6gCv-UT81j5-xYvSj_sYeKEQoxe2O1ypPXRniJYr0P7SyJVGXmfRu7bVo0fe5yiOm04wl2E7jYTXxcrAd9WF7XwfrVLgeNkPGjxe4S5WokqGl-7lfmmD1HOrTMBODFnTuJkDnqSPnaVRPR6wW-wOpAlujEp2h-WjMru4uxNx92A6cF_GE5JuCk2HwE79SoEJN2qzDdcmgPEqYE-a5kgE9_0a4JMzRnPZK-_VA5xA6OMT4JPVFo9APqzXclUKMoFz68PgbAveX-4H60eHbI-bOAOX1sCtjFaW-HujdvCm_gLfQ7_cOkCVGtW902VKWQTUuwn4stDU76fc_3vy_0kAb_UYnTqZ7GitB1xGdCsYuMb5JDg5DMqHGUOua9uOPhprglry_Ac

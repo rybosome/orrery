@@ -2,7 +2,7 @@
 
 This directory contains runtime textures used by Orrery.
 
-Older demo textures are **256×128** PNGs. Earth, Mars, the Moon and TRAPPIST-1 b and c also use higher-resolution maps.
+Older demo textures are **256×128** PNGs. Earth, Mars, the Moon and TRAPPIST-1 b, c and d also use higher-resolution maps.
 
 ## TRAPPIST-1 b · The Drowned Ring
 
@@ -25,6 +25,16 @@ The reference camera faces 90°W in the source atlas. The scene rotates the map 
 - `trappist-1c-roughness-4k.png` contains linear grayscale roughness. Use a multiplier of 1.
 
 Rotate the atlas 51° east to put its reference meridian at 39°W. Keep high-detail sampling enabled on both b and c. The 4K set for c totals 16.35 MB. It preserves the gap between the ridges at ordinary viewing distances and works with the startup mip generator.
+
+## TRAPPIST-1 d · The Cleft
+
+[The Cleft](../../../../docs/planet-art/trappist-1d/README.md) depicts an imagined volcanic plain winding around stranded crust. A small impact deposit gives the northern opening a trace of bronze. The [production tools](../../../../tools/planet-art/trappist-1d/README.md) generate color, normals and roughness from the same 16384 × 8192 terrain. No concept illustration or spacecraft photograph supplies texture pixels.
+
+- `trappist-1d-albedo-4k.jpg` contains unlit sRGB color. Use white for neutral inspection and a `#c6e2ff` tint in the warm scene.
+- `trappist-1d-normal-4k.jpg` contains linear OpenGL tangent normals. Use `normalScale: 1.6`.
+- `trappist-1d-roughness-4k.png` contains linear grayscale roughness. Use a multiplier of 1.
+
+The high-detail 4096 × 2048 set totals 14.23 MB. Rotate the atlas 43.876° east to place the 90°W reference meridian at 46.124°W in the body frame.
 
 ## Per-file sources
 
