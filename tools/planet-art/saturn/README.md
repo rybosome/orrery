@@ -59,7 +59,7 @@ node "$tool/capture.cjs" "$work/viewer" isolate north threads unlit encke regist
 "$py" -B "$tool/review.py" "$work/viewer" "$work/studio" "$work/comparison"
 ```
 
-Open `$work/comparison/index.html` offline. The slider compares registered frames. Sol includes the sky and uses adaptive detail. The [preview](../../../docs/planet-preview.md#inspect-mutual-shadows) pins a tier and omits sky. Compare Cycles and calibrated WebGL in linear space with the verification report. Three oversized off-axis cameras (`distant`, `nac`, `brow`) restore in Sol at an ordinary viewport. Their exact crops use the preview. The 28 other crops include Encke and the July 2004 ring crossing. Check `comparison.json` for the error inside the projected oblate limb and the two measured gap edges.
+Open `$work/comparison/index.html` offline. The slider compares registered frames. Sol includes the sky and uses adaptive detail. The [preview](../../../docs/planet-preview.md#inspect-mutual-shadows) pins a tier and omits sky. Compare Cycles and calibrated WebGL in linear space with the verification report. Three oversized off-axis cameras (`distant`, `nac`, `brow`) restore in Sol at an ordinary viewport. Their exact crops use the preview. The other 28 crops include the Encke gap and the C ring crossing at J2000 (`threads`). Check `comparison.json` for the error inside the projected oblate limb and the two measured gap edges.
 
 For the fixed-Sun passage, held-observer seasonal sweep and edge-on crossing, use [motion.cjs](motion.cjs). The first 151 passage positions follow one cloud point. Each sequence records the camera and light vector alongside the frames.
 
