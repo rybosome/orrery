@@ -1,6 +1,7 @@
 import * as THREE from 'three'
 
 import { isTextureCacheClearedError, loadTextureCached } from './loadTextureCached.js'
+import { createSaturn } from './Saturn.js'
 import { createGiantClouds, type GiantLayer } from './GiantClouds.js'
 import type { createGiantMaps } from './giantMaps.js'
 import { createBodyGeometry } from './bodyFigure.js'
@@ -24,7 +25,12 @@ export type CreateBodyMeshOptions = {
   appearance: BodyAppearanceStyle
 }
 
-export type BodyMeshUpdate = (args: { sunDirWorld: THREE.Vector3; etSec: number; sunLightIntensity?: number }) => void
+export type BodyMeshUpdate = (args: {
+  sunDirWorld: THREE.Vector3
+  etSec: number
+  sunLightIntensity?: number
+  sunDistanceKm?: number
+}) => void
 
 function stableHash01(input: string): number {
   // Deterministic (no RNG): keep e2e snapshots stable.
@@ -414,10 +420,14 @@ export function createBodyMesh(options: CreateBodyMeshOptions): {
   dispose: () => void
   ready: Promise<void>
   update?: BodyMeshUpdate
+  /** Include visible material beyond the figure when testing detail visibility. */
+  detailExtentKm?: number
   detail?: ReturnType<typeof createGiantMaps>
   setGiantDisplay?: (layer: GiantLayer, calibrated: boolean) => void
 } {
-  if (options.appearance.giantClouds) return createGiantClouds(options, options.appearance.giantClouds)
+  const giant = options.appearance.giantClouds
+  if (giant?.maps.preview.beam) return createSaturn(options, giant)
+  if (giant) return createGiantClouds(options, giant)
   const highDetail = options.appearance.surface.highDetail === true
   const geometry = createBodyGeometry(options.appearance)
 

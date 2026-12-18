@@ -1,4 +1,5 @@
 import * as THREE from 'three'
+import { RADIANCE_LAYER } from '../renderLayers.js'
 import type { CameraController, CameraControllerState } from '../controls/CameraController.js'
 import { pickFirstIntersection } from './pick.js'
 
@@ -61,6 +62,7 @@ export function installSceneInteractions(args: {
   } = args
 
   const raycaster = new THREE.Raycaster()
+  raycaster.layers.enable(RADIANCE_LAYER)
 
   const clickMoveThresholdPx = 6
   const orbitSensitivity = 0.006

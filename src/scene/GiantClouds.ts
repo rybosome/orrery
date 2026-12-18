@@ -31,7 +31,22 @@ export function giantPhaseGain(cosine: number, target: THREE.Vector3) {
 }
 
 const layers = ['all', 'deep', 'upper', 'haze', 'clear', 'intrinsic', 'coverage', 'opticalDepth'] as const
-export type GiantLayer = (typeof layers)[number]
+export const saturnLayers = {
+  atmosphere: 'Atmosphere alone',
+  rings: 'Rings alone',
+  reflection: 'Reflected light',
+  transmission: 'Beam transmission',
+  ringShadow: 'Ring shadow on clouds',
+  planetShadow: 'Globe shadow on rings',
+  indirect: 'Mutual illumination',
+  direct: 'Without mutual illumination',
+  through: 'Transmitted light',
+} as const
+export type GiantLayer = (typeof layers)[number] | keyof typeof saturnLayers
+/** Stable shared preview indices, followed by Saturn's radiometric views. */
+export function giantLayerId(layer: GiantLayer) {
+  return [...layers, ...Object.keys(saturnLayers)].indexOf(layer)
+}
 /** Coupled radiance inputs and optional preview overrides for a cloudy body. */
 export interface GiantAppearance {
   maps: GiantMaps
@@ -58,7 +73,7 @@ export function createGiantClouds(options: CreateBodyMeshOptions, cloud: GiantAp
     phaseGain: new THREE.Uniform(new THREE.Vector3()),
     energy: new THREE.Uniform(1),
     scaleColor: new THREE.Uniform(cloud.colorScale),
-    sampleLayer: new THREE.Uniform(layers.indexOf(cloud.layer ?? 'all')),
+    sampleLayer: new THREE.Uniform(giantLayerId(cloud.layer ?? 'all')),
     calibrated: new THREE.Uniform(cloud.calibrated ?? false),
     loaded: new THREE.Uniform(false),
   }
@@ -119,7 +134,7 @@ export function createGiantClouds(options: CreateBodyMeshOptions, cloud: GiantAp
       if (!disposed) console.warn('Giant map pair unavailable', options.bodyId, error)
     }),
     setGiantDisplay(layer: GiantLayer, calibrated: boolean) {
-      uniforms.sampleLayer.value = layers.indexOf(layer)
+      uniforms.sampleLayer.value = giantLayerId(layer)
       uniforms.calibrated.value = calibrated
       options.invalidate?.()
     },
