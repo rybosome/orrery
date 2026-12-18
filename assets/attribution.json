@@ -149,6 +149,13 @@
       "url": "https://doi.org/10.17909/T9G593"
     },
     {
+      "id": "opal-saturn-2025",
+      "creator": "NASA, ESA, A. A. Simon, M. H. Wong and the OPAL team",
+      "credit": "HST WFC3/UVIS Saturn maps, 29 August 2025, rotations A and B. STScI/MAST. Reprojected filters, reconstructed obscured weather and enhanced visible color. The 2019 polar pattern informed the jet.",
+      "rights": "CC BY 4.0",
+      "url": "https://doi.org/10.17909/T9G593"
+    },
+    {
       "id": "preview",
       "creator": "Orrery",
       "credit": "Orrery Earth screenshot for social sharing, confirmed by the maintainer.",
@@ -163,6 +170,20 @@
       "url": "https://science.nasa.gov/3d-resources/saturn/"
     },
     {
+      "id": "saturn-iss",
+      "creator": "Cassini Imaging Team, NASA/JPL/Space Science Institute",
+      "credit": "Calibrated Cassini ISS images from NASA PDS, Ring-Moon Systems Node. The 6 October 2004 radial scans constrain visible brightness and color.",
+      "rights": "NASA",
+      "url": "https://pds-rings.seti.org/cassini/iss/calibration.html"
+    },
+    {
+      "id": "saturn-pia11142",
+      "creator": "NASA/JPL/Space Science Institute",
+      "credit": "A Full Sweep of Saturn’s Rings, PIA11142. A narrow radial sample guides fine contrast in A and B.",
+      "rights": "JPL",
+      "url": "https://science.nasa.gov/photojournal/a-full-sweep-of-saturns-rings/"
+    },
+    {
       "id": "saturn-rings",
       "creator": "NASA/JPL",
       "credit": "Mosaic of Saturn’s Rings (PIA02242).",
@@ -170,11 +191,25 @@
       "url": "https://science.nasa.gov/photojournal/mosaic-of-saturns-rings/"
     },
     {
+      "id": "saturn-system",
+      "creator": "Orrery",
+      "credit": "Honey and pearl. Saturn’s reconstructed atmosphere, visible ring model, lighting, benchmark and renders.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/orrery/tree/main/tools/planet-art/saturn"
+    },
+    {
       "id": "saturn-uvis",
       "creator": "J. E. Colwell, R. G. Jerousek, T. M. Becker and L. W. Esposito",
       "credit": "Cassini Orbiter Saturn UVIS Ring Stellar Occultations 3.0, CO-SR-UVIS-HSP-2/4-OCC-V3.0, NASA Planetary Data System, 2020. β Cru ingress, 24 December 2008.",
       "rights": "NASA",
       "url": "https://pds-rings.seti.org/holdings/volumes/COUVIS_8xxx/COUVIS_8001/data/UVIS_HSP_2008_359_BETCRU_I_TAU10KM.LBL"
+    },
+    {
+      "id": "saturn-uvis-1km",
+      "creator": "J. E. Colwell, R. G. Jerousek, T. M. Becker and L. W. Esposito",
+      "credit": "Cassini Orbiter Saturn UVIS Ring Stellar Occultations 3.0, CO-SR-UVIS-HSP-2/4-OCC-V3.0, NASA PDS, 2020. β Cru ingress, 24 December 2008, 1 km.",
+      "rights": "NASA",
+      "url": "https://pds-rings.seti.org/holdings/volumes/COUVIS_8xxx/COUVIS_8001/data/UVIS_HSP_2008_359_BETCRU_I_TAU01KM.LBL"
     },
     {
       "id": "sun",
@@ -310,6 +345,250 @@
       "modifications": "Rendered the reconstructed atmosphere and cropped a registered regional view.",
       "sha256": "99ce8477c41f95d6e136467a1057258f9bcdc12f1d7cf8cd07fbac149f34a028",
       "generatedBy": "tools/planet-art/jupiter/studio/capture.cjs"
+    },
+    {
+      "path": "docs/planet-art/saturn/benchmark/frames/B2-ansa.png",
+      "description": "Saturn B2 benchmark. Ring color and registration.",
+      "origin": "derived",
+      "sources": [
+        "opal-saturn-2025",
+        "saturn-uvis",
+        "saturn-pia11142",
+        "saturn-system"
+      ],
+      "modifications": "Reconstructed OPAL color, applied the approved amber and pearl palette, and ray traced a 10 km occultation study.",
+      "generatedBy": "tools/planet-art/saturn/benchmark/rebuild.py",
+      "sha256": "afbb85864a03b6e382d760ada6470c0f7e6a7f3a730d7ba46e6d35d5cec00479"
+    },
+    {
+      "path": "docs/planet-art/saturn/benchmark/frames/B2-brow.png",
+      "description": "Saturn B2 benchmark. Limb alignment.",
+      "origin": "derived",
+      "sources": [
+        "opal-saturn-2025",
+        "saturn-uvis",
+        "saturn-pia11142",
+        "saturn-system"
+      ],
+      "modifications": "Reconstructed OPAL color, applied the approved amber and pearl palette, and ray traced a 10 km occultation study.",
+      "generatedBy": "tools/planet-art/saturn/benchmark/rebuild.py",
+      "sha256": "e2ace0df148a112edf3ef0999a4510927062e1d8a46a5951a159a4d532dc5f19"
+    },
+    {
+      "path": "docs/planet-art/saturn/benchmark/frames/B2-clouds.png",
+      "description": "Saturn B2 benchmark. Belt palette and spacing.",
+      "origin": "derived",
+      "sources": [
+        "opal-saturn-2025",
+        "saturn-uvis",
+        "saturn-pia11142",
+        "saturn-system"
+      ],
+      "modifications": "Reconstructed OPAL color, applied the approved amber and pearl palette, and ray traced a 10 km occultation study.",
+      "generatedBy": "tools/planet-art/saturn/benchmark/rebuild.py",
+      "sha256": "3e009e1e01ee48a2ad57a429e8e6d0b9655f2d6e3770bd61fd8f0adf6b7796e6"
+    },
+    {
+      "path": "docs/planet-art/saturn/benchmark/frames/B2-distant.png",
+      "description": "Saturn B2 benchmark. Global Cassini geometry.",
+      "origin": "derived",
+      "sources": [
+        "opal-saturn-2025",
+        "saturn-uvis",
+        "saturn-pia11142",
+        "saturn-system"
+      ],
+      "modifications": "Reconstructed OPAL color, applied the approved amber and pearl palette, and ray traced a 10 km occultation study.",
+      "generatedBy": "tools/planet-art/saturn/benchmark/rebuild.py",
+      "sha256": "6321f3f0bbef10c07ce236ff410202af506b5d3deb30cce3edcee1c62e49590f"
+    },
+    {
+      "path": "docs/planet-art/saturn/benchmark/frames/B2-focus.png",
+      "description": "Saturn B2 benchmark. Ordinary focus and southern color.",
+      "origin": "derived",
+      "sources": [
+        "opal-saturn-2025",
+        "saturn-uvis",
+        "saturn-pia11142",
+        "saturn-system"
+      ],
+      "modifications": "Reconstructed OPAL color, applied the approved amber and pearl palette, and ray traced a 10 km occultation study.",
+      "generatedBy": "tools/planet-art/saturn/benchmark/rebuild.py",
+      "sha256": "ed828ac74b8045603b6b81e776db34633f950a20fcd4fff5ac47796ab52c4c56"
+    },
+    {
+      "path": "docs/planet-art/saturn/benchmark/frames/B2-glance.png",
+      "description": "Saturn B2 benchmark. Thumbnail hierarchy.",
+      "origin": "derived",
+      "sources": [
+        "opal-saturn-2025",
+        "saturn-uvis",
+        "saturn-pia11142",
+        "saturn-system"
+      ],
+      "modifications": "Reconstructed OPAL color, applied the approved amber and pearl palette, and ray traced a 10 km occultation study.",
+      "generatedBy": "tools/planet-art/saturn/benchmark/rebuild.py",
+      "sha256": "ac998e8b02ef7a32256fb2cc3ae9d71248c1a8f206420a89cf2f815cd2e23a90"
+    },
+    {
+      "path": "docs/planet-art/saturn/benchmark/frames/B2-lit.png",
+      "description": "Saturn B2 benchmark. Reflected face.",
+      "origin": "derived",
+      "sources": [
+        "opal-saturn-2025",
+        "saturn-uvis",
+        "saturn-pia11142",
+        "saturn-system"
+      ],
+      "modifications": "Reconstructed OPAL color, applied the approved amber and pearl palette, and ray traced a 10 km occultation study.",
+      "generatedBy": "tools/planet-art/saturn/benchmark/rebuild.py",
+      "sha256": "d8894ffa75b15c15635f728f6d0966650b57ef17c9c0d2b9374cf7baf81a51a5"
+    },
+    {
+      "path": "docs/planet-art/saturn/benchmark/frames/B2-nac.png",
+      "description": "Saturn B2 benchmark. Regional Cassini geometry.",
+      "origin": "derived",
+      "sources": [
+        "opal-saturn-2025",
+        "saturn-uvis",
+        "saturn-pia11142",
+        "saturn-system"
+      ],
+      "modifications": "Reconstructed OPAL color, applied the approved amber and pearl palette, and ray traced a 10 km occultation study.",
+      "generatedBy": "tools/planet-art/saturn/benchmark/rebuild.py",
+      "sha256": "e347e7fe4c5e3adea04c77ceb555695408ac6733042282244d3b8a11db18c004"
+    },
+    {
+      "path": "docs/planet-art/saturn/benchmark/frames/B2-night.png",
+      "description": "Saturn B2 benchmark. Reverse of northern portrait.",
+      "origin": "derived",
+      "sources": [
+        "opal-saturn-2025",
+        "saturn-uvis",
+        "saturn-pia11142",
+        "saturn-system"
+      ],
+      "modifications": "Reconstructed OPAL color, applied the approved amber and pearl palette, and ray traced a 10 km occultation study.",
+      "generatedBy": "tools/planet-art/saturn/benchmark/rebuild.py",
+      "sha256": "966f036cfb1b8cead70e5e8cb7729ae83f928d86c075f82e01435f76269ba631"
+    },
+    {
+      "path": "docs/planet-art/saturn/benchmark/frames/B2-north.png",
+      "description": "Saturn B2 benchmark. Primary color and scale.",
+      "origin": "derived",
+      "sources": [
+        "opal-saturn-2025",
+        "saturn-uvis",
+        "saturn-pia11142",
+        "saturn-system"
+      ],
+      "modifications": "Reconstructed OPAL color, applied the approved amber and pearl palette, and ray traced a 10 km occultation study.",
+      "generatedBy": "tools/planet-art/saturn/benchmark/rebuild.py",
+      "sha256": "deef5640da51c0750353d0eab875e1b2f0a9e7837951bb1fbd98df1f6b2a473a"
+    },
+    {
+      "path": "docs/planet-art/saturn/benchmark/frames/B2-pole.png",
+      "description": "Saturn B2 benchmark. Cap color only.",
+      "origin": "derived",
+      "sources": [
+        "opal-saturn-2025",
+        "saturn-uvis",
+        "saturn-pia11142",
+        "saturn-system"
+      ],
+      "modifications": "Reconstructed OPAL color, applied the approved amber and pearl palette, and ray traced a 10 km occultation study.",
+      "generatedBy": "tools/planet-art/saturn/benchmark/rebuild.py",
+      "sha256": "83a721505691441c7e25ace35aef740a1da1685c3c3351fab2155155f52e0de5"
+    },
+    {
+      "path": "docs/planet-art/saturn/benchmark/frames/B2-threads.png",
+      "description": "Saturn B2 benchmark. C-ring parallax.",
+      "origin": "derived",
+      "sources": [
+        "opal-saturn-2025",
+        "saturn-uvis",
+        "saturn-pia11142",
+        "saturn-system"
+      ],
+      "modifications": "Reconstructed OPAL color, applied the approved amber and pearl palette, and ray traced a 10 km occultation study.",
+      "generatedBy": "tools/planet-art/saturn/benchmark/rebuild.py",
+      "sha256": "49377fce3464012766d004a62df3f5d4344f0a2bafe85f30660e40c86dc56691"
+    },
+    {
+      "path": "docs/planet-art/saturn/benchmark/frames/B2-thumbnail.png",
+      "description": "Saturn B2 benchmark. Southern thumbnail.",
+      "origin": "derived",
+      "sources": [
+        "opal-saturn-2025",
+        "saturn-uvis",
+        "saturn-pia11142",
+        "saturn-system"
+      ],
+      "modifications": "Reconstructed OPAL color, applied the approved amber and pearl palette, and ray traced a 10 km occultation study.",
+      "generatedBy": "tools/planet-art/saturn/benchmark/rebuild.py",
+      "sha256": "7e090df183c8f707b592469193ecd0abcb927e73a6f1dde5e3456e8fde16f4b3"
+    },
+    {
+      "path": "docs/planet-art/saturn/benchmark/frames/B2-unlit.png",
+      "description": "Saturn B2 benchmark. Transmitted face.",
+      "origin": "derived",
+      "sources": [
+        "opal-saturn-2025",
+        "saturn-uvis",
+        "saturn-pia11142",
+        "saturn-system"
+      ],
+      "modifications": "Reconstructed OPAL color, applied the approved amber and pearl palette, and ray traced a 10 km occultation study.",
+      "generatedBy": "tools/planet-art/saturn/benchmark/rebuild.py",
+      "sha256": "22b0ffe2ad9868959ef67e6557b89f2d0297497c26414092eefe4260e7b0d89b"
+    },
+    {
+      "path": "docs/planet-art/saturn/pole.png",
+      "description": "Saturn v06 in Sol. North polar region.",
+      "origin": "derived",
+      "sources": [
+        "opal-saturn-2025",
+        "saturn-uvis-1km",
+        "saturn-uvis",
+        "saturn-iss",
+        "saturn-pia11142",
+        "saturn-system"
+      ],
+      "modifications": "Rendered the reconstructed planet and rings under live solar geometry and cropped the viewer canvas.",
+      "generatedBy": "tools/planet-art/saturn/capture.cjs",
+      "sha256": "e921f55f706d57a9c2d84203954de343e7ce02ce19e124f97548637a9fbeed1a"
+    },
+    {
+      "path": "docs/planet-art/saturn/threads.png",
+      "description": "Saturn v06 in Sol. C ring crossing its shadow.",
+      "origin": "derived",
+      "sources": [
+        "opal-saturn-2025",
+        "saturn-uvis-1km",
+        "saturn-uvis",
+        "saturn-iss",
+        "saturn-pia11142",
+        "saturn-system"
+      ],
+      "modifications": "Rendered the reconstructed planet and rings under live solar geometry and cropped the viewer canvas.",
+      "generatedBy": "tools/planet-art/saturn/capture.cjs",
+      "sha256": "d8249296a1171a1800a0eee0207d0794ce937218e1e6000c748d636e4ea6c441"
+    },
+    {
+      "path": "docs/planet-art/saturn/unlit.png",
+      "description": "Saturn v06 in Sol. Unlit ring face.",
+      "origin": "derived",
+      "sources": [
+        "opal-saturn-2025",
+        "saturn-uvis-1km",
+        "saturn-uvis",
+        "saturn-iss",
+        "saturn-pia11142",
+        "saturn-system"
+      ],
+      "modifications": "Rendered the reconstructed planet and rings under live solar geometry and cropped the viewer canvas.",
+      "generatedBy": "tools/planet-art/saturn/capture.cjs",
+      "sha256": "c54ecb162dbb8e31228b8d63238b42837ce6d7db175ab3e387f4cd99880df2a2"
     },
     {
       "path": "docs/planet-art/trappist-1b/approved/A3-breach-study.png",
@@ -448,6 +727,22 @@
       ],
       "description": "TRAPPIST-1 d regional comparisons",
       "modifications": "Paired the three regional studies with views of the displaced terrain."
+    },
+    {
+      "path": "docs/saturn.png",
+      "description": "Saturn v06 in Sol. Northern portrait.",
+      "origin": "derived",
+      "sources": [
+        "opal-saturn-2025",
+        "saturn-uvis-1km",
+        "saturn-uvis",
+        "saturn-iss",
+        "saturn-pia11142",
+        "saturn-system"
+      ],
+      "modifications": "Rendered the reconstructed planet and rings under live solar geometry and cropped the viewer canvas.",
+      "generatedBy": "tools/planet-art/saturn/capture.cjs",
+      "sha256": "17f18c2d84a594a678fc51b40a33fdff3cc1f0d7fdc5bed4671eed6d0345217d"
     },
     {
       "path": "docs/trappist-1b.png",
@@ -776,6 +1071,123 @@
       ],
       "description": "Neptune demo texture",
       "modifications": "Resized to 256 × 128 and exported as PNG."
+    },
+    {
+      "path": "public/static/textures/planets/saturn-2025/full/color.jpg",
+      "description": "Saturn full unlit color.",
+      "origin": "derived",
+      "sources": [
+        "opal-saturn-2025",
+        "saturn-system"
+      ],
+      "modifications": "Estimated visible color from OPAL filters, reconstructed gaps and small-scale weather, and filtered in linear light.",
+      "generatedBy": "tools/planet-art/saturn/fields/bake.py",
+      "sha256": "ed5b498e531307d4839cc17dbcf59f959f23ea4069130dc2999585e5b715be7a"
+    },
+    {
+      "path": "public/static/textures/planets/saturn-2025/full/optics.jpg",
+      "description": "Saturn full coverage, haze and convection.",
+      "origin": "derived",
+      "sources": [
+        "opal-saturn-2025",
+        "saturn-system"
+      ],
+      "modifications": "Derived aligned relative cloud controls from the reconstructed weather and packed linear channels.",
+      "generatedBy": "tools/planet-art/saturn/fields/bake.py",
+      "sha256": "a3736d31553a84152a3094f14449842da4af7c525b30ca637e2701c05524b624"
+    },
+    {
+      "path": "public/static/textures/planets/saturn-2025/full/rings.png",
+      "description": "Saturn full angular ring table.",
+      "origin": "derived",
+      "sources": [
+        "saturn-uvis-1km",
+        "saturn-uvis",
+        "saturn-iss",
+        "saturn-pia11142",
+        "saturn-system"
+      ],
+      "modifications": "Registered and screened radial depths, fit visible scattering, reconstructed diffuse components and averaged angular transmissions before packing.",
+      "generatedBy": "tools/planet-art/saturn/rings/bake.py",
+      "sha256": "ec86e63b7ee7434eb46c5cd161dc71f69ab7a9ee4fa8f6f2b0984a3544690834"
+    },
+    {
+      "path": "public/static/textures/planets/saturn-2025/medium/color.jpg",
+      "description": "Saturn medium unlit color.",
+      "origin": "derived",
+      "sources": [
+        "opal-saturn-2025",
+        "saturn-system"
+      ],
+      "modifications": "Estimated visible color from OPAL filters, reconstructed gaps and small-scale weather, and filtered in linear light.",
+      "generatedBy": "tools/planet-art/saturn/fields/bake.py",
+      "sha256": "86f97da463d1991792e3382287b90128594baa83500e047c5a1038a92c4fedb9"
+    },
+    {
+      "path": "public/static/textures/planets/saturn-2025/medium/optics.jpg",
+      "description": "Saturn medium coverage, haze and convection.",
+      "origin": "derived",
+      "sources": [
+        "opal-saturn-2025",
+        "saturn-system"
+      ],
+      "modifications": "Derived aligned relative cloud controls from the reconstructed weather and packed linear channels.",
+      "generatedBy": "tools/planet-art/saturn/fields/bake.py",
+      "sha256": "b489c49235c93ee78769cc958d9f630ca4e8156293fbc4fa228c08fc17f37711"
+    },
+    {
+      "path": "public/static/textures/planets/saturn-2025/medium/rings.png",
+      "description": "Saturn medium angular ring table.",
+      "origin": "derived",
+      "sources": [
+        "saturn-uvis-1km",
+        "saturn-uvis",
+        "saturn-iss",
+        "saturn-pia11142",
+        "saturn-system"
+      ],
+      "modifications": "Registered and screened radial depths, fit visible scattering, reconstructed diffuse components and averaged angular transmissions before packing.",
+      "generatedBy": "tools/planet-art/saturn/rings/bake.py",
+      "sha256": "12a9a88f7040d0cd70039b6b2346de7a278934a4a36a965b18af7aa8236642ee"
+    },
+    {
+      "path": "public/static/textures/planets/saturn-2025/preview/color.jpg",
+      "description": "Saturn preview unlit color.",
+      "origin": "derived",
+      "sources": [
+        "opal-saturn-2025",
+        "saturn-system"
+      ],
+      "modifications": "Estimated visible color from OPAL filters, reconstructed gaps and small-scale weather, and filtered in linear light.",
+      "generatedBy": "tools/planet-art/saturn/fields/bake.py",
+      "sha256": "23da41273dd50be6c08c828e0b8a53fbd3f0df19b8819a00140ab3149326d581"
+    },
+    {
+      "path": "public/static/textures/planets/saturn-2025/preview/optics.jpg",
+      "description": "Saturn preview coverage, haze and convection.",
+      "origin": "derived",
+      "sources": [
+        "opal-saturn-2025",
+        "saturn-system"
+      ],
+      "modifications": "Derived aligned relative cloud controls from the reconstructed weather and packed linear channels.",
+      "generatedBy": "tools/planet-art/saturn/fields/bake.py",
+      "sha256": "4a127da640be08bc0e8136b8b8795c3e3a0aa947bce0f1817fc8a6c203104448"
+    },
+    {
+      "path": "public/static/textures/planets/saturn-2025/preview/rings.png",
+      "description": "Saturn preview angular ring table.",
+      "origin": "derived",
+      "sources": [
+        "saturn-uvis-1km",
+        "saturn-uvis",
+        "saturn-iss",
+        "saturn-pia11142",
+        "saturn-system"
+      ],
+      "modifications": "Registered and screened radial depths, fit visible scattering, reconstructed diffuse components and averaged angular transmissions before packing.",
+      "generatedBy": "tools/planet-art/saturn/rings/bake.py",
+      "sha256": "6f04e0c470007954831174cfc718e3113021c4495824436111951b88efb01a6a"
     },
     {
       "path": "public/static/textures/planets/saturn-ring-coverage.png",

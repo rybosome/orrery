@@ -1,0 +1,17 @@
+{
+  "weather": "2025-08-29 A",
+  "preset": "B2",
+  "fields": "v03",
+  "rings": "v03",
+  "sha256": {
+    "preview/color.jpg": "23da41273dd50be6c08c828e0b8a53fbd3f0df19b8819a00140ab3149326d581",
+    "preview/optics.jpg": "4a127da640be08bc0e8136b8b8795c3e3a0aa947bce0f1817fc8a6c203104448",
+    "preview/rings.png": "6f04e0c470007954831174cfc718e3113021c4495824436111951b88efb01a6a",
+    "medium/color.jpg": "86f97da463d1991792e3382287b90128594baa83500e047c5a1038a92c4fedb9",
+    "medium/optics.jpg": "b489c49235c93ee78769cc958d9f630ca4e8156293fbc4fa228c08fc17f37711",
+    "medium/rings.png": "12a9a88f7040d0cd70039b6b2346de7a278934a4a36a965b18af7aa8236642ee",
+    "full/color.jpg": "ed5b498e531307d4839cc17dbcf59f959f23ea4069130dc2999585e5b715be7a",
+    "full/optics.jpg": "a3736d31553a84152a3094f14449842da4af7c525b30ca637e2701c05524b624",
+    "full/rings.png": "ec86e63b7ee7434eb46c5cd161dc71f69ab7a9ee4fa8f6f2b0984a3544690834"
+  }
+}

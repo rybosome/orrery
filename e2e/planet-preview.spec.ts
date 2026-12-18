@@ -175,6 +175,65 @@ test('Saturn composes the ring plane with the globe and filters by viewing angle
   })
 })
 
+test('Saturn preserves the translucent C ring, dense B, Cassini Division and both faces', async ({ page }) => {
+  test.setTimeout(90000)
+  const directory = await mkdtemp(join(tmpdir(), 'orrery-saturn-'))
+  const { PNG } = createRequire(import.meta.url)('pngjs')
+  await inPreview(directory, ['--body', 'SATURN', '--level', 'full'], async (url) => {
+    const errors: string[] = []
+    page.on('pageerror', (err) => errors.push(String(err)))
+    page.on('console', (m) => {
+      if (m.type() === 'error') errors.push(m.text())
+    })
+    await page.setViewportSize({ width: 960, height: 560 })
+    await page.goto(url + '?view=review')
+    await expect(page.locator('body')).toHaveAttribute('data-state', 'ready', { timeout: 25000 })
+    const frame = async (layer: string, latitude = 26) => {
+      const encoded = await page.evaluate(
+        ({ layer, latitude }) => {
+          const preview = (window as unknown as { planetPreview: { setView: (v: object) => void } }).planetPreview
+          preview.setView({
+            layer,
+            latitude,
+            longitude: 14,
+            distance: 16,
+            sunLongitude: 58.40893944,
+            sunLatitude: 24.5,
+            fov: 10.5247908,
+            display: 'calibrated',
+          })
+          return document.querySelector('canvas')!.toDataURL().split(',')[1]
+        },
+        { layer, latitude },
+      )
+      const { width, height, data } = PNG.sync.read(Buffer.from(encoded, 'base64'))
+      expect([width, height]).toEqual([960, 560])
+      const f = 280 / Math.tan((10.5247908 * Math.PI) / 360)
+      // Equatorial cuts through the plane at the projected minor axis origin.
+      return (km: number, span = 2) => {
+        let total = 0
+        const i = 480 + Math.floor(((km / 60268) * f) / 16)
+        for (let x = i - span; x <= i + span; x++) total += data[4 * (280 * width + x) + 1]
+        return total / (2 * span + 1)
+      }
+    }
+    const t = await frame('transmission')
+    expect(t(82500)).toBeGreaterThan(155)
+    expect(t(82500)).toBeLessThan(252)
+    expect(t(108000)).toBeLessThan(80)
+    expect(t(119800)).toBeGreaterThan(155)
+    const actual = await frame('all')
+    expect(actual(0)).toBeGreaterThan(110)
+    expect(actual(108000)).toBeGreaterThan(actual(82500))
+    const other = await frame('all', -26)
+    expect(other(108000)).toBeLessThan(actual(108000) - 30)
+    const plane = await frame('all', 0)
+    expect(plane(108000)).toBe(0)
+    expect((await frame('all'))(108000)).toBe(actual(108000))
+    expect(errors).toEqual([])
+  })
+})
+
 async function inPreview(directory: string, args: string[], run: (url: string) => Promise<void>) {
   const server = spawn(process.execPath, ['scripts/planet-preview.mjs', '--no-open', ...args], {
     stdio: ['ignore', 'pipe', 'inherit'],

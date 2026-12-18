@@ -21,6 +21,12 @@ Open [**Controls → Atlas**](docs/star-atlas.md) to explore the solar neighborh
 
 Open **Controls → Guides → Focus → Jupiter**. The same June 2019 weather rotates through every date in the simulation. The Spot may be on the far side. See the [observations, approved view and comparison](docs/planet-art/jupiter/README.md) and the [rebuildable Blender and map pipeline](tools/planet-art/jupiter/README.md). Hubble OPAL data courtesy of NASA, ESA, A. A. Simon, M. H. Wong, the OPAL team and STScI/MAST.
 
+### Saturn through the rings
+
+![Saturn in Sol, seen from the north in sunlight](docs/saturn.png)
+
+Choose **Controls → Guides → Focus → Saturn**. Pause the clock and orbit through the ring plane. Watch the C ring slide across the cloud bands while its shadow stays fixed. The weather represents 29 August 2025. Sunlight follows the simulation date. [How the artwork was made](docs/planet-art/saturn/README.md) · [Rebuild the fields and Blender scene](tools/planet-art/saturn/README.md) · [Hubble OPAL and Cassini credits](CREDITS.md)
+
 ### Comparing distances
 
 Open [Sol](https://orrery.ryboso.me/sol) and [TRAPPIST-1](https://orrery.ryboso.me/trappist-1) at the same window size. Earth and b share a 50° lens and a 30,000 km field across the shorter dimension at the planet’s center. Both stars and planets are at true size. The zoom slider uses the same logarithmic range in both systems.

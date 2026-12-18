@@ -20,7 +20,10 @@ it('keeps the real Jupiter frame and scale under the June 2019 weather', () => {
   expect(planet.style.appearance.textureLongitudeOffsetRad).toBeUndefined()
   expect(planet.research?.artworkLabel).toContain('June 2019')
   expect(planet.style.appearance.surface.texture).toBeUndefined()
-  expect(SOL_SCENE.bodies.filter((body) => body.style.appearance.giantClouds)).toEqual([planet])
+  expect(SOL_SCENE.bodies.filter((body) => body.style.appearance.giantClouds).map((body) => body.id)).toEqual([
+    'JUPITER',
+    'SATURN',
+  ])
 })
 
 it('ships aligned startup fields, shared optics and two stacked 2:1 surveys', () => {

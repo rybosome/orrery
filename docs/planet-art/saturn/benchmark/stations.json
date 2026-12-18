@@ -1,0 +1,1179 @@
+{
+  "preset": "B2",
+  "color": {
+    "name": "Honey and pearl",
+    "hemispheres": [
+      1,
+      0.88
+    ],
+    "bands": [
+      1.18,
+      1.1,
+      0.54,
+      0
+    ]
+  },
+  "epoch": "OPAL 2025-08-29 A",
+  "fixedWeather": true,
+  "figureKm": [
+    60268,
+    60268,
+    54364
+  ],
+  "meanKm": 58232,
+  "ringRangeKm": [
+    74491,
+    136770
+  ],
+  "exposure": 1.185,
+  "sunRadiusRad": 0.0005,
+  "views": {
+    "ansa": {
+      "file": "frames/B2-ansa.png",
+      "sha256": "afbb85864a03b6e382d760ada6470c0f7e6a7f3a730d7ba46e6d35d5cec00479",
+      "rgbSha256": "bc95c068727bb4fd891c4951960a5d5d94db2b588a32c0e2b6991d1781f16fd1",
+      "at255": 0,
+      "originalB2": true,
+      "purpose": "Ring color and registration",
+      "width": 1060,
+      "height": 600,
+      "samples": 28,
+      "focalPx": 6800,
+      "offsetX": 1310,
+      "offsetY": -110,
+      "lonE": 12.156314529717122,
+      "latCentric": -18,
+      "distanceEquatorial": 8.5,
+      "sunLon": 54.57776584080459,
+      "sunLat": -20.79255200275672,
+      "rollFromNorthTowardEast": 0.0,
+      "sunUnit": [
+        0.5418493253527511,
+        0.7618298014468603,
+        -0.35498543947915095
+      ],
+      "cameraKm": [
+        476280.5962558674,
+        102595.45440132616,
+        -158302.6078444093
+      ],
+      "cameraUp": [
+        0.30208782469105433,
+        0.06507264391396053,
+        0.9510565162951536
+      ],
+      "phaseDeg": 40.00000000000001,
+      "fovBeforeCrop": 5.052233823239111
+    },
+    "brow": {
+      "file": "frames/B2-brow.png",
+      "sha256": "e2ace0df148a112edf3ef0999a4510927062e1d8a46a5951a159a4d532dc5f19",
+      "rgbSha256": "f00f178bd6bab43c7c64ef991ab4bc8e8591d7f3beb9a871ba879e5ec02549ac",
+      "at255": 0,
+      "originalB2": true,
+      "purpose": "Limb alignment",
+      "width": 1090,
+      "height": 610,
+      "samples": 44,
+      "focalPx": 10900,
+      "offsetX": 1950,
+      "offsetY": -980,
+      "lonE": -33.4222341591954,
+      "latCentric": -13,
+      "distanceEquatorial": 4.35,
+      "sunLon": 54.57776584080459,
+      "sunLat": -20.79255200275672,
+      "rollFromNorthTowardEast": 0.0,
+      "sunUnit": [
+        0.5418493253527511,
+        0.7618298014468603,
+        -0.35498543947915095
+      ],
+      "cameraKm": [
+        213204.38666506042,
+        -140701.12905123187,
+        -58974.47312290284
+      ],
+      "cameraUp": [
+        0.1877518390629046,
+        -0.12390409104994748,
+        0.9743700647852352
+      ],
+      "phaseDeg": 83.58986664305706,
+      "fovBeforeCrop": 3.2056245909632417
+    },
+    "clouds": {
+      "file": "frames/B2-clouds.png",
+      "sha256": "3e009e1e01ee48a2ad57a429e8e6d0b9655f2d6e3770bd61fd8f0adf6b7796e6",
+      "rgbSha256": "d6386417f5c463240211a5ad6442c447c3613646cd13d89a25a52cec5155101f",
+      "at255": 0,
+      "originalB2": true,
+      "purpose": "Belt palette and spacing",
+      "width": 1120,
+      "height": 664,
+      "samples": 16,
+      "focalPx": 7230,
+      "offsetX": 245,
+      "offsetY": 49,
+      "lonE": -175.71835526670486,
+      "latCentric": 22,
+      "distanceEquatorial": 8.5,
+      "sunLon": -133.2969039556174,
+      "sunLat": 26.73230616129358,
+      "rollFromNorthTowardEast": 0.0,
+      "sunUnit": [
+        -0.6124815222964757,
+        -0.6500199728717504,
+        0.44982265362384855
+      ],
+      "cameraKm": [
+        -473650.28163671854,
+        -35461.350848416565,
+        191902.71646191657
+      ],
+      "cameraUp": [
+        0.3735611048209028,
+        0.027967852896868716,
+        0.9271838545667875
+      ],
+      "phaseDeg": 38.75765475950778,
+      "fovBeforeCrop": 5.258325160110843
+    },
+    "distant": {
+      "file": "frames/B2-distant.png",
+      "sha256": "6321f3f0bbef10c07ce236ff410202af506b5d3deb30cce3edcee1c62e49590f",
+      "rgbSha256": "1eeb23be4f030d64d01c4db6e143e0da50d1e0bedd27222878ed26dac1667578",
+      "at255": 0,
+      "originalB2": true,
+      "purpose": "Global Cassini geometry",
+      "width": 1760,
+      "height": 900,
+      "samples": 44,
+      "focalPx": 31250,
+      "offsetX": 0,
+      "offsetY": 0,
+      "lonE": 18,
+      "latCentric": -14.96,
+      "distanceEquatorial": 90,
+      "sunLon": 94.92043192203455,
+      "sunLat": -23.73,
+      "rollFromNorthTowardEast": 0,
+      "sunUnit": [
+        -0.07852034990499417,
+        0.9120783598242315,
+        -0.40242716134865575
+      ],
+      "cameraKm": [
+        4983799.016529684,
+        1619334.462536682,
+        -1400207.4973655862
+      ],
+      "cameraUp": [
+        0.24551014072971653,
+        0.07977108034799754,
+        0.9661062806642902
+      ],
+      "phaseDeg": 72.29999999999998,
+      "fovBeforeCrop": 1.6500044079778218
+    },
+    "focus": {
+      "file": "frames/B2-focus.png",
+      "sha256": "ed828ac74b8045603b6b81e776db34633f950a20fcd4fff5ac47796ab52c4c56",
+      "rgbSha256": "4d4a1be16cd08508e89465f4a8fb83e0a3bfcc1044ce581e69560c4d42b19d69",
+      "at255": 0,
+      "originalB2": true,
+      "purpose": "Ordinary focus and southern color",
+      "width": 1440,
+      "height": 960,
+      "samples": 32,
+      "focalPx": 1029.363321844588,
+      "offsetX": 0,
+      "offsetY": 0,
+      "lonE": 12.668018964991107,
+      "latCentric": -15.779420696938223,
+      "distanceEquatorial": 4.357300196802561,
+      "sunLon": 54.57776584080459,
+      "sunLat": -20.79255200275672,
+      "rollFromNorthTowardEast": 13.71637350650761,
+      "sunUnit": [
+        0.5418493253527511,
+        0.7618298014468603,
+        -0.35498543947915095
+      ],
+      "cameraKm": [
+        246557.97622542296,
+        55419.64609638453,
+        -71411.6006687365
+      ],
+      "cameraUp": [
+        0.20574865431182401,
+        0.28927867790606276,
+        0.9348718295883098
+      ],
+      "phaseDeg": 40.000000000000014,
+      "fovBeforeCrop": 50.000000000000014
+    },
+    "glance": {
+      "file": "frames/B2-glance.png",
+      "sha256": "ac998e8b02ef7a32256fb2cc3ae9d71248c1a8f206420a89cf2f815cd2e23a90",
+      "rgbSha256": "09eef58052795b8b556f9cb120e8832ae9c760b7e21ee0d7d0bea05fb246417c",
+      "at255": 0,
+      "originalB2": true,
+      "purpose": "Thumbnail hierarchy",
+      "width": 168,
+      "height": 98,
+      "samples": 128,
+      "focalPx": 532,
+      "offsetX": 0,
+      "offsetY": 0,
+      "lonE": 14,
+      "latCentric": 26,
+      "distanceEquatorial": 16,
+      "sunLon": 58.40893944370528,
+      "sunLat": 24.5,
+      "rollFromNorthTowardEast": 0,
+      "sunUnit": [
+        0.47668595149179893,
+        0.7751129067081852,
+        0.414693242656239
+      ],
+      "cameraKm": [
+        840951.7287913566,
+        209672.81502706907,
+        422716.0363949459
+      ],
+      "cameraUp": [
+        -0.4253496502521494,
+        -0.10605157880741384,
+        0.8987940462991671
+      ],
+      "phaseDeg": 39.99999999999999,
+      "fovBeforeCrop": 10.524790799190237
+    },
+    "lit": {
+      "file": "frames/B2-lit.png",
+      "sha256": "d8894ffa75b15c15635f728f6d0966650b57ef17c9c0d2b9374cf7baf81a51a5",
+      "rgbSha256": "40fba46034c5521586f41ebc319e50feb57d2533a35d1144792c23ffe46f1e91",
+      "at255": 0,
+      "originalB2": true,
+      "purpose": "Reflected face",
+      "width": 1248,
+      "height": 726,
+      "samples": 32,
+      "focalPx": 2034.5573973940789,
+      "offsetX": 0,
+      "offsetY": 0,
+      "lonE": 12.156314529717122,
+      "latCentric": -18,
+      "distanceEquatorial": 8.5,
+      "sunLon": 54.57776584080459,
+      "sunLat": -20.79255200275672,
+      "rollFromNorthTowardEast": 0.0,
+      "sunUnit": [
+        0.5418493253527511,
+        0.7618298014468603,
+        -0.35498543947915095
+      ],
+      "cameraKm": [
+        476280.5962558674,
+        102595.45440132616,
+        -158302.6078444093
+      ],
+      "cameraUp": [
+        0.30208782469105433,
+        0.06507264391396053,
+        0.9510565162951536
+      ],
+      "phaseDeg": 40.00000000000001,
+      "fovBeforeCrop": 20.2322138472044
+    },
+    "nac": {
+      "file": "frames/B2-nac.png",
+      "sha256": "e347e7fe4c5e3adea04c77ceb555695408ac6733042282244d3b8a11db18c004",
+      "rgbSha256": "8f1fedd4df57592008866a9baec124bf05208e74cd77c7935c24fef5434061ec",
+      "at255": 0,
+      "originalB2": true,
+      "purpose": "Regional Cassini geometry",
+      "width": 1020,
+      "height": 1016,
+      "samples": 24,
+      "focalPx": 167616,
+      "offsetX": 607,
+      "offsetY": -291,
+      "lonE": 18,
+      "latCentric": -17.156112,
+      "distanceEquatorial": 126.11697418198712,
+      "sunLon": 116.79895,
+      "sunLat": -24.267242,
+      "rollFromNorthTowardEast": 0,
+      "sunUnit": [
+        -0.411022369772506,
+        0.8137230442014405,
+        -0.41099321026281427
+      ],
+      "cameraKm": [
+        6907158.562652518,
+        2244271.862009574,
+        -2242060.576470875
+      ],
+      "cameraUp": [
+        0.2805390653070377,
+        0.09115266788102613,
+        0.9555045912892438
+      ],
+      "phaseDeg": 90.68831566355485,
+      "fovBeforeCrop": 0.34729580560244117
+    },
+    "night": {
+      "file": "frames/B2-night.png",
+      "sha256": "966f036cfb1b8cead70e5e8cb7729ae83f928d86c075f82e01435f76269ba631",
+      "rgbSha256": "128d59f6ff440aa370ff8b4d3ca958aca1b6b76bb5c59aaada204635c6b3e999",
+      "at255": 0,
+      "originalB2": true,
+      "purpose": "Reverse of northern portrait",
+      "width": 1440,
+      "height": 840,
+      "samples": 40,
+      "focalPx": 4560,
+      "offsetX": 0,
+      "offsetY": 0,
+      "lonE": 14,
+      "latCentric": -26,
+      "distanceEquatorial": 16,
+      "sunLon": 58.40893944370528,
+      "sunLat": 24.5,
+      "rollFromNorthTowardEast": 0,
+      "sunUnit": [
+        0.47668595149179893,
+        0.7751129067081852,
+        0.414693242656239
+      ],
+      "cameraKm": [
+        840951.7287913566,
+        209672.81502706907,
+        -422716.0363949459
+      ],
+      "cameraUp": [
+        0.4253496502521494,
+        0.10605157880741384,
+        0.8987940462991671
+      ],
+      "phaseDeg": 66.26761057361738,
+      "fovBeforeCrop": 10.524790799190237
+    },
+    "north": {
+      "file": "frames/B2-north.png",
+      "sha256": "deef5640da51c0750353d0eab875e1b2f0a9e7837951bb1fbd98df1f6b2a473a",
+      "rgbSha256": "fb1c87ace95b5e37f9ff428108068ac2400f25a392c15a1ca7255942a8db00d0",
+      "at255": 0,
+      "originalB2": true,
+      "purpose": "Primary color and scale",
+      "width": 1440,
+      "height": 840,
+      "samples": 36,
+      "focalPx": 4560,
+      "offsetX": 0,
+      "offsetY": 0,
+      "lonE": 14,
+      "latCentric": 26,
+      "distanceEquatorial": 16,
+      "sunLon": 58.40893944370528,
+      "sunLat": 24.5,
+      "rollFromNorthTowardEast": 0,
+      "sunUnit": [
+        0.47668595149179893,
+        0.7751129067081852,
+        0.414693242656239
+      ],
+      "cameraKm": [
+        840951.7287913566,
+        209672.81502706907,
+        422716.0363949459
+      ],
+      "cameraUp": [
+        -0.4253496502521494,
+        -0.10605157880741384,
+        0.8987940462991671
+      ],
+      "phaseDeg": 39.99999999999999,
+      "fovBeforeCrop": 10.524790799190237
+    },
+    "pole": {
+      "file": "frames/B2-pole.png",
+      "sha256": "83a721505691441c7e25ace35aef740a1da1685c3c3351fab2155155f52e0de5",
+      "rgbSha256": "ccb43626a97c3e4b0b68b29a06572cf15ab8ac8e4ca66f1044aaac21b60fdfa5",
+      "at255": 0,
+      "originalB2": true,
+      "purpose": "Cap color only",
+      "width": 992,
+      "height": 792,
+      "samples": 18,
+      "focalPx": 5050,
+      "offsetX": 0,
+      "offsetY": -185,
+      "lonE": 14,
+      "latCentric": 62,
+      "distanceEquatorial": 8.5,
+      "sunLon": 55,
+      "sunLat": 26,
+      "rollFromNorthTowardEast": 0,
+      "sunUnit": [
+        0.5155270860898133,
+        0.7362489804207374,
+        0.43837114678907746
+      ],
+      "cameraKm": [
+        233356.0767991549,
+        58182.20457965319,
+        452314.6269745853
+      ],
+      "cameraUp": [
+        -0.8567202758766953,
+        -0.2136043553795953,
+        0.46947156278589086
+      ],
+      "phaseDeg": 45.128860787570005,
+      "fovBeforeCrop": 8.967443180434083
+    },
+    "threads": {
+      "file": "frames/B2-threads.png",
+      "sha256": "49377fce3464012766d004a62df3f5d4344f0a2bafe85f30660e40c86dc56691",
+      "rgbSha256": "817e1527077a23f2665d632c0b737242b3baa0f8c99685ee8c7f61c57f5a0fcd",
+      "at255": 0,
+      "originalB2": true,
+      "purpose": "C-ring parallax",
+      "width": 1100,
+      "height": 648,
+      "samples": 32,
+      "focalPx": 3900.0,
+      "offsetX": 636,
+      "offsetY": -393,
+      "lonE": -33.4222341591954,
+      "latCentric": -13,
+      "distanceEquatorial": 4.35,
+      "sunLon": 54.57776584080459,
+      "sunLat": -20.79255200275672,
+      "rollFromNorthTowardEast": 0.0,
+      "sunUnit": [
+        0.5418493253527511,
+        0.7618298014468603,
+        -0.35498543947915095
+      ],
+      "cameraKm": [
+        213204.38666506042,
+        -140701.12905123187,
+        -58974.47312290284
+      ],
+      "cameraUp": [
+        0.1877518390629046,
+        -0.12390409104994748,
+        0.9743700647852352
+      ],
+      "phaseDeg": 83.58986664305706,
+      "fovBeforeCrop": 9.498102949430645
+    },
+    "thumbnail": {
+      "file": "frames/B2-thumbnail.png",
+      "sha256": "7e090df183c8f707b592469193ecd0abcb927e73a6f1dde5e3456e8fde16f4b3",
+      "rgbSha256": "eb33fd83ead763e4274f34c1d97ae99462e9694e4b8d5e1aded3606ec3b5aecb",
+      "at255": 0,
+      "originalB2": true,
+      "purpose": "Southern thumbnail",
+      "width": 176,
+      "height": 100,
+      "samples": 64,
+      "focalPx": 657.1182789753728,
+      "offsetX": 0,
+      "offsetY": 0,
+      "lonE": 12.156314529717122,
+      "latCentric": -18,
+      "distanceEquatorial": 20,
+      "sunLon": 54.57776584080459,
+      "sunLat": -20.79255200275672,
+      "rollFromNorthTowardEast": 0.0,
+      "sunUnit": [
+        0.5418493253527511,
+        0.7618298014468603,
+        -0.35498543947915095
+      ],
+      "cameraKm": [
+        1120660.226484394,
+        241401.06917959097,
+        -372476.7243397866
+      ],
+      "cameraUp": [
+        0.30208782469105433,
+        0.06507264391396053,
+        0.9510565162951536
+      ],
+      "phaseDeg": 40.00000000000001,
+      "fovBeforeCrop": 8.7024801395112
+    },
+    "unlit": {
+      "file": "frames/B2-unlit.png",
+      "sha256": "22b0ffe2ad9868959ef67e6557b89f2d0297497c26414092eefe4260e7b0d89b",
+      "rgbSha256": "75db0635647b1e1d51403c7893557ca982c4de0a72a293a02438a92b01185a4c",
+      "at255": 0,
+      "originalB2": true,
+      "purpose": "Transmitted face",
+      "width": 1248,
+      "height": 726,
+      "samples": 32,
+      "focalPx": 2034.5573973940789,
+      "offsetX": 0,
+      "offsetY": 0,
+      "lonE": 12.156314529717122,
+      "latCentric": 18,
+      "distanceEquatorial": 8.5,
+      "sunLon": 54.57776584080459,
+      "sunLat": -20.79255200275672,
+      "rollFromNorthTowardEast": 0.0,
+      "sunUnit": [
+        0.5418493253527511,
+        0.7618298014468603,
+        -0.35498543947915095
+      ],
+      "cameraKm": [
+        476280.5962558674,
+        102595.45440132616,
+        158302.6078444093
+      ],
+      "cameraUp": [
+        -0.30208782469105433,
+        -0.06507264391396053,
+        0.9510565162951536
+      ],
+      "phaseDeg": 56.86241471719499,
+      "fovBeforeCrop": 20.2322138472044
+    },
+    "threads-b": {
+      "file": "proof/B2-threads-b.png",
+      "sha256": "9c497756eb7b753c7f133471d1c63b8b437847d7aede7263d590141c7f9e077f",
+      "rgbSha256": "418c29cd107960a581bd180338280f7cb5c038ed97822111febcb66bf7c81aa8",
+      "at255": 0,
+      "originalB2": false,
+      "purpose": "Geometry and lighting check",
+      "width": 1100,
+      "height": 648,
+      "samples": 32,
+      "focalPx": 3900.0,
+      "offsetX": 639,
+      "offsetY": -354,
+      "lonE": -33.4222341591954,
+      "latCentric": -10,
+      "distanceEquatorial": 4.35,
+      "sunLon": 54.57776584080459,
+      "sunLat": -20.79255200275672,
+      "rollFromNorthTowardEast": 0.0,
+      "sunUnit": [
+        0.5418493253527511,
+        0.7618298014468603,
+        -0.35498543947915095
+      ],
+      "cameraKm": [
+        215488.2837151236,
+        -142208.35363796374,
+        -45524.613416592925
+      ],
+      "cameraUp": [
+        0.14493270459204374,
+        -0.09564622703840012,
+        0.9848077530122081
+      ],
+      "phaseDeg": 84.61927088521516,
+      "fovBeforeCrop": 9.498102949430645
+    },
+    "threads-c": {
+      "file": "proof/B2-threads-c.png",
+      "sha256": "f69264cc64657e51d191392e2cd55af1ac9d4caa8ebf6f921f5e9966abd905ea",
+      "rgbSha256": "e0bd3fcb3bc96448d71f9b1abf569e8248f025a3325baff4245228b14d7fee1b",
+      "at255": 0,
+      "originalB2": false,
+      "purpose": "Geometry and lighting check",
+      "width": 1100,
+      "height": 648,
+      "samples": 32,
+      "focalPx": 3900.0,
+      "offsetX": 631,
+      "offsetY": -442,
+      "lonE": -33.4222341591954,
+      "latCentric": -17,
+      "distanceEquatorial": 4.35,
+      "sunLon": 54.57776584080459,
+      "sunLat": -20.79255200275672,
+      "rollFromNorthTowardEast": 0.0,
+      "sunUnit": [
+        0.5418493253527511,
+        0.7618298014468603,
+        -0.35498543947915095
+      ],
+      "cameraKm": [
+        209251.47059492135,
+        -138092.45967621065,
+        -76649.86186600005
+      ],
+      "cameraUp": [
+        0.2440234183910035,
+        -0.16103970007190285,
+        0.9563047559630355
+      ],
+      "phaseDeg": 82.24203763557422,
+      "fovBeforeCrop": 9.498102949430645
+    },
+    "threads-clear": {
+      "file": "proof/B2-threads-clear.png",
+      "sha256": "8e76d21dacd2f0ed565b7a2909cdc80143ce580de6308d0ccb7e6d5b2d7d9487",
+      "rgbSha256": "a19f79cb6c2f8bce3d6131702137a812ad66134a5c5a2cf9358487331ae75092",
+      "at255": 0,
+      "originalB2": false,
+      "purpose": "Geometry and lighting check",
+      "width": 1100,
+      "height": 648,
+      "samples": 32,
+      "focalPx": 3900.000000000001,
+      "offsetX": 622,
+      "offsetY": -519,
+      "lonE": -33.4222341591954,
+      "latCentric": -24,
+      "distanceEquatorial": 4.35,
+      "sunLon": 54.57776584080459,
+      "sunLat": -20.79255200275672,
+      "rollFromNorthTowardEast": 0.0,
+      "sunUnit": [
+        0.5418493253527511,
+        0.7618298014468603,
+        -0.35498543947915095
+      ],
+      "cameraKm": [
+        199895.20001342928,
+        -131917.92520665092,
+        -106632.4374212816
+      ],
+      "cameraUp": [
+        0.33947630507665766,
+        -0.22403244209727965,
+        0.9135454576426008
+      ],
+      "phaseDeg": 79.9683923225349,
+      "fovBeforeCrop": 9.498102949430644
+    },
+    "threads-wide": {
+      "file": "proof/B2-threads-wide.png",
+      "sha256": "61eb3e7c9415bd603a2686de622a3665eee9b9be4eaf0aeaa2a070d5436b8628",
+      "rgbSha256": "5f387815b04f1efe669a53fae6814b0757fe9c4de9e70488f47962045bad52ef",
+      "at255": 0,
+      "originalB2": false,
+      "purpose": "Geometry and lighting check",
+      "width": 1248,
+      "height": 726,
+      "samples": 32,
+      "focalPx": 916.7422849191458,
+      "offsetX": 0,
+      "offsetY": 0,
+      "lonE": -33.4222341591954,
+      "latCentric": -13,
+      "distanceEquatorial": 4.35,
+      "sunLon": 54.57776584080459,
+      "sunLat": -20.79255200275672,
+      "rollFromNorthTowardEast": 0.0,
+      "sunUnit": [
+        0.5418493253527511,
+        0.7618298014468603,
+        -0.35498543947915095
+      ],
+      "cameraKm": [
+        213204.38666506042,
+        -140701.12905123187,
+        -58974.47312290284
+      ],
+      "cameraUp": [
+        0.1877518390629046,
+        -0.12390409104994748,
+        0.9743700647852352
+      ],
+      "phaseDeg": 83.58986664305706,
+      "fovBeforeCrop": 43.20389576399098
+    },
+    "encke": {
+      "file": "proof/B2-encke.png",
+      "sha256": "cf3f5d3d324fe72a6ee3442f52b81a691ced589c0beab5d22669e1b31b4c3404",
+      "rgbSha256": "dbff3a4b2301a959555ce2c401d0a399a7d0b500161489c6426d0549ab2d89f1",
+      "at255": 0,
+      "originalB2": false,
+      "purpose": "Geometry and lighting check",
+      "width": 1200,
+      "height": 544,
+      "samples": 32,
+      "focalPx": 3400.0000000000005,
+      "offsetX": 0,
+      "offsetY": -1044,
+      "lonE": 12.156314529717122,
+      "latCentric": -8,
+      "distanceEquatorial": 3.2,
+      "sunLon": 54.57776584080459,
+      "sunLat": -20.79255200275672,
+      "rollFromNorthTowardEast": 0.0,
+      "sunUnit": [
+        0.5418493253527511,
+        0.7618298014468603,
+        -0.35498543947915095
+      ],
+      "cameraKm": [
+        186698.31189746663,
+        40216.625022428976,
+        -26840.590235715918
+      ],
+      "cameraUp": [
+        0.13605238575818313,
+        0.02930700189966715,
+        0.9902680687415704
+      ],
+      "phaseDeg": 42.87724341571225,
+      "fovBeforeCrop": 9.14784251980172
+    },
+    "above": {
+      "file": "proof/B2-above.png",
+      "sha256": "1c859ffd5026d412a0e3a8796429b5e585ecf5525422545829e6df51d579c608",
+      "rgbSha256": "8d4d608d18e7c57fbf030eda82224db149f99601ea79853abef616a2136b2612",
+      "at255": 0,
+      "originalB2": false,
+      "purpose": "Geometry and lighting check",
+      "width": 1248,
+      "height": 726,
+      "samples": 32,
+      "focalPx": 2027.144530964576,
+      "offsetX": 0,
+      "offsetY": 0,
+      "lonE": 12.156314529717122,
+      "latCentric": 0.3,
+      "distanceEquatorial": 8.5,
+      "sunLon": 54.57776584080459,
+      "sunLat": -20.79255200275672,
+      "rollFromNorthTowardEast": 0.0,
+      "sunUnit": [
+        0.5418493253527511,
+        0.7618298014468603,
+        -0.35498543947915095
+      ],
+      "cameraKm": [
+        500784.19038084825,
+        107873.76595439126,
+        2682.2690796319594
+      ],
+      "cameraUp": [
+        -0.005118556431480237,
+        -0.001102586641351287,
+        0.9999862922474267
+      ],
+      "phaseDeg": 46.50771613366318,
+      "fovBeforeCrop": 20.304662853682245
+    },
+    "below": {
+      "file": "proof/B2-below.png",
+      "sha256": "0c19457053a4626158fdb636c4e44fe9e8e84348fe9bd7ebfbc3d7a7a62f0790",
+      "rgbSha256": "b5200cf4fded4a2549d2a4ea8f8286fe7ef4abf7cc0ffacc6f9dc33d02f3a3d4",
+      "at255": 0,
+      "originalB2": false,
+      "purpose": "Geometry and lighting check",
+      "width": 1248,
+      "height": 726,
+      "samples": 32,
+      "focalPx": 2027.144530964576,
+      "offsetX": 0,
+      "offsetY": 0,
+      "lonE": 12.156314529717122,
+      "latCentric": -0.3,
+      "distanceEquatorial": 8.5,
+      "sunLon": 54.57776584080459,
+      "sunLat": -20.79255200275672,
+      "rollFromNorthTowardEast": 0.0,
+      "sunUnit": [
+        0.5418493253527511,
+        0.7618298014468603,
+        -0.35498543947915095
+      ],
+      "cameraKm": [
+        500784.19038084825,
+        107873.76595439126,
+        -2682.2690796319594
+      ],
+      "cameraUp": [
+        0.005118556431480237,
+        0.001102586641351287,
+        0.9999862922474267
+      ],
+      "phaseDeg": 46.213407157318734,
+      "fovBeforeCrop": 20.304662853682245
+    },
+    "edge": {
+      "file": "proof/B2-edge.png",
+      "sha256": "5b797b822101a0a19c82ce7afdb90f2a0c4cedd411dd94b2e6afabb2a6ac22c3",
+      "rgbSha256": "7e2ac6b179e382972f96c21fd66504ccba81aceef8d035d84ca40ac087f42f4f",
+      "at255": 0,
+      "originalB2": false,
+      "purpose": "Geometry and lighting check",
+      "width": 1248,
+      "height": 726,
+      "samples": 32,
+      "focalPx": 2027.1423982487443,
+      "offsetX": 0,
+      "offsetY": 0,
+      "lonE": 12.156314529717122,
+      "latCentric": 0,
+      "distanceEquatorial": 8.5,
+      "sunLon": 54.57776584080459,
+      "sunLat": -20.79255200275672,
+      "rollFromNorthTowardEast": 0.0,
+      "sunUnit": [
+        0.5418493253527511,
+        0.7618298014468603,
+        -0.35498543947915095
+      ],
+      "cameraKm": [
+        500791.0551007224,
+        107875.24468155412,
+        0.0
+      ],
+      "cameraUp": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "phaseDeg": 46.35999288303689,
+      "fovBeforeCrop": 20.304683771473254
+    },
+    "crescent": {
+      "file": "proof/B2-crescent.png",
+      "sha256": "ba6497999d334f326c174236918a280d20ebc7a18bd7c74ca2b674e2f5dc7e79",
+      "rgbSha256": "e5d120d38b06b5df80ffe8c42dcb361cfb5c6a7fe4581346a458b698c2a588d7",
+      "at255": 0,
+      "originalB2": false,
+      "purpose": "Geometry and lighting check",
+      "width": 1248,
+      "height": 726,
+      "samples": 32,
+      "focalPx": 2034.5573973940789,
+      "offsetX": 0,
+      "offsetY": 0,
+      "lonE": -77.6372641047234,
+      "latCentric": 18,
+      "distanceEquatorial": 8.5,
+      "sunLon": 54.57776584080459,
+      "sunLat": -20.79255200275672,
+      "rollFromNorthTowardEast": 0.0,
+      "sunUnit": [
+        0.5418493253527511,
+        0.7618298014468603,
+        -0.35498543947915095
+      ],
+      "cameraKm": [
+        104310.69643347121,
+        -475907.88209823065,
+        158302.6078444093
+      ],
+      "cameraUp": [
+        -0.06616056086540192,
+        0.3018514253709956,
+        0.9510565162951536
+      ],
+      "phaseDeg": 135.0,
+      "fovBeforeCrop": 20.2322138472044
+    },
+    "quarter": {
+      "file": "proof/B2-quarter.png",
+      "sha256": "f1443297a1a18aeebe23d757613d514de9ad5039bc8d31a73b2ec035b519741c",
+      "rgbSha256": "799aedcdf7ea8540562c54578ccec3db1a63affb440c1f116d612a6d38b1ba81",
+      "at255": 0,
+      "originalB2": false,
+      "purpose": "Geometry and lighting check",
+      "width": 1248,
+      "height": 726,
+      "samples": 32,
+      "focalPx": 2034.5573973940789,
+      "offsetX": 0,
+      "offsetY": 0,
+      "lonE": -48.21364175648495,
+      "latCentric": -18,
+      "distanceEquatorial": 8.5,
+      "sunLon": 54.57776584080459,
+      "sunLat": -20.79255200275672,
+      "rollFromNorthTowardEast": 0.0,
+      "sunUnit": [
+        0.5418493253527511,
+        0.7618298014468603,
+        -0.35498543947915095
+      ],
+      "cameraKm": [
+        324651.68740151,
+        -363277.1882475025,
+        -158302.6078444093
+      ],
+      "cameraUp": [
+        0.20591500640667587,
+        -0.23041378636935966,
+        0.9510565162951536
+      ],
+      "phaseDeg": 94.99999999999999,
+      "fovBeforeCrop": 20.2322138472044
+    },
+    "dec-south": {
+      "file": "proof/B2-dec-south.png",
+      "sha256": "a0ad7aadfbe512d4d9b7032d0872cd48bc03b09ddba1c772383b74ce4c3acfb8",
+      "rgbSha256": "4d48784a5968cc83b227d21fea5dfe80414a3c6b38e0ce0cc3b0820d22513193",
+      "at255": 0,
+      "originalB2": false,
+      "purpose": "Geometry and lighting check",
+      "width": 1248,
+      "height": 726,
+      "samples": 48,
+      "focalPx": 2034.5573973940789,
+      "offsetX": 0,
+      "offsetY": 0,
+      "lonE": 14,
+      "latCentric": 10,
+      "distanceEquatorial": 8.5,
+      "sunLon": 106,
+      "sunLat": -24,
+      "rollFromNorthTowardEast": 0,
+      "sunUnit": [
+        -0.2518072543632368,
+        0.8781562559302741,
+        -0.4067366430758002
+      ],
+      "cameraKm": [
+        489509.6782446193,
+        122048.4704491389,
+        88956.14115885974
+      ],
+      "cameraUp": [
+        -0.16849008466583743,
+        -0.04200929630861168,
+        0.9848077530122081
+      ],
+      "phaseDeg": 95.85590557077367,
+      "fovBeforeCrop": 20.2322138472044
+    },
+    "equinox": {
+      "file": "proof/B2-equinox.png",
+      "sha256": "12cc013d1a11b6dcc5c1f33eccf8f35173321db0f39d6cdd4105c9c4248bde00",
+      "rgbSha256": "01628de9a7502deef11e143d98fba16954a426722cc5f6a7dbbb7d1a0ec34a35",
+      "at255": 0,
+      "originalB2": false,
+      "purpose": "Geometry and lighting check",
+      "width": 1248,
+      "height": 726,
+      "samples": 48,
+      "focalPx": 2034.5573973940789,
+      "offsetX": 0,
+      "offsetY": 0,
+      "lonE": 14,
+      "latCentric": 10,
+      "distanceEquatorial": 8.5,
+      "sunLon": 106,
+      "sunLat": 0,
+      "rollFromNorthTowardEast": 0,
+      "sunUnit": [
+        -0.27563735581699905,
+        0.9612616959383189,
+        0.0
+      ],
+      "cameraKm": [
+        489509.6782446193,
+        122048.4704491389,
+        88956.14115885974
+      ],
+      "cameraUp": [
+        -0.16849008466583743,
+        -0.04200929630861168,
+        0.9848077530122081
+      ],
+      "phaseDeg": 91.96960343928517,
+      "fovBeforeCrop": 20.2322138472044
+    },
+    "dec-north": {
+      "file": "proof/B2-dec-north.png",
+      "sha256": "d600e033140c9c719e65279603021230a80878b9cc995cdf316d233c850d2a69",
+      "rgbSha256": "d2ded8842d0c4b3ce731dc96cd33bf45c867897161a82287e653af7b7ce95075",
+      "at255": 0,
+      "originalB2": false,
+      "purpose": "Geometry and lighting check",
+      "width": 1248,
+      "height": 726,
+      "samples": 48,
+      "focalPx": 2034.5573973940789,
+      "offsetX": 0,
+      "offsetY": 0,
+      "lonE": 14,
+      "latCentric": 10,
+      "distanceEquatorial": 8.5,
+      "sunLon": 106,
+      "sunLat": 24,
+      "rollFromNorthTowardEast": 0,
+      "sunUnit": [
+        -0.2518072543632368,
+        0.8781562559302741,
+        0.4067366430758002
+      ],
+      "cameraKm": [
+        489509.6782446193,
+        122048.4704491389,
+        88956.14115885974
+      ],
+      "cameraUp": [
+        -0.16849008466583743,
+        -0.04200929630861168,
+        0.9848077530122081
+      ],
+      "phaseDeg": 87.75164291372873,
+      "fovBeforeCrop": 20.2322138472044
+    },
+    "full": {
+      "file": "proof/B2-full.png",
+      "sha256": "0c8263ca1d9cfa492d0a593a61f3a1579338ced7d1126b5efd24e4ada7cceeb9",
+      "rgbSha256": "6274b895360fbff49979cf37aa02393215937be5c36eba446d5571591bda88d2",
+      "at255": 0,
+      "originalB2": false,
+      "purpose": "Geometry and lighting check",
+      "width": 992,
+      "height": 992,
+      "samples": 32,
+      "focalPx": 3495,
+      "offsetX": 0,
+      "offsetY": 0,
+      "lonE": 14,
+      "latCentric": 0,
+      "distanceEquatorial": 8.5,
+      "sunLon": 14,
+      "sunLat": 0,
+      "rollFromNorthTowardEast": 0,
+      "sunUnit": [
+        0.9702957262759965,
+        0.24192189559966773,
+        0.0
+      ],
+      "cameraKm": [
+        497061.15406521497,
+        123931.26483400658,
+        0.0
+      ],
+      "cameraUp": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "phaseDeg": 0.0,
+      "fovBeforeCrop": 16.15461578512441
+    },
+    "side": {
+      "file": "proof/B2-side.png",
+      "sha256": "52375f17780e5ea4f1f589c163aa9bfc8cbb54efcedbf337abfb8b1d9e5f6e18",
+      "rgbSha256": "6a0d270a6d7520ac74692a01a677c38b5bb424309e10413f52b1b568cc3987de",
+      "at255": 0,
+      "originalB2": false,
+      "purpose": "Geometry and lighting check",
+      "width": 992,
+      "height": 992,
+      "samples": 32,
+      "focalPx": 3495,
+      "offsetX": 0,
+      "offsetY": 0,
+      "lonE": 14,
+      "latCentric": 0,
+      "distanceEquatorial": 8.5,
+      "sunLon": 109,
+      "sunLat": 0,
+      "rollFromNorthTowardEast": 0,
+      "sunUnit": [
+        -0.32556815445715664,
+        0.9455185755993168,
+        0.0
+      ],
+      "cameraKm": [
+        497061.15406521497,
+        123931.26483400658,
+        0.0
+      ],
+      "cameraUp": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "phaseDeg": 95.0,
+      "fovBeforeCrop": 16.15461578512441
+    },
+    "thin": {
+      "file": "proof/B2-thin.png",
+      "sha256": "569658e5380f193c62a534b892cc3b6205b63c1c5d1b765267cecf52728ad98a",
+      "rgbSha256": "b49556a4ebac02e97047f349d59e40e0f2d5314e005e0471558d302f01a50462",
+      "at255": 0,
+      "originalB2": false,
+      "purpose": "Geometry and lighting check",
+      "width": 992,
+      "height": 992,
+      "samples": 32,
+      "focalPx": 3495,
+      "offsetX": 0,
+      "offsetY": 0,
+      "lonE": 14,
+      "latCentric": 0,
+      "distanceEquatorial": 8.5,
+      "sunLon": 149,
+      "sunLat": 0,
+      "rollFromNorthTowardEast": 0,
+      "sunUnit": [
+        -0.8571673007021122,
+        0.5150380749100544,
+        0.0
+      ],
+      "cameraKm": [
+        497061.15406521497,
+        123931.26483400658,
+        0.0
+      ],
+      "cameraUp": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "phaseDeg": 135.0,
+      "fovBeforeCrop": 16.15461578512441
+    },
+    "sliver": {
+      "file": "proof/B2-sliver.png",
+      "sha256": "ea5f4953df19bfc3f8d43b89ec9446a9a85956bd8eb7f55687f7fe134bf48459",
+      "rgbSha256": "fb8e243a65ccbb524b364c8301d9864094a81b321d9e88749a00f6f2bf7977db",
+      "at255": 0,
+      "originalB2": false,
+      "purpose": "Geometry and lighting check",
+      "width": 992,
+      "height": 992,
+      "samples": 32,
+      "focalPx": 3495,
+      "offsetX": 0,
+      "offsetY": 0,
+      "lonE": 14,
+      "latCentric": 0,
+      "distanceEquatorial": 8.5,
+      "sunLon": 169,
+      "sunLat": 0,
+      "rollFromNorthTowardEast": 0,
+      "sunUnit": [
+        -0.9816271834476639,
+        0.19080899537654497,
+        0.0
+      ],
+      "cameraKm": [
+        497061.15406521497,
+        123931.26483400658,
+        0.0
+      ],
+      "cameraUp": [
+        0.0,
+        0.0,
+        1.0
+      ],
+      "phaseDeg": 155.0,
+      "fovBeforeCrop": 16.15461578512441
+    }
+  }
+}
