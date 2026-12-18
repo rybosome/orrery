@@ -47,6 +47,8 @@ test('selection separates the model, sources and artwork', async ({ page }) => {
 })
 
 test('research follows the inspected body when focus changes', async ({ page }) => {
+  // CI renders five successive targets in software. Keep the separate 25s startup check.
+  test.setTimeout(90_000)
   const { controls, panel, read } = await selectTrappistB(page)
   await controls.click()
   await page.getByRole('tab', { name: 'GUIDES', exact: true }).click()
