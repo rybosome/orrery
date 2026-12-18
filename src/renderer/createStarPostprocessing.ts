@@ -185,7 +185,7 @@ export function createStarPostprocessing(
               // Composite starlight once in linear display space. The sky
               // has its own exposure, so it stays outside the film curve.
               vec3 encoded = texture2D(sky,vUv).rgb;
-              vec3 bg = mix(pow((encoded+.055)/1.055,vec3(2.4)),encoded/12.92,lessThanEqual(encoded,vec3(.04045)));
+              vec3 bg = mix(pow((encoded+.055)/1.055,vec3(2.4)),encoded/12.92,vec3(lessThanEqual(encoded,vec3(.04045))));
               vec3 combined=(toneMapMode==0?base.rgb:x)+old.rgb*(1.-base.a);
               vec3 source=mapColor(combined+texture2D(glow,vUv).rgb);
               gl_FragColor=vec4(source+bg*(1.-base.a)*(1.-old.a),1.);

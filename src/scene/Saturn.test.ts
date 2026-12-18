@@ -104,6 +104,24 @@ it('keeps a single body-fixed frame and independent program variants under scale
   for (const d of disposals) expect(d).toHaveBeenCalledOnce()
 })
 
+it('keeps the ring-only field visible without enlarging the disk used for detail selection', async () => {
+  const b = body()
+  await b.ready
+  const camera = new THREE.PerspectiveCamera(30, 1, 1, 1_000_000)
+  camera.position.z = 4 * 60268
+  camera.rotateY(THREE.MathUtils.degToRad(-36))
+  camera.updateMatrixWorld()
+  const frustum = new THREE.Frustum().setFromProjectionMatrix(
+    new THREE.Matrix4().multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse),
+  )
+  const origin = new THREE.Vector3()
+  expect(frustum.intersectsSphere(new THREE.Sphere(origin, 60268))).toBe(false)
+  expect(frustum.containsPoint(new THREE.Vector3(133584, 0, 0))).toBe(true)
+  expect(b.detailExtentKm).toBeCloseTo(ring(b).geometry.parameters.outerRadius * 58232)
+  expect(frustum.intersectsSphere(new THREE.Sphere(origin, b.detailExtentKm))).toBe(true)
+  b.dispose()
+})
+
 it('the slow annulus holds combined readiness until its coverage is available', async () => {
   const gate = barrier()
   vi.mocked(cache.loadTextureCached).mockImplementation(async (path) => {

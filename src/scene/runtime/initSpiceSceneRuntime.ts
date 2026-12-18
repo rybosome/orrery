@@ -177,7 +177,7 @@ async function buildSceneRuntime(
     const bodyId = body.id
 
     const priority = isE2e || bodyId === args.initialFocusId || bodyId === starId
-    const { mesh, dispose, ready, update, detail } = createBodyMesh({
+    const { mesh, dispose, ready, update, detail, detailExtentKm } = createBodyMesh({
       invalidate,
       bodyId,
       appearance: body.style.appearance,
@@ -226,6 +226,7 @@ async function buildSceneRuntime(
       axes,
       update,
       detail,
+      detailExtentKm,
       ready,
       priority,
 
@@ -318,9 +319,11 @@ async function buildSceneRuntime(
   const afterRender = () => {
     if (adaptive.length && latestLabelOverlayOptions && drawingHeight > 0) {
       frustum.setFromProjectionMatrix(projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse))
-      for (const { detail, bodyId, mesh, extentKm, radiusKm } of adaptive) {
+      for (const { detail, bodyId, mesh, extentKm, radiusKm, detailExtentKm } of adaptive) {
         const radius = mesh.scale.x * (extentKm / radiusKm)
-        boundsWorld.set(mesh.position, radius)
+        // Close views of the rings can miss the globe entirely. Include the
+        // sheet for culling while keeping the tier thresholds in globe pixels.
+        boundsWorld.set(mesh.position, detailExtentKm ? mesh.scale.x * (detailExtentKm / radiusKm) : radius)
         let diameter = 0
         if (mesh.visible && mesh.parent && frustum.intersectsSphere(boundsWorld)) {
           const tangent = Math.sqrt(Math.max(0, camera.position.distanceToSquared(mesh.position) - radius * radius))

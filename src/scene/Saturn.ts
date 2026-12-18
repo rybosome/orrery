@@ -41,8 +41,9 @@ export function createSaturn(options: CreateBodyMeshOptions, clouds: GiantAppear
   const { meanRadiusKm: mean, equatorialRadiusKm: a, polarRadiusKm: b } = figure
   const mesh = new THREE.Mesh(createBodyGeometry(appearance), new THREE.MeshStandardMaterial())
   // The authored table extends beyond C through A to include the F ring.
+  const outerKm = 141500
   const plane = new THREE.Mesh(
-    new THREE.RingGeometry(66500 / mean, 141500 / mean, 1024),
+    new THREE.RingGeometry(66500 / mean, outerKm / mean, 1024),
     new THREE.MeshStandardMaterial({
       side: THREE.DoubleSide,
       transparent: true,
@@ -175,6 +176,7 @@ export function createSaturn(options: CreateBodyMeshOptions, clouds: GiantAppear
   return {
     mesh,
     detail,
+    detailExtentKm: outerKm,
     update,
     ready,
     setGiantDisplay,

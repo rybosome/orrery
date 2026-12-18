@@ -420,6 +420,8 @@ export function createBodyMesh(options: CreateBodyMeshOptions): {
   dispose: () => void
   ready: Promise<void>
   update?: BodyMeshUpdate
+  /** Include visible material beyond the figure when testing detail visibility. */
+  detailExtentKm?: number
   detail?: ReturnType<typeof createGiantMaps>
   setGiantDisplay?: (layer: GiantLayer, calibrated: boolean) => void
 } {
