@@ -124,3 +124,29 @@ test('the smaller sun is separately pickable above b on a narrow screen', async 
   await page.mouse.click(304, 119)
   await expect(page.getByRole('complementary')).toHaveAccessibleName('Kepler-47 B')
 })
+
+test('the B label clears the disk of A in the narrow binary view at playback end', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/kepler-47')
+  await expand(page)
+  await tab(page, 'TIME')
+  await page.locator('.playbackSlider').press('End')
+  await tab(page, 'SCALE')
+  await page.getByTitle('Solar scale preset').click()
+  await tab(page, 'GUIDES')
+  await page.getByText('Labels', { exact: true }).click()
+  await page.getByRole('button', { name: 'Collapse controls' }).click()
+  await page.keyboard.press('r')
+  await expect(page.locator('.labelBox:visible')).toHaveCount(2)
+  const label = page.locator('.labelBox').filter({ hasText: /^Kepler-47 B$/ })
+  // Reset centers A at (195, 422), with a projected radius of 33 CSS pixels.
+  await expect
+    .poll(async () => {
+      const box = await label.boundingBox()
+      if (!box) return 0
+      const dx = Math.max(box.x - 195, 195 - box.x - box.width, 0)
+      const dy = Math.max(box.y - 422, 422 - box.y - box.height, 0)
+      return Math.hypot(dx, dy)
+    })
+    .toBeGreaterThan(33)
+})
