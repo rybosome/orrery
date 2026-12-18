@@ -110,6 +110,12 @@ The Jupiter preview defaults to the shipped June 2019 weather. `ORRERY_JUPITER_D
 
 Select `--layer all`, `deep`, `upper`, `haze`, `clear` (no haze), `intrinsic`, `coverage` or `opticalDepth`. The last two show the stored fields. Freeze and release work as in the surface preview. Write **all selected files** on each bake, including after a failed export. The maps reload together once all filenames change and the 180 ms watcher has settled.
 
+### Inspect mutual shadows
+
+Run `pnpm planet:preview --body SATURN` for the [approved 2025 weather and rings](planet-art/saturn/README.md). Use `--level preview`, `medium` or `full` to compare all three fields at the same detail tier. For an external Saturn bake, use `pnpm planet:preview --body SATURN --albedo color.jpg --optics optics.jpg --beam rings.png`. The last file is a [packed angular table](scene-authoring.md#giant-figures-and-rings). Reload all three together. Use `atmosphere` for a clear view of the weather without the ring shadow, `rings` for the complete sheet, `reflection` or `through` for the two direct scattering terms and `transmission` for the fraction of background light that passes through. The two shadow diagnostics are `ringShadow` on the clouds and `planetShadow` on the sheet. White means unobstructed. Compare `direct`, `indirect` and `all` at the same exposure.
+
+With `sunLongitude` and `sunLatitude` held fixed, move `latitude` from 26 through 0 to −26 degrees. The projected foreground changes while the shadows stay fixed on their receivers. Set `sunDistanceKm` to the physical range for solar disk size or omit it on a fresh visit for a nominal angular radius of 0.0005 radians. Use `roll` in degrees to register an off-axis camera.
+
 ### Repeat a camera
 
 Use `--capture DIR` for the standard set or `--no-open --port 4351` to serve a sequence to browser automation. Append `?view=review` to the printed URL to hide controls. Wait for `body[data-state="ready"]` or inspect `#error` on `body[data-state="error"]`. Then set the view in the page.

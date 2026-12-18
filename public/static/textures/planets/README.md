@@ -2,7 +2,7 @@
 
 This directory contains runtime textures used by Orrery.
 
-Older demo textures are **256×128** PNGs. Earth, Mars, the Moon, Jupiter and TRAPPIST-1 b, c and d also use higher-resolution maps.
+Older demo textures are **256×128** PNGs. Earth, Mars, the Moon, Jupiter, Saturn and TRAPPIST-1 b, c and d also use higher-resolution maps.
 
 ## Jupiter · June 2019
 
@@ -12,6 +12,15 @@ The [approved weather](../../../../docs/planet-art/jupiter/README.md) uses a fix
 - The optical files carry linear coverage, haze and convection. Medium and full both sample `medium/optics.jpg`.
 - The 2048-square `full/wake.jpg` contains two 2:1 surveys. The upper half spans 40–88° E and 30–6° S. The lower half spans 48–60° E and 20–14° S. The shader blends the surveys into the global map in planetographic coordinates.
 - The original `jupiter.png` remains available to older links and the preview test fixture.
+
+## Saturn · August 2025
+
+The [approved v06 system](../../../../docs/planet-art/saturn/README.md) uses three complete levels under `saturn-2025/`. [Rebuild the fields](../../../../tools/planet-art/saturn/README.md) from Hubble OPAL and Cassini ISS and UVIS data. See the [source credits](../../../../CREDITS.md).
+
+- `color.jpg` uses sRGB with a 1.20 linear scale. Widths are 512, 2048 and 4096. North is at the top. Latitude follows the oblate normal.
+- `optics.jpg` stores linear coverage, haze and convection at widths 256, 1024 and 2048.
+- `rings.png` carries a packed angular table in linear data, 68 rows high and 256, 2048 or 8192 samples wide. Do not regenerate these with ordinary mipmaps.
+- The original `saturn.png` and 4096-sample `saturn-ring-coverage.png` remain available to old links and regression tests. The coupled renderer reads the new triplets.
 
 ## TRAPPIST-1 b · The Drowned Ring
 

@@ -3,7 +3,8 @@ import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js'
 import { createStarPostprocessing } from '../renderer/createStarPostprocessing.js'
 import { parseSceneCanvasRuntimeConfigFromLocationSearch } from '../runtimeConfig/sceneCanvasRuntimeConfig.js'
 import { createBodyMesh } from '../scene/BodyMesh.js'
-import type { GiantLayer } from '../scene/GiantClouds.js'
+import { RADIANCE_LAYER } from '../renderLayers.js'
+import { saturnLayers, type GiantLayer } from '../scene/GiantClouds.js'
 import type { BodyAppearanceStyle } from '../scene/SceneModel.js'
 import { SOL_SCENE } from '../scenes/sol.js'
 import { TRAPPIST1_SCENE } from '../scenes/trappist1.js'
@@ -30,6 +31,8 @@ type Lighting = {
   layer: GiantLayer | keyof typeof wetLayers
 }
 type View = Lighting & {
+  roll?: number
+  sunDistanceKm?: number
   longitude: number
   latitude: number
   distance: number
@@ -77,6 +80,7 @@ function start(config: Config) {
   const appearance: BodyAppearanceStyle = target.style.appearance
   const { figure, rings, giantClouds, wet } = appearance
   const radius = figure ? figure.equatorialRadiusKm / figure.meanRadiusKm : 1
+  const ringedClouds = Boolean(config.files.beam || giantClouds?.maps.preview.beam)
   const giant = !!config.files.optics || !!giantClouds
   document.querySelector('h1')!.textContent = target.style.label ?? target.id
   const files = giant ? { level: config.level, ...config.files } : config.files
@@ -89,6 +93,7 @@ function start(config: Config) {
   }
   const layers = giant
     ? {
+        ...(ringedClouds ? saturnLayers : {}),
         deep: 'Deep cloud',
         upper: 'Upper cloud',
         haze: 'Haze',
@@ -105,12 +110,18 @@ function start(config: Config) {
     for (const [key, label] of Object.entries(layers)) layer.add(new Option(label, key))
   }
 
-  const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: !!preset })
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    logarithmicDepthBuffer: ringedClouds,
+    antialias: true,
+    preserveDrawingBuffer: !!preset,
+  })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
   renderer.setClearColor(0x000000, 1)
   renderer.autoClear = false
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera(35, 1, 0.0001, 500)
+  if (ringedClouds) camera.layers.enable(RADIANCE_LAYER)
   camera.up.set(0, 0, 1)
   camera.position.set(0, -4.3, 0)
   const orbit = new OrbitControls(camera, canvas)
@@ -129,6 +140,8 @@ function start(config: Config) {
   let updating = false
   const longitude = wet && target.focusLongitudeRad != null ? THREE.MathUtils.radToDeg(target.focusLongitudeRad) : -90
   const initial: View = {
+    roll: 0,
+    sunDistanceKm: undefined,
     longitude: preset === 'far' ? longitude + 180 : longitude,
     latitude: rings ? 18 : 0,
     distance: preset === 'detail' ? 1.6 : 4.3 * Math.max(1, (rings?.outerRadiusRatio ?? 0) / radius),
@@ -163,14 +176,19 @@ function start(config: Config) {
         ? camera.position.clone().normalize().applyAxisAngle(up, THREE.MathUtils.degToRad(state.phase))
         : polar(state.sunLongitude, state.sunLatitude ?? 0)
     light.position.copy(direction).multiplyScalar(1e6)
-    body.update?.({ sunDirWorld: direction, etSec: state.etSec, sunLightIntensity: light.intensity })
+    body.update?.({
+      sunDirWorld: direction,
+      sunDistanceKm: state.sunDistanceKm,
+      etSec: state.etSec,
+      sunLightIntensity: light.intensity,
+    })
     const angle =
       state.sunLongitude === undefined ? state.phase : THREE.MathUtils.radToDeg(camera.position.angleTo(direction))
     phase.value = String(angle)
     document.querySelector('#degrees')!.textContent = angle.toFixed(1) + '°'
     renderer.setRenderTarget(null)
     renderer.clear()
-    if (calibrated) renderer.render(scene, camera)
+    if (calibrated && !ringedClouds) renderer.render(scene, camera)
     else {
       post ??= createStarPostprocessing(renderer, scene, camera, {
         mode: defaults.sunPostprocessMode,
@@ -183,6 +201,12 @@ function start(config: Config) {
           resolutionScale: defaults.sunBloomResolutionScale,
         },
       })
+      if (ringedClouds)
+        post?.update({
+          exposure: calibrated ? 1 : defaults.sunExposure,
+          toneMap: calibrated ? 'none' : defaults.sunToneMap,
+          bloom: { strength: calibrated ? 0 : defaults.sunBloomStrength },
+        })
       post?.render()
     }
   }
@@ -208,6 +232,7 @@ function start(config: Config) {
       Math.abs(next.latitude) > 90 ||
       Math.abs(next.sunLatitude ?? 0) > 90 ||
       Math.abs(next.phase) > 180 ||
+      (next.sunDistanceKm !== undefined && next.sunDistanceKm <= 695700) ||
       next.distance < 1.001 ||
       next.distance > 400 ||
       next.fov <= 0 ||
@@ -224,6 +249,7 @@ function start(config: Config) {
     project()
     updating = true
     orbit.update()
+    if (state.roll) camera.rotateZ(-THREE.MathUtils.degToRad(state.roll))
     updating = false
     draw()
     return {
@@ -280,13 +306,16 @@ function start(config: Config) {
   async function reload(revision: number) {
     latest = revision
     document.body.dataset.state = 'loading'
+    const level =
+      ringedClouds && config.level === 'full' && renderer.capabilities.maxTextureSize < 8192 ? 'medium' : config.level
     const pair = config.files.optics
       ? {
           color: '/maps/albedo?v=' + revision,
           optics: '/maps/optics?v=' + revision,
+          beam: config.files.beam ? '/maps/beam?v=' + revision : giantClouds?.maps[level]?.beam,
           wake: config.files.wake ? '/maps/wake?v=' + revision : undefined,
         }
-      : giantClouds?.maps[config.level]
+      : giantClouds?.maps[level]
     const next = createBodyMesh({
       bodyId,
       appearance: pair

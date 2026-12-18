@@ -1,0 +1,274 @@
+{
+  "nominalRangesKm": {
+    "C": [74491, 91975],
+    "B": [91975, 117570],
+    "Cassini": [117570, 122050],
+    "A": [122050, 136770],
+    "Encke": [133423, 133745],
+    "Keeler": [136487, 136522]
+  },
+  "scans": {
+    "UVIS_HSP_2008_359_BETCRU_I_TAU10KM": {
+      "rangeKm": [74491.05, 136762.66],
+      "count": 6227,
+      "missingInRange": 0,
+      "atOrAboveCeiling": 10,
+      "noteFlag": 0,
+      "negativeValues": 73,
+      "meanBlockedFractionProxy": {
+        "C": 0.09679,
+        "B": 0.88318,
+        "Cassini": 0.10911,
+        "A": 0.50859,
+        "Encke": 0.00636,
+        "Keeler": 0.00216
+      },
+      "enckeLowTauCentersKm": [133432.03, 133732.09],
+      "enckeLowTauCount": 31,
+      "enckeMaxIntercenterDistanceKm": 10.02
+    },
+    "UVIS_HSP_2008_313_BETCEN_E_TAU10KM": {
+      "rangeKm": [74494.9, 136765.09],
+      "count": 6227,
+      "missingInRange": 0,
+      "atOrAboveCeiling": 5,
+      "noteFlag": 16,
+      "negativeValues": 71,
+      "meanBlockedFractionProxy": {
+        "C": 0.09237,
+        "B": 0.87603,
+        "Cassini": 0.1152,
+        "A": 0.49917,
+        "Encke": 0.01441,
+        "Keeler": 0.03757
+      },
+      "enckeLowTauCentersKm": [133434.53, 133734.59],
+      "enckeLowTauCount": 31,
+      "enckeMaxIntercenterDistanceKm": 10.02
+    }
+  },
+  "portrait": [
+    {
+      "local_calibrated": "iss/portrait/N1475767006_1_CALIB.IMG",
+      "VOLUME_ID": "COISS_2007",
+      "PRODUCT_ID": "1_N1475767006.118",
+      "OBSERVATION_ID": "ISS_00ASA_SATSYSTEM001_PRIME",
+      "IMAGE_MID_TIME": "2004-280T14:51:36.205",
+      "FILTER_NAME": ["CL1", "GRN"],
+      "MISSING_PACKET_FLAG": "NO",
+      "MISSING_LINES": "0",
+      "PLANET_CENTER": "-1799.7943,  564.99742",
+      "PHASE_ANGLE": "72.293871",
+      "SUB_SPACECRAFT_LATITUDE": "-14.957825",
+      "SUB_SPACECRAFT_LONGITUDE": "350.47854",
+      "SUB_SOLAR_LATITUDE": "-23.732101",
+      "SUB_SOLAR_LONGITUDE": "273.56803",
+      "CENTRAL_BODY_DISTANCE": "6346374.3",
+      "rotation_ccw_degrees": 90,
+      "mosaic_top_left_yx": [1802, 6180],
+      "ncc": 0.9236620845459255
+    },
+    {
+      "local_calibrated": "iss/portrait/N1475767025_1_CALIB.IMG",
+      "VOLUME_ID": "COISS_2007",
+      "PRODUCT_ID": "1_N1475767025.118",
+      "OBSERVATION_ID": "ISS_00ASA_SATSYSTEM001_PRIME",
+      "IMAGE_MID_TIME": "2004-280T14:51:55.265",
+      "FILTER_NAME": ["RED", "CL2"],
+      "MISSING_PACKET_FLAG": "NO",
+      "MISSING_LINES": "0",
+      "PLANET_CENTER": "-1800.8531,  560.83752",
+      "PHASE_ANGLE": "72.293738",
+      "SUB_SPACECRAFT_LATITUDE": "-14.957798",
+      "SUB_SPACECRAFT_LONGITUDE": "350.65723",
+      "SUB_SOLAR_LATITUDE": "-23.732099",
+      "SUB_SOLAR_LONGITUDE": "273.74689",
+      "CENTRAL_BODY_DISTANCE": "6346340.4",
+      "rotation_ccw_degrees": 90,
+      "mosaic_top_left_yx": [1804, 6178],
+      "ncc": 0.9177745289144202
+    },
+    {
+      "local_calibrated": "iss/portrait/N1475767044_1_CALIB.IMG",
+      "VOLUME_ID": "COISS_2007",
+      "PRODUCT_ID": "1_N1475767044.118",
+      "OBSERVATION_ID": "ISS_00ASA_SATSYSTEM001_PRIME",
+      "IMAGE_MID_TIME": "2004-280T14:52:13.395",
+      "FILTER_NAME": ["BL1", "CL2"],
+      "MISSING_PACKET_FLAG": "NO",
+      "MISSING_LINES": "0",
+      "PLANET_CENTER": "-1801.3004,  560.76349",
+      "PHASE_ANGLE": "72.293611",
+      "SUB_SPACECRAFT_LATITUDE": "-14.957773",
+      "SUB_SPACECRAFT_LONGITUDE": "350.82721",
+      "SUB_SOLAR_LATITUDE": "-23.732097",
+      "SUB_SOLAR_LONGITUDE": "273.91702",
+      "CENTRAL_BODY_DISTANCE": "6346308.2",
+      "rotation_ccw_degrees": 90,
+      "mosaic_top_left_yx": [1801, 6177],
+      "ncc": 0.9348502197857069
+    },
+    {
+      "local_calibrated": "iss/portrait/N1475767126_1_CALIB.IMG",
+      "VOLUME_ID": "COISS_2007",
+      "PRODUCT_ID": "1_N1475767126.118",
+      "OBSERVATION_ID": "ISS_00ASA_SATSYSTEM001_PRIME",
+      "IMAGE_MID_TIME": "2004-280T14:53:36.204",
+      "FILTER_NAME": ["CL1", "GRN"],
+      "MISSING_PACKET_FLAG": "NO",
+      "MISSING_LINES": "1",
+      "PLANET_CENTER": "-2629.5361,  578.13059",
+      "PHASE_ANGLE": "72.293033",
+      "SUB_SPACECRAFT_LATITUDE": "-14.957659",
+      "SUB_SPACECRAFT_LONGITUDE": "351.60359",
+      "SUB_SOLAR_LATITUDE": "-23.732089",
+      "SUB_SOLAR_LONGITUDE": "274.69408",
+      "CENTRAL_BODY_DISTANCE": "6346161.1",
+      "rotation_ccw_degrees": 90,
+      "mosaic_top_left_yx": [1801, 7013],
+      "ncc": 0.9347828039748864
+    },
+    {
+      "local_calibrated": "iss/portrait/N1475767145_1_CALIB.IMG",
+      "VOLUME_ID": "COISS_2007",
+      "PRODUCT_ID": "1_N1475767145.118",
+      "OBSERVATION_ID": "ISS_00ASA_SATSYSTEM001_PRIME",
+      "IMAGE_MID_TIME": "2004-280T14:53:55.264",
+      "FILTER_NAME": ["RED", "CL2"],
+      "MISSING_PACKET_FLAG": "NO",
+      "MISSING_LINES": "0",
+      "PLANET_CENTER": "-2627.2286,  579.44147",
+      "PHASE_ANGLE": "72.2929",
+      "SUB_SPACECRAFT_LATITUDE": "-14.957633",
+      "SUB_SPACECRAFT_LONGITUDE": "351.78229",
+      "SUB_SOLAR_LATITUDE": "-23.732088",
+      "SUB_SOLAR_LONGITUDE": "274.87293",
+      "CENTRAL_BODY_DISTANCE": "6346127.2",
+      "rotation_ccw_degrees": 90,
+      "mosaic_top_left_yx": [1805, 7011],
+      "ncc": 0.9360459232089299
+    },
+    {
+      "local_calibrated": "iss/portrait/N1475767164_1_CALIB.IMG",
+      "VOLUME_ID": "COISS_2007",
+      "PRODUCT_ID": "1_N1475767164.118",
+      "OBSERVATION_ID": "ISS_00ASA_SATSYSTEM001_PRIME",
+      "IMAGE_MID_TIME": "2004-280T14:54:13.394",
+      "FILTER_NAME": ["BL1", "CL2"],
+      "MISSING_PACKET_FLAG": "NO",
+      "MISSING_LINES": "1",
+      "PLANET_CENTER": "-2626.5648,  576.86772",
+      "PHASE_ANGLE": "72.292773",
+      "SUB_SPACECRAFT_LATITUDE": "-14.957608",
+      "SUB_SPACECRAFT_LONGITUDE": "351.95226",
+      "SUB_SOLAR_LATITUDE": "-23.732086",
+      "SUB_SOLAR_LONGITUDE": "275.04306",
+      "CENTRAL_BODY_DISTANCE": "6346095",
+      "rotation_ccw_degrees": 90,
+      "mosaic_top_left_yx": [1801, 7011],
+      "ncc": 0.9332560491419486
+    }
+  ],
+  "detectors": {
+    "PIA06114": {
+      "local_calibrated": "iss/N1469846141_2_CALIB.IMG",
+      "VOLUME_ID": "COISS_2005",
+      "PRODUCT_ID": "1_N1469846141.118",
+      "OBSERVATION_ID": "NAV_000SK_OPNAV120_PRIME",
+      "IMAGE_MID_TIME": "2004-212T02:11:09.718",
+      "FILTER_NAME": ["CL1", "GRN"],
+      "MISSING_PACKET_FLAG": "NO",
+      "MISSING_LINES": "0",
+      "PLANET_CENTER": "-94.492451,   221.6784",
+      "PHASE_ANGLE": "90.690845",
+      "SUB_SPACECRAFT_LATITUDE": "-17.156112",
+      "SUB_SPACECRAFT_LONGITUDE": "252.89992",
+      "SUB_SOLAR_LATITUDE": "-24.267242",
+      "SUB_SOLAR_LONGITUDE": "154.10097",
+      "CENTRAL_BODY_DISTANCE": "7600817.8"
+    },
+    "PIA07559": {
+      "local_calibrated": "iss/W1496954258_1_CALIB.IMG",
+      "VOLUME_ID": "COISS_2012",
+      "PRODUCT_ID": "1_W1496954258.118",
+      "OBSERVATION_ID": "IOSIC_009RI_SUBMU15HP003_SI",
+      "IMAGE_MID_TIME": "2005-159T20:10:11.390",
+      "FILTER_NAME": ["CL1", "CL2"],
+      "MISSING_PACKET_FLAG": "NO",
+      "MISSING_LINES": "-2147483648",
+      "PLANET_CENTER": "3908.4402,   288.5151",
+      "PHASE_ANGLE": "150.53979",
+      "SUB_SPACECRAFT_LATITUDE": "16.379349",
+      "SUB_SPACECRAFT_LONGITUDE": "157.37486",
+      "SUB_SOLAR_LATITUDE": "-21.448852",
+      "SUB_SOLAR_LONGITUDE": "8.1067165",
+      "CENTRAL_BODY_DISTANCE": "433382.76"
+    },
+    "PIA12590": {
+      "local_calibrated": "iss/W1641131760_1_CALIB.IMG",
+      "VOLUME_ID": "COISS_2060",
+      "PRODUCT_ID": "1_W1641131760.120",
+      "OBSERVATION_ID": "ISS_123RI_PHOTDARK002_PRIME",
+      "IMAGE_MID_TIME": "2010-002T13:12:21.799",
+      "FILTER_NAME": ["CL1", "BL1"],
+      "MISSING_PACKET_FLAG": "NO",
+      "MISSING_LINES": "0",
+      "PLANET_CENTER": "1256.1023,  741.81124",
+      "PHASE_ANGLE": "102.21947",
+      "SUB_SPACECRAFT_LATITUDE": "-10.06852",
+      "SUB_SPACECRAFT_LONGITUDE": "310.14784",
+      "SUB_SOLAR_LATITUDE": "2.2068864",
+      "SUB_SOLAR_LONGITUDE": "52.167272",
+      "CENTRAL_BODY_DISTANCE": "2254351.7"
+    }
+  },
+  "metadata": {
+    "iss-index/COISS_2005.lbl": {
+      "url": "https://pds-rings.seti.org/holdings/volumes/COISS_2xxx/COISS_2005/index/index.lbl",
+      "bytes": 46876,
+      "sha256": "40819bc155eafe2370fa8f58e61f126cac5efc78ac7031c0db13403e5ef2b572"
+    },
+    "iss-index/COISS_2005.tab": {
+      "url": "https://pds-rings.seti.org/holdings/volumes/COISS_2xxx/COISS_2005/index/index.tab",
+      "bytes": 12423648,
+      "sha256": "821de50372ba01488ed00b8ed42bd5a0208377e6185ab494b8cfe6a53c0e8174"
+    },
+    "iss-index/COISS_2007.lbl": {
+      "url": "https://pds-rings.seti.org/holdings/volumes/COISS_2xxx/COISS_2007/index/index.lbl",
+      "bytes": 48126,
+      "sha256": "c2e73f35b5ea76df30cac60cb789bec644080734e4d285471c6621b1080fa7a1"
+    },
+    "iss-index/COISS_2007.tab": {
+      "url": "https://pds-rings.seti.org/holdings/volumes/COISS_2xxx/COISS_2007/index/index.tab",
+      "bytes": 13664790,
+      "sha256": "d878050caf47adafac329fe711a8f89c9371c22c49849ea071acc6cf60cd1ddf"
+    },
+    "iss-index/COISS_2012.lbl": {
+      "url": "https://pds-rings.seti.org/holdings/volumes/COISS_2xxx/COISS_2012/index/index.lbl",
+      "bytes": 48126,
+      "sha256": "83f90053bab7fe3d0afd2484c71022aa91e85c87f8d8c97c6b0774d14137c95b"
+    },
+    "iss-index/COISS_2012.tab": {
+      "url": "https://pds-rings.seti.org/holdings/volumes/COISS_2xxx/COISS_2012/index/index.tab",
+      "bytes": 11689968,
+      "sha256": "21af9c155aa0b44f24c2ed42e62a0b0c01c109a3dbc5f6c875c3e13a8545ed0c"
+    },
+    "iss-index/COISS_2060.lbl": {
+      "url": "https://pds-rings.seti.org/holdings/volumes/COISS_2xxx/COISS_2060/index/index.lbl",
+      "bytes": 48079,
+      "sha256": "9a26348d237cc9f3b90164b99bbb9de4e68e4be849142969b334ec084296125d"
+    },
+    "iss-index/COISS_2060.tab": {
+      "url": "https://pds-rings.seti.org/holdings/volumes/COISS_2xxx/COISS_2060/index/index.tab",
+      "bytes": 11653284,
+      "sha256": "2679fb0e261914281a7817b4519671803cb16e7eed6e4fc0246a7b4cf8593a4b"
+    },
+    "PIA06193.tif": {
+      "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia06/pia06193/PIA06193.tif",
+      "bytes": 28280346,
+      "sha256": "60d393dea33bd6a826b9589034f0b7091c0fb698dd975206591eb5e1387673ce",
+      "size": [8888, 4544],
+      "mode": "RGB"
+    }
+  }
+}

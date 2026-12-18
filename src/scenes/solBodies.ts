@@ -1,5 +1,6 @@
 import type { SceneBodyDefinition } from './sceneDefinition.js'
 
+import { saturnClouds, saturnResearch } from './saturn.js'
 import { jupiterClouds, jupiterResearch } from './jupiter.js'
 
 const DAY_SEC = 86_400
@@ -232,19 +233,14 @@ export const SOL_BODIES: readonly SceneBodyDefinition[] = [
     naifIds: { body: 699, barycenter: 6 },
     kind: 'planet',
     bodyFixedFrame: 'IAU_SATURN',
+    research: saturnResearch,
     daylightPhaseDeg: 40,
     style: {
       radiusKm: 58_232,
       appearance: {
         figure: { meanRadiusKm: 58_232, equatorialRadiusKm: 60_268, polarRadiusKm: 54_364 },
-        surface: {
-          color: '#f6bd60',
-          ...giantTwilight,
-          texture: {
-            color: '#ffffff',
-            url: 'static/textures/planets/saturn.png',
-          },
-        },
+        surface: { color: '#ddcfae' },
+        giantClouds: saturnClouds,
         rings: {
           // C through A. Ring dimensions use the parent mean radius, independent of flattening.
           innerRadiusRatio: 74_491 / 58_232,

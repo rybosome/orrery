@@ -1,0 +1,22 @@
+{
+  "preset": "Honey and pearl",
+  "epoch": "2025-08-29, OPAL A",
+  "approval": [118, 110, 54, 0, 88],
+  "master": 8192,
+  "stratification": 2,
+  "threads": 6,
+  "seed": 290825,
+  "clouds": {
+    "jetContrast": 1.0,
+    "vortexContrast": 1.0,
+    "polarContrast": 1.0,
+    "travel": 1.0,
+    "hexagonPhase": 149.0,
+    "hexagonDepth": 0.61
+  },
+  "pack": {
+    "preview": { "color": [512, 96], "optics": [256, 89] },
+    "medium": { "color": [2048, 97], "optics": [1024, 90] },
+    "full": { "color": [4096, 98], "optics": [2048, 93] }
+  }
+}

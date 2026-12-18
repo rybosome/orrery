@@ -1,0 +1,102 @@
+{
+  "UVIS_HSP_2008_359_BETCRU_I_TAU10KM.TAB": {
+    "url": "https://pds-rings.seti.org/holdings/volumes/COUVIS_8xxx/COUVIS_8001/data/UVIS_HSP_2008_359_BETCRU_I_TAU10KM.TAB",
+    "sha256": "8ed77a2d2fd32bd5cdce3fb83b706d11f6b0334e793563fbdbbad5fed534943a"
+  },
+  "UVIS_HSP_2008_359_BETCRU_I_TAU10KM.LBL": {
+    "url": "https://pds-rings.seti.org/holdings/volumes/COUVIS_8xxx/COUVIS_8001/data/UVIS_HSP_2008_359_BETCRU_I_TAU10KM.LBL",
+    "sha256": "7d36d70e456be6e808011c5b32ba1f40bb76f35f0de868f15f2c68b8c99c9b1c"
+  },
+  "UVIS_HSP_2008_313_BETCEN_E_TAU10KM.TAB": {
+    "url": "https://pds-rings.seti.org/holdings/volumes/COUVIS_8xxx/COUVIS_8001/data/UVIS_HSP_2008_313_BETCEN_E_TAU10KM.TAB",
+    "sha256": "d648499d55194b15548a65046dc9f6a04d3bddeb6768b664615aa1dc7eebf80e"
+  },
+  "UVIS_HSP_2008_313_BETCEN_E_TAU10KM.LBL": {
+    "url": "https://pds-rings.seti.org/holdings/volumes/COUVIS_8xxx/COUVIS_8001/data/UVIS_HSP_2008_313_BETCEN_E_TAU10KM.LBL",
+    "sha256": "71be1acd080fcd111d3953590dc5a174c49a40310e1673b459ae0c5143f334f3"
+  },
+  "UVIS_HSP_2008_359_BETCRU_I_TAU01KM.LBL": {
+    "url": "https://pds-rings.seti.org/holdings/volumes/COUVIS_8xxx/COUVIS_8001/data/UVIS_HSP_2008_359_BETCRU_I_TAU01KM.LBL",
+    "sha256": "325c32079e749dc80a4987c03282ccb018dc4620785cb13acaa55fd2d2822fa2"
+  },
+  "UVIS_HSP_2008_359_BETCRU_I_TAU01KM.TAB": {
+    "url": "https://pds-rings.seti.org/holdings/volumes/COUVIS_8xxx/COUVIS_8001/data/UVIS_HSP_2008_359_BETCRU_I_TAU01KM.TAB",
+    "sha256": "b9d49b3a7b702198ce279c1187d8255b046337409d19569288eee77dc7b9705b"
+  },
+  "PIA11142.tif": {
+    "url": "https://assets.science.nasa.gov/content/dam/science/psd/photojournal/pia/pia11/pia11142/PIA11142.tif",
+    "sha256": "09ed86b99a7255c8527efbbcf6188730e6dc6a6a6dcccb367ef214bc9b8a5b6a"
+  },
+  "N1475767006_1_CALIB.IMG": {
+    "url": "https://pds-rings.seti.org/holdings/calibrated/COISS_2xxx/COISS_2007/data/1475761489_1475767501/N1475767006_1_CALIB.IMG",
+    "sha256": "6c7aec0fc16da6516b88b6924fb56fe2547c9c400d7c2fa741fb45312fbf063e"
+  },
+  "N1475767006_1_CALIB.LBL": {
+    "url": "https://pds-rings.seti.org/holdings/calibrated/COISS_2xxx/COISS_2007/data/1475761489_1475767501/N1475767006_1_CALIB.LBL",
+    "sha256": "716fc44a6642ac5f16e28c8bf6f62bd164ea95f394352cb415792be2c87875a2"
+  },
+  "N1475767025_1_CALIB.IMG": {
+    "url": "https://pds-rings.seti.org/holdings/calibrated/COISS_2xxx/COISS_2007/data/1475761489_1475767501/N1475767025_1_CALIB.IMG",
+    "sha256": "66c2da5c6211cd02b594606d83ae09a022c0efe54a02a7f0fa731e5728a7363a"
+  },
+  "N1475767025_1_CALIB.LBL": {
+    "url": "https://pds-rings.seti.org/holdings/calibrated/COISS_2xxx/COISS_2007/data/1475761489_1475767501/N1475767025_1_CALIB.LBL",
+    "sha256": "97b303ae51e715a6ad7c2cabe466f3c28c8f0a519ac36736009fdd64d2ba6c21"
+  },
+  "N1475767044_1_CALIB.IMG": {
+    "url": "https://pds-rings.seti.org/holdings/calibrated/COISS_2xxx/COISS_2007/data/1475761489_1475767501/N1475767044_1_CALIB.IMG",
+    "sha256": "e0b42664ad5e54910723425069d2cf0ac770c15fb6cbccd46e0e80d1f2a7e82b"
+  },
+  "N1475767044_1_CALIB.LBL": {
+    "url": "https://pds-rings.seti.org/holdings/calibrated/COISS_2xxx/COISS_2007/data/1475761489_1475767501/N1475767044_1_CALIB.LBL",
+    "sha256": "75adda9cd87d5bad03b7294f4a0fa9fcc7790ae2c0191e5dc16295736dd09132"
+  },
+  "N1475767126_1_CALIB.IMG": {
+    "url": "https://pds-rings.seti.org/holdings/calibrated/COISS_2xxx/COISS_2007/data/1475761489_1475767501/N1475767126_1_CALIB.IMG",
+    "sha256": "5f478182899c4166e4e7c82f96e8f609e77c6efc504385a4bca4cdf6c50b03ef"
+  },
+  "N1475767126_1_CALIB.LBL": {
+    "url": "https://pds-rings.seti.org/holdings/calibrated/COISS_2xxx/COISS_2007/data/1475761489_1475767501/N1475767126_1_CALIB.LBL",
+    "sha256": "f4b66ead3477d98bdc3d171971d7bf42d48374c1bbe17a72e196a71897b45877"
+  },
+  "N1475767145_1_CALIB.IMG": {
+    "url": "https://pds-rings.seti.org/holdings/calibrated/COISS_2xxx/COISS_2007/data/1475761489_1475767501/N1475767145_1_CALIB.IMG",
+    "sha256": "0314c582afcf48c2d762c51d1dfe7e48c61d108243f0622063bca73f30b98fb1"
+  },
+  "N1475767145_1_CALIB.LBL": {
+    "url": "https://pds-rings.seti.org/holdings/calibrated/COISS_2xxx/COISS_2007/data/1475761489_1475767501/N1475767145_1_CALIB.LBL",
+    "sha256": "cd12c49884eed7685284dfab8539957a16a89518b860bba63ee093aca8cd2d64"
+  },
+  "N1475767164_1_CALIB.IMG": {
+    "url": "https://pds-rings.seti.org/holdings/calibrated/COISS_2xxx/COISS_2007/data/1475761489_1475767501/N1475767164_1_CALIB.IMG",
+    "sha256": "e0fd2895b2cab6efb0c643ffd46b4b0ce74d8361d0d39c377fab1cd7e948182b"
+  },
+  "N1475767164_1_CALIB.LBL": {
+    "url": "https://pds-rings.seti.org/holdings/calibrated/COISS_2xxx/COISS_2007/data/1475761489_1475767501/N1475767164_1_CALIB.LBL",
+    "sha256": "16449f0887ddc2b261d8c347e0e27397719d5ffc70c5ab56faaf714ba842bd20"
+  },
+  "N1469846141_2_CALIB.IMG": {
+    "url": "https://pds-rings.seti.org/holdings/calibrated/COISS_2xxx/COISS_2005/data/1469812738_1469981553/N1469846141_2_CALIB.IMG",
+    "sha256": "e7c02113ba73c3a6f17551c3324e2639780505da4b8449da02e4e69ad5d91a75"
+  },
+  "N1469846141_2_CALIB.LBL": {
+    "url": "https://pds-rings.seti.org/holdings/calibrated/COISS_2xxx/COISS_2005/data/1469812738_1469981553/N1469846141_2_CALIB.LBL",
+    "sha256": "0756ba987ec048b235219bff298d4a080caef9f461b392cd30447680b8bd52b4"
+  },
+  "W1496954258_1_CALIB.IMG": {
+    "url": "https://pds-rings.seti.org/holdings/calibrated/COISS_2xxx/COISS_2012/data/1496877151_1496974774/W1496954258_1_CALIB.IMG",
+    "sha256": "12c533296d6d60742a465ee3bf44c79aa961cb885f5f7650f1c3d9d6b0a9a930"
+  },
+  "W1496954258_1_CALIB.LBL": {
+    "url": "https://pds-rings.seti.org/holdings/calibrated/COISS_2xxx/COISS_2012/data/1496877151_1496974774/W1496954258_1_CALIB.LBL",
+    "sha256": "e63ab575d5372b58760863f124fc30aeb8ab390ea51a046e75e0eb5323e214d3"
+  },
+  "W1641131760_1_CALIB.IMG": {
+    "url": "https://pds-rings.seti.org/holdings/calibrated/COISS_2xxx/COISS_2060/data/1641034395_1641138458/W1641131760_1_CALIB.IMG",
+    "sha256": "6218a1f9b167243f24b947e64b5d9807a0bfe9e6f7f382172fa5b3c130f017b2"
+  },
+  "W1641131760_1_CALIB.LBL": {
+    "url": "https://pds-rings.seti.org/holdings/calibrated/COISS_2xxx/COISS_2060/data/1641034395_1641138458/W1641131760_1_CALIB.LBL",
+    "sha256": "efbb4ab27dc162399a08442d28c1dafda7965d6f90c1c32a3817e6607630eeb2"
+  }
+}

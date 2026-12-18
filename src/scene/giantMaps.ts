@@ -1,10 +1,10 @@
 import * as THREE from 'three'
 import { loadTextureCached } from './loadTextureCached.js'
 
-/** Aligned color and linear optics, optionally accompanied by a local sRGB atlas. */
-export type GiantMapLevel = { color: string; optics: string; wake?: string }
+/** Aligned color and linear optics, with an optional sRGB atlas or linear angular ring table. */
+export type GiantMapLevel = { color: string; optics: string; wake?: string; beam?: string }
 export type GiantMaps = { preview: GiantMapLevel; medium?: GiantMapLevel; full?: GiantMapLevel }
-export type GiantTextures = { color: THREE.Texture; optics: THREE.Texture; wake?: THREE.Texture }
+export type GiantTextures = { color: THREE.Texture; optics: THREE.Texture; wake?: THREE.Texture; beam?: THREE.Texture }
 type Level = keyof GiantMaps
 type Group = { textures: GiantTextures; release: () => void }
 
@@ -15,6 +15,7 @@ async function loadGroup(urls: GiantMapLevel): Promise<Group> {
     loadTextureCached(urls.optics, { colorSpace: THREE.NoColorSpace, highDetail: true }),
   ]
   if (urls.wake) loads.push(loadTextureCached(urls.wake, { colorSpace: THREE.SRGBColorSpace, highDetail: true }))
+  if (urls.beam) loads.push(loadTextureCached(urls.beam, { colorSpace: THREE.NoColorSpace, highDetail: true }))
   const results = await Promise.allSettled(loads)
   const handles = results.flatMap((result) => (result.status === 'fulfilled' ? [result.value] : []))
   const release = () => {
@@ -25,7 +26,25 @@ async function loadGroup(urls: GiantMapLevel): Promise<Group> {
     release()
     throw failed.reason
   }
-  const textures: GiantTextures = { color: handles[0].texture, optics: handles[1].texture, wake: handles[2]?.texture }
+  const textures: GiantTextures = {
+    color: handles[0].texture,
+    optics: handles[1].texture,
+    wake: urls.wake ? handles[2].texture : undefined,
+    beam: urls.beam ? handles.at(-1)!.texture : undefined,
+  }
+  const { beam } = textures
+  if (beam) {
+    const w = beam.image?.width
+    if (!w || w < 128 || w > 8192 || (w & (w - 1)) !== 0 || beam.image.height !== 68) {
+      release()
+      throw new Error('Invalid angular ring table')
+    }
+    if (beam.generateMipmaps || beam.minFilter !== THREE.LinearFilter) {
+      beam.generateMipmaps = false
+      beam.minFilter = beam.magFilter = THREE.LinearFilter
+      beam.needsUpdate = true
+    }
+  }
   for (const key of ['color', 'optics', 'wake'] as const) {
     const texture = textures[key]
     if (!texture) continue
@@ -107,10 +126,20 @@ export function createGiantMaps(options: {
     }, 65)
   }
 
+  async function startup() {
+    try {
+      return await loadGroup(maps.preview)
+    } catch (error) {
+      if (!maps.preview.beam || disposed) throw error
+      // A transient failure cannot leave a focused planet without its rings
+      // for the rest of the session. Retry the complete startup group once.
+      return loadGroup(maps.preview)
+    }
+  }
   const ready = (async () => {
     await options.deferUntil
     if (disposed) return
-    const group = await loadGroup(maps.preview)
+    const group = await startup()
     if (disposed) return group.release()
     preview = group
     show(group, 'preview')

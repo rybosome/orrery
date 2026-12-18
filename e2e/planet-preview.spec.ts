@@ -1,3 +1,4 @@
+import { createRequire } from 'node:module'
 import { spawn } from 'node:child_process'
 import { once } from 'node:events'
 import { copyFile, mkdtemp, rename, rm, writeFile } from 'node:fs/promises'
@@ -152,6 +153,125 @@ test('TRAPPIST-1 e preview loads the strait and isolates both cloud layers at a 
     await page.reload()
     await expect(page.locator('body')).toHaveAttribute('data-state', 'error', { timeout: 25_000 })
     await expect(page.locator('#error')).toContainText('maps of the strait')
+  })
+})
+
+test('Saturn composes the ring plane with the globe and filters by viewing angle', async ({ page }) => {
+  const directory = await mkdtemp(join(tmpdir(), 'orrery-saturn-beam-'))
+  const table = join(directory, 'beam.png')
+  const { PNG } = createRequire(import.meta.url)('pngjs')
+  // Uniform normal depth. Each radial level has the same analytic transmission.
+  const beam = new PNG({ width: 256, height: 68 })
+  for (let y = 0; y < beam.height; y++) {
+    const row = y % 34
+    const depth = 0.24 / Math.max(1e-5, (row / 31) ** 4)
+    const t = Math.exp(-depth)
+    for (let x = 0; x < beam.width; x++) {
+      const pixel =
+        row < 32
+          ? [Math.round(255 * t), Math.round(255 * Math.E * depth * t), 128]
+          : row === 32
+            ? [230, 225, 215]
+            : [160, 0, 0]
+      beam.data.set([...pixel, 255], 4 * (y * beam.width + x))
+    }
+  }
+  await writeFile(table, PNG.sync.write(beam))
+  const maps = 'public/static/textures/planets/'
+  const args = ['--body', 'SATURN', '--albedo', maps + 'saturn.png', '--optics', maps + 'jupiter.png', '--beam', table]
+  await inPreview(directory, args, async (url) => {
+    await page.setViewportSize({ width: 800, height: 500 })
+    await page.goto(url + '?view=review')
+    await expect(page.locator('body')).toHaveAttribute('data-state', 'ready', { timeout: 25000 })
+    const frame = async (layer: string, latitude: number) => {
+      const encoded = await page.evaluate(
+        ({ layer, latitude }) => {
+          ;(window as unknown as { planetPreview: { setView: (v: object) => void } }).planetPreview.setView({
+            layer,
+            latitude,
+            longitude: 0,
+            distance: 50,
+            fov: 4,
+            sunLongitude: 40,
+            sunLatitude: 20,
+            display: 'calibrated',
+          })
+          return document.querySelector('canvas')!.toDataURL().split(',')[1]
+        },
+        { layer, latitude },
+      )
+      const { data, width } = PNG.sync.read(Buffer.from(encoded, 'base64'))
+      return (x: number, y: number) => data[4 * (y * width + x) + 1] as number
+    }
+    // At x=640 the ray meets the plane at 1.68 equatorial radii.
+    for (const angle of [10, 30, -30, 60]) {
+      const fraction = Math.exp(-0.24 / Math.sin((Math.abs(angle) * Math.PI) / 180))
+      const green = 255 * (1.055 * fraction ** (1 / 2.4) - 0.055)
+      expect(Math.abs((await frame('transmission', angle))(640, 250) - green)).toBeLessThan(3)
+    }
+    const lit = await frame('all', 30)
+    expect(lit(400, 250)).toBeGreaterThan(90)
+    expect(lit(640, 250)).toBeGreaterThan((await frame('all', -30))(640, 250))
+    expect((await frame('all', 0))(640, 250)).toBe(0)
+  })
+})
+
+test('Saturn preserves the translucent C ring, dense B, Cassini Division and both faces', async ({ page }) => {
+  test.setTimeout(90000)
+  const directory = await mkdtemp(join(tmpdir(), 'orrery-saturn-'))
+  const { PNG } = createRequire(import.meta.url)('pngjs')
+  await inPreview(directory, ['--body', 'SATURN', '--level', 'full'], async (url) => {
+    const errors: string[] = []
+    page.on('pageerror', (err) => errors.push(String(err)))
+    page.on('console', (m) => {
+      if (m.type() === 'error') errors.push(m.text())
+    })
+    await page.setViewportSize({ width: 960, height: 560 })
+    await page.goto(url + '?view=review')
+    await expect(page.locator('body')).toHaveAttribute('data-state', 'ready', { timeout: 25000 })
+    const frame = async (layer: string, latitude = 26) => {
+      const encoded = await page.evaluate(
+        ({ layer, latitude }) => {
+          const preview = (window as unknown as { planetPreview: { setView: (v: object) => void } }).planetPreview
+          preview.setView({
+            layer,
+            latitude,
+            longitude: 14,
+            distance: 16,
+            sunLongitude: 58.40893944,
+            sunLatitude: 24.5,
+            fov: 10.5247908,
+            display: 'calibrated',
+          })
+          return document.querySelector('canvas')!.toDataURL().split(',')[1]
+        },
+        { layer, latitude },
+      )
+      const { width, height, data } = PNG.sync.read(Buffer.from(encoded, 'base64'))
+      expect([width, height]).toEqual([960, 560])
+      const f = 280 / Math.tan((10.5247908 * Math.PI) / 360)
+      // Equatorial cuts through the plane at the projected minor axis origin.
+      return (km: number, span = 2) => {
+        let total = 0
+        const i = 480 + Math.floor(((km / 60268) * f) / 16)
+        for (let x = i - span; x <= i + span; x++) total += data[4 * (280 * width + x) + 1]
+        return total / (2 * span + 1)
+      }
+    }
+    const t = await frame('transmission')
+    expect(t(82500)).toBeGreaterThan(155)
+    expect(t(82500)).toBeLessThan(252)
+    expect(t(108000)).toBeLessThan(80)
+    expect(t(119800)).toBeGreaterThan(155)
+    const actual = await frame('all')
+    expect(actual(0)).toBeGreaterThan(110)
+    expect(actual(108000)).toBeGreaterThan(actual(82500))
+    const other = await frame('all', -26)
+    expect(other(108000)).toBeLessThan(actual(108000) - 30)
+    const plane = await frame('all', 0)
+    expect(plane(108000)).toBe(0)
+    expect((await frame('all'))(108000)).toBe(actual(108000))
+    expect(errors).toEqual([])
   })
 })
 

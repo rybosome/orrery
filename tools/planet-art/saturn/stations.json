@@ -1,0 +1,1803 @@
+{
+  "revision": "253050fdf3ffedb0b82d9318c3069375ab0f3aac",
+  "frame": "IAU_SATURN",
+  "kernelSHA256": {
+    "lsk/naif0012.tls": "678e32bdb5a744117a467cd9601cd6b373f0e9bc9bbde1371d5eee39600a039b",
+    "pck/pck00011.tpc": "3dff7b1dbeceaa01f25467767d3fa25816051c85d162d1edf04acb310ee28bb1",
+    "spk/planets/de432s.bsp": "363f32e14f5255359ac32c4d38080cf28ab55564a5e16696a75f63394b666e9b"
+  },
+  "stationSourceSHA256": "f3b33dde2595fcf7d42d624f516572c3a3efcce7f2d2b735156cd83426d74a10",
+  "stations": {
+    "north": {
+      "masterSHA256": "deef5640da51c0750353d0eab875e1b2f0a9e7837951bb1fbd98df1f6b2a473a",
+      "originalB2": true,
+      "studyPhase": 40.00000000000001,
+      "studyRollDeg": 0,
+      "preview": {
+        "longitude": 14,
+        "latitude": 26,
+        "distance": 16,
+        "sunLongitude": 58.40893944370528,
+        "sunLatitude": 24.5,
+        "etSec": -315236371.1,
+        "fov": 10.524790799190237,
+        "offsetX": 0,
+        "offsetY": 0,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": -315236371.1,
+        "utc": "1990-01-04T22:19:31.7Z",
+        "lightLonLat": [
+          58.408812710445616,
+          24.5001586216851
+        ],
+        "angularErrorDeg": 0.0001961123873341493,
+        "rangeKm": 1499997257.0954206
+      },
+      "seasonalAlternative": {
+        "etSec": 614399671.6,
+        "utc": "2019-06-21T14:33:22.4Z",
+        "lightLonLat": [
+          58.40888267981186,
+          24.4993237828457
+        ],
+        "angularErrorDeg": 0.0006781870544380753,
+        "rangeKm": 1503570643.25642
+      },
+      "actualPhase": 39.999854428046795,
+      "cameraKmJ2000": [
+        386167.5418674848,
+        818904.4329636556,
+        331845.60600450693
+      ],
+      "cameraUpJ2000": [
+        -0.10022888254168918,
+        -0.3327150271874796,
+        0.9376859185186046
+      ],
+      "focalPx": 4560,
+      "solFovDeg": 30.21446574375551,
+      "solCanvasPx": [
+        1680,
+        2462
+      ],
+      "cropXYWH": [
+        120,
+        811,
+        1440,
+        840
+      ],
+      "link": "/sol/s/dVNdb9MwFP0v5jVUdhI7ad426MTQxqq2CCHEg5vctlYdO9jO1grtv3OddLBuQ3mJ7zn3-NwP_ya1bMFJUv0mQbotBFL9oAl-PxPiZKN6Tyo6mYo8LcuEHOUDqdiEZZTxLJ-WoixZlvOEdCrUu8jMOMtYUXCKeF7QMk-Itnb_PSbS8X9-4o6nhdU6JlLO0qIQKS2EEEwI_oiqWh7BRW8QllCT6n3GeJqJrEAP0V8ADM_BDSAK_uqlCX07HiPFB-iGk0DU165f3yozO4kxXhRlMZ3yclIyQXkpnjjycOJEylQIrHXCymyap9noSpktqTZSe0hIoxzUQVlDKtLJ3kNDHqOQ1BCtjw2-svcfAXMyOklZngte5FnBOY8ee7OM5NteB9VpFStmwzUGy36FoPa2Vw34KO539uFzSim9OMTAyVGMXtrmeKUO0JwhWq5B-5mRa402z6J3da17j2W8RIdKLqU7BfB-69YqzGXYDR7gpZoy8E01YTc_xGXB7fCy7TR4HNRdzCQVzjohrTysbJB6bpUJqMSwDBo7d8SptVFZGtXijJvl_kiq4PpoZn9cPSizj719Vu0CTAPuU9_8M-mG0DAoVGrXCky4UdtduDYBjFfhGHckLi8O4CWQTsbBzFrlvbqHZxCjZ8gHqy22hrzbbOqaczKAc-tD52wN3s8OnfW9g6dWnIEra-BWdpgu8Xij9vAq_xIfSbvaOcAydfOmykBZBix4G4ZHyN6mLP6-Z_ofAnir-7jKy3F747LdYzfiEoCBa7yfIAVNbmzd-7hjQ2x5sfq6-EIe_wA"
+    },
+    "night": {
+      "masterSHA256": "966f036cfb1b8cead70e5e8cb7729ae83f928d86c075f82e01435f76269ba631",
+      "originalB2": true,
+      "studyPhase": 66.26761057361739,
+      "studyRollDeg": 0,
+      "preview": {
+        "longitude": 14,
+        "latitude": -26,
+        "distance": 16,
+        "sunLongitude": 58.40893944370528,
+        "sunLatitude": 24.5,
+        "etSec": -315236371.1,
+        "fov": 10.524790799190237,
+        "offsetX": 0,
+        "offsetY": 0,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": -315236371.1,
+        "utc": "1990-01-04T22:19:31.7Z",
+        "lightLonLat": [
+          58.408812710445616,
+          24.5001586216851
+        ],
+        "angularErrorDeg": 0.0001961123873341493,
+        "rangeKm": 1499997257.0954206
+      },
+      "seasonalAlternative": {
+        "etSec": 614399671.6,
+        "utc": "2019-06-21T14:33:22.4Z",
+        "lightLonLat": [
+          58.40888267981186,
+          24.4993237828457
+        ],
+        "angularErrorDeg": 0.0006781870544380753,
+        "rangeKm": 1503570643.25642
+      },
+      "actualPhase": 66.26764659673717,
+      "cameraKmJ2000": [
+        313909.3307262529,
+        756987.8506738036,
+        -508214.1998795895
+      ],
+      "cameraUpJ2000": [
+        0.25386689098783355,
+        0.46436429226839315,
+        0.8484794668854669
+      ],
+      "focalPx": 4560,
+      "solFovDeg": 30.21446574375551,
+      "solCanvasPx": [
+        1680,
+        2462
+      ],
+      "cropXYWH": [
+        120,
+        811,
+        1440,
+        840
+      ],
+      "link": "/sol/s/dVPLbtswEPwX9uoK1IPU45a0DpoiaQzbRVEUPdDS2iJMkSpJJTaK_HuXktPGSQpfzJ3Z2dmHfpNadGAFqX4TL-wOPKl-0Bn-fs6IFY0cHKloVPIsKYoZOYoHUsVRnOe8zFOel5TzLOUz0ktft6R6TyPGWEyLPKEsZ7Tg6YwoY_bfQyKd_i8m7um1NEqFEpRxzvKCZoxlBeVlzB5RVokj2GAO_ApqLJDGLEl5mqOJYNADhhdgRxAVfw1C-6GbnoHiPPTjiyPqajtsbqWen8RiludFXpasiIqYU1bwJ444nDiBUnKeZmUUF2mZJenkSuodqbZCOZiRRlqovTSaVKQXg4OGPAYhoSBYnyZ8Ze4_AuakNEriLMNeszQPw0LmoFeBfDsoL3slQ8fxWEZj268Q1N4NsgEXxF1rHj4nlNKLQwicHIXopWmOV_IAzRmixAaUm2uxUWjzLHpX12pw2MZLdOzkUthTAOsbu5F-IXw7eoCXalLDN9n4dnEI18JQQXS9AoeLuguZpGJxMiOdOKyNF2phpPaoFGMbNEzuiFvrgrLQssMdN6v9kVTeDsHM_rh-kHofZvus2yXoBuynofln0o6hcVGo1G0kaH8jd62_1h60k_4YbiRj4wJeAkk0LWbeSefkPTyDYnqGfDDK4GjIu-22rhkjI7gwzvfW1ODc_NAbN1h4GsUZuDYabkWP6QKfN3IPr_Iv8Svp1q0FbFM1b6qMlJXHhne-HQ__bcry7wdN_0MAZ9QQTnk1XW84tnucRjgC0HCN9QlS0OTW1IMLNzbGVhfrr8sv5PEP"
+    },
+    "glance": {
+      "masterSHA256": "ac998e8b02ef7a32256fb2cc3ae9d71248c1a8f206420a89cf2f815cd2e23a90",
+      "originalB2": true,
+      "studyPhase": 40.00000000000001,
+      "studyRollDeg": 0,
+      "preview": {
+        "longitude": 14,
+        "latitude": 26,
+        "distance": 16,
+        "sunLongitude": 58.40893944370528,
+        "sunLatitude": 24.5,
+        "etSec": -315236371.1,
+        "fov": 10.524790799190237,
+        "offsetX": 0,
+        "offsetY": 0,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": -315236371.1,
+        "utc": "1990-01-04T22:19:31.7Z",
+        "lightLonLat": [
+          58.408812710445616,
+          24.5001586216851
+        ],
+        "angularErrorDeg": 0.0001961123873341493,
+        "rangeKm": 1499997257.0954206
+      },
+      "seasonalAlternative": {
+        "etSec": 614399671.6,
+        "utc": "2019-06-21T14:33:22.4Z",
+        "lightLonLat": [
+          58.40888267981186,
+          24.4993237828457
+        ],
+        "angularErrorDeg": 0.0006781870544380753,
+        "rangeKm": 1503570643.25642
+      },
+      "actualPhase": 39.999854428046795,
+      "cameraKmJ2000": [
+        386167.5418674848,
+        818904.4329636556,
+        331845.60600450693
+      ],
+      "cameraUpJ2000": [
+        -0.10022888254168918,
+        -0.3327150271874796,
+        0.9376859185186046
+      ],
+      "focalPx": 532,
+      "solFovDeg": 73.32511112230655,
+      "solCanvasPx": [
+        1216,
+        792
+      ],
+      "cropXYWH": [
+        524,
+        347,
+        168,
+        98
+      ],
+      "link": "/sol/s/dVPLbtswEPwX9qoapB6UrFvSOmiKpDFsF0VR9EBLa5swRap8JDaK_HuXktPGSWpdzJ3Z4eyDv0kjOrCC1L-JF3YLntQ_aILfz4RY0crgSE0nU56nVZWQo3ggNZuwjLIiy6cVryqW5UVCeumbXWRmBctYWRYU8bykVZ4QZcz-e0yk4__5iTueFkapmEgLlpYlT2nJOWecF4-oqsQRbPQGfgkNqd9nrEgznpXoIfrzgOE52AFEwV9BaB-68RgpzkM_nDiirrFhfSv17CTGirKsyum0qCYV47So-BNHHE6cSJlyjrVOWJVN8zQbXUm9JfVGKAcJaaWFxkujSU16ERy05DEKCQXR-tjgK3P_ETCnzCZZWjD8pWlGeYG9c0EvI_k2KC97JWPFbLhGY9mvENTeBtmCi-JuZx4-p5TSi0MMnBzF6KVpj1fyAO0ZosQalJtpsVZo8yx61zQqOCzjJTpUcinsKYD3G7uWfi78bvAAL9Wkhm-y9bv5IS5LrFB0vQKHg7qLmaTGWSekE4eV8ULNjdQelRiWQWPnjji1LioLLTuccbvcH0ntbYhm9sfVg9T72Ntn1S5At2A_hfafSTuEhkGhUreWoP2N3O78tfagnfTHuCP5OICXQDosT9CzTjon7-EZxOgZ8sEog60h7zabpikKMoBz43xvTQPOzQ69ccHCUyvOwJXRcCt6TBd4vJF7eJV_iY-kW-0sYJmqfVNloCw9Frz1wyNkb1MWf98z_Q8BnFEhrvJy3N64bPfYjbgEoOEa7ydIQZMb0wQXd2yILS9WXxdfyOMf"
+    },
+    "focus": {
+      "masterSHA256": "ed828ac74b8045603b6b81e776db34633f950a20fcd4fff5ac47796ab52c4c56",
+      "originalB2": true,
+      "studyPhase": 40.00000000000002,
+      "studyRollDeg": 13.71637350650761,
+      "preview": {
+        "longitude": 12.668018964991107,
+        "latitude": -15.779420696938223,
+        "distance": 4.357300196802561,
+        "sunLongitude": 54.57776584080459,
+        "sunLatitude": -20.79255200275672,
+        "etSec": 0.0,
+        "fov": 50.000000000000014,
+        "offsetX": 0,
+        "offsetY": 0,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": 0.0,
+        "utc": "2000-01-01T11:58:55.8Z",
+        "lightLonLat": [
+          54.57776584080459,
+          -20.79255200275672
+        ],
+        "angularErrorDeg": 1.2722218725854067e-14,
+        "rangeKm": 1373884035.4178638
+      },
+      "seasonalAlternative": null,
+      "actualPhase": 40.00000000000002,
+      "cameraKmJ2000": [
+        -257679.39802717295,
+        -13922.874359581672,
+        -48675.157173006344
+      ],
+      "cameraUpJ2000": [
+        -0.17344581993906832,
+        -0.1769598257233028,
+        0.968814619845119
+      ],
+      "focalPx": 1029.363321844588,
+      "solFovDeg": 50,
+      "solCanvasPx": [
+        1440,
+        960
+      ],
+      "cropXYWH": [
+        0,
+        0,
+        1440,
+        960
+      ],
+      "link": "/sol/s/dVPJbtswEP0X9uoIpBZquTWtg6ZIGsN2URRFD7Q0tglTpMolsRHk3zuUkiJb4YPMeTOP780M70krerCCNPfEC7sDT5pfdIa_3zNiRSeDIw1NUp5yWpS8wk9V83JGTuKONGdZQquSsywraVVUWY7AIH27R4gmrOJ5lhYVr9OClmmsUsYcfsZKltCi5jVNWVHQiqUVgzPGp4TFxMCTnGdlXpcUP4zFhEeGpVFquoFXLCtSyvOyLvGbPeD9SpzARj_gV9Ci-mjEA_5fgH2K_AlC-9BPx4TNiPMwjCeOqGtt2FxLPZ8YzlhRllVZ10WVVAwbUaHSKUccH3NiSs15ltfoO6vzNJukSL0jzVYoBzPSSQutl0aThgwiOOgICnatUBD1TpO4MLefAWuKqCPoVUSvg_JyUDL6Qq3Iq9HcGwTJdkF2gCO7J25v7r6mlNKPxxh4lBCj56Y7XcgjdC8QJTag3FyLjUJdL6I3bauCQ92v0VH6ucC7xwDeb-xG-oXw-1EDvGaTGn7Izu8Xx7gCBTKIflDgcDI3sRJts3RGenFcGy_UwkjtkYmhDRpbdcIx9ZFZaNnjULvV4UQab0MUczit76Q-xGY-c7sE3YH9Ep5UII0dQ-NkkKnfSND-Su72_lJ70E565KRJHuUF_RpIx20Jet5L5-QtPIPYNLIn5JNRBltDPmy3bVsUZAQXxvnBmhacmx8H44JFuVMrXoBro-FaDFgu8HglD_Cm_hzfQr_eW0CbCu29wzKmrDwa3nl8Urjp76cs_710-p8EcEaFuLvj2k3LdovdiEsAGi7xfoIpKHJr2uDijo2x1cf19-U38vAX"
+    },
+    "lit": {
+      "masterSHA256": "d8894ffa75b15c15635f728f6d0966650b57ef17c9c0d2b9374cf7baf81a51a5",
+      "originalB2": true,
+      "studyPhase": 40.00000000000001,
+      "studyRollDeg": 0.0,
+      "preview": {
+        "longitude": 12.156314529717122,
+        "latitude": -18,
+        "distance": 8.5,
+        "sunLongitude": 54.57776584080459,
+        "sunLatitude": -20.79255200275672,
+        "etSec": 0.0,
+        "fov": 20.2322138472044,
+        "offsetX": 0,
+        "offsetY": 0,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": 0.0,
+        "utc": "2000-01-01T11:58:55.8Z",
+        "lightLonLat": [
+          54.57776584080459,
+          -20.79255200275672
+        ],
+        "angularErrorDeg": 1.2722218725854067e-14,
+        "rangeKm": 1373884035.4178638
+      },
+      "seasonalAlternative": null,
+      "actualPhase": 40.0,
+      "cameraKmJ2000": [
+        -498707.20924912987,
+        -24015.30984921567,
+        -114643.50666213382
+      ],
+      "cameraUpJ2000": [
+        -0.2264344641606931,
+        0.061772576876409045,
+        0.9720656264812104
+      ],
+      "focalPx": 2034.5573973940789,
+      "solFovDeg": 30.20179986039506,
+      "solCanvasPx": [
+        1488,
+        1098
+      ],
+      "cropXYWH": [
+        120,
+        186,
+        1248,
+        726
+      ],
+      "link": "/sol/s/dVPLbtswEPwX9qoIlGRKlm5J66ApksawXRRF0QMtrS3CFKnykdgI_O9dSk4bJ6l0IXd2Z2cffCI178BwUj0Rx80WHKl-0gj_XxExvBHekorGLEnTYhqRA38k1UUW0zKbFJO8ZAWjaZGkEemFq1vEaJymrKBpiR_Np0meR0RqvfsRIul4no--p9tCSxly0CLNWZ5N8kmSp7TI2RFZJT-ACeLALaEeYgx3gOc5mGfLb8-V8914jZOIWAf9cMsRtbXx6zuhZiPDRcKKYlqUJZvGKI-yaf7sw_cnn-BS5qiljJNpVk7SbJQi1JZUGy4tRKQRBmontCIV6bm30JBjIOISgt6xrdf64RNgTIZtoQkmneY0KxkNKb1aBuc7L53opQhlJkMahbW-QZB760UDNpDbVj9-SSmll_tgOCkK1ivdHK7FHpozRPI1SDtTfC1R5pn1vq6lt1jGa3So5IqbkwHza7MWbs5dO2iA12xCwXfRuHa-R7kxQwbe9RIsDuo-RJKKhUXp-H6lHZdzLZRDpgTLoKFzB5xaF5i5Eh3OuFnuDqRyxgcxu8PqUahd6O2LahegGjCfffNPpBlMw6CQqVsLUO5WbFt3oxwoK9wh7MiEDQN4DaTD8ng164S14gFeQAk9Qz5qqbE15MNmU9eMkQGca-t6o2uwdrbvtfUGnltxBq60gjveYzjH663YwZv4K3wZ3ao1gGXK5l2WwWXpsOCta4fFf99l8fcV0_84gNXSh1Vejtsblu0BuxGWABTcYH6CLihyo2tvw44NtuXl6tviKzn-AQ"
+    },
+    "unlit": {
+      "masterSHA256": "22b0ffe2ad9868959ef67e6557b89f2d0297497c26414092eefe4260e7b0d89b",
+      "originalB2": true,
+      "studyPhase": 56.862414717194994,
+      "studyRollDeg": 0.0,
+      "preview": {
+        "longitude": 12.156314529717122,
+        "latitude": 18,
+        "distance": 8.5,
+        "sunLongitude": 54.57776584080459,
+        "sunLatitude": -20.79255200275672,
+        "etSec": 0.0,
+        "fov": 20.2322138472044,
+        "offsetX": 0,
+        "offsetY": 0,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": 0.0,
+        "utc": "2000-01-01T11:58:55.8Z",
+        "lightLonLat": [
+          54.57776584080459,
+          -20.79255200275672
+        ],
+        "angularErrorDeg": 1.2722218725854067e-14,
+        "rangeKm": 1373884035.4178638
+      },
+      "seasonalAlternative": null,
+      "actualPhase": 56.86241471719499,
+      "cameraKmJ2000": [
+        -471644.16525092704,
+        -828.4869302665602,
+        199949.60434610164
+      ],
+      "cameraUpJ2000": [
+        0.3890248642542331,
+        0.07753011263406678,
+        0.9179590059620988
+      ],
+      "focalPx": 2034.5573973940789,
+      "solFovDeg": 30.20179986039506,
+      "solCanvasPx": [
+        1488,
+        1098
+      ],
+      "cropXYWH": [
+        120,
+        186,
+        1248,
+        726
+      ],
+      "link": "/sol/s/dVPbbtswDP0X7dU1ZCu-vrVbinVo1yDJMAzDHhSbSYTIkqdLm6DIv4-y061pO_jFJA8PDy96Ig3vwHBSPxHHzQYcqX_SCL9fETG8Fd6SmsZZkqZFGZEDfyT1BYsTVpUsp3maUsYKWkSkF67ZBuiE0qpgLClYWrAEYRGRWu9-hEw6_s9O2NGaaylDIi3yKk0nRTpBipyV5RFZJT-ACeLALaAZcgx3gP8zMM-e354r57vRjJOIWAf9YOUYtY3xqzuhpiPDRZIVRVlUVVbGZZLTrMyfMXx_wgRIledsUsVJyapJykYpQm1IvebSQkRaYaBxQitSk557Cy05BiIuIegdx3qtHz4B5jAapzTBomVOWZXRUNKrRQDfeelEL0VoMxnKKOz1TQS5N160YAO53erHLyml9HIfHCdFwXul28O12EN7FpF8BdJOFV9JlHnmvW8a6S228To6dHLFzcmB9bVZCTfjbjtogNdsQsF30brtbI9y4wwZeNdLsLio-5BJaryiiHR8v9SOy5kWyiFTgm3QMLkDbq0LzFyJDnfcLnYHUjvjg5jdYfko1C7M9kW3c1AtmM--_SfSDK5hUcjUrQQodys2W3ejHCgr3GE40mxYwOtAOhyPV9NOWCse4EUooWeRj1pqHA35sF43TZaRITjT1vVGN2DtdN9r6w08j-IsuNQK7niP6RzNW7GDN_lX-DK65dYAtinbd1kGyMJhwxs3vLzkfcj87yum_wGA1dKHU16M1xuO7QGnEY4AFNxgfYIQFLnWjbfhxgbf4nL5bf6VHP8A"
+    },
+    "thumbnail": {
+      "masterSHA256": "7e090df183c8f707b592469193ecd0abcb927e73a6f1dde5e3456e8fde16f4b3",
+      "originalB2": true,
+      "studyPhase": 40.00000000000001,
+      "studyRollDeg": 0.0,
+      "preview": {
+        "longitude": 12.156314529717122,
+        "latitude": -18,
+        "distance": 20,
+        "sunLongitude": 54.57776584080459,
+        "sunLatitude": -20.79255200275672,
+        "etSec": 0.0,
+        "fov": 8.7024801395112,
+        "offsetX": 0,
+        "offsetY": 0,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": 0.0,
+        "utc": "2000-01-01T11:58:55.8Z",
+        "lightLonLat": [
+          54.57776584080459,
+          -20.79255200275672
+        ],
+        "angularErrorDeg": 1.2722218725854067e-14,
+        "rangeKm": 1373884035.4178638
+      },
+      "seasonalAlternative": null,
+      "actualPhase": 40.0,
+      "cameraKmJ2000": [
+        -1173428.7276450114,
+        -56506.61140991923,
+        -269749.42744031484
+      ],
+      "cameraUpJ2000": [
+        -0.2264344641606931,
+        0.061772576876409045,
+        0.9720656264812104
+      ],
+      "focalPx": 657.1182789753728,
+      "solFovDeg": 62.148959636714025,
+      "solCanvasPx": [
+        1216,
+        792
+      ],
+      "cropXYWH": [
+        520,
+        346,
+        176,
+        100
+      ],
+      "link": "/sol/s/dVPLbtswEPwX9uoI1IuydEtaB02RNIbtoiiKHmhpbRGmSJWPxEKRf-9SctA4Se2Ldmd2Obsc_iE178BwUv0hjps9OFL9pDP8_5oRwxvhLaniKKF5ymZk4I-kukgjWqZZkbEyL3KaFHEyI71wdYsYjZIkL2hS4o-yecywSmp9-BEq6fS9nLinaKWlxCCiRcJylmYsi1lCC5Y_YVfJBzBBG7g11GON4Q7wewnmOfPbc-V8N4VRPCPWQT9GDFFbG7-9E2oxdbiI86KYF2WZzyOUR_M5e-bw44kTKCVDLWUUz9MyS9JJilB7Uu24tDAjjTBQO6EVqUjPvYWGPIVGXELQO231Wj98AqxhSRRn8zIvWcqKOKNJjlSv1oF956UTvRRhzng8R-GwbxBsvveiARu621Y_fkkopZfHkDhJCtkr3QzX4gjNGSL5FqRdKL6VqPMse1_X0luc4zU6jnLFzSmB52uzFW7JXTtqgNfdhILvonHt8hgcEybkXS_B4k3dh0pS5cEpHT9utONyqYVywVw4Bg2rG_DautCZK9HhJTfrw0AqZ3wQcxg2j0IdwnJfTLsC1YD57Jt_Is2YGm8KO3VbAcrdin3rbpQDZYUbgkmy6QJeA8noHq8WnbBWPMALKKZnyEctNa6GfNjt6jrPyQgutXW90TVYuzj22noDz6s4AzdawR3vsZxjeCsO8Kb-Cp9Gt2kN4JiyebfLSFk7HHjv2tH571NWp1eMT-w_BLBa-uDl9WTfYLYH3EYwASi4wfMJUlDkTtfeBo-NufXl5tvqK3n6Cw"
+    },
+    "clouds": {
+      "masterSHA256": "3e009e1e01ee48a2ad57a429e8e6d0b9655f2d6e3770bd61fd8f0adf6b7796e6",
+      "originalB2": true,
+      "studyPhase": 38.757654759507794,
+      "studyRollDeg": 0.0,
+      "preview": {
+        "longitude": -175.71835526670486,
+        "latitude": 22,
+        "distance": 8.5,
+        "sunLongitude": -133.2969039556174,
+        "sunLatitude": 26.73230616129358,
+        "etSec": 548856069.2,
+        "fov": 5.258325160110843,
+        "offsetX": 245,
+        "offsetY": 49,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": 548856069.2,
+        "utc": "2017-05-24T00:00:00.0Z",
+        "lightLonLat": [
+          -133.2969039556174,
+          26.73230616129358
+        ],
+        "angularErrorDeg": 1.8270895618406978e-14,
+        "rangeKm": 1504516750.0926342
+      },
+      "seasonalAlternative": null,
+      "actualPhase": 38.75765475950781,
+      "cameraKmJ2000": [
+        363301.5036837625,
+        334071.1186995946,
+        137248.8774304493
+      ],
+      "cameraUpJ2000": [
+        -0.19432022126359633,
+        -0.18449134483101637,
+        0.9634327144593494
+      ],
+      "focalPx": 7230,
+      "solFovDeg": 30.202899831933895,
+      "solCanvasPx": [
+        1850,
+        3902
+      ],
+      "cropXYWH": [
+        610,
+        1668,
+        1120,
+        664
+      ],
+      "link": "/sol/s/dVPbbhMxEP0X87pEtveetxZSUdTSKAlCCPHg7E4SK1578aXNCvXfGW9SaNqiPGw858zxnJnxb9KIDqwg09_EC7sFT6Y_aIK_nwmxopXBkSmd5IzzskrIIB7isczSnJZFgV-eFTxNSC99s4sQLxlPOcvKmiMhrcqEKGP238fE4__5iXs8LYxSMZHSjJdpXjBep7QsM8YfUVaJAWwsDvwSGjLNs6rKC1rUEx7r84DROdgRQ8FfQWgfuuNxwhLiPPTjqUDUNTasb6WeHbXes7wsq7Ku82pSsYLmVfHEEYcTJ1Jq9JHVE1aldTZ6xaKk3pLpRigHCWmlhcZLo8mU9CI4aMljFBIKYuXHBl-Z-4-AOSm2iPKqrquU1Wla1TlSg15G9m1QXvZKRsdsvEej7VcIim-DbMFFdbczD585pfTiEAOnkmL00rTDlTxAe4YosQblZlqsFdZ5Fr1rGhUc-niJjlYuhT0F8H5j19LPhd-NNcBLNanhm2z9bn7AcifRoeh6BQ4ndRczcY4M59eJw8p4oeZGao9KDG3Q2LoBx9ZFZaFlh0Nul_uBTL0NsZj9sHqQeh-b-8ztAnQL9lNo_xVpx9A4KVTq1hK0v5Hbnb_WHrSTfohLkh0H8BLg4_YEPeukc_IenkGMniEfjDLYGvJus2maPCcjODfO99Y04Nzs0BsXLDy14gxcGQ23osd0gccbuYdX-Zf4SrrVzgLaVO2bKiNl6dHw1o-vkL1NWfx90PQ_BHBGhbjLy-P6xmW7x27EJQAN13g_QQoWuTFNcHHHxtjyYvV18YU8_gE"
+    },
+    "pole": {
+      "masterSHA256": "83a721505691441c7e25ace35aef740a1da1685c3c3351fab2155155f52e0de5",
+      "originalB2": true,
+      "studyPhase": 45.128860787570005,
+      "studyRollDeg": 0,
+      "preview": {
+        "longitude": 14,
+        "latitude": 62,
+        "distance": 8.5,
+        "sunLongitude": 55,
+        "sunLatitude": 26,
+        "etSec": 1515186406.9,
+        "fov": 8.967443180434083,
+        "offsetX": 0,
+        "offsetY": -185,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": 1515186406.9,
+        "utc": "2048-01-06T09:05:37.7Z",
+        "lightLonLat": [
+          55.0000707266942,
+          25.999952882006365
+        ],
+        "angularErrorDeg": 7.912705346576163e-05,
+        "rangeKm": 1502530809.8774736
+      },
+      "seasonalAlternative": {
+        "etSec": 586164162.2,
+        "utc": "2018-07-29T19:21:33.0Z",
+        "lightLonLat": [
+          55.000162666988395,
+          25.999963805873744
+        ],
+        "angularErrorDeg": 0.00015061761606955428,
+        "rangeKm": 1505670920.5399106
+      },
+      "actualPhase": 45.12893085024411,
+      "cameraKmJ2000": [
+        162856.8252301243,
+        237472.80090804843,
+        423689.8306412973
+      ],
+      "cameraUpJ2000": [
+        -0.415720831012026,
+        -0.7158466460969398,
+        0.5610167287473995
+      ],
+      "focalPx": 5050,
+      "solFovDeg": 30.208575184954125,
+      "solCanvasPx": [
+        1232,
+        2726
+      ],
+      "cropXYWH": [
+        120,
+        782,
+        992,
+        792
+      ],
+      "link": "/sol/s/dVPbbtswDP0X7dUzJN_tt3ZLsQ7tGiQZhmHYg2IziRBZ8nRpExT991J2uzVtB7-YPOTh4UX3pOU9GE6ae-K42YIjzS8a4fc7IoZ3wlvS0DhnSVJWETnyu2DWRV2UlBZpUSY1o1lEBuHa3QiVaVXmLC3ymhUZrSMitd7_HPOm__lT6GQttJQhjxYJzcuySvIyqdK0ZA9IKvkRTJAGbgktaViOX4W0RVwHeQ7QPQczgkj4x3PlfD-ZMYuIdTCMVoGobY1fXws1m8g-slCvrOu8iitW0LwqnmP4YfZcsCzrokizOmZVWmdJOqkSakuaDZcWItIJA60TWpGGDNxb6MhDIOISgvRpvhf69jNgTkrjhFY5TqjK6jxjSY6hXi1D9LWXTgxShJbZWEdh328QJN960YEN7Han774mlNKzQ3A8SQrec90dL8QBuhNE8jVIO1N8LVHnifembaW32MdrdGzlnJsnB9bXZi3cnLvdqAFeswkFP0TndvMDyo1Dh7wfJFjc1E3IJA3eU0R6flhpx-VcC-WQiWEbNIzuiGvrAzNXoscld8v9kTTO-CBmf1zdCbUPw33R7QJUB-aL7_6JNKNr3BQy9WsByl2J7c5dKgfKCncMR5JNC3gNJOP1eDXrhbXiFl5AjJ4gn7TUOBryYbNp2zwnIzjX1g1Gt2Dt7DBo6w08j-IEXGkF13zAdI7mldjDm_xzfCX9amcA25TduyxjyNJhw1s3PkL2fsji73um_wkAq6UPt7yczjcc2y1OIxwBKLjE-gRDUORGt96GGxt9y7PV98U38vAI"
+    },
+    "distant": {
+      "masterSHA256": "6321f3f0bbef10c07ce236ff410202af506b5d3deb30cce3edcee1c62e49590f",
+      "originalB2": true,
+      "studyPhase": 72.29999999999998,
+      "studyRollDeg": 0,
+      "preview": {
+        "longitude": 18,
+        "latitude": -14.96,
+        "distance": 90,
+        "sunLongitude": 94.92043192203455,
+        "sunLatitude": -23.73,
+        "etSec": -901596159.1,
+        "fov": 1.6500044079778218,
+        "offsetX": 0,
+        "offsetY": 0,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": -901596159.1,
+        "utc": "1971-06-07T08:36:39.7Z",
+        "lightLonLat": [
+          94.92067474885505,
+          -23.72925429910619
+        ],
+        "angularErrorDeg": 0.0007781296492138056,
+        "rangeKm": 1361672835.8357236
+      },
+      "seasonalAlternative": {
+        "etSec": 150383798.6,
+        "utc": "2004-10-07T01:15:34.4Z",
+        "lightLonLat": [
+          94.92073048583566,
+          -23.728841730959665
+        ],
+        "angularErrorDeg": 0.00119008071597258,
+        "rangeKm": 1353836719.796061
+      },
+      "actualPhase": 72.30033569759377,
+      "cameraKmJ2000": [
+        -5000636.737019658,
+        1783623.1050749556,
+        -1110584.8089237362
+      ],
+      "cameraUpJ2000": [
+        -0.1578911104980975,
+        0.16367181453524188,
+        0.9737976865614434
+      ],
+      "focalPx": 31250,
+      "solFovDeg": 30.20035165439601,
+      "solCanvasPx": [
+        2000,
+        16864
+      ],
+      "cropXYWH": [
+        120,
+        7982,
+        1760,
+        900
+      ],
+      "link": "/sol/s/dVPbbtswDP0X7TUz5PvlrdlSrEOzBkmGYRj2oNhMLESWPF3aGEX_fZSdYk3bwTBg8pCHhxc_kpp1oBmpHoll-gCWVL_oDJ_fM6JZw50hVRokURJGMzKwB1JFQV4WZV6WRVjQksbZjPTc1i2pPtIgollE8xSBLMvzME1nRCh1_OkT6fS9moLP1loJgUYQ0jAqkJbGUVLQjEZPSCvYANpLA7uBGguUNEzLDN8g9PIsoHsFegSR8I9j0rpuMn2IsdCPVoaoqbXbLblcnMnCNM8L7CMtgiLMaFpkzzHsdI7xIdhJnGDBIi6TKJ5UcXkg1Z4JAzPScA215UqSivTMGWjIkydiArz0ab7X6v4zYE7sR0TjNMzSJC4z6jU6ufHBSycs7wX3HYdjGYltv0GQ--B4A8aTm1Y9fEVCenXyjrMi752rZrjmJ2guEMF2IMxCsp1AmRfeu7oWzmAbr9GxkznTZwfWV3rH7YrZdtQAr9m4hB-8se3qhHIDvADDul6AwUXd-Uw8KH9MHTttlWVipbi0yBRiG9RPbsCtdZ6ZSd7hjpvNcSCV1c6LOQ7bBy6PfrYvul2DbEB_cc0_kXp0jYtCpm7HQdpbfmjtjbQgDbeDv5EkHRfwGoiCaTGLjhvD7-EFFNIL5JMSCkdDPuz3dZ2mZARXytheqxqMWZx6ZZyG51FcgFslYcl6TGdo3vIjvMmf40_SbVsN2KZo3mUZQzYWGz7Ydjz890PW59-ZBvQ_AWCUcP6UN9P1-mO7x2n4IwAJN1ifYAiK3KvaGX9jo29ztf2-_kae_gI"
+    },
+    "nac": {
+      "masterSHA256": "e347e7fe4c5e3adea04c77ceb555695408ac6733042282244d3b8a11db18c004",
+      "originalB2": true,
+      "studyPhase": 90.68831566355482,
+      "studyRollDeg": 0,
+      "preview": {
+        "longitude": 18,
+        "latitude": -17.156112,
+        "distance": 126.11697418198712,
+        "sunLongitude": 116.79895,
+        "sunLatitude": -24.267242,
+        "etSec": -784357067.3,
+        "fov": 0.34729580560244117,
+        "offsetX": 607,
+        "offsetY": -291,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": -784357067.3,
+        "utc": "1975-02-23T07:01:26.5Z",
+        "lightLonLat": [
+          116.79917128482388,
+          -24.267090375204724
+        ],
+        "angularErrorDeg": 0.00025236050318681814,
+        "rangeKm": 1351214935.3144562
+      },
+      "seasonalAlternative": {
+        "etSec": 144435003.1,
+        "utc": "2004-07-30T04:48:58.9Z",
+        "lightLonLat": [
+          116.7987760786408,
+          -24.26697445800985
+        ],
+        "angularErrorDeg": 0.0003109950916793255,
+        "rangeKm": 1353019863.8310885
+      },
+      "actualPhase": 90.68855605015558,
+      "cameraKmJ2000": [
+        -7243252.056362437,
+        -1744424.5669041814,
+        -1504896.610129518
+      ],
+      "cameraUpJ2000": [
+        -0.20475604616429877,
+        0.005797366178727059,
+        0.9787958684549876
+      ],
+      "focalPx": 167616,
+      "solFovDeg": 30.200466626188568,
+      "solCanvasPx": [
+        2474,
+        90454
+      ],
+      "cropXYWH": [
+        1334,
+        44428,
+        1020,
+        1016
+      ],
+      "link": "/sol/s/bVPLbtswEPwX9uoK1IPU45a0DpoiaQzbRVEUPdDS2iZMkSofiY0g_56l7KBxEugi7uwOZ3eHj6QVPVhBmkfihd2AJ80fOsHv74RY0cngSFMmnNIqLasJOYgH0nzOkpqyjFVVxnlaFCybkEH6dosQTdK6zmmV5zyvEeM5mxBlzO53rKTH_9kx-XSaG6XwkFCWc5oXLC1LmtOyKp6QVokD2KgO_AJavADjOSspL5M8KvSA4RnYEUTCf0FoH_rjMUknxHkYxhNH1LU2rG6lnp7IUlaWVVnXrEqqlFNW8ZccsT_lxJSa87yok7TK6yLLj6qk3pBmLZSDCemkhdZLo0lDBhEcdOQpEgkFUfpxxFfm_itgTU6TjNKCc57xtKoYx7G6oBcx-zYoLwclY8vpeI_Gvt8hSL4JsgMX2d3WPHxHRnqxj4GTpBi9NN3hSu6hO0OUWIFyUy1WCnWeRe_aVgWHfbxFx1YuhT0F8H5jV9LPhN-OGuAtm9TwS3Z-O9uj3AQt4EQ_KHC4qbtYSRqWomt6sV8aL9TMSO2RKcU2aBzdAdfWR2ahZY9L7ha7A2m8DVHM7rB8kHoXh_uq2znoDuy30P0XacfQuClk6lcStL-Rm62_1h60k_4QTVKwcQFvgWx0T9DTXjon7-EVlNIz5ItRBkdDPq3XbcsYGcGZcX6wpgXnpvvBuGDhZRRn4NJouBUDlgs83sgdvKu_xFfSL7cWsE3Vfcgypiw8Nrzx29H5H6fMT086vraPE8AZFaKXF0f7RrPd4zSiCUDDNd5PMAVFrk0bXPTYGFtcLH_Of5CnZw"
+    },
+    "threads": {
+      "masterSHA256": "49377fce3464012766d004a62df3f5d4344f0a2bafe85f30660e40c86dc56691",
+      "originalB2": true,
+      "studyPhase": 83.58986664305708,
+      "studyRollDeg": 0.0,
+      "preview": {
+        "longitude": -33.4222341591954,
+        "latitude": -13,
+        "distance": 4.35,
+        "sunLongitude": 54.57776584080459,
+        "sunLatitude": -20.79255200275672,
+        "etSec": 0.0,
+        "fov": 9.498102949430645,
+        "offsetX": 636,
+        "offsetY": -393,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": 0.0,
+        "utc": "2000-01-01T11:58:55.8Z",
+        "lightLonLat": [
+          54.57776584080459,
+          -20.79255200275672
+        ],
+        "angularErrorDeg": 1.2722218725854067e-14,
+        "rangeKm": 1373884035.4178638
+      },
+      "seasonalAlternative": null,
+      "actualPhase": 83.58986664305708,
+      "cameraKmJ2000": [
+        -188882.87664262563,
+        173015.59858706378,
+        -55854.88560910931
+      ],
+      "cameraUpJ2000": [
+        -0.07860657835747512,
+        0.2275229868458086,
+        0.970594815716472
+      ],
+      "focalPx": 3900.0,
+      "solFovDeg": 30.219150244680932,
+      "solCanvasPx": [
+        2612,
+        2106
+      ],
+      "cropXYWH": [
+        1392,
+        336,
+        1100,
+        648
+      ],
+      "link": "/sol/s/dVPbbtswDP0X7TUNJN9i-63dUqxDuwZJhmEY9qDYTCxEljxd2hhF_n2UnW5N28GAYZGHR4fk8ROpeAuGk_KJOG524Ej5k07w-TUhhtfCW1LSaZRFLEvzCen5IymjaUIpZbTIE8pmSR6nE9IJVzWkvEAsS7JiFs_SgjLGKBZJrfc_QiEdvxcj9nRaainDHYwlRRzH2SzL8VWw6IiskvdggjhwK6iGGsMd4PcCzHPkt-fK-XY8TtmEWAfdcMowayvjN3dCzUeGC5bOZvmsKNJ8mrOMpnn2jOGHEyZAiiyLk2LK8rhIoniUItSOlFsuLUxILQxUTmhFStJxb6Emx0DEJQS941iv9cMnwJo4jKVgKY2SJMtpEUcI9WoV0HdeOtFJEfpkwz0Km32TQfKdFzXYwG4b_fglwiVcHkLgJClEr3TdX4sD1GcZyTcg7VzxjUSdZ9H7qpLeYh-vs0MrV9ycAni_NhvhFtw1gwZ4zSYUfBe1axYHlDtFT1jedhIsbuo-VJIyZdh3yw9r7bhcaKEcMjFsg4bR9bi2NjBzJVpccr3a96R0xgcx-379KNQ-DPdFt0tQNZjPvv4n0gyhYVPI1G4EKHcrdo27UQ6UFa4PJknSYQGvE9HgHq_mrbBWPMCLFKNnmY9aahwN-bDdVlWakiG50NZ1Rldg7fzQaesNPI_iLLnWCu54h-Ucj7diD2_qr_DXaNeNAWxT1u-yDJCVw4Z3rhmc_z5k-fc3pv8BgNXSBy-vRvsGsz3gNIIJQMEN3k8QgiK3uvI2eGyIrS7X35ZfyfEP"
+    },
+    "ansa": {
+      "masterSHA256": "afbb85864a03b6e382d760ada6470c0f7e6a7f3a730d7ba46e6d35d5cec00479",
+      "originalB2": true,
+      "studyPhase": 40.00000000000001,
+      "studyRollDeg": 0.0,
+      "preview": {
+        "longitude": 12.156314529717122,
+        "latitude": -18,
+        "distance": 8.5,
+        "sunLongitude": 54.57776584080459,
+        "sunLatitude": -20.79255200275672,
+        "etSec": 0.0,
+        "fov": 5.052233823239111,
+        "offsetX": 1310,
+        "offsetY": -110,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": 0.0,
+        "utc": "2000-01-01T11:58:55.8Z",
+        "lightLonLat": [
+          54.57776584080459,
+          -20.79255200275672
+        ],
+        "angularErrorDeg": 1.2722218725854067e-14,
+        "rangeKm": 1373884035.4178638
+      },
+      "seasonalAlternative": null,
+      "actualPhase": 40.0,
+      "cameraKmJ2000": [
+        -498707.20924912987,
+        -24015.30984921567,
+        -114643.50666213382
+      ],
+      "cameraUpJ2000": [
+        -0.2264344641606931,
+        0.061772576876409045,
+        0.9720656264812104
+      ],
+      "focalPx": 6800,
+      "solFovDeg": 30.20344298079611,
+      "solCanvasPx": [
+        3920,
+        3670
+      ],
+      "cropXYWH": [
+        2740,
+        1425,
+        1060,
+        600
+      ],
+      "link": "/sol/s/dVPJbtswEP0X9qoI1L7cktZBUySNYbsoiqIHWhpbhClS5ZLYCPzvHUpOGyepdBHnvXl8s-iJNKwHzUj9RCzTW7Ck_kkDfH8FRLOWO0NqGmZRHBdlQA7skdQXSUirJC3SvMqKjMZFFAdk4LbpEKNhHGcFjSt8aF5GeR4QodTuh8-k0_d84p5OCyWEv4MWcZ7lSZqnUR7TIs-PqCrYAbQ3B3YJzUjzvizgaQ56igXkt2PSuv5EiQJiLAzjKUfUNNqt77icTRoXUVYUZVFVWRmiQZqV-TOH7U8cT6lydFOFUZlUaZxMZrjcknrDhIGAtFxDY7mSpCYDcwZacvRCTIB3PDX2Wj18AsxJsDE0SdO4KikqR96jk0tPvnPC8kFwX2g0XiOx2jcIam8db8F4cdOpxy8xpfRy7wMnRz56pdrDNd9De4YItgZhZpKtBdo8i943jXAGy3iNjpVcMX0K4P1Kr7mdM9uNHuC1Gpfwnbe2m-_RbpihAusHAQYHde8zSZ35VenZfqUsE3PFpUWlCMugvnMHnFrvlZnkPc64Xe4OpLbaeTO7w-qRy53v7YtqFyBb0J9d-8-kHkPjoFCpX3OQ9pZvO3sjLUjD7cHvSJqNA3gNxOE0mFnPjeEP8AKK6BnyUQmFrSEfNpumyTIygnNl7KBVA8bM9oMyTsNzK87AlZJwxwZMZ3i85Tt4k3-F_0a_6jRgmaJ9V2WkLC0WvLXduPjvUxZ__2P6HwIYJZxf5eW0vX7ZHrAbfglAwg3eT5CCJjeqccbv2BhbXq6-Lb6S4x8"
+    },
+    "brow": {
+      "masterSHA256": "e2ace0df148a112edf3ef0999a4510927062e1d8a46a5951a159a4d532dc5f19",
+      "originalB2": true,
+      "studyPhase": 83.58986664305708,
+      "studyRollDeg": 0.0,
+      "preview": {
+        "longitude": -33.4222341591954,
+        "latitude": -13,
+        "distance": 4.35,
+        "sunLongitude": 54.57776584080459,
+        "sunLatitude": -20.79255200275672,
+        "etSec": 0.0,
+        "fov": 3.2056245909632417,
+        "offsetX": 1950,
+        "offsetY": -980,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": 0.0,
+        "utc": "2000-01-01T11:58:55.8Z",
+        "lightLonLat": [
+          54.57776584080459,
+          -20.79255200275672
+        ],
+        "angularErrorDeg": 1.2722218725854067e-14,
+        "rangeKm": 1373884035.4178638
+      },
+      "seasonalAlternative": null,
+      "actualPhase": 83.58986664305708,
+      "cameraKmJ2000": [
+        -188882.87664262563,
+        173015.59858706378,
+        -55854.88560910931
+      ],
+      "cameraUpJ2000": [
+        -0.07860657835747512,
+        0.2275229868458086,
+        0.970594815716472
+      ],
+      "focalPx": 10900,
+      "solFovDeg": 30.20935135404265,
+      "solCanvasPx": [
+        5230,
+        5884
+      ],
+      "cropXYWH": [
+        4020,
+        1657,
+        1090,
+        610
+      ],
+      "link": "/sol/s/dVPZbtswEPwX9lUxSF2W9Ja0DpoiaQzbRVEUfaCltUWYIlUeiY3A_96l5LRxkkKAIO7MDmcPPZGad2A4qZ6I42YLjlQ_aYTPr4gY3ghvSUUncR6zPCsicuCPpIonKaWU0bJIKZumRZJFpBeubkl1gVyW5uU0mWYlZYxRTJJa736ERDp-z0fu6bTQUoY7GEvLJEnyaV7gq6TZEVUlP4AJ5sAtoQ40Gnw5wNMczBiLyG_PlfPdicIiYh30wylH1NbGr--Emo0aFyybTotpWWbFpGA5zYr8mcP3J06glHmepOWEFUmZxsloRqgtqTZcWohIIwzUTmhFKtJzb6EhxyDEJQTHY2Ov9cMnwJwEG0PLJGNJltI0zrFl1qtlIN956UQvRSiUDdcorPYNgtpbLxqwQdy2-vFLjFO43IfAyVGIXunmcC320Jwhkq9B2pnia4k2z6L3dS29xTJeo0MlV9ycAni_Nmvh5ty1gwd4rSYUfBeNa-d7tDsJFfKul2BxUPchk1QZiyPS8f1KOy7nWiiHSgzLoKFzB5xaF5S5Eh3OuFnuDqRyxgczu8PqUahd6O2LahegGjCfffPPpBlCw6BQqVsLUO5WbFt3oxwoK9wh7Eg6DuA1EA_L49WsE9aKB3gBMXqGfNRSY2vIh82mrrOMDOBcW9cbXYO1s32vrTfw3IozcKUV3PEe0zkeb8UO3uRf4b_RrVoDWKZs3lUZKEuHBW9dOyz--5TF3_-Y_ocAVksfVnk5bm9YtgfsRlgCUHCD9xOkoMmNrr0NOzbElperb4uv5PgH"
+    },
+    "threads-b": {
+      "masterSHA256": "9c497756eb7b753c7f133471d1c63b8b437847d7aede7263d590141c7f9e077f",
+      "originalB2": false,
+      "studyPhase": 84.61927088521516,
+      "studyRollDeg": 0.0,
+      "preview": {
+        "longitude": -33.4222341591954,
+        "latitude": -10,
+        "distance": 4.35,
+        "sunLongitude": 54.57776584080459,
+        "sunLatitude": -20.79255200275672,
+        "etSec": 0.0,
+        "fov": 9.498102949430645,
+        "offsetX": 639,
+        "offsetY": -354,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": 0.0,
+        "utc": "2000-01-01T11:58:55.8Z",
+        "lightLonLat": [
+          54.57776584080459,
+          -20.79255200275672
+        ],
+        "angularErrorDeg": 1.2722218725854067e-14,
+        "rangeKm": 1373884035.4178638
+      },
+      "seasonalAlternative": null,
+      "actualPhase": 84.61927088521516,
+      "cameraKmJ2000": [
+        -189702.5563343896,
+        175900.26087581133,
+        -42461.100240799766
+      ],
+      "cameraUpJ2000": [
+        -0.04079230794091883,
+        0.1926722041344851,
+        0.9804149169442561
+      ],
+      "focalPx": 3900.0,
+      "solFovDeg": 30.219150244680932,
+      "solCanvasPx": [
+        2618,
+        2106
+      ],
+      "cropXYWH": [
+        1398,
+        375,
+        1100,
+        648
+      ],
+      "link": "/sol/s/dVPvb5swEP1fvK8pwiYQ4Fu7pVqndo2STNM07YMDl2DF2Mw_2qAq__vOkG5N2wk-4Lt3z-_dHU-k4i0YTson4rjZgSPlz3iCz68JMbwW3pIyjljGaJbmE9LzR1KyKCmSguUzfGf5LEmnE9IJVzWkvIgjmrFsViRZygqaZHGBVVLr_Y9QGY_fixF8Oi21lOESSpNZwShLkzynM5awI9JK3oMJ6sCtoBpqDHeA3wswz5Hfnivn2_EY0QmxDrrhlGHWVsZv7oSajwwXNA2qiyLNo5xmcZpnzxh-OGECpMiyZFpENE-KKUtGKULtSLnl0sKE1MJA5YRWpCQd9xZqcgxEXELQO_b1Wj98AqxJsIe0oGnMptMsj4uEIdSrVUDfeelEJ0XwSYd7FJp9k0HynRc12MBuG_34hcVxfHkIgZOkEL3SdX8tDlCfZSTfgLRzxTcSdZ5F76tKeos-XmcHK1fcnAJ4vzYb4RbcNYMGeM0mFHwXtWsWB5QbpcjA206CxUndh0pSphR9t_yw1o7LhRbKIRNFG3FoXY9jawMzV6LFIderfU9KZ3wQs-_Xj0LtQ3NfuF2CqsF89vU_kWYIDZNCpnYjQLlbsWvcjXKgrHB9WJJpOgzgdYIN2-PVvBXWigd4kaLxWeajlhpbQz5st1WVpmRILrR1ndEVWDs_dNp6A8-tOEuutYI73mE5x-Ot2MOb-iv8Ndp1YwBtyvpdlgGycmh455ph89-HLP_-x_F_AGC19GGXV-P6hmV7wG6EJQAFN3g_QQiK3OrK27BjQ2x1uf62_EqOfwA"
+    },
+    "threads-c": {
+      "masterSHA256": "f69264cc64657e51d191392e2cd55af1ac9d4caa8ebf6f921f5e9966abd905ea",
+      "originalB2": false,
+      "studyPhase": 82.24203763557423,
+      "studyRollDeg": 0.0,
+      "preview": {
+        "longitude": -33.4222341591954,
+        "latitude": -17,
+        "distance": 4.35,
+        "sunLongitude": 54.57776584080459,
+        "sunLatitude": -20.79255200275672,
+        "etSec": 0.0,
+        "fov": 9.498102949430645,
+        "offsetX": 631,
+        "offsetY": -442,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": 0.0,
+        "utc": "2000-01-01T11:58:55.8Z",
+        "lightLonLat": [
+          54.57776584080459,
+          -20.79255200275672
+        ],
+        "angularErrorDeg": 1.2722218725854067e-14,
+        "rangeKm": 1373884035.4178638
+      },
+      "seasonalAlternative": null,
+      "actualPhase": 82.24203763557423,
+      "cameraKmJ2000": [
+        -186985.22907180758,
+        168433.25510984985,
+        -73468.83265510523
+      ],
+      "cameraUpJ2000": [
+        -0.12867261854636924,
+        0.27300434525781897,
+        0.9533687558897502
+      ],
+      "focalPx": 3900.0,
+      "solFovDeg": 30.219150244680932,
+      "solCanvasPx": [
+        2602,
+        2106
+      ],
+      "cropXYWH": [
+        1382,
+        287,
+        1100,
+        648
+      ],
+      "link": "/sol/s/dVPLbtswEPwX9uoYpN7SLWkdNEXSGLaLoih6oKW1RZgiVT4SC4H_vUvZaeMkhS7kzuxw9qEnUvMODCfVE3HcbMGR6ied4PdrQgxvhLekotMoi1iWFhMy8EdSRdOEFnGS5IxlLGaUJRPSC1e3pLpAbpHQJKJFHuWszGk-IVLr3Y-QSI_n-ZF7ui20lOENFCtLFkdxnDAapWVyQFXJBzDBHLgl1GOO4Q7wPAfzHPntuXK-O16nbEKsg368ZYja2vj1nVCzo8IFS_O8yMsyLaYFy2haZM8cvj9xAqXMsjgpp6yIyySKj1aE2pJqw6WFCWmEgdoJrUhFeu4tNOQQhLiE4PfY1mv98AkwJ8a2sJKlNEqSrKBlHCHVq2Vg33npRC9FqJON7ygs9g2C4lsvGrBB3bb68UtEKb3ch8DJUohe6Wa4FntozhDJ1yDtTPG1RJ9n0fu6lt5iHa_RsZQrbk4BfF-btXBz7trRA7xWEwq-i8a18z3anaaowLtegsVJ3YdMUqUM6-74fqUdl3MtlEMlhmXQ0LoBx9YFZa5Eh0NulruBVM74YGY3rB6F2oXmvqh2AaoB89k3_0yaMTROCpW6tQDlbsW2dTfKgbLCDWFJknQcwGsgGrfHq1knrBUP8AJi9Az5qKXG1pAPm01dpykZwbm2rje6Bmtn-15bb-C5FWfgSiu44z2mc7zeih28yb_CX6NbtQawTNm8qzJSlg4L3rp23Pz3KYu_vzH9DwGslj7s8vK4vmHZHrAbYQlAwQ2-T5CCJje69jbs2BhbXq6-Lb6Swx8"
+    },
+    "threads-clear": {
+      "masterSHA256": "8e76d21dacd2f0ed565b7a2909cdc80143ce580de6308d0ccb7e6d5b2d7d9487",
+      "originalB2": false,
+      "studyPhase": 79.96839232253491,
+      "studyRollDeg": 0.0,
+      "preview": {
+        "longitude": -33.4222341591954,
+        "latitude": -24,
+        "distance": 4.35,
+        "sunLongitude": 54.57776584080459,
+        "sunLatitude": -20.79255200275672,
+        "etSec": 0.0,
+        "fov": 9.498102949430644,
+        "offsetX": 622,
+        "offsetY": -519,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": 0.0,
+        "utc": "2000-01-01T11:58:55.8Z",
+        "lightLonLat": [
+          54.57776584080459,
+          -20.79255200275672
+        ],
+        "angularErrorDeg": 1.2722218725854067e-14,
+        "rangeKm": 1373884035.4178638
+      },
+      "seasonalAlternative": null,
+      "actualPhase": 79.96839232253491,
+      "cameraKmJ2000": [
+        -181480.38272359775,
+        158455.29745959368,
+        -103381.31399401023
+      ],
+      "cameraUpJ2000": [
+        -0.21463471677870238,
+        0.3492666203995288,
+        0.9121100625626368
+      ],
+      "focalPx": 3900.000000000001,
+      "solFovDeg": 30.219150244680925,
+      "solCanvasPx": [
+        2584,
+        2106
+      ],
+      "cropXYWH": [
+        1364,
+        210,
+        1100,
+        648
+      ],
+      "link": "/sol/s/dVPLbtswEPwX9qoIEvXWLWkdNEXSGLaLoih6oKW1RZgiVT4SG4H_vUvJaeMkhS7k7uxwZnf1RBrWg2akfiKW6S1YUv-MAvx-BUSzljtD6iikOY3zrAzIgT2SmoYpTUqalmkSVZQmVUAGbpuO1BdRmEZZkqZFUaSU5lUZpwERSu1--MJoOs8n8Om2UEL4N2KKVHEVp1kRF3lSpUekFewA2osDu4RmrNHMAp7noJ8jvx2T1vXTNYwDYiwM4y3HrGm0W99xOZsYLuKsKMqiqrIyLOM8ysr8GcP2J4yHVHmepFUYl6iEJpMULrek3jBhICAt19BYriSpycCcgZYcPRET4PVObb1WD58AaxJsIVrLIpqmeYlNyxDq5NKj75ywfBDc-4zHdySafZNB8q3jLRjPbjr1-IVGUXS594GTJB-9Uu3hmu-hPcsItgZhZpKtBeo8i943jXAGfbzOjlaumD4F8H2l19zOme1GDfCajUv4zlvbzfcoN_QOWT8IMDipe19J6iymAenZfqUsE3PFpUWmGG1EvnUHHFvvmZnkPQ65Xe4OpLbaeTG7w-qRy51v7gu3C5At6M-u_SdSj6FxUsjUrzlIe8u3nb2RFqTh9uCXJJ0G8DpBx-1xctZzY_gDvEjF0VnmoxIKW0M-bDZNk2VkTM6VsYNWDRgz2w_KOA3PrThLrpSEOzZgOcPrLd_Bm_or_DX6VacBbYr2XZYRsrRoeGu7cfPfhyz-_sbRfwBglHB-l5fT-vple8Bu-CUACTf4PkEIityoxhm_Y2Nsebn6tvhKjn8A"
+    },
+    "threads-wide": {
+      "masterSHA256": "61eb3e7c9415bd603a2686de622a3665eee9b9be4eaf0aeaa2a070d5436b8628",
+      "originalB2": false,
+      "studyPhase": 83.58986664305708,
+      "studyRollDeg": 0.0,
+      "preview": {
+        "longitude": -33.4222341591954,
+        "latitude": -13,
+        "distance": 4.35,
+        "sunLongitude": 54.57776584080459,
+        "sunLatitude": -20.79255200275672,
+        "etSec": 0.0,
+        "fov": 43.20389576399098,
+        "offsetX": 0,
+        "offsetY": 0,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": 0.0,
+        "utc": "2000-01-01T11:58:55.8Z",
+        "lightLonLat": [
+          54.57776584080459,
+          -20.79255200275672
+        ],
+        "angularErrorDeg": 1.2722218725854067e-14,
+        "rangeKm": 1373884035.4178638
+      },
+      "seasonalAlternative": null,
+      "actualPhase": 83.58986664305708,
+      "cameraKmJ2000": [
+        -188882.87664262563,
+        173015.59858706378,
+        -55854.88560910931
+      ],
+      "cameraUpJ2000": [
+        -0.07860657835747512,
+        0.2275229868458086,
+        0.970594815716472
+      ],
+      "focalPx": 916.7422849191458,
+      "solFovDeg": 46.72524776527523,
+      "solCanvasPx": [
+        1688,
+        792
+      ],
+      "cropXYWH": [
+        220,
+        33,
+        1248,
+        726
+      ],
+      "link": "/sol/s/dVPbbtswDP0X7dU1LN_tt3ZLsQ7tGiQZhmHYg2IzsRBZ8nRpExT591F2ujVtBwOGRR4eHZLHT6RhPWhG6idimd6CJfXPKMDnV0A0a7kzpI7COI9pnpUBObBHUsdhGkURjaoyjWiRlkkWkIHbpiP1BWJpmldFUmRVRCmNsEgotfvhC6Ppez5hT6eFEsLfQWlaJUmSF3mJr4rGR2QV7ADaiwO7hGas0cwCfs9BP0d-Oyat66djSANiLAzjKcesabRb33E5mxguaFYUZVFVWRmWNI-yMn_GsP0J4yFVnidpFdIyqdI4maRwuSX1hgkDAWm5hsZyJUlNBuYMtOToiZgAr3ca67V6-ARYk-ZhEWdxWhR5FheZ5zNOLj34zgnLB8F9m3S8RmKvbzLIvXW8BePJTacev8S4g8u9D5wU-eiVag_XfA_tWUawNQgzk2wtUOZZ9L5phDPYxuvs2MkV06cA3q_0mts5s92oAV6zcQnfeWu7-R7lhmgJw_pBgMFF3ftKUmc0DkjP9itlmZgrLi0yUWwj8pM74NZ6z8wk73HH7XJ3ILXVzovZHVaPXO78bF90uwDZgv7s2n8i9RgaF4VM_ZqDtLd829kbaUEabg_eI2k2LuB1Ih7N4-Ss58bwB3iRotFZ5qMSCkdDPmw2TZNlZEzOlbGDVg0YM9sPyjgNz6M4S66UhDs2YDnD4y3fwZv6K_wz-lWnAdsU7bssI2RpseGt7Ubjvw9Z_P2Lo_8AwCjhvJWXk3u92R5wGt4EIOEG7ycIQZEb1TjjPTbGlperb4uv5PgH"
+    },
+    "encke": {
+      "masterSHA256": "cf3f5d3d324fe72a6ee3442f52b81a691ced589c0beab5d22669e1b31b4c3404",
+      "originalB2": false,
+      "studyPhase": 42.87724341571225,
+      "studyRollDeg": 0.0,
+      "preview": {
+        "longitude": 12.156314529717122,
+        "latitude": -8,
+        "distance": 3.2,
+        "sunLongitude": 54.57776584080459,
+        "sunLatitude": -20.79255200275672,
+        "etSec": 0.0,
+        "fov": 9.14784251980172,
+        "offsetX": 0,
+        "offsetY": -1044,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": 0.0,
+        "utc": "2000-01-01T11:58:55.8Z",
+        "lightLonLat": [
+          54.57776584080459,
+          -20.79255200275672
+        ],
+        "angularErrorDeg": 1.2722218725854067e-14,
+        "rangeKm": 1373884035.4178638
+      },
+      "seasonalAlternative": null,
+      "actualPhase": 42.87724341571224,
+      "cameraKmJ2000": [
+        -192479.42110446462,
+        -6834.979110450325,
+        -9950.346205529662
+      ],
+      "cameraUpJ2000": [
+        -0.053946363673042425,
+        0.06897464334214394,
+        0.9961587666744092
+      ],
+      "focalPx": 3400.0000000000005,
+      "solFovDeg": 42.31873748437328,
+      "solCanvasPx": [
+        1640,
+        2632
+      ],
+      "cropXYWH": [
+        220,
+        0,
+        1200,
+        544
+      ],
+      "link": "/sol/s/dVPJbtswEP0X9uoI1L7cktZBUySNYbsoiqIHWhpbhClS5ZJYCPLvHUp2GyepdBHnvXmc5emJ1KwDzUj1RCzTO7Ck-kln-P6aEc0a7gypaBCWUZHmGT090YwM7JFUF3EQ0oyWeVxkZRrHSZ7PSM9t3SJGA5qGWZiHRRwVtCyiNJwRodT-h0-l0_diIh9PSyWEv4_mtKQpjeOIhkmRRvkzygo2gPaFgl1BPeZoZgG_F6BPkd-OSeu66RjghcZCP54yRE2t3eaOy_mkcBGmeV7kZZkWQRFmNC2yE4cdjhxPKbMsTsoAGymTKJ5K4XJHqi0TBmak4Rpqy5UkFemZM9CQZy_EBPh6pxFfq4dPgDlJFMRhkcd5UiRxjqNBppMrT75zwvJecN9mOF4jsdc3CGrvHG_AeHHTqscvEe7k8uADx4p89Eo1wzU_QHOGCLYBYeaSbQSWeRa9r2vhDLbxGh07uWL6GMD7ld5wu2C2HWuA12pcwnfe2HZxwHKDFBVY1wswuKh7n0mqNEQPdeywVpaJheLSolLoveUnN-DWOq_MJO9wx81qP5DKaueL2Q_rRy73frYvul2CbEB_ds2_IvUYGheFSt2Gg7S3fNfaG2lBGm4H75EkHRfwGohG8zg577gx_AFeQCE9Qz4qoXA05MN2W9dpSkZwoYzttarBmPmhV8ZpOI3iDFwrCXesx3SGx1u-hzf5V_hndOtWA7YpmndVRsrKYsM7247Gf5-y_PtH0_8QwCjhvJVXk3u92R5wGt4EIOEG7ydIwSK3qnbGe2yMrS7X35ZfyfMf"
+    },
+    "above": {
+      "masterSHA256": "1c859ffd5026d412a0e3a8796429b5e585ecf5525422545829e6df51d579c608",
+      "originalB2": false,
+      "studyPhase": 46.50771613366317,
+      "studyRollDeg": 0.0,
+      "preview": {
+        "longitude": 12.156314529717122,
+        "latitude": 0.3,
+        "distance": 8.5,
+        "sunLongitude": 54.57776584080459,
+        "sunLatitude": -20.79255200275672,
+        "etSec": 0.0,
+        "fov": 20.304662853682245,
+        "offsetX": 0,
+        "offsetY": 0,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": 0.0,
+        "utc": "2000-01-01T11:58:55.8Z",
+        "lightLonLat": [
+          54.57776584080459,
+          -20.79255200275672
+        ],
+        "angularErrorDeg": 1.2722218725854067e-14,
+        "rangeKm": 1373884035.4178638
+      },
+      "seasonalAlternative": null,
+      "actualPhase": 46.507716133663166,
+      "cameraKmJ2000": [
+        -509907.63710812334,
+        -12864.539862153397,
+        47512.67743398024
+      ],
+      "cameraUpJ2000": [
+        0.09069181153127896,
+        0.07336825130980272,
+        0.9931727417830779
+      ],
+      "focalPx": 2027.144530964576,
+      "solFovDeg": 30.201814075421208,
+      "solCanvasPx": [
+        1488,
+        1094
+      ],
+      "cropXYWH": [
+        120,
+        184,
+        1248,
+        726
+      ],
+      "link": "/sol/s/dVPLbtswEPwX9uoIpN7SLWkdNEXSGLaLoih6oKW1TZgiVT4SG4H_vUvJaeMkhS7izuxw9sEn0vAODCf1E3HcbMCR-ied4PdrQgxvhbekplHG4rgoJ-TAH0l9kUSM5UlelmmR5LRkCPTCNdvApFVcliyJy4TSPK5CktR69yMk0vF_duKOp7mWckgsGGNFWmVlnMdB4Yiqkh_ABG_gFtAMOYY7wP8ZmOfIb8-V8914jNiEWAf9cMoRtY3xqzuhpqPCBcuKoiwqvCcqWU6zMn_m8P2JEyhVnidpFbEyqdI4Ga0ItSH1mksLE9IKA40TWpGa9NxbaMkxCHEJwe_Y1Wv98AkwJ6FRTFnJUlpkacxiil2xXi0C-85LJ3opQp1suEdhsW8QFN940YIN6narH7_ElNLLfQicLIXolW4P12IP7Rki-QqknSq-kujzLHrfNNJbrOM1OpRyxc0pgPdrsxJuxt128ACv1YSC76J129ke7UYZKvCul2BxUvchk9S4RRPS8f1SOy5nWiiHSgzLoKF1BxxbF5S5Eh0OuV3sDqR2xgczu8PyUahdaO6LauegWjCfffvPpBlCw6RQqVsJUO5WbLbuRjlQVrhDWJI0GwbwGoiH7fFq2glrxQO8gBg9Qz5qqbE15MN63TRZRgZwpq3rjW7A2um-19YbeG7FGbjUCu54j-kcj7diB2_yr_BpdMutASxTtu-qDJSFw4I3bnh67H3K_O8rpv8hgNXSh11ejOsblu0BuxGWABTc4P0EKWhyrRtvw44NscXl8tv8Kzn-AQ"
+    },
+    "below": {
+      "masterSHA256": "0c19457053a4626158fdb636c4e44fe9e8e84348fe9bd7ebfbc3d7a7a62f0790",
+      "originalB2": false,
+      "studyPhase": 46.213407157318734,
+      "studyRollDeg": 0.0,
+      "preview": {
+        "longitude": 12.156314529717122,
+        "latitude": -0.3,
+        "distance": 8.5,
+        "sunLongitude": 54.57776584080459,
+        "sunLatitude": -20.79255200275672,
+        "etSec": 0.0,
+        "fov": 20.304662853682245,
+        "offsetX": 0,
+        "offsetY": 0,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": 0.0,
+        "utc": "2000-01-01T11:58:55.8Z",
+        "lightLonLat": [
+          54.57776584080459,
+          -20.79255200275672
+        ],
+        "angularErrorDeg": 1.2722218725854067e-14,
+        "rangeKm": 1373884035.4178638
+      },
+      "seasonalAlternative": null,
+      "actualPhase": 46.21340715731873,
+      "cameraKmJ2000": [
+        -510366.1915634514,
+        -13257.415879910013,
+        42182.23224540835
+      ],
+      "cameraUpJ2000": [
+        0.0802635087455096,
+        0.07310125664995794,
+        0.9940895208380663
+      ],
+      "focalPx": 2027.144530964576,
+      "solFovDeg": 30.201814075421208,
+      "solCanvasPx": [
+        1488,
+        1094
+      ],
+      "cropXYWH": [
+        120,
+        184,
+        1248,
+        726
+      ],
+      "link": "/sol/s/dVPLbtswEPwX9qoYpN7SLWkdNEXSGLaLoih6oKW1TZgiVT4SG4H_vUvJaeMkhS7i7uxwZnf5RBregeGkfiKOmw04Uv-kEX6_ImJ4K7wlNZ1kLI6LMiIH_kjqi2TCWJbHccziJEmTpIpIL1yzDUhaxmmSFVVZFkmW0jwiUuvdj1BHx__ZCTqe5lrKoa5gNEPCqshTVuQVOyKp5AcwQRq4BTRDjeEO8H8G5jny23PlfDceJywi1kE_nHLM2sb41Z1Q05HhgmVFURZVlZWTkuU0K_NnDN-fMAFS5XmSVhNWJlUaJ6MUoTakXnNpISKtMNA4oRWpSc-9hZYcAxGXEPSOTb3WD58AaxI6iSkrWUqLLEWPFDtpvVoE9J2XTvRSBJ9suEeh2TcZJN940YIN7HarH7_ElNLLfQicJIXolW4P12IP7VlG8hVIO1V8JVHnWfS-aaS36ON1drByxc0pgPdrsxJuxt120ACv2YSC76J129ke5U4yZOBdL8HipO5DJalxiSLS8f1SOy5nWiiHTAxt0NC6A46tC8xciQ6H3C52B1I744OY3WH5KNQuNPeF2zmoFsxn3_4TaYbQMClk6lYClLsVm627UQ6UFe4QliTNhgG8TsTD9ng17YS14gFepBg9y3zUUmNryIf1ummyjAzJmbauN7oBa6f7Xltv4LkVZ8mlVnDHeyzneLwVO3hTf4VPo1tuDaBN2b7LMkAWDg1v3PDy2PuQ-d9HTP8DAKulD7u8GNc3LNsDdiMsASi4wfsJQlDkWjfehh0bYovL5bf5V3L8Aw"
+    },
+    "edge": {
+      "masterSHA256": "5b797b822101a0a19c82ce7afdb90f2a0c4cedd411dd94b2e6afabb2a6ac22c3",
+      "originalB2": false,
+      "studyPhase": 46.359992883036895,
+      "studyRollDeg": 0.0,
+      "preview": {
+        "longitude": 12.156314529717122,
+        "latitude": 0,
+        "distance": 8.5,
+        "sunLongitude": 54.57776584080459,
+        "sunLatitude": -20.79255200275672,
+        "etSec": 0.0,
+        "fov": 20.304683771473254,
+        "offsetX": 0,
+        "offsetY": 0,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": 0.0,
+        "utc": "2000-01-01T11:58:55.8Z",
+        "lightLonLat": [
+          54.57776584080459,
+          -20.79255200275672
+        ],
+        "angularErrorDeg": 1.2722218725854067e-14,
+        "rangeKm": 1373884035.4178638
+      },
+      "seasonalAlternative": null,
+      "actualPhase": 46.35999288303689,
+      "cameraKmJ2000": [
+        -510143.9072622449,
+        -13061.156910138945,
+        44848.069605935845
+      ],
+      "cameraUpJ2000": [
+        0.08547883186107168,
+        0.07323575787752883,
+        0.9936447519469775
+      ],
+      "focalPx": 2027.1423982487443,
+      "solFovDeg": 30.20184439897998,
+      "solCanvasPx": [
+        1488,
+        1094
+      ],
+      "cropXYWH": [
+        120,
+        184,
+        1248,
+        726
+      ],
+      "link": "/sol/s/dVPLbtswEPwX9qoI1NOSbknroCmSxrBdFEXRAy2tbcIUqfKR2Aj8711SThsnKXQRd2aHsw8-kZb1oBlpnohlegOWND9phN-viGjWcWdIQ-MiSdNJFZEDeyTNRRYnSVHXRVZUeZ2XRT6JyMBtu_VUWk3KoirKuizzpEgKxIRSux8-k47_sxN3PM2VECFxktAqq9KyLCmlGa2OqCrYAbQ3B3YBbcjRzAL-z0A_R347Jq3rx2OcRMRYGMKpRNS02q3uuJyOChdoaVJN0H4VV0lJi6p85rD9ieMp6D_L6zipsjpPs9EKlxvSrJkwEJGOa2gtV5I0ZGDOQEeOXogJ8H7Htl6rh0-AORmNU5pUeZ7VVY13YyuNkwtPvnPC8kFwX2YSrpFY6xsEtTeOd2C8uNmqxy8pduly7wMnRz56pbrDNd9Dd4YItgJhppKtBNo8i963rXAGy3iNhkqumD4F8H6lV9zOmN0GD_BajUv4zju7ne3RblygAusHAQYHde8zSYNbFJGe7ZfKMjFTXFpUSrAM6jt3wKn1XplJ3uOMu8XuQBqrnTezOywfudz53r6odg6yA_3Zdf9M6hAKg0KlfsVB2lu-2dobaUEabg9-R_IiDOA1kIblcXLac2P4A7yAEnqGfFRCYWvIh_W6bYuCBHCmjB20asGY6X5Qxml4bsUZuFQS7tiA6QyPt3wHb_Kv8GX0y60GLFN076oEysJiwRsbXl7yPmX-9xXT_xDAKOH8Ki_G7fXL9oDd8EsAEm7wfoIUNLlWrTN-x0Jscbn8Nv9Kjn8A"
+    },
+    "crescent": {
+      "masterSHA256": "ba6497999d334f326c174236918a280d20ebc7a18bd7c74ca2b674e2f5dc7e79",
+      "originalB2": false,
+      "studyPhase": 135.0,
+      "studyRollDeg": 0.0,
+      "preview": {
+        "longitude": -77.6372641047234,
+        "latitude": 18,
+        "distance": 8.5,
+        "sunLongitude": 54.57776584080459,
+        "sunLatitude": -20.79255200275672,
+        "etSec": 0.0,
+        "fov": 20.2322138472044,
+        "offsetX": 0,
+        "offsetY": 0,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": 0.0,
+        "utc": "2000-01-01T11:58:55.8Z",
+        "lightLonLat": [
+          54.57776584080459,
+          -20.79255200275672
+        ],
+        "angularErrorDeg": 1.2722218725854067e-14,
+        "rangeKm": 1373884035.4178638
+      },
+      "seasonalAlternative": null,
+      "actualPhase": 134.99999999999997,
+      "cameraKmJ2000": [
+        -3683.014550063247,
+        497283.7146179797,
+        122980.04660743802
+      ],
+      "cameraUpJ2000": [
+        0.0922137676728341,
+        -0.23840472200056595,
+        0.9667780560084168
+      ],
+      "focalPx": 2034.5573973940789,
+      "solFovDeg": 30.20179986039506,
+      "solCanvasPx": [
+        1488,
+        1098
+      ],
+      "cropXYWH": [
+        120,
+        186,
+        1248,
+        726
+      ],
+      "link": "/sol/s/dVPJbtswEP0X9qoalGRquyWtg6ZIGsN2URRFD7Q0tglTpMolsVHk3zuknDZOUuiimXnvzcrfpOU9GE6a38RxswVHmh80we9nQgzvhLekoROWZllZJeTIH0iTTlhZZTSbMsZyVqRZmZBBuHYXkNk0m-ZZVbA6L8qaZUiSWu-_ById_-cn7GgttJSBSGvKCiRVDEmsotkjqkp-BBNqA7eENnIMd4D_czBPnl-eK-f70ZykCbEOhmgVGLWt8etboWajwvuUlWVV1jWrJlVaUFYVTxh-OGECpC6KfFpP0iqvp1k-liLUljQbLi0kpBMGWie0Ig0ZuLfQkccgxCWEesepXun7j4CcHOdCU0xaFTSvGQ0pvVoG8K2XTgxShDbTmEZhr68iqL31ogMbxO1OP3zOKKUXh-A4VRS8l7o7XokDdGcRydcg7UzxtcQyz7x3bSu9xTZeRmMnl9ycHJhfm7Vwc-52sQZ4qSYUfBOd280P8UJQgfeDBIuLugtM0uARJaTnh5V2XM61UA6VUmyDhskdcWt9UOZK9Ljjbrk_ksYZH4rZH1cPQu3DbJ91uwDVgfnku39FmuiKi0Klfi1AuRux3blr5UBZ4Y7hRqYsLuBlIIvH49WsF9aKe3gWSulZ5IOWGkdD3m02bcsYicG5tm4wugVrZ4dBW2_gaRRnwZVWcMsHpHM0b8QeXvEv8WX0q50BbFN2b6pEyNJhw1sXX176NmTx9xHT_wDAaunDKS_H6w3Hdo_TCEcACq4xP0EIFrnRrbfhxqJvebH6uvhCHv8A"
+    },
+    "quarter": {
+      "masterSHA256": "f1443297a1a18aeebe23d757613d514de9ad5039bc8d31a73b2ec035b519741c",
+      "originalB2": false,
+      "studyPhase": 94.99999999999997,
+      "studyRollDeg": 0.0,
+      "preview": {
+        "longitude": -48.21364175648495,
+        "latitude": -18,
+        "distance": 8.5,
+        "sunLongitude": 54.57776584080459,
+        "sunLatitude": -20.79255200275672,
+        "etSec": 0.0,
+        "fov": 20.2322138472044,
+        "offsetX": 0,
+        "offsetY": 0,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": 0.0,
+        "utc": "2000-01-01T11:58:55.8Z",
+        "lightLonLat": [
+          54.57776584080459,
+          -20.79255200275672
+        ],
+        "angularErrorDeg": 1.2722218725854067e-14,
+        "rangeKm": 1373884035.4178638
+      },
+      "seasonalAlternative": null,
+      "actualPhase": 94.99999999999997,
+      "cameraKmJ2000": [
+        -266845.4739352137,
+        404486.27299031906,
+        -166171.89078388756
+      ],
+      "cameraUpJ2000": [
+        -0.07937282066588724,
+        0.3335558744834528,
+        0.9393830070515009
+      ],
+      "focalPx": 2034.5573973940789,
+      "solFovDeg": 30.20179986039506,
+      "solCanvasPx": [
+        1488,
+        1098
+      ],
+      "cropXYWH": [
+        120,
+        186,
+        1248,
+        726
+      ],
+      "link": "/sol/s/dVPJbtswEP0X9qoIpHbplrQOmiJpDNtFURQ90NLYJkyRKpfERuB_71B22jhJoQtne_Nm5umJtLwHw0nzRBw3a3Ck-Ukj_H5FxPBOeEsaGucsScoqInv-SJokZnlalzQrWFLUZcLKiAzCtRvSXNA4TWmaZ1mR1VnNWJZERGq9_REK6fE9PeaerJmWMrRgrCzqqsrqoipYndDigKiS78EEbuDm0I41hjvA9xTMs-e358r5_mjGLCLWwTBaBUZta_zyTqjJEeGC5WVZlXWdV3HFCppXxXMO351yQkpdFGlWx6xK6yxJj1SEWpNmxaWFiHTCQOuEVqQhA_cWOnIIQFxC4Hvc6rV--ARYk9I4oQybVgVN65yGll7NQ_Kdl04MUoQx2dhG4axvIoi99qIDG8DtRj9-SSill7vgODEK3ivd7a_FDrqziORLkHai-FIizTPvfdtKb3GM19FxkituTg7sr81SuCl3m5EDvEYTCr6Lzm2mO6Qb54jA-0GCxUPdh0rSoIgi0vPdQjsup1ooh0gMx6Bhc3u8Wh-QuRI93ribb_ekccYHMtv94lGobdjti2lnoDown333j6QZXeOhEKlfClDuVqw37kY5UFa4fdBIlo8HeB1IRvF4NemFteIBXoQYPYt81FLjasiH1apt85yMwam2bjC6BWsnu0Fbb-B5FWfBhVZwxwcs52jeii28qb_CP6NfbAzgmLJ7F2VMmTsceO02o_DfT5n9_YnpfxLAaumDlOdH9QaxPeA2gghAwQ32J5iCJFe69TZobPTNLxffZl_J4Q8"
+    },
+    "dec-south": {
+      "masterSHA256": "a0ad7aadfbe512d4d9b7032d0872cd48bc03b09ddba1c772383b74ce4c3acfb8",
+      "originalB2": false,
+      "studyPhase": 95.85590557077366,
+      "studyRollDeg": 0,
+      "preview": {
+        "longitude": 14,
+        "latitude": 10,
+        "distance": 8.5,
+        "sunLongitude": 106,
+        "sunLatitude": -24,
+        "etSec": 959669727.0,
+        "fov": 20.2322138472044,
+        "offsetX": 0,
+        "offsetY": 0,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": 959669727.0,
+        "utc": "2030-05-30T18:54:17.8Z",
+        "lightLonLat": [
+          106.00009870209136,
+          -24.00046031797328
+        ],
+        "angularErrorDeg": 0.0004690661237508696,
+        "rangeKm": 1360740701.4778278
+      },
+      "seasonalAlternative": {
+        "etSec": 147466932.7,
+        "utc": "2004-09-03T07:01:08.5Z",
+        "lightLonLat": [
+          105.99982766779924,
+          -23.998708137968862
+        ],
+        "angularErrorDeg": 0.0013014196095077963,
+        "rangeKm": 1353419224.106058
+      },
+      "actualPhase": 95.85606171787859,
+      "cameraKmJ2000": [
+        -406401.3877014724,
+        294447.5855774719,
+        102797.27966203628
+      ],
+      "cameraUpJ2000": [
+        0.2267120238900695,
+        -0.026986486926980455,
+        0.973587894207302
+      ],
+      "focalPx": 2034.5573973940789,
+      "solFovDeg": 30.20179986039506,
+      "solCanvasPx": [
+        1488,
+        1098
+      ],
+      "cropXYWH": [
+        120,
+        186,
+        1248,
+        726
+      ],
+      "link": "/sol/s/dVPbbtswDP0X7dULJN_tt3ZLsQ7tGiQZhmHYg2IziRBZ8nRpYwz991F2ujVtB7-YPOTh4UW_ScM7MJzUv4njZgeO1D9ohN_PiBjeCm9JTWcZi-OijMjAH0gdo5lmVZ5WcRJntEiKiPTCNfsQGdOYJmVB44LlacowR2p9-B7y6PS_OIVO1lJLGfIYY0kV0zyhOUtYVZWPSCr5ACZIA7eChtQVVs2rIi5mNKhzgN4FmBFDzy_PlfPdZM5YRKyDfrRyRG1j_OZWqPnE9Z5lRVEWVZWVs5LlNCvzpxh-PMWEEKyYpNWMlUmVxskkSqgdqbdcWohIKww0TmhFatJzb6Elj4GISwjKp_Fe6fuPgDlJGBDDomVOkyqjoaRXqxB866UTvRShYTaWUdj1KwS5d160YAO53euHzzGl9OIYHCdFwXup2-FKHKE9QyTfgLRzxTcSZZ5575pGeottvETHTi65OTmwvjYb4Rbc7UcN8JJNKPgmWrdfHFHuLEMG3vUSLC7qLmSSGq8pIh0_rrXjcqGFcsjEsA0aJjfg1rrAzJXocMft6jCQ2hkfxByG9YNQhzDbZ90uQbVgPvn2n0gzusZFIVO3EaDcjdjt3bVyoKxwQ7iRNBsX8BKIx-Pxat4Ja8U9PIMYPUM-aKlxNOTddts0WUZGcKGt641uwNr5sdfWG3gaxRm41gpueY_pHM0bcYBX-Zf4Rrr13gC2Kds3WcaQlcOGd258guztkOXf10z_EwBWSx9OeTVdbzi2e5xGOAJQcI31CYagyK1uvA03NvpWF-uvyy_k8Q8"
+    },
+    "equinox": {
+      "masterSHA256": "12cc013d1a11b6dcc5c1f33eccf8f35173321db0f39d6cdd4105c9c4248bde00",
+      "originalB2": false,
+      "studyPhase": 91.96960343928514,
+      "studyRollDeg": 0,
+      "preview": {
+        "longitude": 14,
+        "latitude": 10,
+        "distance": 8.5,
+        "sunLongitude": 106,
+        "sunLatitude": 0,
+        "etSec": 303224897.4,
+        "fov": 20.2322138472044,
+        "offsetX": 0,
+        "offsetY": 0,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": 303224897.4,
+        "utc": "2009-08-11T01:07:11.2Z",
+        "lightLonLat": [
+          106.00023096518179,
+          0.00022703114834773111
+        ],
+        "angularErrorDeg": 0.00032386425786377025,
+        "rangeKm": 1411050702.3079507
+      },
+      "seasonalAlternative": {
+        "etSec": 303224897.4,
+        "utc": "2009-08-11T01:07:11.2Z",
+        "lightLonLat": [
+          106.00023096518179,
+          0.00022703114834773111
+        ],
+        "angularErrorDeg": 0.00032386425786377025,
+        "rangeKm": 1411050702.3079507
+      },
+      "actualPhase": 91.96979144453383,
+      "cameraKmJ2000": [
+        -50888.23787088284,
+        -492828.7704805707,
+        130226.49314561723
+      ],
+      "cameraUpJ2000": [
+        0.10432293037610259,
+        0.24399722247428474,
+        0.964148371166273
+      ],
+      "focalPx": 2034.5573973940789,
+      "solFovDeg": 30.20179986039506,
+      "solCanvasPx": [
+        1488,
+        1098
+      ],
+      "cropXYWH": [
+        120,
+        186,
+        1248,
+        726
+      ],
+      "link": "/sol/s/dVPLbtswEPwX9uoIpN7SLWkdNEXSGLaLoih6oKW1TZgiVT4SG4H_vUvJaeMkhS7iznB29sEn0vAODCf1E3HcbMCR-ied4PdrQgxvhbekplHG4rgoJ-TAH0l9waK8SPKyYqwokizOsmRCeuGabaDGWUETllRxkaQxowliUuvdj3CTjv-zE3c8zbWUKEojWpRFxVKax0WWVrSojigr-QFMcAduAQ2pE5rEcVpWRZQGgw4wOgMzYCj423PlfDceIzYh1kE_nHJEbWP86k6o6ah1wbIi5KyyMipZTrMyf-bw_YkTKFWeJ2kVsTKp0jgZTQm1IfWaSwsT0goDjRNakZr03FtoyTEIcQnB-djha_3wCTahgCimDJOWOU2qjIaUXi0C-c5LJ3opQsFsSKOw6jcIam-8aMEGcbvVj19iSunlPgROjkL0SreHa7GH9gyRfAXSThVfSbR5Fr1vGuktlvEaHSq54uYUwPzarISbcbcdPMBrNaHgu2jddrZHu1GGCrzrJVgc1H24SWpcqAnp-H6pHZczLZRDJYZl0NC5A06tC8pciQ5n3C52B1I744OZ3WH5KNQu9PZFtXNQLZjPvv1n0gyhYVCo1K0EKHcrNlt3oxwoK9wh7EiaDQN4DcTD8ng17YS14gFeQIyeIR-11Nga8mG9bposIwM409b1Rjdg7XTfa-sNPLfiDFxqBXe8x-scj7diB2_uX-Ej6ZZbA1imbN9VGSgLhwVv3PAI2fuU-d8HTf9DAKulD6u8GLc3LNsDdiMsASi4wfwEKWhyrRtvw44NscXl8tv8Kzn-AQ"
+    },
+    "dec-north": {
+      "masterSHA256": "d600e033140c9c719e65279603021230a80878b9cc995cdf316d233c850d2a69",
+      "originalB2": false,
+      "studyPhase": 87.75164291372872,
+      "studyRollDeg": 0,
+      "preview": {
+        "longitude": 14,
+        "latitude": 10,
+        "distance": 8.5,
+        "sunLongitude": 106,
+        "sunLatitude": 24,
+        "etSec": -1236974545.0,
+        "fov": 20.2322138472044,
+        "offsetX": 0,
+        "offsetY": 0,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": -1236974545.0,
+        "utc": "1960-10-20T15:56:53.8Z",
+        "lightLonLat": [
+          106.00028675523633,
+          24.000102939672644
+        ],
+        "angularErrorDeg": 0.00028146337072222465,
+        "rangeKm": 1502719715.1246994
+      },
+      "seasonalAlternative": {
+        "etSec": 476936465.8,
+        "utc": "2015-02-11T14:19:58.6Z",
+        "lightLonLat": [
+          105.99997879335159,
+          24.000582720114636
+        ],
+        "angularErrorDeg": 0.0005830420676308723,
+        "rangeKm": 1490238944.5184462
+      },
+      "actualPhase": 87.75188315649122,
+      "cameraKmJ2000": [
+        476377.52634677634,
+        185132.35157928802,
+        34917.24608913697
+      ],
+      "cameraUpJ2000": [
+        -0.07721177505351812,
+        0.010646064564360541,
+        0.9969578742867606
+      ],
+      "focalPx": 2034.5573973940789,
+      "solFovDeg": 30.20179986039506,
+      "solCanvasPx": [
+        1488,
+        1098
+      ],
+      "cropXYWH": [
+        120,
+        186,
+        1248,
+        726
+      ],
+      "link": "/sol/s/dVPJbtswEP0X9qoK1L7cktZBUySNYbsoiqIHWhrbhClS5ZJYKPLvHdJOGycpdNHMm3nzZuFv0rEBNCPtb2KZ3oIl7Q8a4fczIpr13BnS0rhI0rSqIzKxB29mFS3LNG3SmtK8pGlERm67nYdoWadJVqZFSWmW5AgJpfbfQ97xf34KPVoLJQRp32NiVjWUVlXV1HWTVfkjkgo2gfbSwC6hw7Akzcqmyou8iKnXZwH9c9ABRc8vx6R1w9GMk4gYC2OwSkRNp936lsvZE1tRVXXVNEUd10lJi7p8imGHU4wPacoyy5s4qbMmT7OjLC63pN0wYSAiPdfQWa4kacnInIGePHoiJsBrPw74St1_BMzJaJzSBIvWJc2agvqSTi598K0Tlo-C-5aTUEZi368Q5N463oPx5GanHj6nlNKLg3ecFHnvpeqnK36A_gwRbA3CzCRbC5R55r3rOuEMtvESDZ1cMn1yYH2l19zOmd0FDfCSjUv4xnu7mx9QblwgAxtGAQYXdeczSYv3FJGBHVbKMjFXXFpkSrAN6ic34dYGz8wkH3DH_XI_kdZq58Xsp9UDl3s_22fdLkD2oD-5_p9IHVxhUcg0rDlIe8O3O3stLUjD7eRvJC_CAl4CaTgeJ2cDN4bfwzMooWfIByUUjoa822y6rihIAOfK2FGrDoyZHUZlnIanUZyBKyXhlo2YztC84Xt4lX-Jr2RY7TRgm6J_kyWELC02vLXhESZvhyz-vmf6nwAwSjh_ysvj9fpju8dp-CMACddYn2AIityozhl_Y8G3vFh9XXwhj38A"
+    },
+    "full": {
+      "masterSHA256": "0c8263ca1d9cfa492d0a593a61f3a1579338ced7d1126b5efd24e4ada7cceeb9",
+      "originalB2": false,
+      "studyPhase": 0.0,
+      "studyRollDeg": 0,
+      "preview": {
+        "longitude": 14,
+        "latitude": 0,
+        "distance": 8.5,
+        "sunLongitude": 14,
+        "sunLatitude": 0,
+        "etSec": -625787541.6,
+        "fov": 16.15461578512441,
+        "offsetX": 0,
+        "offsetY": 0,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": -625787541.6,
+        "utc": "1980-03-03T14:06:47.2Z",
+        "lightLonLat": [
+          13.999961603242376,
+          -0.0005067682893661654
+        ],
+        "angularErrorDeg": 0.0005082208280887052,
+        "rangeKm": 1411930361.020348
+      },
+      "seasonalAlternative": {
+        "etSec": 303234701.5,
+        "utc": "2009-08-11T03:50:35.3Z",
+        "lightLonLat": [
+          14.000166909528291,
+          0.0019695644152557565
+        ],
+        "angularErrorDeg": 0.001976624085774821,
+        "rangeKm": 1411055755.6731265
+      },
+      "actualPhase": 0.0005082208280881022,
+      "cameraKmJ2000": [
+        508694.5232930383,
+        -44984.91929443554,
+        -40434.98845976845
+      ],
+      "cameraUpJ2000": [
+        0.08545926121188475,
+        0.07323745625960094,
+        0.9936463101495129
+      ],
+      "focalPx": 3495,
+      "solFovDeg": 30.229845799083392,
+      "solCanvasPx": [
+        1232,
+        1888
+      ],
+      "cropXYWH": [
+        120,
+        448,
+        992,
+        992
+      ],
+      "link": "/sol/s/dVNdb9MwFP0v5jVEjhOnSd426MTQxqq2CCHEg5vctlYdO_hja4X237lOO1i3obzE95x7fO6Hf5NW9GAFaX4TL-wGPGl-0AS_nwmxopPBkYamPGNsUiXkIB5I856mtKoYZWVRlBmvWVnVCRmkb7dHcFLTLK8ZzVlRMc4nCVHG7L7HXHr8nx3Jp9PcKHWSpbycVBxVs5xSxh5RV4kD2OgP_AJa5JWMT6oJL7K0jB49YHgGdgRR8VcQ2of-eEyzhDgPw3gqEXWtDatbqacnsYxPUKyueZVWWUl5VT5xxP7EiZS6LPOiTrMqrwuWH11JvSHNWigHCemkhdZLo0lDBhEcdOQxCgkF0fqxyVfm_iNgTk5Txuqq4HgvrXJsFVKDXkT2bVBeDkrGkrPxHo11v0JQfBNkBy6qu615-MwopRf7GDhZitFL0x2u5B66M0SJFSg31WKl0OdZ9K5tVXBYx0t0LOVS2FMA7zd2Jf1M-O3oAV6qSQ3fZOe3sz3aTTkqiH5Q4HBSdzGTNLhUCenFfmm8UDMjtUelDMugsXUHHFsflYWWPQ65W-wOpPE2RDO7w_JB6l1s7rNq56A7sJ9C98-kHUPjpFCpX0nQ_kZutv5ae9BO-kNckoKPA3gJsHF7gp720jl5D8-gjJ4hH4wy2Brybr1uW87JCM6M84M1LTg33Q_GBQtPrTgDl0bDrRgwXeDxRu7gVf4lPpN-ubWAZaruTZWRsvBY8MZvx81_mzL_-6jpfwjgjApxlxfH9Y3Ldo_diEsAGq7xfoIUNLk2bXBxx8bY4mL5df6FPP4B"
+    },
+    "side": {
+      "masterSHA256": "52375f17780e5ea4f1f589c163aa9bfc8cbb54efcedbf337abfb8b1d9e5f6e18",
+      "originalB2": false,
+      "studyPhase": 95.0,
+      "studyRollDeg": 0,
+      "preview": {
+        "longitude": 14,
+        "latitude": 0,
+        "distance": 8.5,
+        "sunLongitude": 109,
+        "sunLatitude": 0,
+        "etSec": 303224577.7,
+        "fov": 16.15461578512441,
+        "offsetX": 0,
+        "offsetY": 0,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": 303224577.7,
+        "utc": "2009-08-11T01:01:51.5Z",
+        "lightLonLat": [
+          109.0002432532435,
+          0.0001702090050222823
+        ],
+        "angularErrorDeg": 0.00029688928215599144,
+        "rangeKm": 1411050537.5247698
+      },
+      "seasonalAlternative": {
+        "etSec": 303224577.7,
+        "utc": "2009-08-11T01:01:51.5Z",
+        "lightLonLat": [
+          109.0002432532435,
+          0.0001702090050222823
+        ],
+        "angularErrorDeg": 0.00029688928215599144,
+        "rangeKm": 1411050537.5247698
+      },
+      "actualPhase": 95.00024325322136,
+      "cameraKmJ2000": [
+        -85845.92185995025,
+        -503072.7437054705,
+        44463.93510099375
+      ],
+      "cameraUpJ2000": [
+        0.08548831511391136,
+        0.0732349335783987,
+        0.9936439968533761
+      ],
+      "focalPx": 3495,
+      "solFovDeg": 30.229845799083392,
+      "solCanvasPx": [
+        1232,
+        1888
+      ],
+      "cropXYWH": [
+        120,
+        448,
+        992,
+        992
+      ],
+      "link": "/sol/s/dVPLbtswEPwX9qoIpGQ9b0nroCmSxrBdFEXRAy2tbcIUqfKR2Aj8711KThsnKXQRd2eHM7vLJ9LwDgwn9RNx3GzAkfonjfD7FRHDW-EtqWmcsSQpyogc-COpL1hcpFXJWMZoVpZ5UVYR6YVrtgFKy7zC8KQskpzmkywiUuvdj1BIx__ZCTqe5lpK5MTCIqEsnUxYnqcVLcv0iKySH8AEceAW0JA6pWmSTLKiiIugzwFGZ2CGHBL-9lw5343HmEXEOuiHU45Z2xi_uhNqOnJdMOQpi6rKyrhkOYrOnzF8f8IESIWCJlXMyrSaJOkoSqgNqddcWohIKww0TmhFatJzb6Elx0DEJQTlY4Ov9cMn2AQDcZJUJVqo0GSaVglCvVoE9J2XTvRSBMdsuEeh7TcZJN940YIN7HarH78klNLLfQicJIXolW4P12IP7VlG8hVIO1V8JVHnWfS-aaS36ON1drByxc0pgPdrsxJuxt120ACv2YSC76J129ke5ca4ApZ3vQSLk7oPlaTGhYpIx_dL7bicaaEcMjG0QUPrDji2LjBzJToccrvYHUjtjA9idoflo1C70NwXbuegWjCffftPpBlCw6SQqVsJUO5WbLbuRjlQVrhDWJKwoTiA14lk2B6vpp2wVjzAixSjZ5mPWmpsDfmwXjdNlpEhOdPW9UY3YO1032vrDTy34iy51ArueI_lHI-3Ygdv6q_wlXTLrQG0Kdt3WQbIwqHhjRseIXsfMv_7oOl_AGC19GGXF-P6hmV7wG6EJQAFN3g_QQiKXOvG27BjQ2xxufw2_0qOfwA"
+    },
+    "thin": {
+      "masterSHA256": "569658e5380f193c62a534b892cc3b6205b63c1c5d1b765267cecf52728ad98a",
+      "originalB2": false,
+      "studyPhase": 134.99999999999997,
+      "studyRollDeg": 0,
+      "preview": {
+        "longitude": 14,
+        "latitude": 0,
+        "distance": 8.5,
+        "sunLongitude": 149,
+        "sunLatitude": 0,
+        "etSec": -1555092705.9,
+        "fov": 16.15461578512441,
+        "offsetX": 0,
+        "offsetY": 0,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": -1555092705.9,
+        "utc": "1950-09-21T17:47:32.9Z",
+        "lightLonLat": [
+          149.000403676114,
+          3.735286381446378e-05
+        ],
+        "angularErrorDeg": 0.00040540059380098526,
+        "rangeKm": 1410779534.83701
+      },
+      "seasonalAlternative": {
+        "etSec": 303220315.1,
+        "utc": "2009-08-10T23:50:48.9Z",
+        "lightLonLat": [
+          148.99978150364635,
+          -0.0005874090097702462
+        ],
+        "angularErrorDeg": 0.0006267296078185048,
+        "rangeKm": 1411048340.4562395
+      },
+      "actualPhase": 135.00040367610183,
+      "cameraKmJ2000": [
+        -389200.16378882027,
+        -328068.9397218862,
+        57643.322080817474
+      ],
+      "cameraUpJ2000": [
+        0.08543020010214401,
+        0.0732399714596549,
+        0.9936486237554484
+      ],
+      "focalPx": 3495,
+      "solFovDeg": 30.229845799083392,
+      "solCanvasPx": [
+        1232,
+        1888
+      ],
+      "cropXYWH": [
+        120,
+        448,
+        992,
+        992
+      ],
+      "link": "/sol/s/dVNdb9swDPwv2qtnSLblr7d2S7EO7RokGYZh2INiM4kQWfIkuU1Q5L-PctKuaTv4xeIdj0eKeiSN6MAKUj8SL-waPKl_0Qi_3xGxopWDIzWNOUuSoozIXjyQ-mMSZxlLWF7kvEoY46yISC99swlUxpIiT9I0zbK05JxmEVHGbH-GTHr8n564x9PMKBUSKaVVWtGipLzKeJ7zhB1QV4k92GAP_BwarM44qlZJQXlcBY8eMD4FO6Ko-WcQ2g_d8RiziDgP_XjKEXWNHZa3Uk-e1YqiLKqKl3HJcsrL_IkjdidOoFR5nmZVzMq0ypL0aEvqNalXQjmISCstNF4aTWrSi8FBSw5BSCgI3o9DvjL3nwFzUhonSVVmHOvSMk2rBKmDngf27aC87JUMPbOxjsbG3yAovh5kCy6ou415-Jrg_C52IXCyFKKXpt1fyR20Z4gSS1BuosVSoc-z6F3TqMFhH6_RsZVLYU8BrG_sUvqp8JvRA7xWkxp-yNZvpju0G3NUEF2vwOFN3YVMUuNSRaQTu4XxQk2N1B6VGLZBw-j2eG1dUBZadnjJ7Xy7J7W3QzCz3S8epN6G4b7odga6BftlaP-ZtGNovClU6pYStL-R642_1h60k34fliTj4wW8BpJxewY96aRz8h5eQIyeIZ-MMjga8mG1ahrOyQhOjfO9NQ04N9n1xg0WnkZxBi6MhlvRY7rA443cwpv8S3wo3WJjAdtU7bsqI2XuseG1Pz7E9ymz50dN_0MAZ9QQdnl-XN-wbPc4jbAEoOEa6xOkoMmVaQYXdmyMzS8W32ffyOEv"
+    },
+    "sliver": {
+      "masterSHA256": "ea5f4953df19bfc3f8d43b89ec9446a9a85956bd8eb7f55687f7fe134bf48459",
+      "originalB2": false,
+      "studyPhase": 154.99999999999997,
+      "studyRollDeg": 0,
+      "preview": {
+        "longitude": 14,
+        "latitude": 0,
+        "distance": 8.5,
+        "sunLongitude": 169,
+        "sunLatitude": 0,
+        "etSec": -1555094837.2,
+        "fov": 16.15461578512441,
+        "offsetX": 0,
+        "offsetY": 0,
+        "display": "shipped",
+        "layer": "all"
+      },
+      "real": {
+        "etSec": -1555094837.2,
+        "utc": "1950-09-21T17:12:01.6Z",
+        "lightLonLat": [
+          169.00017262792872,
+          -0.0003414530902304532
+        ],
+        "angularErrorDeg": 0.00038261026462926536,
+        "rangeKm": 1410778434.590796
+      },
+      "seasonalAlternative": {
+        "etSec": 303218183.8,
+        "utc": "2009-08-10T23:15:17.6Z",
+        "lightLonLat": [
+          168.99955062685635,
+          -0.0009662189143964328
+        ],
+        "angularErrorDeg": 0.001065605561518516,
+        "rangeKm": 1411047241.926295
+      },
+      "actualPhase": 155.00017262574679,
+      "cameraKmJ2000": [
+        -478667.5951173491,
+        -174326.48380482403,
+        54003.33057154871
+      ],
+      "cameraUpJ2000": [
+        0.08543020003549652,
+        0.07323997146541382,
+        0.993648623760754
+      ],
+      "focalPx": 3495,
+      "solFovDeg": 30.229845799083392,
+      "solCanvasPx": [
+        1232,
+        1888
+      ],
+      "cropXYWH": [
+        120,
+        448,
+        992,
+        992
+      ],
+      "link": "/sol/s/dVPLbtswEPwX9uoK1IN63ZLWQVMkjWG7KIqiB1pa24QpUuUjsRH437uUnDROUugi7uzOziyXj6ThHRhO6kfiuNmAI_UvOsHv94QY3gpvSU0jFidJUU7IgT-Q-mMSFVWSpnFR5FVRVqzMJqQXrtmG1JiyPM4SRpOcphljiEmtdz9DJR3_Z6fc8TTXUoZCmlasymicZnGaFxkr2RFpJT-ACerALaDB5jFjjFZZmRZREiQ6wPgMzIAi5R_PlfPdeIziCbEO-uGUI2ob41e3Qk2f2YqiLCr0EJVxTlmZP-Xw_SknpFR5nmZVFJdplSXpKEuoDanXXFqYkFYYaJzQitSk595CS46BiEsI2scZX-n7z4A1KY2SpCozhn1pmaYV-rBeLUL2rZdO9FIEz_HQR6HxNwiSb7xowQZ2u9UPXxNK6cU-BE6SQvRSt4crsYf2DJF8BdJOFV9J1HkWvWsa6S36eI0OVi65OQWwvzYr4WbcbQcN8JpNKPghWred7VFuxJCBd70Eizd1FypJjTs1IR3fL7XjcqaFcsgUow0aRnfAa-sCM1eiw0tuF7sDqZ3xQczusHwQaheG-8LtHFQL5otv_4k0Q2i4KWTqVgKUuxGbrbtWDpQV7hCWJGPDBbwGkmF7vJp2wlpxDy-gmJ4hn7TUOBryYb1uGsbIAM60db3RDVg73ffaegNPozgDl1rBLe-xnOPxRuzgTf0lvpNuuTWANmX7LsuQsnBoeOPGd_h-yvz5TdP_JIDV0oddXozrG5btHqcRlgAUXGN_gikocq0bb8OODbHFxfL7_Bs5_gU"
+    }
+  }
+}

@@ -85,6 +85,9 @@ for (const path of [
   '/static/textures/planets/jupiter-2019/medium/optics.jpg',
   '/static/textures/planets/jupiter-2019/preview/color.jpg',
   '/static/textures/planets/jupiter-2019/preview/optics.jpg',
+  ...['preview', 'medium', 'full'].flatMap((level) =>
+    ['color.jpg', 'optics.jpg', 'rings.png'].map((file) => `/static/textures/planets/saturn-2025/${level}/${file}`),
+  ),
   '/static/textures/planets/saturn-ring-coverage.png',
   '/static/textures/planets/uranus-ring-coverage.png',
   ...[

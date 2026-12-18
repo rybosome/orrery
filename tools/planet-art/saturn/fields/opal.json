@@ -1,0 +1,146 @@
+{
+  "notes": {
+    "hlsp_opal_hst_wfc3-uvis_saturn-2025_all_v1_readme.txt": {
+      "sha256": "31059e9f106905f1ca34c924e005c3094e7c33e94d19a1f5178fcb7f186ca3ca",
+      "url": "https://archive.stsci.edu/missions/hlsp/opal/cycle32/saturn/hlsp_opal_hst_wfc3-uvis_saturn-2025_all_v1_readme.txt"
+    },
+    "hlsp_opal_hst_wfc3-uvis_saturn-2019_all_v4_readme.txt": {
+      "sha256": "718c5dfc9463377cb56dfafb5abfed2dfe48b6d96238b58b3de6ba41acb2a874",
+      "url": "https://archive.stsci.edu/hlsps/opal/cycle26/saturn/hlsp_opal_hst_wfc3-uvis_saturn-2019_all_v4_readme.txt"
+    }
+  },
+  "fits": {
+    "hlsp_opal_hst_wfc3-uvis_saturn-2025a_f395n_v1_globalmap.fits": {
+      "url": "https://archive.stsci.edu/missions/hlsp/opal/cycle32/saturn/hlsp_opal_hst_wfc3-uvis_saturn-2025a_f395n_v1_globalmap.fits",
+      "k": 0.4,
+      "scale": 0.00231,
+      "sha256": "d82e7b3642d5d236b1aa07db7e973178891f7ceef02270a2bc562a3f75751493",
+      "notes": "hlsp_opal_hst_wfc3-uvis_saturn-2025_all_v1_readme.txt",
+      "start": 60916.25059914,
+      "end": 60916.57871263,
+      "width": 1800,
+      "height": 900,
+      "id": "2025a_f395n"
+    },
+    "hlsp_opal_hst_wfc3-uvis_saturn-2025a_f467m_v1_globalmap.fits": {
+      "url": "https://archive.stsci.edu/missions/hlsp/opal/cycle32/saturn/hlsp_opal_hst_wfc3-uvis_saturn-2025a_f467m_v1_globalmap.fits",
+      "k": 0.86,
+      "scale": 0.00507,
+      "sha256": "d1e3c447ccba12b3ed3a92e9cde50024883fc7802b8599e5f6a7f2d29228b25a",
+      "notes": "hlsp_opal_hst_wfc3-uvis_saturn-2025_all_v1_readme.txt",
+      "start": 60916.26189543,
+      "end": 60916.58962671,
+      "width": 1800,
+      "height": 900,
+      "id": "2025a_f467m"
+    },
+    "hlsp_opal_hst_wfc3-uvis_saturn-2025a_f502n_v1_globalmap.fits": {
+      "url": "https://archive.stsci.edu/missions/hlsp/opal/cycle32/saturn/hlsp_opal_hst_wfc3-uvis_saturn-2025a_f502n_v1_globalmap.fits",
+      "k": 0.65,
+      "scale": 0.00285,
+      "sha256": "a24de5c3114451d40fd161d65c10ce1e0d13179478ee30367770b3b8d599cfbe",
+      "notes": "hlsp_opal_hst_wfc3-uvis_saturn-2025_all_v1_readme.txt",
+      "start": 60916.24804136,
+      "end": 60916.57595782,
+      "width": 1800,
+      "height": 900,
+      "id": "2025a_f502n"
+    },
+    "hlsp_opal_hst_wfc3-uvis_saturn-2025a_f631n_v1_globalmap.fits": {
+      "url": "https://archive.stsci.edu/missions/hlsp/opal/cycle32/saturn/hlsp_opal_hst_wfc3-uvis_saturn-2025a_f631n_v1_globalmap.fits",
+      "k": 0.8,
+      "scale": 0.00362,
+      "sha256": "6b893f4225a6982a45ff890815471e3b533a1d4e1333e9fac22fd8f809567cd4",
+      "notes": "hlsp_opal_hst_wfc3-uvis_saturn-2025_all_v1_readme.txt",
+      "start": 60916.24547173,
+      "end": 60916.57329596,
+      "width": 1800,
+      "height": 900,
+      "id": "2025a_f631n"
+    },
+    "hlsp_opal_hst_wfc3-uvis_saturn-2025a_f763m_v1_globalmap.fits": {
+      "url": "https://archive.stsci.edu/missions/hlsp/opal/cycle32/saturn/hlsp_opal_hst_wfc3-uvis_saturn-2025a_f763m_v1_globalmap.fits",
+      "k": 0.85,
+      "scale": 0.00376,
+      "sha256": "8ed33c18ced64e9e3ecab6a74289013917066e78d3c7d700e761fdb98d712099",
+      "notes": "hlsp_opal_hst_wfc3-uvis_saturn-2025_all_v1_readme.txt",
+      "start": 60916.26049506,
+      "end": 60916.58816856,
+      "width": 1800,
+      "height": 900,
+      "id": "2025a_f763m"
+    },
+    "hlsp_opal_hst_wfc3-uvis_saturn-2025a_fq889n_v1_globalmap.fits": {
+      "url": "https://archive.stsci.edu/missions/hlsp/opal/cycle32/saturn/hlsp_opal_hst_wfc3-uvis_saturn-2025a_fq889n_v1_globalmap.fits",
+      "k": 1.0,
+      "scale": 0.00329,
+      "sha256": "2913da896d5e33c292d8c7a95a699cee606067b743b0bb2cab06ce51be90af53",
+      "notes": "hlsp_opal_hst_wfc3-uvis_saturn-2025_all_v1_readme.txt",
+      "start": 60916.26977728,
+      "end": 60916.59794856,
+      "width": 1800,
+      "height": 900,
+      "id": "2025a_fq889n"
+    },
+    "hlsp_opal_hst_wfc3-uvis_saturn-2025b_f502n_v1_globalmap.fits": {
+      "url": "https://archive.stsci.edu/missions/hlsp/opal/cycle32/saturn/hlsp_opal_hst_wfc3-uvis_saturn-2025b_f502n_v1_globalmap.fits",
+      "k": 0.65,
+      "scale": 0.00285,
+      "sha256": "03a9cc2360bbf450c5f37e05e65b5f64e2bc886546b7260176268b912fa864c1",
+      "notes": "hlsp_opal_hst_wfc3-uvis_saturn-2025_all_v1_readme.txt",
+      "start": 60916.64118951,
+      "end": 60916.96889782,
+      "width": 1800,
+      "height": 900,
+      "id": "2025b_f502n"
+    },
+    "hlsp_opal_hst_wfc3-uvis_saturn-2025b_f631n_v1_globalmap.fits": {
+      "url": "https://archive.stsci.edu/missions/hlsp/opal/cycle32/saturn/hlsp_opal_hst_wfc3-uvis_saturn-2025b_f631n_v1_globalmap.fits",
+      "k": 0.8,
+      "scale": 0.00362,
+      "sha256": "fb0dc7eb52304228639891072f449251ef0e07a311903753f5339a03179a970c",
+      "notes": "hlsp_opal_hst_wfc3-uvis_saturn-2025_all_v1_readme.txt",
+      "start": 60916.63861988,
+      "end": 60916.96623559,
+      "width": 1800,
+      "height": 900,
+      "id": "2025b_f631n"
+    },
+    "hlsp_opal_hst_wfc3-uvis_saturn-2025b_f763m_v1_globalmap.fits": {
+      "url": "https://archive.stsci.edu/missions/hlsp/opal/cycle32/saturn/hlsp_opal_hst_wfc3-uvis_saturn-2025b_f763m_v1_globalmap.fits",
+      "k": 0.85,
+      "scale": 0.00376,
+      "sha256": "00423ead961111957f382331aa50a1f6012fab5e1e1ea06b19b0c9740182f856",
+      "notes": "hlsp_opal_hst_wfc3-uvis_saturn-2025_all_v1_readme.txt",
+      "start": 60916.65364321,
+      "end": 60916.98110819,
+      "width": 1800,
+      "height": 900,
+      "id": "2025b_f763m"
+    },
+    "hlsp_opal_hst_wfc3-uvis_saturn-2019a_f502n_v1_globalmap.fits": {
+      "url": "https://archive.stsci.edu/hlsps/opal/cycle26/saturn/hlsp_opal_hst_wfc3-uvis_saturn-2019a_f502n_v1_globalmap.fits",
+      "k": 0.65,
+      "scale": 0.00312,
+      "sha256": "9991ac49655f928f7dca178550a8f743baeab2b2934d57a51d8dea6ee7e942af",
+      "notes": "hlsp_opal_hst_wfc3-uvis_saturn-2019_all_v4_readme.txt",
+      "start": 58653.9933895,
+      "end": 58654.32488262,
+      "width": 1800,
+      "height": 900,
+      "id": "2019a_f502n"
+    },
+    "hlsp_opal_hst_wfc3-uvis_saturn-2019a_f631n_v1_globalmap.fits": {
+      "url": "https://archive.stsci.edu/hlsps/opal/cycle26/saturn/hlsp_opal_hst_wfc3-uvis_saturn-2019a_f631n_v1_globalmap.fits",
+      "k": 0.8,
+      "scale": 0.00334,
+      "sha256": "b4807f82a1675b985b861aac5bc5608cb2f8a2ae56f9aead22bf54125356e29c",
+      "notes": "hlsp_opal_hst_wfc3-uvis_saturn-2019_all_v4_readme.txt",
+      "start": 58653.99082024,
+      "end": 58654.3222204,
+      "width": 1800,
+      "height": 900,
+      "id": "2019a_f631n"
+    }
+  }
+}

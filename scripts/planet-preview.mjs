@@ -10,6 +10,7 @@ const { values } = parseArgs({
     body: string,
     optics: string,
     wake: string,
+    beam: string,
     'color-scale': string,
     level: string,
     display: string,
@@ -34,6 +35,8 @@ const pagePath = body ? '/src/planet-preview/body.html' : '/src/planet-preview/i
 if (values.help) {
   console.log(`pnpm planet:preview --albedo FILE [--normal FILE] [--roughness-map FILE]
   [--normal-scale 0.25] [--roughness 0.9] [--phase 65] [--no-open | --capture DIR]
+pnpm planet:preview --body SATURN [--albedo FILE --optics FILE --beam FILE]
+  [--layer atmosphere|reflection|transmission|through|ringShadow|planetShadow|indirect|direct|rings]
 pnpm planet:preview --body JUPITER [--albedo FILE --optics FILE] [--wake FILE] [--color-scale 1.2]
   [--level full|medium|preview] [--display shipped|calibrated] [--et 0] [--phase 40]
   [--layer all|deep|upper|haze|clear|intrinsic|coverage|opticalDepth]
@@ -116,8 +119,11 @@ async function main() {
         if (hashes ? hashes[level + '/wake.jpg'] : existsSync(wake)) values.wake ??= wake
       }
     }
+    if (values.beam && (body !== 'SATURN' || !values.optics || values.wake || !/\.png$/i.test(values.beam)))
+      throw new Error('Use --beam with a Saturn color and optics pair and a lossless angular PNG table')
     if (values.wake && !values.optics) throw new Error('--wake requires a color and optics pair')
   } else if (
+    values.beam ||
     values.wake ||
     values.optics ||
     values.level ||
@@ -142,7 +148,7 @@ async function main() {
     files: {},
   }
   const maps = new Map()
-  for (const key of ['albedo', 'normal', 'roughness-map', 'optics', 'wake']) {
+  for (const key of ['albedo', 'normal', 'roughness-map', 'optics', 'wake', 'beam']) {
     if (values[key] === undefined) continue
     const input = resolve(values[key])
     if (!/\.(png|jpe?g)$/i.test(input)) throw new Error(`Expected PNG or JPEG: ${input}`)
