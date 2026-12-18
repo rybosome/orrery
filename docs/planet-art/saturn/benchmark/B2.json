@@ -1,0 +1,803 @@
+{
+  "treatment": "Honey and pearl · B2",
+  "study": "v03",
+  "preset": {
+    "name": "Honey and pearl",
+    "hemispheres": [
+      1,
+      0.88
+    ],
+    "bands": [
+      1.18,
+      1.1,
+      0.54,
+      0
+    ]
+  },
+  "sliders": [
+    118,
+    110,
+    54,
+    0,
+    88
+  ],
+  "representativeWeather": "Saturn OPAL 2025-08-29 rotation A, fixed in IAU_SATURN",
+  "colors": "enhanced artistic interpretation",
+  "revision": "253050fdf3ffedb0b82d9318c3069375ab0f3aac",
+  "exposure": 1.185,
+  "sunRadiusRad": 0.0005,
+  "views": {
+    "ansa": {
+      "file": "frames/B2-ansa.png",
+      "sha256": "afbb85864a03b6e382d760ada6470c0f7e6a7f3a730d7ba46e6d35d5cec00479",
+      "rgbSha256": "bc95c068727bb4fd891c4951960a5d5d94db2b588a32c0e2b6991d1781f16fd1",
+      "at255": 0,
+      "originalB2": true,
+      "purpose": "Ring color and registration",
+      "width": 1060,
+      "height": 600,
+      "samples": 28,
+      "focalPx": 6800,
+      "offsetX": 1310,
+      "offsetY": -110,
+      "lonE": 12.156314529717122,
+      "latCentric": -18,
+      "distanceEquatorial": 8.5,
+      "sunLon": 54.57776584080459,
+      "sunLat": -20.79255200275672,
+      "rollFromNorthTowardEast": 0.0,
+      "sunUnit": [
+        0.5418493253527511,
+        0.7618298014468603,
+        -0.35498543947915095
+      ],
+      "cameraKm": [
+        476280.5962558674,
+        102595.45440132616,
+        -158302.6078444093
+      ],
+      "cameraUp": [
+        0.30208782469105433,
+        0.06507264391396053,
+        0.9510565162951536
+      ],
+      "phaseDeg": 40.00000000000001,
+      "fovBeforeCrop": 5.052233823239111
+    },
+    "brow": {
+      "file": "frames/B2-brow.png",
+      "sha256": "e2ace0df148a112edf3ef0999a4510927062e1d8a46a5951a159a4d532dc5f19",
+      "rgbSha256": "f00f178bd6bab43c7c64ef991ab4bc8e8591d7f3beb9a871ba879e5ec02549ac",
+      "at255": 0,
+      "originalB2": true,
+      "purpose": "Limb alignment",
+      "width": 1090,
+      "height": 610,
+      "samples": 44,
+      "focalPx": 10900,
+      "offsetX": 1950,
+      "offsetY": -980,
+      "lonE": -33.4222341591954,
+      "latCentric": -13,
+      "distanceEquatorial": 4.35,
+      "sunLon": 54.57776584080459,
+      "sunLat": -20.79255200275672,
+      "rollFromNorthTowardEast": 0.0,
+      "sunUnit": [
+        0.5418493253527511,
+        0.7618298014468603,
+        -0.35498543947915095
+      ],
+      "cameraKm": [
+        213204.38666506042,
+        -140701.12905123187,
+        -58974.47312290284
+      ],
+      "cameraUp": [
+        0.1877518390629046,
+        -0.12390409104994748,
+        0.9743700647852352
+      ],
+      "phaseDeg": 83.58986664305706,
+      "fovBeforeCrop": 3.2056245909632417
+    },
+    "clouds": {
+      "file": "frames/B2-clouds.png",
+      "sha256": "3e009e1e01ee48a2ad57a429e8e6d0b9655f2d6e3770bd61fd8f0adf6b7796e6",
+      "rgbSha256": "d6386417f5c463240211a5ad6442c447c3613646cd13d89a25a52cec5155101f",
+      "at255": 0,
+      "originalB2": true,
+      "purpose": "Belt palette and spacing",
+      "width": 1120,
+      "height": 664,
+      "samples": 16,
+      "focalPx": 7230,
+      "offsetX": 245,
+      "offsetY": 49,
+      "lonE": -175.71835526670486,
+      "latCentric": 22,
+      "distanceEquatorial": 8.5,
+      "sunLon": -133.2969039556174,
+      "sunLat": 26.73230616129358,
+      "rollFromNorthTowardEast": 0.0,
+      "sunUnit": [
+        -0.6124815222964757,
+        -0.6500199728717504,
+        0.44982265362384855
+      ],
+      "cameraKm": [
+        -473650.28163671854,
+        -35461.350848416565,
+        191902.71646191657
+      ],
+      "cameraUp": [
+        0.3735611048209028,
+        0.027967852896868716,
+        0.9271838545667875
+      ],
+      "phaseDeg": 38.75765475950778,
+      "fovBeforeCrop": 5.258325160110843
+    },
+    "distant": {
+      "file": "frames/B2-distant.png",
+      "sha256": "6321f3f0bbef10c07ce236ff410202af506b5d3deb30cce3edcee1c62e49590f",
+      "rgbSha256": "1eeb23be4f030d64d01c4db6e143e0da50d1e0bedd27222878ed26dac1667578",
+      "at255": 0,
+      "originalB2": true,
+      "purpose": "Global Cassini geometry",
+      "width": 1760,
+      "height": 900,
+      "samples": 44,
+      "focalPx": 31250,
+      "offsetX": 0,
+      "offsetY": 0,
+      "lonE": 18,
+      "latCentric": -14.96,
+      "distanceEquatorial": 90,
+      "sunLon": 94.92043192203455,
+      "sunLat": -23.73,
+      "rollFromNorthTowardEast": 0,
+      "sunUnit": [
+        -0.07852034990499417,
+        0.9120783598242315,
+        -0.40242716134865575
+      ],
+      "cameraKm": [
+        4983799.016529684,
+        1619334.462536682,
+        -1400207.4973655862
+      ],
+      "cameraUp": [
+        0.24551014072971653,
+        0.07977108034799754,
+        0.9661062806642902
+      ],
+      "phaseDeg": 72.29999999999998,
+      "fovBeforeCrop": 1.6500044079778218
+    },
+    "focus": {
+      "file": "frames/B2-focus.png",
+      "sha256": "ed828ac74b8045603b6b81e776db34633f950a20fcd4fff5ac47796ab52c4c56",
+      "rgbSha256": "4d4a1be16cd08508e89465f4a8fb83e0a3bfcc1044ce581e69560c4d42b19d69",
+      "at255": 0,
+      "originalB2": true,
+      "purpose": "Ordinary focus and southern color",
+      "width": 1440,
+      "height": 960,
+      "samples": 32,
+      "focalPx": 1029.363321844588,
+      "offsetX": 0,
+      "offsetY": 0,
+      "lonE": 12.668018964991107,
+      "latCentric": -15.779420696938223,
+      "distanceEquatorial": 4.357300196802561,
+      "sunLon": 54.57776584080459,
+      "sunLat": -20.79255200275672,
+      "rollFromNorthTowardEast": 13.71637350650761,
+      "sunUnit": [
+        0.5418493253527511,
+        0.7618298014468603,
+        -0.35498543947915095
+      ],
+      "cameraKm": [
+        246557.97622542296,
+        55419.64609638453,
+        -71411.6006687365
+      ],
+      "cameraUp": [
+        0.20574865431182401,
+        0.28927867790606276,
+        0.9348718295883098
+      ],
+      "phaseDeg": 40.000000000000014,
+      "fovBeforeCrop": 50.000000000000014
+    },
+    "glance": {
+      "file": "frames/B2-glance.png",
+      "sha256": "ac998e8b02ef7a32256fb2cc3ae9d71248c1a8f206420a89cf2f815cd2e23a90",
+      "rgbSha256": "09eef58052795b8b556f9cb120e8832ae9c760b7e21ee0d7d0bea05fb246417c",
+      "at255": 0,
+      "originalB2": true,
+      "purpose": "Thumbnail hierarchy",
+      "width": 168,
+      "height": 98,
+      "samples": 128,
+      "focalPx": 532,
+      "offsetX": 0,
+      "offsetY": 0,
+      "lonE": 14,
+      "latCentric": 26,
+      "distanceEquatorial": 16,
+      "sunLon": 58.40893944370528,
+      "sunLat": 24.5,
+      "rollFromNorthTowardEast": 0,
+      "sunUnit": [
+        0.47668595149179893,
+        0.7751129067081852,
+        0.414693242656239
+      ],
+      "cameraKm": [
+        840951.7287913566,
+        209672.81502706907,
+        422716.0363949459
+      ],
+      "cameraUp": [
+        -0.4253496502521494,
+        -0.10605157880741384,
+        0.8987940462991671
+      ],
+      "phaseDeg": 39.99999999999999,
+      "fovBeforeCrop": 10.524790799190237
+    },
+    "lit": {
+      "file": "frames/B2-lit.png",
+      "sha256": "d8894ffa75b15c15635f728f6d0966650b57ef17c9c0d2b9374cf7baf81a51a5",
+      "rgbSha256": "40fba46034c5521586f41ebc319e50feb57d2533a35d1144792c23ffe46f1e91",
+      "at255": 0,
+      "originalB2": true,
+      "purpose": "Reflected face",
+      "width": 1248,
+      "height": 726,
+      "samples": 32,
+      "focalPx": 2034.5573973940789,
+      "offsetX": 0,
+      "offsetY": 0,
+      "lonE": 12.156314529717122,
+      "latCentric": -18,
+      "distanceEquatorial": 8.5,
+      "sunLon": 54.57776584080459,
+      "sunLat": -20.79255200275672,
+      "rollFromNorthTowardEast": 0.0,
+      "sunUnit": [
+        0.5418493253527511,
+        0.7618298014468603,
+        -0.35498543947915095
+      ],
+      "cameraKm": [
+        476280.5962558674,
+        102595.45440132616,
+        -158302.6078444093
+      ],
+      "cameraUp": [
+        0.30208782469105433,
+        0.06507264391396053,
+        0.9510565162951536
+      ],
+      "phaseDeg": 40.00000000000001,
+      "fovBeforeCrop": 20.2322138472044
+    },
+    "nac": {
+      "file": "frames/B2-nac.png",
+      "sha256": "e347e7fe4c5e3adea04c77ceb555695408ac6733042282244d3b8a11db18c004",
+      "rgbSha256": "8f1fedd4df57592008866a9baec124bf05208e74cd77c7935c24fef5434061ec",
+      "at255": 0,
+      "originalB2": true,
+      "purpose": "Regional Cassini geometry",
+      "width": 1020,
+      "height": 1016,
+      "samples": 24,
+      "focalPx": 167616,
+      "offsetX": 607,
+      "offsetY": -291,
+      "lonE": 18,
+      "latCentric": -17.156112,
+      "distanceEquatorial": 126.11697418198712,
+      "sunLon": 116.79895,
+      "sunLat": -24.267242,
+      "rollFromNorthTowardEast": 0,
+      "sunUnit": [
+        -0.411022369772506,
+        0.8137230442014405,
+        -0.41099321026281427
+      ],
+      "cameraKm": [
+        6907158.562652518,
+        2244271.862009574,
+        -2242060.576470875
+      ],
+      "cameraUp": [
+        0.2805390653070377,
+        0.09115266788102613,
+        0.9555045912892438
+      ],
+      "phaseDeg": 90.68831566355485,
+      "fovBeforeCrop": 0.34729580560244117
+    },
+    "night": {
+      "file": "frames/B2-night.png",
+      "sha256": "966f036cfb1b8cead70e5e8cb7729ae83f928d86c075f82e01435f76269ba631",
+      "rgbSha256": "128d59f6ff440aa370ff8b4d3ca958aca1b6b76bb5c59aaada204635c6b3e999",
+      "at255": 0,
+      "originalB2": true,
+      "purpose": "Reverse of northern portrait",
+      "width": 1440,
+      "height": 840,
+      "samples": 40,
+      "focalPx": 4560,
+      "offsetX": 0,
+      "offsetY": 0,
+      "lonE": 14,
+      "latCentric": -26,
+      "distanceEquatorial": 16,
+      "sunLon": 58.40893944370528,
+      "sunLat": 24.5,
+      "rollFromNorthTowardEast": 0,
+      "sunUnit": [
+        0.47668595149179893,
+        0.7751129067081852,
+        0.414693242656239
+      ],
+      "cameraKm": [
+        840951.7287913566,
+        209672.81502706907,
+        -422716.0363949459
+      ],
+      "cameraUp": [
+        0.4253496502521494,
+        0.10605157880741384,
+        0.8987940462991671
+      ],
+      "phaseDeg": 66.26761057361738,
+      "fovBeforeCrop": 10.524790799190237
+    },
+    "north": {
+      "file": "frames/B2-north.png",
+      "sha256": "deef5640da51c0750353d0eab875e1b2f0a9e7837951bb1fbd98df1f6b2a473a",
+      "rgbSha256": "fb1c87ace95b5e37f9ff428108068ac2400f25a392c15a1ca7255942a8db00d0",
+      "at255": 0,
+      "originalB2": true,
+      "purpose": "Primary color and scale",
+      "width": 1440,
+      "height": 840,
+      "samples": 36,
+      "focalPx": 4560,
+      "offsetX": 0,
+      "offsetY": 0,
+      "lonE": 14,
+      "latCentric": 26,
+      "distanceEquatorial": 16,
+      "sunLon": 58.40893944370528,
+      "sunLat": 24.5,
+      "rollFromNorthTowardEast": 0,
+      "sunUnit": [
+        0.47668595149179893,
+        0.7751129067081852,
+        0.414693242656239
+      ],
+      "cameraKm": [
+        840951.7287913566,
+        209672.81502706907,
+        422716.0363949459
+      ],
+      "cameraUp": [
+        -0.4253496502521494,
+        -0.10605157880741384,
+        0.8987940462991671
+      ],
+      "phaseDeg": 39.99999999999999,
+      "fovBeforeCrop": 10.524790799190237
+    },
+    "pole": {
+      "file": "frames/B2-pole.png",
+      "sha256": "83a721505691441c7e25ace35aef740a1da1685c3c3351fab2155155f52e0de5",
+      "rgbSha256": "ccb43626a97c3e4b0b68b29a06572cf15ab8ac8e4ca66f1044aaac21b60fdfa5",
+      "at255": 0,
+      "originalB2": true,
+      "purpose": "Cap color only",
+      "width": 992,
+      "height": 792,
+      "samples": 18,
+      "focalPx": 5050,
+      "offsetX": 0,
+      "offsetY": -185,
+      "lonE": 14,
+      "latCentric": 62,
+      "distanceEquatorial": 8.5,
+      "sunLon": 55,
+      "sunLat": 26,
+      "rollFromNorthTowardEast": 0,
+      "sunUnit": [
+        0.5155270860898133,
+        0.7362489804207374,
+        0.43837114678907746
+      ],
+      "cameraKm": [
+        233356.0767991549,
+        58182.20457965319,
+        452314.6269745853
+      ],
+      "cameraUp": [
+        -0.8567202758766953,
+        -0.2136043553795953,
+        0.46947156278589086
+      ],
+      "phaseDeg": 45.128860787570005,
+      "fovBeforeCrop": 8.967443180434083
+    },
+    "threads": {
+      "file": "frames/B2-threads.png",
+      "sha256": "49377fce3464012766d004a62df3f5d4344f0a2bafe85f30660e40c86dc56691",
+      "rgbSha256": "817e1527077a23f2665d632c0b737242b3baa0f8c99685ee8c7f61c57f5a0fcd",
+      "at255": 0,
+      "originalB2": true,
+      "purpose": "C-ring parallax",
+      "width": 1100,
+      "height": 648,
+      "samples": 32,
+      "focalPx": 3900.0,
+      "offsetX": 636,
+      "offsetY": -393,
+      "lonE": -33.4222341591954,
+      "latCentric": -13,
+      "distanceEquatorial": 4.35,
+      "sunLon": 54.57776584080459,
+      "sunLat": -20.79255200275672,
+      "rollFromNorthTowardEast": 0.0,
+      "sunUnit": [
+        0.5418493253527511,
+        0.7618298014468603,
+        -0.35498543947915095
+      ],
+      "cameraKm": [
+        213204.38666506042,
+        -140701.12905123187,
+        -58974.47312290284
+      ],
+      "cameraUp": [
+        0.1877518390629046,
+        -0.12390409104994748,
+        0.9743700647852352
+      ],
+      "phaseDeg": 83.58986664305706,
+      "fovBeforeCrop": 9.498102949430645
+    },
+    "thumbnail": {
+      "file": "frames/B2-thumbnail.png",
+      "sha256": "7e090df183c8f707b592469193ecd0abcb927e73a6f1dde5e3456e8fde16f4b3",
+      "rgbSha256": "eb33fd83ead763e4274f34c1d97ae99462e9694e4b8d5e1aded3606ec3b5aecb",
+      "at255": 0,
+      "originalB2": true,
+      "purpose": "Southern thumbnail",
+      "width": 176,
+      "height": 100,
+      "samples": 64,
+      "focalPx": 657.1182789753728,
+      "offsetX": 0,
+      "offsetY": 0,
+      "lonE": 12.156314529717122,
+      "latCentric": -18,
+      "distanceEquatorial": 20,
+      "sunLon": 54.57776584080459,
+      "sunLat": -20.79255200275672,
+      "rollFromNorthTowardEast": 0.0,
+      "sunUnit": [
+        0.5418493253527511,
+        0.7618298014468603,
+        -0.35498543947915095
+      ],
+      "cameraKm": [
+        1120660.226484394,
+        241401.06917959097,
+        -372476.7243397866
+      ],
+      "cameraUp": [
+        0.30208782469105433,
+        0.06507264391396053,
+        0.9510565162951536
+      ],
+      "phaseDeg": 40.00000000000001,
+      "fovBeforeCrop": 8.7024801395112
+    },
+    "unlit": {
+      "file": "frames/B2-unlit.png",
+      "sha256": "22b0ffe2ad9868959ef67e6557b89f2d0297497c26414092eefe4260e7b0d89b",
+      "rgbSha256": "75db0635647b1e1d51403c7893557ca982c4de0a72a293a02438a92b01185a4c",
+      "at255": 0,
+      "originalB2": true,
+      "purpose": "Transmitted face",
+      "width": 1248,
+      "height": 726,
+      "samples": 32,
+      "focalPx": 2034.5573973940789,
+      "offsetX": 0,
+      "offsetY": 0,
+      "lonE": 12.156314529717122,
+      "latCentric": 18,
+      "distanceEquatorial": 8.5,
+      "sunLon": 54.57776584080459,
+      "sunLat": -20.79255200275672,
+      "rollFromNorthTowardEast": 0.0,
+      "sunUnit": [
+        0.5418493253527511,
+        0.7618298014468603,
+        -0.35498543947915095
+      ],
+      "cameraKm": [
+        476280.5962558674,
+        102595.45440132616,
+        158302.6078444093
+      ],
+      "cameraUp": [
+        -0.30208782469105433,
+        -0.06507264391396053,
+        0.9510565162951536
+      ],
+      "phaseDeg": 56.86241471719499,
+      "fovBeforeCrop": 20.2322138472044
+    }
+  },
+  "references": {
+    "PIA06193": {
+      "product": "PIA06193",
+      "title": "The Greatest Saturn Portrait …Yet",
+      "day": "2004-10-06",
+      "filters": "ISS NAC · RGB · 42 footprints",
+      "geometry": "72° phase, 6.3 million km. Matched tiles near −15° latitude, Sun −23.73°.",
+      "scale": "38 km features",
+      "note": "The day side is brightest. The F ring is a hairline. A narrow blue arc breaks through near the northern shadow. The two-hour sequence spans substantial atmospheric rotation. Four footprints have calibrated matches.",
+      "role": "global reference",
+      "credit": "NASA/JPL/Space Science Institute",
+      "page": "https://science.nasa.gov/photojournal/the-greatest-saturn-portrait-yet/",
+      "original": {
+        "path": "reference/PIA06193.jpg",
+        "sha256": "0938b9e0c44a1e81efdca6560b1d75200e9e60caa6a02060bac0466357b9bae6"
+      },
+      "tiff": {
+        "path": "../observations/PIA06193.tif",
+        "sha256": "60d393dea33bd6a826b9589034f0b7091c0fb698dd975206591eb5e1387673ce"
+      }
+    },
+    "PIA06114": {
+      "product": "PIA06114",
+      "title": "Colorful Threads and Shadows",
+      "day": "2004-07-30",
+      "filters": "ISS NAC · RGB",
+      "geometry": "90.69° phase, −17.16° observer, −24.27° Sun. Range 7.60 million km.",
+      "scale": "46 km/px",
+      "note": "The C ring’s dark threads cross pale cloud. Through the Division, the atmosphere looks blue. All three calibrated filters match.",
+      "role": "regional reference",
+      "credit": "NASA/JPL/Space Science Institute",
+      "page": "https://science.nasa.gov/photojournal/colorful-threads-and-shadows/",
+      "original": {
+        "path": "reference/PIA06114.jpg",
+        "sha256": "53f6e97667127f77ae8cb1468905bd2ad842cfacd1c07e113d6f347e147da74c"
+      },
+      "tiff": {
+        "path": "../observations/PIA06114.tif",
+        "sha256": "87ff2de6bc5c95647958e721e3ba27af94d947a7e528f2edde6f6c1284343540"
+      }
+    },
+    "PIA21611": {
+      "product": "PIA21611",
+      "title": "Saturn’s Hexagon as Summer Solstice Approaches",
+      "day": "2013-06-25 and 2017-04-25",
+      "filters": "ISS WAC · RGB · polar stereographic",
+      "geometry": "North pole. 2013 range ~700,000 km. The 2017 sequence approaches from 725,000 to 230,000 km.",
+      "scale": "25 km/px mapped",
+      "note": "Native scale about 80 km/px in 2013 and 80–14 km/px during the 2017 sequence. The whole hexagon was blue in 2013. Only the eye stays blue in the later view.",
+      "role": "polar reference",
+      "credit": "NASA/JPL-Caltech/Space Science Institute/Hampton University",
+      "page": "https://science.nasa.gov/photojournal/saturns-hexagon-as-summer-solstice-approaches/",
+      "original": {
+        "path": "reference/PIA21611.jpg",
+        "sha256": "2e9765b2ffada33d74bfbe0443ea0bbf59bb15f27a128b7ba99160fdeb78f177"
+      },
+      "tiff": {
+        "path": "../observations/PIA21611.tif",
+        "sha256": "548d41082eecd6511088a7202c5a7d0ac56cc1bd84917c484e948b2d809a6d78"
+      }
+    },
+    "PIA07559": {
+      "product": "PIA07559",
+      "title": "Luminescent Rings",
+      "day": "2005-06-08",
+      "filters": "ISS WAC · CL1 + CL2",
+      "geometry": "+16.38° observer, −21.45° Sun, 150.54° planet phase. Range 433,000 km.",
+      "scale": "22 km/px",
+      "note": "The inner B ring is much brighter than the dense outer B ring. The C ring is subdued. The dark wedge is Saturn’s shadow. This monochrome release illustrates the unlit face.",
+      "role": "comparison",
+      "credit": "NASA/JPL/Space Science Institute",
+      "page": "https://science.nasa.gov/resource/luminescent-rings/",
+      "original": {
+        "path": "reference/PIA07559.jpg",
+        "sha256": "1e25d44c6b2064e95ea5c300aacf0a39b257f495eaffeab158d3a76d17686488"
+      },
+      "tiff": {
+        "path": "../observations/PIA07559.tif",
+        "sha256": "6df1d3b4d7c17b16f77f2311ea0165187c80a3782b73ad31e1eb13566571f0cd"
+      }
+    },
+    "PIA12590": {
+      "product": "PIA12590",
+      "title": "Shadow and Ringshine",
+      "day": "2010-01-02",
+      "filters": "ISS WAC · CL1 + BL1",
+      "geometry": "−10.07° observer, +2.21° Sun, 102.22° phase. Range 2.25 million km.",
+      "scale": "131 km/px",
+      "note": "The shadow cuts across the rings while faint light still reaches the globe. This image samples blue only.",
+      "role": "comparison",
+      "credit": "NASA/JPL/Space Science Institute",
+      "page": "https://science.nasa.gov/photojournal/shadow-and-ringshine/",
+      "original": {
+        "path": "reference/PIA12590.jpg",
+        "sha256": "b3cd6debeafddb520bc324404f5807e08d8f3770c367e0cbd57d861c7b5d82e7"
+      },
+      "tiff": {
+        "path": "../observations/PIA12590.tif",
+        "sha256": "365d750564673a33362a45b739fe55c232c67d9554da2f44e5aaca64adaa6057"
+      }
+    },
+    "PIA08360": {
+      "product": "PIA08360",
+      "title": "Tourniquet Shadows",
+      "day": "2007-02-04",
+      "filters": "ISS WAC · RGB",
+      "geometry": "Observer about −0.5°, lit side, range 1.2 million km.",
+      "scale": "67 km/px",
+      "note": "A thin projected ring crosses a much broader shadow. The illuminated south is warm. The north is cooler and spotted.",
+      "role": "comparison",
+      "credit": "NASA/JPL/Space Science Institute",
+      "page": "https://science.nasa.gov/resource/tourniquet-shadows/",
+      "original": {
+        "path": "reference/PIA08360.jpg",
+        "sha256": "0f7e72308eecf51bb4e7156f2608ae115f1e0a7b076eb9e880660d403b487f7a"
+      },
+      "tiff": {
+        "path": "../observations/PIA08360.tif",
+        "sha256": "e13a862d972a3b5efb9772cc6824f5e5e7ef1420e13412ca04704b71b52a2799"
+      }
+    },
+    "PIA11613": {
+      "product": "PIA11613",
+      "title": "Post-Equinox Color",
+      "day": "2009-09-04",
+      "filters": "ISS WAC · RGB mosaic",
+      "geometry": "Observer +10°, 92° phase, 2.7 million km. Candidate frames have Sun near +0.37°.",
+      "scale": "156 km/px",
+      "note": "The thin shadow and B-ring spokes are geometry references. The release explicitly brightens the rings and Mimas relative to Saturn.",
+      "role": "selective brightening",
+      "credit": "NASA/JPL/Space Science Institute",
+      "page": "https://science.nasa.gov/photojournal/post-equinox-color/",
+      "original": {
+        "path": "reference/PIA11613.jpg",
+        "sha256": "7242da8a82c3a5183c8fc0ef7a1e11747e4a87bd3526a60a800de0f6fbecb0ab"
+      },
+      "tiff": {
+        "path": "../observations/PIA11613.tif",
+        "sha256": "66fb2c48c07777aa30a301456fb269f6565e41296ca9e1e9ce033a13e832b13e"
+      }
+    },
+    "PIA21628": {
+      "product": "PIA21628",
+      "title": "Colorful Structure at Fine Scales",
+      "day": "2017-07-06 in caption, 2017-07-05 UTC in matches",
+      "filters": "ISS NAC · RGB · two footprints",
+      "geometry": "Lit B ring at 98,600–105,500 km. Caption geometry conflicts with archive data.",
+      "scale": "~3 km/px",
+      "note": "Fine boundaries of the B ring are visible in the natural-color composite. The separate color-enhanced version is excluded. See the discrepancy in the notes.",
+      "role": "structure only",
+      "credit": "NASA/JPL-Caltech/Space Science Institute",
+      "page": "https://science.nasa.gov/photojournal/colorful-structure-at-fine-scales/",
+      "original": {
+        "path": "reference/PIA21628.jpg",
+        "sha256": "bfc76184160b70e7647a2a8d2609372378059be5e62ab73675345fc35343e21f"
+      },
+      "tiff": {
+        "path": "../observations/PIA21628.tif",
+        "sha256": "f1f33f931fb8740e683aa118a3c9192d688709ba588d22b9ef486cfd66a763fb"
+      }
+    },
+    "PIA21046": {
+      "product": "PIA21046",
+      "title": "Saturn, Approaching Northern Summer",
+      "day": "2016-04-25",
+      "filters": "ISS WAC · RGB · 3 footprints",
+      "geometry": "Observer about +30°, phase 55°, 3 million km.",
+      "scale": "178 km/px",
+      "note": "A softer contrast at the pole and a thin bright band in the north. The full-resolution exposures precede a long movie in reduced resolution.",
+      "role": "northern alternative",
+      "credit": "NASA/JPL-Caltech/Space Science Institute",
+      "page": "https://science.nasa.gov/photojournal/saturn-approaching-northern-summer/",
+      "original": {
+        "path": "reference/PIA21046.jpg",
+        "sha256": "aba980c76c359279086d4738fe4733ee55eab5a86b95069172a61697a72b3795"
+      },
+      "tiff": {
+        "path": "../observations/PIA21046.tif",
+        "sha256": "a32ec3bc80bf276af0b690db2fda3161873b1c8ad9a1758883891d4a59d48ccb"
+      }
+    },
+    "PIA11142": {
+      "product": "PIA11142",
+      "title": "A Full Sweep of Saturn’s Rings",
+      "day": "2008-11-26",
+      "filters": "ISS NAC · 15 RGB triplets",
+      "geometry": "10° below illuminated side, 28° phase",
+      "scale": "7 km/px radial (nominal)",
+      "role": "Relative brightness structure only",
+      "credit": "NASA/JPL/Space Science Institute",
+      "page": "https://science.nasa.gov/photojournal/a-full-sweep-of-saturns-rings/",
+      "original": {
+        "path": "reference/PIA11142.jpg",
+        "sha256": "b606f18d7a9a65320f6bc9fa023c0f506b45802141d9526e09c9fff823fc0d56"
+      },
+      "tiff": {
+        "path": "../studies/rings/PIA11142.tif",
+        "sha256": "09ed86b99a7255c8527efbbcf6188730e6dc6a6a6dcccb367ef214bc9b8a5b6a"
+      }
+    }
+  },
+  "portraitGreenRatios": {
+    "equatorial": 1.0,
+    "day_mid_disk": 1.0754013173944865,
+    "meridian": 0.5132324957306661,
+    "stray_inner": 0.007875091485728226,
+    "ring_C": 0.05525981946816297,
+    "ring_C_inner": 0.041812637228592346,
+    "ring_C_outer": 0.06743108075140279,
+    "ring_B_inner": 0.2587289582825079,
+    "ring_B_middle": 0.4029568187362772,
+    "ring_B_bright": 0.4386874847523787,
+    "ring_B_outer": 0.3977409124176629,
+    "Cassini": 0.06410587948280068,
+    "ring_A_inner": 0.24665284215662356,
+    "ring_A_middle": 0.1921907782385948,
+    "Encke": 0.022266406440595268,
+    "ring_A_outer": 0.2461624786533301,
+    "stray_outer": 0.006596730909978043
+  },
+  "studySources": [
+    {
+      "path": "source/palette.json",
+      "sha256": "7ff0a1db5b41558af32cab55ffb614d4ce81f0cb4b72ac05a3fcff78e47dca6a"
+    },
+    {
+      "path": "source/light.cpp",
+      "sha256": "70496d21080c7e2adabd583744ae6033e8a860372523f85d23d053f4de213eec"
+    },
+    {
+      "path": "source/plates.py",
+      "sha256": "de51ce6f7a5d69f247f5a0c45a1914d55c3e01a87ba483859d58560c1aec3144"
+    },
+    {
+      "path": "source/samples.py",
+      "sha256": "b3477aa91b8a3b5664a0e329816982182b7667aab92282d0ed1daa55b2346ed0"
+    },
+    {
+      "path": "source/stations.json",
+      "sha256": "f3b33dde2595fcf7d42d624f516572c3a3efcce7f2d2b735156cd83426d74a10"
+    },
+    {
+      "path": "source/inputs.json",
+      "sha256": "bd1e1aaaa17eb4fb7f4fb4be53bd0a4b59159e833c8be3dfee8ebff6d29d355a"
+    },
+    {
+      "path": "source/belts.json",
+      "sha256": "f2ad15772bb575a0d2e9dd95390592b3e3b8513de74058c4f6ac62da408dc81e"
+    },
+    {
+      "path": "source/frames.sha256",
+      "sha256": "bf6c4147ed999bc183ea8e3ef5810fafb780ea9ee780b4dd057a5c6176a7347d"
+    }
+  ]
+}

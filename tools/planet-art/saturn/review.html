@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Honey and pearl · Saturn</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font: 16px/1.5 system-ui;
+      background: #101217;
+      color: #ede9dd;
+    }
+    body {
+      margin: auto;
+      padding: 2vw 4vw;
+      max-width: 1600px;
+    }
+    h1 {
+      font: 400 clamp(2rem, 4vw, 4.5rem) Georgia;
+      margin: 0.2em 0;
+    }
+    header,
+    nav {
+      display: flex;
+      gap: 1em;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+    small {
+      color: #e8c586;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+    }
+    a {
+      color: #eed5a9;
+    }
+    header {
+      justify-content: space-between;
+    }
+    select,
+    button {
+      padding: 0.5em 0.7em;
+      font: inherit;
+      background: #242834;
+      border: 1px solid #535963;
+      border-radius: 0.3em;
+    }
+    p {
+      max-width: 74ch;
+      color: #b5bdcd;
+    }
+    figure {
+      position: relative;
+      margin: 1.2em auto;
+      background: black;
+      overflow: hidden;
+    }
+    img {
+      display: block;
+      width: 100%;
+    }
+    #left {
+      position: absolute;
+      inset: 0;
+      clip-path: inset(0 calc(100% - var(--cut)) 0 0);
+    }
+    figure:after {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: var(--cut);
+      height: 100%;
+      border-left: 1px solid #e8c586;
+      pointer-events: none;
+    }
+    input {
+      accent-color: #e8c586;
+      flex: 1;
+      min-width: 6em;
+    }
+    @media (max-width: 680px) {
+      nav {
+        gap: 0.3em;
+      }
+      select {
+        font-size: 14px;
+        padding: 0.4em;
+      }
+    }
+  </style>
+  <header>
+    <div>
+      <small>Sol · Saturn · v06</small>
+      <h1>Honey and pearl</h1>
+    </div>
+    <label
+      >Station
+      <select id="station"></select
+    ></label>
+  </header>
+  <nav>
+    <select aria-label="Left image" id="a"></select
+    ><input id="cut" type="range" aria-label="Comparison boundary" value="50" /><select
+      aria-label="Right image"
+      id="b"
+    ></select>
+  </nav>
+  <figure><img id="right" alt="" /><img id="left" alt="" /></figure>
+  <nav>
+    <a id="one">Left original</a><a id="two">Right original</a><a id="sol">Open local Sol</a
+    ><a href="comparison.json">Measurements</a>
+  </nav>
+  <p>
+    Slide to compare the same camera. Sol includes the sky and adaptive textures. The preview pins full detail. Cycles
+    uses its own display transform. Compare calibrated WebGL with the linear EXR numerically. B2 records the approved
+    study.
+  </p>
+  <p>
+    Weather from Hubble OPAL, NASA, ESA, A. A. Simon, M. H. Wong and team, STScI/MAST (<a
+      href="https://creativecommons.org/licenses/by/4.0/"
+      >CC BY 4.0</a
+    >). Cassini ISS and UVIS, NASA/JPL/Space Science Institute, Colwell et al. and NASA PDS.
+    <a href="https://github.com/rybosome/orrery/blob/main/CREDITS.md">Sources and adaptations</a>.
+  </p>
+  <script>
+    const stations = /* STATIONS */ null
+    const get = (id) => document.getElementById(id)
+    const station = get('station'),
+      a = get('a'),
+      b = get('b'),
+      cut = get('cut')
+    for (const key of Object.keys(stations)) station.add(new Option(key, key))
+    function compare() {
+      const images = stations[station.value].images
+      for (const [choice, side, id] of [
+        [a, 'left', 'one'],
+        [b, 'right', 'two'],
+      ]) {
+        get(side).src = get(id).href = images[choice.value]
+        get(side).alt = station.value + ' · ' + choice.value
+      }
+    }
+    function move() {
+      document.querySelector('figure').style.setProperty('--cut', cut.value + '%')
+    }
+    function change() {
+      const s = stations[station.value]
+      for (const choice of [a, b]) {
+        const before = choice.value
+        choice.replaceChildren(...Object.keys(s.images).map((k) => new Option(k, k)))
+        choice.value = Object.hasOwn(s.images, before) ? before : choice === a ? choice.options[0].value : 'Cycles'
+      }
+      if (a.value === b.value) b.value = a.value === 'Cycles' ? 'Preview' : 'Cycles'
+      get('sol').hidden = !s.route
+      if (s.route) get('sol').href = 'http://127.0.0.1:4410' + s.route
+      compare()
+    }
+    station.value = 'north'
+    station.onchange = change
+    a.onchange = b.onchange = compare
+    cut.oninput = move
+    move()
+    change()
+  </script>
+</html>
