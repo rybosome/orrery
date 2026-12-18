@@ -9,6 +9,20 @@
       "url": "https://eoimages.gsfc.nasa.gov/images/imagerecords/57000/57730/land_ocean_ice_2048.png"
     },
     {
+      "id": "cleft-concepts",
+      "creator": "Orrery",
+      "credit": "Original generated concept art for The Cleft on TRAPPIST-1 d. The globe, low pass and regional studies are speculative.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/orrery/blob/main/docs/planet-art/trappist-1d/README.md"
+    },
+    {
+      "id": "cleft-terrain",
+      "creator": "Orrery",
+      "credit": "The Cleft. Original procedural terrain, materials and renders for TRAPPIST-1 d.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/orrery/tree/main/tools/planet-art/trappist-1d"
+    },
+    {
       "id": "clouds",
       "creator": "NASA Earth Observatory",
       "credit": "Blue Marble cloud composite. NASA Visible Earth / GSFC, Reto Stöckli and the MODIS team.",
@@ -378,6 +392,64 @@
       "modifications": "Combined the regional study with successive Cycles renders of the fault and crater."
     },
     {
+      "path": "docs/planet-art/trappist-1d/approved/C4b-bronze.png",
+      "sha256": "974c007f0f584b7d1fda292e065e3dd7a1029a75ac46c52448a7b0a8072166f8",
+      "origin": "original",
+      "sources": [
+        "cleft-concepts"
+      ],
+      "description": "Approved globe for The Cleft"
+    },
+    {
+      "path": "docs/planet-art/trappist-1d/approved/N1-bronze.png",
+      "sha256": "cbd6ad9a8ad4e17d623aaebd85aa7acb8c1b42a92f7c7b30bfed4014889f9968",
+      "origin": "original",
+      "sources": [
+        "cleft-concepts"
+      ],
+      "description": "Northern impact and scattered bronze material"
+    },
+    {
+      "path": "docs/planet-art/trappist-1d/approved/O2-low-pass.png",
+      "sha256": "32ae3df6f09b1149e367531e5f2ffc0219ceda3e9e4809acaf16ccfde8507cfe",
+      "origin": "original",
+      "sources": [
+        "cleft-concepts"
+      ],
+      "description": "Low approach past two detached outcrops"
+    },
+    {
+      "path": "docs/planet-art/trappist-1d/approved/R4-sunken-rim.png",
+      "sha256": "e6d0a762822bd3da6ca11ee703328d907e77fbb2c40d990ea6a3d2c0c47a55d0",
+      "origin": "original",
+      "sources": [
+        "cleft-concepts"
+      ],
+      "description": "Regional study of a stranded wedge and its interrupted crater"
+    },
+    {
+      "path": "docs/planet-art/trappist-1d/benchmark.jpg",
+      "sha256": "b27031a89e0d96a96834db86d8a6a97175941b9ccaf73eeb93bacfeff7fc46c6",
+      "origin": "derived",
+      "sources": [
+        "cleft-concepts",
+        "cleft-terrain"
+      ],
+      "description": "TRAPPIST-1 d global comparison",
+      "modifications": "Matched the framing of the approved globe and the Cycles render for comparison."
+    },
+    {
+      "path": "docs/planet-art/trappist-1d/study.jpg",
+      "sha256": "1c505ca47f1159e956e1360d1fd70496900ed48a35ee0835d3b2d8355187126c",
+      "origin": "derived",
+      "sources": [
+        "cleft-concepts",
+        "cleft-terrain"
+      ],
+      "description": "TRAPPIST-1 d regional comparisons",
+      "modifications": "Paired the three regional studies with views of the displaced terrain."
+    },
+    {
       "path": "docs/trappist-1b.png",
       "sha256": "4bcc4cc46c9a11ad56a16b92d92eb3505bc4d7f21660294c89e3233c6e0156c3",
       "origin": "derived",
@@ -395,6 +467,16 @@
         "crossing-terrain"
       ],
       "description": "Orrery screenshot of TRAPPIST-1 c",
+      "modifications": "Captured the 4K surface at physical scale in the TRAPPIST-1 scene."
+    },
+    {
+      "path": "docs/trappist-1d.png",
+      "sha256": "5a298c8c7df6759c8274ccde6c558ef34d5459850e5910bb61b517839c415e16",
+      "origin": "derived",
+      "sources": [
+        "cleft-terrain"
+      ],
+      "description": "Orrery screenshot of TRAPPIST-1 d",
       "modifications": "Captured the 4K surface at physical scale in the TRAPPIST-1 scene."
     },
     {
@@ -795,6 +877,36 @@
       ],
       "description": "TRAPPIST-1 c roughness map",
       "generatedBy": "tools/planet-art/trappist-1c/rebuild.sh"
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1d-albedo-4k.jpg",
+      "sha256": "dd45145ca181e1676f092950619b49bd1758438e035d0655d2ad78ae4edb6ca3",
+      "origin": "original",
+      "sources": [
+        "cleft-terrain"
+      ],
+      "description": "TRAPPIST-1 d albedo map",
+      "generatedBy": "tools/planet-art/trappist-1d/rebuild.sh"
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1d-normal-4k.jpg",
+      "sha256": "6ba769e5a61d46ebf9d596a3a02d783f7b61cb7632a423de391cc9f3affb4bae",
+      "origin": "original",
+      "sources": [
+        "cleft-terrain"
+      ],
+      "description": "TRAPPIST-1 d normal map",
+      "generatedBy": "tools/planet-art/trappist-1d/rebuild.sh"
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1d-roughness-4k.png",
+      "sha256": "2c5ca192763593d2f78b86cb0ff409534d89f6782a962be924d482360197b683",
+      "origin": "original",
+      "sources": [
+        "cleft-terrain"
+      ],
+      "description": "TRAPPIST-1 d roughness map",
+      "generatedBy": "tools/planet-art/trappist-1d/rebuild.sh"
     },
     {
       "path": "public/static/textures/planets/uranus-ring-coverage.png",
