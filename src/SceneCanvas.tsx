@@ -5,8 +5,8 @@ import type { CameraController } from './controls/CameraController.js'
 import { normalizeColorHex } from './normalizeColorHex.js'
 import { HexColorInput } from './ui/HexColorInput.js'
 import { useKeyboardControls } from './controls/useKeyboardControls.js'
-import { createDistanceGuides } from './scene/DistanceGuides.js'
-import { formatKm, KM_PER_UNIT, LIGHT_LANDMARKS, lightTime } from './controls/physicalScale.js'
+import { formatKm, KM_PER_UNIT } from './controls/physicalScale.js'
+import { ScaleBar, type ScaleBarHandle } from './ui/ScaleBar.js'
 import { createTimeStore, useTimeStoreSelector } from './time/timeStore.js'
 import { computeDefaultResumeRateSecPerSecForZoomSlider } from './time/defaultPlaybackRate.js'
 import { usePlaybackTicker } from './time/usePlaybackTicker.js'
@@ -112,7 +112,7 @@ const ADVANCED_HELP: Record<AdvancedHelpTopicId, { title: string; short: string;
     body: [
       "Zoom controls the camera's distance from the current target.",
       'It is equivalent to using the scroll wheel (desktop) or pinch gesture (touch).',
-      'All systems share the same logarithmic range. The scale bar measures distance in the plane through the camera target.',
+      'All systems share the same logarithmic range. Turn on Scale bar at focus in Guides to measure distance at the camera target.',
     ],
   },
   cameraFov: {
@@ -130,8 +130,7 @@ const ADVANCED_HELP: Record<AdvancedHelpTopicId, { title: string; short: string;
     body: [
       'Planetary frames the initial planet and its star at true size.',
       'Solar enlarges the bodies for a wide view around the star.',
-      'Fit system shows all planets at true size from above the orbital plane. Dots mark distant planets when distance guides are on.',
-      'All three views keep the orbital distances from SPICE.',
+      'Both presets keep the orbital distances from SPICE.',
     ],
   },
   planetScale: {
@@ -369,8 +368,8 @@ export function SceneCanvas({
   // Occlusion toggle for labels (advanced, default off)
   const [labelOcclusionEnabled, setLabelOcclusionEnabled] = useState(false)
 
-  const [distanceGuide, setDistanceGuide] = useState<Guide>(snapshot?.guides.distanceGuide ?? 'off')
-  const [scaleBar, setScaleBar] = useState(snapshot?.guides.scaleBar ?? true)
+  const [scaleBar, setScaleBar] = useState(snapshot?.guides.scaleBar ?? false)
+  const scaleBarRef = useRef<ScaleBarHandle>(null)
 
   // Sky effects.
   const [animatedSky, setAnimatedSky] = useState(animatedSkyDefault)
@@ -604,12 +603,9 @@ export function SceneCanvas({
   const refocusBody = useCallback(
     (scale?: { planetMultiplier: number; starMultiplier: number }, framing?: Framing) => {
       const ui = latestUiRef.current
-      const chart = framing === 'system' || typeof framing === 'object'
       void updateSceneRef.current?.(
         {
           ...ui,
-          focusBody: chart ? starId : ui.focusBody,
-          orbitPathsEnabled: chart || ui.orbitPathsEnabled,
           etSec: timeStore.getState().etSec,
           planetScaleMultiplier: scale?.planetMultiplier ?? ui.planetScaleMultiplier,
           sunScaleMultiplier: scale?.starMultiplier ?? ui.sunScaleMultiplier,
@@ -617,7 +613,7 @@ export function SceneCanvas({
         { refocus: true, framing },
       )
     },
-    [timeStore, starId],
+    [timeStore],
   )
 
   const applyScalePreset = useCallback(
@@ -678,13 +674,7 @@ export function SceneCanvas({
   })
 
   const frameView = (framing: Framing) => {
-    const chart = framing === 'system' || typeof framing === 'object'
-    if (chart) {
-      setFocusBody(starId)
-      setOrbitPathsEnabled(true)
-      if (distanceGuide === 'off') setDistanceGuide('rings')
-    }
-    setScalePreset(chart ? null : 'planetary')
+    setScalePreset('planetary')
     setSunScaleMultiplier(1)
     setPlanetScaleSlider(0)
     refocusBody({ starMultiplier: 1, planetMultiplier: 1 }, framing)
@@ -714,8 +704,6 @@ export function SceneCanvas({
     orbitPathsEnabled,
     labelsEnabled,
     labelOcclusionEnabled,
-    distanceGuide,
-    scaleBar,
 
     ambientLightIntensity,
     sunLightIntensity,
@@ -737,8 +725,6 @@ export function SceneCanvas({
     orbitPathsEnabled,
     labelsEnabled,
     labelOcclusionEnabled,
-    distanceGuide,
-    scaleBar,
 
     ambientLightIntensity,
     sunLightIntensity,
@@ -764,7 +750,6 @@ export function SceneCanvas({
         showBodyFixedAxes,
         labelsEnabled,
         labelOcclusionEnabled,
-        distanceGuide,
         scaleBar,
       },
       orbitPaths: {
@@ -803,7 +788,6 @@ export function SceneCanvas({
     showBodyFixedAxes,
     labelsEnabled,
     labelOcclusionEnabled,
-    distanceGuide,
     scaleBar,
     orbitPathsEnabled,
     orbitLineWidthPx,
@@ -881,8 +865,7 @@ export function SceneCanvas({
           setShowBodyFixedAxes(next.showBodyFixedAxes)
           setLabelsEnabled(next.labelsEnabled)
           setLabelOcclusionEnabled(next.labelOcclusionEnabled)
-          setDistanceGuide(next.distanceGuide ?? 'off')
-          setScaleBar(next.scaleBar ?? true)
+          setScaleBar(next.scaleBar ?? false)
         },
 
         applyOrbitPaths: (next) => {
@@ -974,8 +957,8 @@ export function SceneCanvas({
   }, [timeStore])
 
   useEffect(() => {
-    invalidateRef.current?.()
-  }, [distanceGuide, scaleBar])
+    if (scaleBar) invalidateRef.current?.()
+  }, [scaleBar])
 
   // Update scene when UI state changes (focus, axes toggles, camera options)
   useEffect(() => {
@@ -1058,7 +1041,6 @@ export function SceneCanvas({
     // variables in outer scope so scene updates can cancel tweens / adjust zoom.
     let cancelFocusTween: (() => void) | undefined
     let focusOn: SceneInteractions['focusOn'] | undefined
-    let distanceGuides: ReturnType<typeof createDistanceGuides> | undefined
 
     let interactions: SceneInteractions | null = null
     let spiceSceneRuntime: SpiceSceneRuntime | null = null
@@ -1176,7 +1158,6 @@ export function SceneCanvas({
       interactions?.dispose()
       interactions = null
 
-      distanceGuides?.dispose()
       three.dispose()
       rendererRuntimeRef.current = null
 
@@ -1226,6 +1207,7 @@ export function SceneCanvas({
         three.setAfterRender(() => {
           spiceSceneRuntime?.afterRender()
           skyDestination.current?.update(three.camera, pickables)
+          scaleBarRef.current?.update(three.camera, three.controller.target, container.clientHeight)
         })
         three.setOnDrawingBufferResize(runtime.onDrawingBufferResize)
 
@@ -1240,24 +1222,6 @@ export function SceneCanvas({
           await runtime.updateScene({ etSec: timeStore.getState().etSec, ...latestUiRef.current }, { required: true })
         }
         signal.throwIfAborted()
-
-        const star = pickables.find((mesh) => mesh.userData.bodyId === definition.primaryLight.bodyId)
-        if (!isE2e && star) {
-          const planetIds = new Set(definition.bodies.filter((body) => body.kind === 'planet').map((body) => body.id))
-          const planets = pickables.filter((mesh) => planetIds.has(mesh.userData.bodyId))
-          distanceGuides = createDistanceGuides(container, three.scene, definition.viewer.orbitalNorth, planets)
-          three.setBeforeRender(() => {
-            const ui = latestUiRef.current
-            distanceGuides?.update(
-              three.camera,
-              three.controller.target,
-              star.position,
-              ui.distanceGuide,
-              ui.scaleBar,
-              ui.sunScaleMultiplier !== 1 || ui.planetScaleMultiplier !== 1,
-            )
-          })
-        }
 
         three.resize()
         three.controller.applyToCamera(three.camera)
@@ -1611,7 +1575,7 @@ export function SceneCanvas({
                           <span>Presets</span>
                           <AdvancedHelpButton topic="scalePresets" onOpen={setAdvancedHelpTopic} />
                         </span>
-                        <div className="distanceActions">
+                        <div className="viewActions">
                           <button
                             className={`advancedTab ${scalePreset === 'planetary' ? 'advancedTabActive' : ''}`}
                             type="button"
@@ -1629,14 +1593,6 @@ export function SceneCanvas({
                             title="Solar scale preset"
                           >
                             solar
-                          </button>
-                          <button
-                            type="button"
-                            className="advancedTab"
-                            onClick={() => frameView('system')}
-                            title="Fit all orbits at true size"
-                          >
-                            Fit system
                           </button>
                         </div>
                       </div>
@@ -1870,7 +1826,7 @@ export function SceneCanvas({
                         )}
                       </div>
 
-                      <div className="distanceActions">
+                      <div className="viewActions">
                         <button
                           className="advancedTab"
                           type="button"
@@ -1899,34 +1855,7 @@ export function SceneCanvas({
                       <span className="asciiCheckboxBox" aria-hidden="true" />
                       <span className="asciiCheckboxLabel">Scale bar at focus</span>
                     </label>
-                    <div className="distanceActions" role="group" aria-label="Distance guides">
-                      <span>Distances</span>
-                      {(['off', 'rings', 'grid'] as const).map((mode) => (
-                        <button
-                          key={mode}
-                          type="button"
-                          className={`advancedTab ${distanceGuide === mode ? 'advancedTabActive' : ''}`}
-                          aria-pressed={distanceGuide === mode}
-                          onClick={() => setDistanceGuide(mode)}
-                        >
-                          {mode}
-                        </button>
-                      ))}
-                    </div>
-                    <div className="distanceActions" role="group" aria-label="Star-centered light travel distances">
-                      {LIGHT_LANDMARKS.map((lightSeconds) => (
-                        <button
-                          key={lightSeconds}
-                          type="button"
-                          className="advancedTab"
-                          onClick={() => frameView({ lightSeconds })}
-                          title={`Frame a radius of ${lightTime(lightSeconds)} around ${starLabel} at true size`}
-                        >
-                          {lightTime(lightSeconds)}
-                        </button>
-                      ))}
-                    </div>
-                    <div className="advancedDivider" />
+
                     <label className="asciiCheckbox">
                       <input
                         className="asciiCheckboxInput"
@@ -2317,6 +2246,9 @@ export function SceneCanvas({
 
       <canvas ref={canvasRef} className="sceneCanvas" />
 
+      {!isE2e && scaleBar && (
+        <ScaleBar ref={scaleBarRef} enlarged={sunScaleMultiplier !== 1 || planetScaleMultiplier !== 1} />
+      )}
       {!isE2e && homeSystem && destination && (
         <SkyDestination
           ref={skyDestination}

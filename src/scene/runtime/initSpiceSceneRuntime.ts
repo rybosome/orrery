@@ -1,7 +1,7 @@
 import * as THREE from 'three'
 import type { SpiceAsync, StateVector } from '@rybosome/tspice'
 
-import { chartPose, faceStarPose, LIGHT_KM_S } from '../../controls/physicalScale.js'
+import { faceStarPose } from '../../controls/physicalScale.js'
 import type { SceneInteractions } from '../../interaction/installSceneInteractions.js'
 import { normalizeColorHex } from '../../normalizeColorHex.js'
 import { computeOrbitAnglesToKeepPointInView, isDirectionWithinFov } from '../../controls/sunFocus.js'
@@ -47,7 +47,7 @@ export type SceneUiState = {
   sunEmissiveColor: string
 }
 
-export type Framing = 'faceStar' | 'surface' | 'system' | { lightSeconds: number }
+export type Framing = 'faceStar' | 'surface'
 
 export type SpiceSceneRuntime = {
   spice: SpiceAsync
@@ -433,7 +433,7 @@ async function buildSceneRuntime(
 
         // Clear look offset when auto-focusing a new body.
         // Home presets supply their own look offset, so don't wipe it.
-        if (!homePreset && (!framing || framing === 'surface')) {
+        if (!homePreset && framing !== 'faceStar') {
           resetLookOffset?.()
         }
       }
@@ -465,24 +465,6 @@ async function buildSceneRuntime(
               controller.orbitUp,
               arrival ? homePreset : undefined,
             )
-        } else if (framing === 'system' || typeof framing === 'object') {
-          const extentKm =
-            framing === 'system'
-              ? Math.max(
-                  ...bodies.map((body) =>
-                    body.lastState ? Math.hypot(...rebasePositionKm(body.lastState.position, starPosKm)) : 0,
-                  ),
-                ) * 2.5
-              : (framing.lightSeconds * LIGHT_KM_S) / 0.45
-          compose = () => chartPose(orbitalNorth, extentKm, camera, controller.orbitUp)
-          // The origin is changing from the planet to the star. Start the flight
-          // at the same physical position, outside the stellar surface.
-          const previous = lastAutoZoomFocusBody && bodiesById.get(lastAutoZoomFocusBody)
-          if (previous && previous.lastState) {
-            const origin = rebasePositionKm(previous.lastState.position, starPosKm)
-            controller.target.addScaledVector(new THREE.Vector3(...origin), kmToWorld)
-            controller.applyToCamera(camera)
-          }
         }
         const preset = compose?.() ?? homePreset
         if (preset) {

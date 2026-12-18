@@ -50,7 +50,6 @@ export type SceneSnapshotGuideOptionsV1 = {
   showBodyFixedAxes: boolean
   labelsEnabled: boolean
   labelOcclusionEnabled: boolean
-  distanceGuide?: 'rings' | 'grid' | 'off'
   scaleBar?: boolean
 }
 
