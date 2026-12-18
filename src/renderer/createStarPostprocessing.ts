@@ -5,7 +5,7 @@ import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js'
 import { SavePass } from 'three/examples/jsm/postprocessing/SavePass.js'
 import { ShaderPass } from 'three/examples/jsm/postprocessing/ShaderPass.js'
 import { UnrealBloomPass } from 'three/examples/jsm/postprocessing/UnrealBloomPass.js'
-import { STAR_BLOOM_LAYER } from '../renderLayers.js'
+import { RADIANCE_LAYER, STAR_BLOOM_LAYER } from '../renderLayers.js'
 import type { StarPostprocessMode, StarToneMap } from '../runtimeConfig/sceneCanvasRuntimeConfig.js'
 
 export type StarPostprocessConfig = {
@@ -74,6 +74,27 @@ function outputPass(blending: THREE.Blending) {
   return pass
 }
 
+// Keep the ordinary scene's depth. Compose this layer's opaque and premultiplied
+// surfaces in one half-float buffer, reusing the existing target after SavePass.
+class RadiancePass extends RenderPass {
+  override render(...args: Parameters<RenderPass['render']>) {
+    const [renderer, , buffer] = args
+    const mask = this.camera.layers.mask
+    const color = renderer.getClearColor(new THREE.Color())
+    const alpha = renderer.getClearAlpha()
+    try {
+      this.camera.layers.set(RADIANCE_LAYER)
+      renderer.setRenderTarget(buffer)
+      renderer.setClearColor(0, 0)
+      renderer.clear(true, false, false)
+      super.render(...args)
+    } finally {
+      renderer.setClearColor(color, alpha)
+      this.camera.layers.mask = mask
+    }
+  }
+}
+
 /** Create the shared foreground and halo passes, or skip all allocations when disabled. */
 export function createStarPostprocessing(
   renderer: THREE.WebGLRenderer,
@@ -121,33 +142,79 @@ export function createStarPostprocessing(
   const coverage = new SavePass()
   foreground.addPass(renderScene())
   foreground.addPass(coverage)
+  const radiance = new RadiancePass(scene, camera)
+  radiance.clear = false
+  foreground.addPass(radiance)
+  const behind = new THREE.Uniform(coverage.renderTarget.texture)
+  const sky = new THREE.Uniform<THREE.FramebufferTexture | null>(null)
+  const origin = new THREE.Vector2()
+  const frustum = new THREE.Frustum()
+  const projection = new THREE.Matrix4()
+  function hasRadiance() {
+    if (!camera.layers.isEnabled(RADIANCE_LAYER)) return false
+    frustum.setFromProjectionMatrix(projection.multiplyMatrices(camera.projectionMatrix, camera.matrixWorldInverse))
+    let visible = false
+    scene.traverseVisible((object) => {
+      if (!visible && object.layers.isEnabled(RADIANCE_LAYER) && object instanceof THREE.Mesh)
+        visible = !object.frustumCulled || frustum.intersectsObject(object)
+    })
+    return visible
+  }
+  const separate = new THREE.Uniform(false)
   foreground.addPass(
     shaderPass(
-      { ...shared, tDiffuse: new THREE.Uniform(null) },
+      { ...shared, behind, separate, sky, tDiffuse: new THREE.Uniform(null) },
       /* glsl */ `
         uniform sampler2D tDiffuse;
         uniform sampler2D glow;
+        uniform sampler2D behind;
+        uniform sampler2D sky;
+        uniform bool separate;
         ${toneMapping}
         void main() {
           vec4 base = texture2D(tDiffuse, vUv);
+          if(separate) {
+            vec4 old=texture2D(behind,vUv);
+            if(base.a>0.) {
+              // Invert the nominal 1.5-exposure view once, after transmission.
+              vec3 y=max(base.rgb,vec3(0.));
+              vec3 h=max(y-.94,0.);
+              y=min(y,vec3(.94))+.06*(1.-exp(-h/.06));
+              vec3 a=2.51-2.43*y, b=.03-.59*y;
+              vec3 x=(sqrt(b*b+.56*a*y)-b)/(3.*a);
+              // Composite starlight once in linear display space. The sky
+              // has its own exposure, so it stays outside the film curve.
+              vec3 encoded = texture2D(sky,vUv).rgb;
+              vec3 bg = mix(pow((encoded+.055)/1.055,vec3(2.4)),encoded/12.92,lessThanEqual(encoded,vec3(.04045)));
+              vec3 combined=(toneMapMode==0?base.rgb:x)+old.rgb*(1.-base.a);
+              vec3 source=mapColor(combined+texture2D(glow,vUv).rgb);
+              gl_FragColor=vec4(source+bg*(1.-base.a)*(1.-old.a),1.);
+              return;
+            }
+            base=old;
+          }
           gl_FragColor = vec4(mapColor(base.rgb + texture2D(glow, vUv).rgb), base.a);
         }
       `,
     ),
   )
-  foreground.addPass(outputPass(THREE.NormalBlending))
+  const display = outputPass(THREE.NormalBlending)
+  display.needsSwap = false
+  foreground.addPass(display)
 
   // The sky is drawn outside postprocessing. Add only the uncovered glow over it.
+  const resolved = new THREE.Uniform(foreground.writeBuffer.texture)
   const overlay = new EffectComposer(renderer)
   overlay.addPass(
     shaderPass(
-      { ...shared, coverage: new THREE.Uniform(coverage.renderTarget.texture) },
+      { ...shared, resolved },
       /* glsl */ `
-        uniform sampler2D coverage;
+        uniform sampler2D resolved;
         uniform sampler2D glow;
         ${toneMapping}
         void main() {
-          float weight = 1.0 - texture2D(coverage, vUv).a;
+          float alpha=texture2D(resolved,vUv).a;
+          float weight=1.-alpha;
           gl_FragColor = vec4(mapColor(texture2D(glow, vUv).rgb) * weight, 1.0);
         }
       `,
@@ -181,7 +248,23 @@ export function createStarPostprocessing(
 
       // The extraction pass swaps the composer's buffers every frame.
       shared.glow.value = bloom.readBuffer.texture
-      foreground.render()
+      radiance.enabled = separate.value = hasRadiance()
+      if (separate.value) {
+        renderer.getDrawingBufferSize(size)
+        if (sky.value?.image.width !== size.x || sky.value.image.height !== size.y) {
+          sky.value?.dispose()
+          sky.value = new THREE.FramebufferTexture(size.x, size.y)
+        }
+        renderer.copyFramebufferToTexture(origin, sky.value)
+      }
+      const mask = camera.layers.mask
+      try {
+        camera.layers.disable(RADIANCE_LAYER)
+        foreground.render()
+        resolved.value = foreground.readBuffer.texture
+      } finally {
+        camera.layers.mask = mask
+      }
       overlay.render()
     },
     resize(width: number, height: number) {
@@ -205,6 +288,7 @@ export function createStarPostprocessing(
       }
     },
     dispose() {
+      sky.value?.dispose()
       // Composer owns its buffers and copy pass. Each added pass owns its material.
       for (const composer of composers) {
         for (const pass of composer.passes) pass.dispose()

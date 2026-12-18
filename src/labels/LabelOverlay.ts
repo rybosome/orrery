@@ -11,6 +11,7 @@
  */
 
 import * as THREE from 'three'
+import { RADIANCE_LAYER } from '../renderLayers.js'
 import type { SceneBodyDefinition } from '../scenes/sceneDefinition.js'
 
 // ---------- Types ----------
@@ -365,6 +366,7 @@ export class LabelOverlay {
   constructor(options: LabelOverlayOptions) {
     this.container = options.container
     this.camera = options.camera
+    this.raycaster.layers.enable(RADIANCE_LAYER)
     this.kmToWorld = options.kmToWorld
 
     // Create overlay container

@@ -8,7 +8,7 @@ import { computeOrbitAnglesToKeepPointInView, isDirectionWithinFov } from '../..
 import { createSpiceClient } from '../../spice/createSpiceClient.js'
 import type { EtSeconds, Mat3, Vec3Km } from '../../spice/types.js'
 import { createBodyMesh } from '../BodyMesh.js'
-import { STAR_BLOOM_LAYER } from '../../renderLayers.js'
+import { RADIANCE_LAYER, STAR_BLOOM_LAYER } from '../../renderLayers.js'
 import { computeBodyRadiusWorld } from '../bodyScaling.js'
 import { createFrameAxes, mat3ToMatrix4 } from '../FrameAxes.js'
 import { OrbitPaths } from '../orbits/OrbitPaths.js'
@@ -185,6 +185,10 @@ async function buildSceneRuntime(
       refine: !isE2e && bodyId === args.initialFocusId ? { firstFrame, invalidate } : undefined,
     })
 
+    if (body.style.appearance.giantClouds?.maps.preview.beam) {
+      camera.layers.enable(RADIANCE_LAYER)
+      resources.add(() => camera.layers.disable(RADIANCE_LAYER))
+    }
     mesh.userData.bodyId = bodyId
     // Store radiusKm for dynamic scale updates
     mesh.userData.radiusKm = body.style.radiusKm
@@ -755,8 +759,14 @@ async function buildSceneRuntime(
       const direction = new THREE.Vector3()
       for (const body of bodies) {
         if (!body.update || !body.lastState) continue
-        direction.set(...rebasePositionKm(starPosKm, body.lastState.position)).normalize()
-        body.update({ sunDirWorld: direction, etSec: next.etSec, sunLightIntensity: next.sunLightIntensity })
+        direction.set(...rebasePositionKm(starPosKm, body.lastState.position))
+        const sunDistanceKm = direction.length()
+        body.update({
+          sunDirWorld: direction.normalize(),
+          sunDistanceKm,
+          etSec: next.etSec,
+          sunLightIntensity: next.sunLightIntensity,
+        })
       }
 
       // Record label overlay inputs so we can update it on camera movement.

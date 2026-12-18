@@ -5,3 +5,5 @@
 // Use a high, reserved index to avoid collisions with other app layers (layer
 // 0 is the default, and lower indices are often used for ad-hoc experiments).
 export const STAR_BLOOM_LAYER = 20
+// Materials composed in linear radiance before applying the camera curve.
+export const RADIANCE_LAYER = 21
