@@ -114,6 +114,47 @@ test('body preview pins lighting and layers across coherent cloud map revisions'
   )
 })
 
+test('TRAPPIST-1 e preview loads the strait and isolates both cloud layers at a fixed camera', async ({ page }) => {
+  const directory = await mkdtemp(join(tmpdir(), 'orrery-breakwater-'))
+  await inPreview(directory, ['--body', 'e', '--phase', '52'], async (url) => {
+    const maps = new Set<string>()
+    page.on('response', (response) => {
+      const file = new URL(response.url()).pathname.split('/').pop()!
+      if (response.ok() && file.startsWith('trappist-1e-')) maps.add(file)
+    })
+    await page.setViewportSize({ width: 790, height: 520 })
+    await page.goto(url)
+    await expect(page.locator('body')).toHaveAttribute('data-state', 'ready', { timeout: 25_000 })
+    await expect(page.getByRole('heading', { name: 'TRAPPIST-1 e' })).toBeVisible()
+    expect(maps.size).toBe(14)
+    for (const field of ['high', 'low', 'strait-high', 'strait-low', 'strait-water']) {
+      expect(maps.has(`trappist-1e-${field}.png`)).toBe(true)
+    }
+    const canvas = page.locator('canvas')
+    const layer = page.getByLabel('Layer', { exact: true })
+    const full = await canvas.screenshot()
+    await layer.selectOption('upper')
+    const upper = await canvas.screenshot()
+    expect(upper.equals(full)).toBe(false)
+    await layer.selectOption('lower')
+    const lower = await canvas.screenshot()
+    expect(lower.equals(full)).toBe(false)
+    expect(lower.equals(upper)).toBe(false)
+    await layer.selectOption('clear')
+    const clear = await canvas.screenshot()
+    expect(clear.equals(lower)).toBe(false)
+    await page.getByLabel('Display').selectOption('neutral')
+    expect((await canvas.screenshot()).equals(clear)).toBe(false)
+    await page.getByText('Reset view').click()
+    expect((await canvas.screenshot()).equals(full)).toBe(true)
+
+    await page.route('**/trappist-1e-strait-low.png', (route) => route.abort())
+    await page.reload()
+    await expect(page.locator('body')).toHaveAttribute('data-state', 'error', { timeout: 25_000 })
+    await expect(page.locator('#error')).toContainText('maps of the strait')
+  })
+})
+
 async function inPreview(directory: string, args: string[], run: (url: string) => Promise<void>) {
   const server = spawn(process.execPath, ['scripts/planet-preview.mjs', '--no-open', ...args], {
     stdio: ['ignore', 'pipe', 'inherit'],

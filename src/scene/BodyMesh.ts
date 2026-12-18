@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 
+import { createWetBody } from './WetBody.js'
 import { isTextureCacheClearedError, loadTextureCached } from './loadTextureCached.js'
 import { createGiantClouds, type GiantLayer } from './GiantClouds.js'
 import type { createGiantMaps } from './giantMaps.js'
@@ -415,8 +416,11 @@ export function createBodyMesh(options: CreateBodyMeshOptions): {
   ready: Promise<void>
   update?: BodyMeshUpdate
   detail?: ReturnType<typeof createGiantMaps>
+  getWetSurveyLoaded?: () => boolean
+  setWetDisplay?: (mode: number, calibrated: boolean, neutral: boolean) => void
   setGiantDisplay?: (layer: GiantLayer, calibrated: boolean) => void
 } {
+  if (options.appearance.wet) return createWetBody(options, options.appearance.wet)
   if (options.appearance.giantClouds) return createGiantClouds(options, options.appearance.giantClouds)
   const highDetail = options.appearance.surface.highDetail === true
   const geometry = createBodyGeometry(options.appearance)

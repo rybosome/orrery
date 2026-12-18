@@ -15,6 +15,7 @@ async function shareView(page: Page) {
 for (const [planet, radius] of [
   ['c', 0.02001],
   ['d', 0.01438],
+  ['e', 0.01679],
 ] as const) {
   test(`TRAPPIST-1 opens on b, restores a shared view of ${planet} and can return to b`, async ({ page }) => {
     // Allow one minute per scene load on CI's software renderer. Keep the individual startup checks at 25s.
@@ -24,14 +25,28 @@ for (const [planet, radius] of [
     page.on('response', (response) => {
       if (response.ok() || response.status() === 304) loaded.add(new URL(response.url()).pathname)
     })
-    const expectSurfaces = async (initialFocus: 'b' | 'c' | 'd') => {
-      // All three surfaces refine to 4K. Only the initial focus needs the tiny first frame.
+    const expectSurfaces = async (initialFocus: 'b' | 'c' | 'd' | 'e') => {
+      // The rocky surfaces use three maps. The ocean needs eight fields for a coherent first frame.
       const paths = ['albedo-4k.jpg', 'normal-4k.jpg', 'roughness-4k.png'].flatMap((channel) => [
-        `/static/mips/trappist-1${initialFocus}-${channel}.png`,
+        ...(initialFocus === 'e' ? [] : [`/static/mips/trappist-1${initialFocus}-${channel}.png`]),
         `/static/textures/planets/trappist-1b-${channel}`,
         `/static/textures/planets/trappist-1c-${channel}`,
         `/static/textures/planets/trappist-1d-${channel}`,
       ])
+      if (planet === 'e') {
+        for (const file of [
+          'albedo.jpg',
+          'normal.jpg',
+          'water.png',
+          'roughness.png',
+          'low.png',
+          'high.png',
+          'low-normal.jpg',
+          'high-normal.jpg',
+        ]) {
+          paths.push('/static/mips/trappist-1e-' + file + '.png', '/static/textures/planets/trappist-1e-' + file)
+        }
+      }
       await expect.poll(() => paths.filter((path) => !loaded.has(path))).toEqual([])
     }
     await page.goto('/trappist-1')
@@ -56,6 +71,7 @@ for (const [planet, radius] of [
     await page.getByTitle('Planetary scale preset').click()
     await page.getByRole('tab', { name: 'GUIDES', exact: true }).click()
     await expect(focus).toHaveValue('b')
+    expect([...loaded].some((url) => url.startsWith('/static/textures/planets/trappist-1e-'))).toBe(false)
     await focus.selectOption(planet)
     await expectSurfaces('b')
     await page.getByRole('tab', { name: 'TIME', exact: true }).click()
@@ -79,8 +95,9 @@ for (const [planet, radius] of [
     await page.getByRole('tab', { name: 'SYSTEM', exact: true }).click()
     expect((await shareView(page)).camera).toEqual(camera)
     await page.getByRole('tab', { name: 'GUIDES', exact: true }).click()
-    await focus.selectOption('b')
     await expectSurfaces(planet)
+    if (planet === 'e') expect([...loaded].some((url) => url.includes('trappist-1e-strait-'))).toBe(false)
+    await focus.selectOption('b')
     await page.getByRole('tab', { name: 'SYSTEM', exact: true }).click()
     expect((await shareView(page)).camera.radius).toBeCloseTo(0.03257, 5)
   })

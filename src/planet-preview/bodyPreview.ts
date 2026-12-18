@@ -8,14 +8,26 @@ import type { BodyAppearanceStyle } from '../scene/SceneModel.js'
 import { SOL_SCENE } from '../scenes/sol.js'
 import { TRAPPIST1_SCENE } from '../scenes/trappist1.js'
 
+// Diagnostic paths in wet.glsl. Mode zero is the complete material.
+const wetLayers = {
+  upper: ['Upper cloud only', 6],
+  lower: ['Lower cloud only', 7],
+  cloudless: ['No clouds', 1],
+  clear: ['No clouds or glint', 5],
+  noGlint: ['No glint', 2],
+  noShadows: ['No cloud shadows', 4],
+  intrinsic: ['Intrinsic color', 10],
+  water: ['Water mask', 11],
+} as const
+
 type Body = ReturnType<typeof createBodyMesh>
 type Lighting = {
   etSec: number
   phase: number
   sunLongitude?: number
   sunLatitude?: number
-  display: 'calibrated' | 'shipped'
-  layer: GiantLayer
+  display: 'calibrated' | 'shipped' | 'neutral'
+  layer: GiantLayer | keyof typeof wetLayers
 }
 type View = Lighting & {
   longitude: number
@@ -63,7 +75,7 @@ function start(config: Config) {
   if (!sceneConfig || !target) throw new Error('Unknown body ' + config.body)
   const { id: bodyId } = target
   const appearance: BodyAppearanceStyle = target.style.appearance
-  const { figure, rings, giantClouds } = appearance
+  const { figure, rings, giantClouds, wet } = appearance
   const radius = figure ? figure.equatorialRadiusKm / figure.meanRadiusKm : 1
   const giant = !!config.files.optics || !!giantClouds
   document.querySelector('h1')!.textContent = target.style.label ?? target.id
@@ -86,7 +98,12 @@ function start(config: Config) {
         opticalDepth: 'Optical depth',
       }
     : { clear: 'Surface only' }
-  for (const [key, label] of Object.entries(layers)) layer.add(new Option(label, key))
+  if (wet) {
+    display.add(new Option('Neutral light', 'neutral'))
+    for (const [key, [label]] of Object.entries(wetLayers)) layer.add(new Option(label, key))
+  } else {
+    for (const [key, label] of Object.entries(layers)) layer.add(new Option(label, key))
+  }
 
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: !!preset })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2))
@@ -110,11 +127,13 @@ function start(config: Config) {
   let displayed: Body | undefined
   const revisions = new WeakMap<Body, number>()
   let updating = false
+  const longitude = wet && target.focusLongitudeRad != null ? THREE.MathUtils.radToDeg(target.focusLongitudeRad) : -90
   const initial: View = {
-    longitude: preset === 'far' ? 90 : -90,
+    longitude: preset === 'far' ? longitude + 180 : longitude,
     latitude: rings ? 18 : 0,
     distance: preset === 'detail' ? 1.6 : 4.3 * Math.max(1, (rings?.outerRadiusRatio ?? 0) / radius),
-    fov: 35,
+    // Frame the Breakwater benchmark at 91% of the image height.
+    fov: wet ? 29.444768 : 35,
     offsetX: 0,
     offsetY: 0,
     etSec: config.etSec,
@@ -132,9 +151,12 @@ function start(config: Config) {
       scene.add(body.mesh)
       displayed = body
     }
-    const calibrated = state.display === 'calibrated'
-    body.setGiantDisplay?.(state.layer, calibrated)
-    if (!giant) for (const child of body.mesh.children) child.visible = state.layer === 'all'
+    const calibrated = state.display !== 'shipped'
+    if (body.setWetDisplay) {
+      const mode = state.layer === 'all' ? 0 : wetLayers[state.layer as keyof typeof wetLayers][1]
+      body.setWetDisplay(mode, calibrated, state.display === 'neutral')
+    } else if (body.setGiantDisplay) body.setGiantDisplay(state.layer as GiantLayer, calibrated)
+    else for (const child of body.mesh.children) child.visible = state.layer === 'all'
     const up = new THREE.Vector3(0, 1, 0).applyQuaternion(camera.quaternion)
     const direction =
       state.sunLongitude === undefined
@@ -179,7 +201,8 @@ function start(config: Config) {
     }
     if (!Array.from(layer.options).some((option) => option.value === next.layer))
       throw new Error('Layer unavailable for this body: ' + next.layer)
-    if (!['calibrated', 'shipped'].includes(next.display)) throw new Error('Unknown display ' + next.display)
+    if (!Array.from(display.options).some((option) => option.value === next.display))
+      throw new Error('Display unavailable for this body: ' + next.display)
     if (
       Object.values(next).some((value) => typeof value === 'number' && !Number.isFinite(value)) ||
       Math.abs(next.latitude) > 90 ||
@@ -238,7 +261,7 @@ function start(config: Config) {
   phase.oninput = () => setView({ phase: phase.valueAsNumber })
   time.onchange = () => setView({ etSec: time.valueAsNumber || 0 })
   display.onchange = () => setView({ display: display.value as View['display'] })
-  layer.onchange = () => setView({ layer: layer.value as GiantLayer })
+  layer.onchange = () => setView({ layer: layer.value as View['layer'] })
   compare.onchange = draw
   document.querySelector('#reset')!.addEventListener('click', () => setView(initial))
   freeze.onclick = () => {
@@ -281,6 +304,8 @@ function start(config: Config) {
     try {
       await Promise.all([next.ready, next.detail?.ready])
       if (revision !== latest) return
+      if (wet && next.detail?.level() !== 'full') throw new Error('Failed to load the global surface and cloud maps')
+      if (wet && !next.getWetSurveyLoaded?.()) throw new Error('Failed to load the maps of the strait')
       if (!giant && appearance.surface.texture?.url && !next.mesh.material.map)
         throw new Error('Failed to load body texture')
       revisions.set(next, revision)

@@ -1,6 +1,6 @@
 # Art direction for the seven TRAPPIST-1 planets
 
-**TRAPPIST-1 b, c and d have approved artwork.** The other four worlds are proposals for concept studies. This guide adapts [rybosome’s original planetary appearance plan](https://gist.github.com/rybosome/ff21be6b5b062e47592c7037686a154e). Use the [planet art workflow](README.md) to develop and review each world.
+**TRAPPIST-1 b, c, d and e have approved artwork.** The other three worlds are proposals for concept studies. This guide adapts [rybosome’s original planetary appearance plan](https://gist.github.com/rybosome/ff21be6b5b062e47592c7037686a154e). Use the [planet art workflow](README.md) to develop and review each world.
 
 ## One star, seven surfaces
 
@@ -32,13 +32,15 @@ The **Boundary World** study began with frost. In [the approved C4b globe](trapp
 
 The [overhead view](trappist-1d/approved/R4-sunken-rim.png) and [low approach](trappist-1d/approved/O2-low-pass.png) show the same broken rim and two detached remnants. The [northern study](trappist-1d/approved/N1-bronze.png) guides the terraces and scattered ejecta. The [worked example](trappist-1d/README.md) explains why the visible boundary follows rock type and why the illustration has a sharp limb.
 
+### TRAPPIST-1 e — The Breakwater
+
+The **Ocean Oasis** brief became [The Breakwater](trappist-1e/README.md). In [the approved W9 globe](trappist-1e/approved/W9.png), blue-gray ice reaches out from the west toward a bright bank of clouds. Keep the triangular point, the chain of dark islands along its edge and the broken southern coast in view. The ocean should still look dark when the clouds hide the reflection of the star.
+
+In [the strait](trappist-1e/approved/H3.png), a thin high cloud passes between the point and two islands. [Look beneath it](trappist-1e/approved/R3.png) for the narrow passage through the ice. Farther in, [three floes](trappist-1e/approved/S2.png) gather beside the rocks. Use the same coastline for clear skies and high cloud. [Webb’s measurements](https://doi.org/10.3847/2041-8213/adf62e) leave even the presence of an atmosphere uncertain.
+
 ## Proposed directions
 
 **The Long Throw** remains unassigned. This alternative from c’s studies features a broad, asymmetric fan of impact debris. Consider how much of a planet’s surface would be visible before adopting it. For example, [observations of h](https://doi.org/10.3847/1538-3881/aeb943) still allow a nitrogen and methane atmosphere. Keep a hazy interpretation open alongside the exposed-rock study below.
-
-### TRAPPIST-1 e — The Ocean Oasis
-
-Under a hypothetical atmosphere warm enough to sustain surface water, place a deep-blue opening in the ice beneath the star. Break the shoreline with rocky islands and broad shelves of ice. Gather bright clouds near the warm center, leaving gaps where the reflected star can move across the water. Keep the ice duller. Neither the ocean nor the cloud system is confirmed.
 
 ### TRAPPIST-1 f — The Frozen Ocean
 

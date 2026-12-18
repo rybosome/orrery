@@ -45,6 +45,20 @@ Rotate the atlas 51° east to put its reference meridian at 39°W. Keep high-det
 
 The high-detail 4096 × 2048 set totals 14.23 MB. Rotate the atlas 43.876° east to place the 90°W reference meridian at 46.124°W in the body frame.
 
+## TRAPPIST-1 e · The Breakwater
+
+[The Breakwater](../../../../docs/planet-art/trappist-1e/README.md) imagines an ocean and two cloud layers on a synchronously rotating world. The [generator](../../../../tools/planet-art/trappist-1e/README.md) uses body-fixed east longitude and north up. Only albedo uses sRGB.
+
+| Files after `trappist-1e-`          | Global width | Strait survey | Contents                                                            |
+| ----------------------------------- | -----------: | ------------: | ------------------------------------------------------------------- |
+| albedo.jpg · normal.jpg · water.png |         4096 |          2048 | Unlit color, east/north/outward tangent normals and liquid coverage |
+| roughness.png                       |         2048 |             — | Linear roughness                                                    |
+| high.png · low.png                  |         4096 |          2048 | Linear opacity, normalized top height and optical body              |
+| high-normal.jpg                     |         4096 |          2048 | Upper cloud normals                                                 |
+| low-normal.jpg                      |         2048 |             — | Lower cloud normals                                                 |
+
+The eight global fields load as a single 512 × 256 preview group and refine together at focus. Six additional files with the `strait-` prefix form a square gnomonic survey centered at 44.85°W, 8.7°S. The survey covers 3,050 km across the tangent plane. The shader intersects two cloud layers along the star and camera rays. Ice has no liquid reflection.
+
 ## Per-file sources
 
 See the [generated image credits](../../../../CREDITS.md) for sources, rights policies and processing details. Follow the [registration guide](../../../../assets/README.md) when replacing a map.

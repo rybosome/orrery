@@ -35,6 +35,9 @@ function rockySurface(planet: Planet, focusLongitudeDeg: number, color: string, 
   return { appearance, focusLongitudeRad }
 }
 
+const starlight = { color: '#ffd0ad', intensity: 2.1 }
+const breakwaterRadiusKm = 5868
+
 const solid = (color: string): BodyAppearanceStyle => ({ surface: { color, roughness: 1 } })
 
 // Agol et al. (2021), Table 6, R [10^8 cm] converted directly to km.
@@ -42,7 +45,21 @@ const planets: Record<Planet, { radiusKm: number; appearance: BodyAppearanceStyl
   b: { radiusKm: 7119, ...rockySurface('b', -53, '#795644', 1.7) }, // The Drowned Ring
   c: { radiusKm: 6995, ...rockySurface('c', -39, '#d3aa82', 1.75) }, // The Crossing
   d: { radiusKm: 5026, ...rockySurface('d', -46.124, '#566575', 1.6, '#c6e2ff') }, // The Cleft
-  e: { radiusKm: 5868, appearance: solid('#96aba6') },
+  // The Breakwater uses physical east longitude throughout. The star starts 0.483092° east.
+  e: {
+    radiusKm: breakwaterRadiusKm,
+    focusLongitudeRad: MathUtils.degToRad(-51.516908),
+    appearance: {
+      surface: { color: '#677586', roughness: 1, highDetail: true },
+      wet: {
+        prefix: 'static/textures/planets/trappist-1e-',
+        ...starlight,
+        radiusKm: breakwaterRadiusKm,
+        sunDiameterDeg: 2.15912,
+        tint: [1, 1.54, 2.32],
+      },
+    },
+  },
   f: { radiusKm: 6664, appearance: solid('#bbad99') },
   g: { radiusKm: 7204, appearance: solid('#9cabb7') },
   h: { radiusKm: 4817, appearance: solid('#c6cdd6') },
@@ -112,7 +129,7 @@ export const TRAPPIST1_SCENE = {
   kernelPack: kernels.custom({ origin: 'static/kernels/', pathBase: '' }).pick(clockKernel, ...systemKernels),
   coordinates: { frame: pack.frame.name, observer: pack.barycenter.name, observerLabel: 'center of mass' },
   bodies,
-  primaryLight: { bodyId: host.modelBody, color: '#ffd0ad', intensity: 2.1 },
+  primaryLight: { bodyId: host.modelBody, ...starlight },
   time: {
     minUtc: model.playback.start_utc,
     maxUtc: model.playback.end_utc,

@@ -89,17 +89,26 @@ export const trappistResearch = {
     interpretation:
       'We call the bend in the dark plain The Cleft. In our imagined history, lava cooled around a wedge of older rock. Farther north, an impact scattered bronze-colored fragments beside a crater. Webb cannot see these details.',
   },
-  e: transitResearch(
-    'e',
-    322,
-    370,
-    'We chose a muted green for planet e so it stands out between planets d and f. The color tells us nothing about water or life on the planet.',
-  ),
+  e: {
+    artworkLabel: 'Imagined surface',
+    observations:
+      'Our orbit study includes 49 crossings of planet e in front of its star. In four later crossings, Webb measured how much light e blocked at different wavelengths. Patches on the star make it hard to tell whether e has an atmosphere.',
+    observationSources: [
+      { ...timings, url: `${timings.url}#L322-L370` },
+      { label: 'Espinoza et al. (2025)', url: 'https://doi.org/10.3847/2041-8213/adf42e' },
+      { label: 'Glidden et al. (2025)', url: 'https://doi.org/10.3847/2041-8213/adf62e' },
+    ],
+    assumptions:
+      'We use the crossing times to trace the orbit. We assume roughly the same side faces the star throughout the year. We imagine e kept enough air and water for part of an ocean to stay open on that side.',
+    modelSources: [orbits, { label: 'Sergeev et al. (2022)', url: 'https://doi.org/10.3847/PSJ/ac6cf2' }, notes],
+    interpretation:
+      'We call the chain of volcanic islands The Breakwater. In our imagined history, the islands hold back a shelf of ice. Follow its long point toward a wisp of cloud. Two more islands rise out of the dark water beyond it.',
+  },
   f: transitResearch(
     'f',
     371,
     403,
-    'We chose a pale tan for planet f so you can pick it out between green e and blue-gray g. The same color covers the whole planet.',
+    'We chose a pale tan for planet f so you can pick it out between the dark ocean we imagined on e and blue-gray g. The same color covers the whole planet.',
   ),
   g: transitResearch(
     'g',
