@@ -24,7 +24,7 @@ Compare equally sized, north-up disks at 48° phase with the key on the right. T
 
 ## b
 
-**The Window.** Keep K1’s long teal opening inside the warm ivory haze. Preserve W1’s rounded northern bank and uneven southern comb, with a clear dark lane beyond the tips. Let H1’s fine, translucent strands cross quieter rows of blue-green cloud. Let the thicker knots cast L2’s soft, offset shadow in low light.
+**[The Window](kepler-47b/README.md).** Keep K1’s long teal opening inside the warm ivory haze. Preserve W1’s rounded northern bank and uneven southern comb, with a clear dark lane beyond the tips. Let H1’s fine, translucent strands cross quieter rows of blue-green cloud. Let the thicker knots cast L2’s soft, offset shadow in low light.
 
 At 150 pixels look for one dark taper, broad end inside the limb. [K1](kepler-47b/approved/K1.png) governs placement and palette, [W1](kepler-47b/approved/W1.png) the silhouette and width of the gap, [H1](kepler-47b/approved/H1.png) strand spacing and overlap, and [L2](kepler-47b/approved/L2.png) depth at grazing incidence. These are the four [approved illustrations](kepler-47b/approved/record.json).
 

@@ -280,6 +280,13 @@
       "credit": "The Window. Generated concept illustrations for a speculative cloud interpretation of Kepler-47 b.",
       "rights": "Orrery",
       "url": "https://github.com/rybosome/orrery/blob/main/docs/planet-art/kepler-47.md"
+    },
+    {
+      "id": "window-planet",
+      "creator": "Orrery",
+      "credit": "The Window. Original procedural cloud fields, materials and renders for Kepler-47 b.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/orrery/tree/main/tools/planet-art/kepler-47b"
     }
   ],
   "assets": [
@@ -1675,6 +1682,60 @@
         "window-concepts"
       ],
       "description": "The Window · Over the opening"
+    },
+    {
+      "path": "public/static/textures/planets/kepler-47b-2048-color.jpg",
+      "sha256": "7c6e31da246e3008f7d182f77d126af117b4a0fbb15f8f8d1bb6b544df68a971",
+      "origin": "original",
+      "sources": [
+        "window-planet"
+      ],
+      "description": "Kepler-47 b · lower cloud deck",
+      "generatedBy": "tools/planet-art/kepler-47b/pack.py"
+    },
+    {
+      "path": "public/static/textures/planets/kepler-47b-2048-optics.png",
+      "sha256": "c2be3d78b0f829abeadd9314cf76f6426442c30fe2c9c648e8a005ddffbe13d2",
+      "origin": "original",
+      "sources": [
+        "window-planet"
+      ],
+      "description": "Kepler-47 b · upper coverage, brightness and warmth",
+      "generatedBy": "tools/planet-art/kepler-47b/pack.py"
+    },
+    {
+      "path": "public/static/textures/planets/kepler-47b-crossing.png",
+      "sha256": "94234ca39f06b689efcd210ba2154c23d442c017f72f55c3027d2a89f1e2023f",
+      "origin": "original",
+      "sources": [
+        "window-planet"
+      ],
+      "description": "Kepler-47 b · cloud crossing survey",
+      "generatedBy": "tools/planet-art/kepler-47b/pack.py"
+    },
+    {
+      "path": "docs/planet-art/kepler-47b/benchmark.jpg",
+      "sha256": "77e365f9741a3776e607e9a3b4ec7eeb158faf9e4e342ca8ee599132bb736374",
+      "origin": "derived",
+      "sources": [
+        "window-concepts",
+        "window-planet"
+      ],
+      "description": "The Window at 48° phase",
+      "modifications": "Arranged the approved study, Cycles and Orrery captures with labels and scaled the panels for comparison.",
+      "generatedBy": "tools/planet-art/kepler-47b/plates.mjs"
+    },
+    {
+      "path": "docs/planet-art/kepler-47b/crossing.jpg",
+      "sha256": "0a475448c98fd79e134a28c26a3d9f9f57b30d42715124e8a4fa514110110ed4",
+      "origin": "derived",
+      "sources": [
+        "window-concepts",
+        "window-planet"
+      ],
+      "description": "Low and overhead views of the opening",
+      "modifications": "Arranged the approved study, Cycles and Orrery captures with labels and scaled the panels for comparison.",
+      "generatedBy": "tools/planet-art/kepler-47b/plates.mjs"
     }
   ]
 }

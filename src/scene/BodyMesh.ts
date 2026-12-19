@@ -1,5 +1,6 @@
 import * as THREE from 'three'
 
+import { createCloudVeil } from './CloudVeil.js'
 import { createWetBody } from './WetBody.js'
 import { isTextureCacheClearedError, loadTextureCached } from './loadTextureCached.js'
 import { createSaturn } from './Saturn.js'
@@ -428,6 +429,7 @@ export function createBodyMesh(options: CreateBodyMeshOptions): {
   setWetDisplay?: (mode: number, calibrated: boolean, neutral: boolean) => void
   setGiantDisplay?: (layer: GiantLayer, calibrated: boolean) => void
 } {
+  if (options.appearance.veil) return createCloudVeil(options, options.appearance.veil)
   if (options.appearance.wet) return createWetBody(options, options.appearance.wet)
   const giant = options.appearance.giantClouds
   if (giant?.maps.preview.beam) return createSaturn(options, giant)

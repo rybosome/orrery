@@ -13,11 +13,15 @@ const [primary] = pack.bodies
 const colors = { A: '#ffe1ac', B: '#ff9447', b: '#58c9ca', d: '#ed9950', c: '#a997ff' }
 type Body = keyof typeof colors
 
+const orbitalNorth = new Vector3(0, -0.99997721, 0.00675069).normalize()
+const initialEtSec = 358516866.2 // 2011-05-13 00:00 UTC, separated suns seen from b.
+
 const bodies = pack.bodies.map(({ modelBody, sceneId, name, guideDays }): SceneBodyDefinition => {
   if (!Object.hasOwn(colors, modelBody)) throw new Error(`Unknown Kepler-47 body ${modelBody}`)
   const id = modelBody as Body
   const color = colors[id]
   const star = id === 'A' || id === 'B'
+  const radiusKm = model.radii[id] * (star ? model.radii.solar_km : model.radii.earth_km)
   const spanSec = guideDays * day
   return {
     id: sceneId,
@@ -28,9 +32,21 @@ const bodies = pack.bodies.map(({ modelBody, sceneId, name, guideDays }): SceneB
     orbitGuide: { center: pack.barycenter.name, spanSec, resampleEverySec: spanSec / 12 },
     style: {
       label: `Kepler-47 ${id}`,
-      radiusKm: model.radii[id] * (star ? model.radii.solar_km : model.radii.earth_km),
+      radiusKm,
       appearance: {
         surface: { color, roughness: 1 },
+        veil:
+          id === 'b'
+            ? {
+                prefix: 'static/textures/planets/kepler-47b-',
+                gap: 50 / radiusKm,
+                // Artistic convention only. Project the 48° daylight eye into the equator.
+                north: orbitalNorth,
+                meridian: new Vector3(-0.23781427599473937, -0.024450925884387607, -2.9841159839018156),
+                epoch: initialEtSec,
+                period: 16 * 3600,
+              }
+            : undefined,
         emission: star ? { color, intensity: id === 'A' ? 3.5 : 4, bloom: true } : undefined,
       },
     },
@@ -73,7 +89,7 @@ export const KEPLER47_SCENE = {
   time: {
     minUtc: model.playback.start_utc,
     maxUtc: model.playback.end_utc,
-    initialEtSec: 358516866.2, // 2011-05-13 00:00 UTC, separated suns seen from b.
+    initialEtSec,
     quantumSec: 0.1,
     stepSec: 60,
     rateLadder: [-day, -21600, -3600, -600, -60, -1, 0, 1, 60, 600, 3600, 21600, day],
@@ -91,7 +107,7 @@ export const KEPLER47_SCENE = {
       planetary: { focusId: 'planet-b', planetMultiplier: 1, starMultiplier: 1 },
       solar: { focusId: primary.sceneId, planetMultiplier: 100, starMultiplier: 5, cameraPose: overview },
     },
-    orbitalNorth: new Vector3(0, -0.99997721, 0.00675069).normalize(),
+    orbitalNorth,
     radiusLimits: CAMERA_LIMITS,
     ambientLightIntensity: 0.12,
   },
