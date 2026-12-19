@@ -1026,6 +1026,30 @@ Resized to 256 × 128 and exported as PNG.
 
 Sources · [venus](#venus)
 
+### [docs/planet-art/kepler-47b/approved/H1.png](docs/planet-art/kepler-47b/approved/H1.png)
+
+The Window · Where the currents cross (original).
+
+Sources · [window-concepts](#window-concepts)
+
+### [docs/planet-art/kepler-47b/approved/K1.png](docs/planet-art/kepler-47b/approved/K1.png)
+
+The Window · The Window (original).
+
+Sources · [window-concepts](#window-concepts)
+
+### [docs/planet-art/kepler-47b/approved/L2.png](docs/planet-art/kepler-47b/approved/L2.png)
+
+The Window · Shadow under the thread (original).
+
+Sources · [window-concepts](#window-concepts)
+
+### [docs/planet-art/kepler-47b/approved/W1.png](docs/planet-art/kepler-47b/approved/W1.png)
+
+The Window · Over the opening (original).
+
+Sources · [window-concepts](#window-concepts)
+
 ## Sources
 
 ### archive-earth
@@ -1261,3 +1285,9 @@ Magellan global mosaic of Venus, colorized radar imagery.
 Mars Viking Colorized Global Mosaic, 232 m.
 
 [USGS Astrogeology Science Center](<https://astrogeology.usgs.gov/search/map/mars_viking_colorized_global_mosaic_232m>) · [USGS credits and usage](https://www.usgs.gov/information-policies-and-instructions/copyrights-and-credits)
+
+### window-concepts
+
+The Window. Generated concept illustrations for a speculative cloud interpretation of Kepler-47 b.
+
+[Orrery](<https://github.com/rybosome/orrery/blob/main/docs/planet-art/kepler-47.md>) · Orrery project work (no separate license granted here)
