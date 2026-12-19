@@ -1,0 +1,73 @@
+{
+  "preserve": "Keep K1’s long teal opening inside the warm ivory haze. Preserve W1’s rounded northern bank and uneven southern comb, with a clear dark lane beyond the tips. Let H1’s fine, translucent strands cross quieter rows of blue-green cloud. Let the thicker knots cast L2’s soft, offset shadow in low light.",
+  "notes": "Input paths reduced to parent filenames. Only approved images are included. Null means the tool did not expose the setting.",
+  "studies": [
+    {
+      "id": "K1",
+      "title": "The Window",
+      "brief": "One dark, tapering opening in a pale veil reveals another moving cloud deck. A few high threads stop partway across it.",
+      "parents": [],
+      "tool": "image_gen.imagegen",
+      "input": {
+        "prompt": "Use case: scientific-educational\nMake one exquisite, photorealistic spacecraft illustration of Kepler-47 b, a speculative warm sub-Neptune 38,906 km across. A seamless sphere of weather. Only ONE round globe in a perfect matte black void. SQUARE plate, distant equatorial spacecraft, north straight up, center of the full sphere exactly at center of square, diameter 90% of frame width and height leaving a 5% pure black margin on ALL four sides. Show the complete silhouette. No tilt. White sunlight from screen RIGHT exactly at three o'clock and from behind the viewer, phase angle 48 degrees: gibbous, about 84 percent of the projected disk sunlit. The equatorial terminator is only one sixth of the way from the LEFT edge of the planet, curving into the poles. A soft transition to an almost black narrow night sliver on the left. Natural spherical shading. Neutral exposure and white balance, white cloud highlights retain tone and detail, no clipping.\nMake the world pale, beautifully luminous, the color of warm ivory with a breath of apricot and honey. One extraordinary long DARK opening lies wholly within this continuous bright upper haze. A tranquil pale northern third and a quieter south set it off. It is an asymmetric windswept opening, a long bent wedge of deep petrol blue-green cloud seen through the upper veil. From a thin point just left and below disk center, it sweeps up toward the RIGHT, broadens abruptly above the equator, and ends in a blunt, slightly hooked shoulder well short of the bright limb. Span almost half the globe's diameter, a fifth of the diameter at its widest. Keep the broad dark pocket very legible from far away. A thick softly scalloped lip of pale cream cloud rolls back along its northern edge; at the southern edge a finer comb of tapered pearl streaks lifts into the opening, only crossing it partway. Keep dark space between the streaks and the other side. Within the dark area, much subtler satin strands of blue-green on the LOWER deck slant the other way and fade under the edges. The aperture is uneven, gauzy at the margins, clearly made by thinning cloud. Avoid an eye, spiral, rim, literal hole or hard coastline.\nConvey immense scale through a hierarchy of flowing detail. Quiet diffuse expanses, local areas of exceptionally fine, coherent filaments and soft cloud shadows. Haze gradually erases detail towards the sharply circular limb. Restrained observed-light color like a high-resolution mission image. No visible solid surface, ocean, ice, mountain, land, rings, moons, stars, text, watermark, lens effects, glowing outline, graphic marks, painted brushwork, film grain, marble texture, cyclone eye, giant red spot or stack of Jupiter stripes.",
+        "transparent_background": false
+      },
+      "sha256": "bc9af310c8a03539a18104237d97e0038474fb420fd77d194837e22fa1573980",
+      "shape_px": [1254, 1254],
+      "approval": "Approved for production",
+      "seed": null,
+      "model_revision": null
+    },
+    {
+      "id": "W1",
+      "title": "Over the opening",
+      "parents": ["K1"],
+      "brief": "Look straight down on the whole opening. Keep the ivory scallops and long, fine fingers apart. Turn only the lower streaks so the two currents cross.",
+      "tool": "image_gen.imagegen",
+      "input": {
+        "prompt": "Use case: scientific-educational\nOne wide landscape 3:2 high-fidelity spacecraft illustration. Input image 1 is the chosen concept for refinement, a reference for exact cloud shapes, proportions and colors. Move the camera in to a DIRECTLY OVERHEAD, straight-down regional view of the ENTIRE dark opening in the clouds of this same warm sub-Neptune. No horizon, no globe boundary, no space. Weather fills all four sides of the rectangular image. Keep north up, light from the right. The targeted rectangle on the original 1254 square is approximately (x=206 to 1190, y=255 to 911) with foreshortening corrected toward the right. Look down onto a very broad and almost flat field of clouds. No text or graphics.\nReproduce this PARTICULAR asymmetrical windswept shape. Within a vast pearl-ivory and pale apricot upper cloud veil, a long dark petrol-teal clearing tapers down to a fine point at lower left and swells to a much wider blunt, rounded shoulder at upper right. Keep both ends INSIDE frame. The pointed tail lies near (10%,76%) of the image, the blunt head near (86%,29%). It is long and quite narrow, not a round vortex. A rolling northern bank with irregular lobes and translucent skirts follows the upper margin. A very different, fraying southern bank sends an uneven comb of extremely thin, pale, almost transparent tapered wisps diagonally UP AND RIGHT partway into the gap. Retain the one longest central wisp and smaller ones to its right. Their free tips stop WELL SHORT of the bank above. Leave a continuous, clean dark-teal passage beyond them. Preserve the generous quiet expanse of pale gold haze below and cream cloud above. Use the reference lighting and subtle colors.\nResolve one new relationship. Under those fine high ivory wisps see an uninterrupted second deck of darker storm-blue and muted teal stratiform clouds. Shallow rippled silky cloud streets in the lower layer extend obliquely from upper LEFT toward lower RIGHT, running under the gauze-thin upper wisps at a visibly different angle, then disappearing softly under the sunlit bank. Contrast subtle but unambiguous. A few faint cool cast shadows from the wisps are shifted a little toward screen left on this lower layer. Depth is atmospheric, no sharp outlines. Tiny billows localized near the lip. Immense areas of low visual noise. A detailed, sober, natural-color deep space mission photograph, no extreme contrast. All of this is weather suspended over weather. Absolutely no water, breaking waves, ground, cliffs, shorelines, sun, checkerboard, vignette, stars, ring, eye or illustration labels.",
+        "referenced_image_paths": ["K1.png"],
+        "transparent_background": false
+      },
+      "approval": "Approved for production",
+      "seed": null,
+      "model_revision": null,
+      "sha256": "3d4c0883d964d79c15d53c786c14b4766d7aa17ac53d2b4f3f0396e83eddd8e5",
+      "metadata": "1536 x 1024, 8-bit/color RGB, non-interlaced"
+    },
+    {
+      "id": "H1",
+      "title": "Where the currents cross",
+      "parents": ["W1"],
+      "brief": "Close overhead, separate three fine strands and their soft shadows from a lower current crossing beneath. Keep dark sky beyond the longest tip.",
+      "tool": "image_gen.imagegen",
+      "input": {
+        "prompt": "Use case: scientific-educational\nMake one landscape 3:2 direct NADIR orbital close detail of the input illustration, filling the image entirely with clouds. Input 1 is my overhead view of a long opening on a sub-Neptune. Zoom in about FOUR TIMES, without rotating, on only the long central white streamer pointing up-right in the comb on the lower margin of the opening, approximately rectangle x=562..1030, y=405..717 in that 1536x1024 picture. This is a detail. DO NOT show the whole clearing or planet or horizon. The thick pale scalloped bank is now only a sliver intruding at the upper LEFT corner. The thin feathered warm ivory edge of the near cloud is at the BOTTOM. A broad interval of blue-green atmosphere remains open above the tip.\nKeep the large-scale shapes, palette and spareness from the reference. Change the resolved detail of the two layers where they overlap. A long tapering, upper ivory cloud streamer rises from the lower edge and curves toward the upper right like the reference. The thread in close view consists of hair-fine twisting, semi-transparent strands with irregular knots of tiny cotton-soft cloud cells and long tails going gauzy at their free tips. Smaller threads on either side, very different in length. No perfect smooth lines. Show the lower clouds THROUGH the thinnest wisps. It is all gas.\nMOST IMPORTANT: the deep petrol-blue-green lower deck is itself CLOUD TOPS, arranged into a handful of gently rolling, softly broken parallel cloud streets running from the upper LEFT to lower RIGHT, clearly ACROSS the upper wisps. Segments of the SAME low streak line up on BOTH sides of each high thread, and stay subtly visible through it. Give those low clouds muted dusty blue, slate-teal, blue-gray highlights and recesses of deep teal, very subtle volume, NO water texture. A softly displaced shadow just left of the dominant high thread is visible on the lower billows under very low raking sunlight from the RIGHT. A thin sliver of lit teal separates a few filament tips from their shadows. Pale cream and apricot highlights only in the upper deck. Distinct scales, realistic and calm. One beautiful, sharply focused but delicate natural-color spacecraft photograph. No horizon or space or sunlight in frame. No ground, sea, surf, mountains, foam, swooping graphic lines, actual bird feathers, stars, text, diagram, labels or insets.",
+        "referenced_image_paths": ["W1.png"],
+        "transparent_background": false
+      },
+      "approval": "Approved for production",
+      "seed": null,
+      "model_revision": null,
+      "sha256": "05e25dae90570171b04ca1e8db0b570ff1d3b01c9b19706676f9ccc1e17ae9e2",
+      "metadata": "1536 x 1024, 8-bit/color RGB, non-interlaced"
+    },
+    {
+      "id": "L2",
+      "title": "Shadow under the thread",
+      "parents": ["L1"],
+      "brief": "Keep the low pass fixed and make the long filament’s soft, displaced shadow easier to follow over the lower clouds.",
+      "tool": "image_gen.imagegen",
+      "input": {
+        "prompt": "Use case: precise-object-edit\nImage 1 is the edit target. Make ONLY ONE CHANGE to this exact low oblique spacecraft illustration. Show a clear, soft CAST SHADOW from the main bright high wispy streamer lying on the blue-green LOWER cloud deck, to separate their two altitudes. A cool, distinctly darker blue-green, soft-edged shadow, following the exact irregular taper of the large diagonal foreground streamer, falling perceptibly BELOW it and a little to its LEFT in the image due to backlight from the upper right and camera parallax. Allow a slim gap of ordinarily lit teal cloud between the bright free tip and its shadow. Let the shadow break up over the uneven billows and taper off as the high wisp thins. Soft but readable, diffuse and translucent at the sides, darker directly under the densest parts, never black. KEEP ALL OTHER THINGS UNCHANGED. Preserve the original streaming cloud, the rolling distant cream bank, the open gap, every fold in the low blue-green clouds, the gentle curve and exact position of the horizon, composition, exposure, warmth, and black space. Add no new bright elements, highlights or cloud formations. Same horizontal 3:2 image. No text or diagram. The shadow is a natural volumetric shadow across clouds, never a drop shadow or outline.",
+        "referenced_image_paths": ["L1.png"],
+        "transparent_background": false
+      },
+      "approval": "Approved for production",
+      "seed": null,
+      "model_revision": null,
+      "sha256": "41a4a95a6ce8bc06d1ea959f6a518f74e9105c65cf86672adb78bb119e519e2e",
+      "metadata": "1536 x 1024, 8-bit/color RGB, non-interlaced"
+    }
+  ]
+}
