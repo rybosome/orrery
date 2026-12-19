@@ -22,6 +22,25 @@ describe('authored scene definitions', () => {
     expect(() => createSceneCatalog([SOL_SCENE, SOL_SCENE])).toThrow('Duplicate scene ID')
   })
 
+  it('uses two emitters and three planets with the published Kepler-47 radii', () => {
+    const { bodies, primaryLight, coordinates } = getSceneDefinition('kepler-47')!
+    expect(primaryLight.bodyId).toBe('star-a')
+    expect(bodies.map(({ id, kind, style }) => [id, kind, style.radiusKm, Boolean(style.appearance.emission)])).toEqual(
+      [
+        ['star-a', 'star', 0.936 * 695700, true],
+        ['star-b', 'star', 0.338 * 695700, true],
+        ['planet-b', 'planet', 3.05 * 6378.1, false],
+        ['planet-d', 'planet', 7.04 * 6378.1, false],
+        ['planet-c', 'planet', 4.65 * 6378.1, false],
+      ],
+    )
+    for (const body of bodies) {
+      expect(body.bodyFixedFrame).toBeUndefined()
+      expect(body.orbitGuide?.center).toBe(coordinates.observer)
+      expect(body.orbitGuide?.periodSec).toBeUndefined()
+    }
+  })
+
   it('keeps physical body IDs, SPICE targets, and frames distinct', () => {
     expect(SOL_SCENE.bodies.find((body) => body.id === 'JUPITER')).toMatchObject({
       body: 5,
@@ -63,13 +82,17 @@ describe('authored scene definitions', () => {
     expect(getSceneDefinition('trappist-1')!.bodies.some((b) => b.daylightPhaseDeg != null)).toBe(false)
   })
 
-  it('rejects missing poles, competing focus directions and invalid daylight phases', () => {
-    for (const change of [
-      { bodyFixedFrame: undefined },
-      { focusLongitudeRad: 0 },
-      { daylightPhaseDeg: 0 },
-      { daylightPhaseDeg: 120 },
-    ]) {
+  it('requires a fixed frame for oblate figures even with a daylight portrait', () => {
+    expect(() =>
+      validateSceneDefinition({
+        ...SOL_SCENE,
+        bodies: SOL_SCENE.bodies.map((b) => (b.id === 'JUPITER' ? { ...b, bodyFixedFrame: undefined } : b)),
+      }),
+    ).toThrow('Invalid oblate figure')
+  })
+
+  it('rejects competing focus directions and invalid daylight phases', () => {
+    for (const change of [{ focusLongitudeRad: 0 }, { daylightPhaseDeg: 0 }, { daylightPhaseDeg: 120 }]) {
       expect(() =>
         validateSceneDefinition({
           ...SOL_SCENE,
@@ -121,7 +144,7 @@ describe('authored scene definitions', () => {
     ).toThrow('Initial focus')
     expect(() =>
       validateSceneDefinition({ ...SOL_SCENE, primaryLight: { ...SOL_SCENE.primaryLight, bodyId: 'EARTH' } }),
-    ).toThrow('only star')
+    ).toThrow('must name a star')
   })
 
   it('rejects invalid timing, orbit sampling, and duplicate kernel paths', () => {

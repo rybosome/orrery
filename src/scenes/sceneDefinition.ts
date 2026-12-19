@@ -68,7 +68,7 @@ export interface SceneDefinition {
           focusId: string
           planetMultiplier: number
           starMultiplier: number
-          cameraPose?: CameraControllerState
+          cameraPose?: CameraControllerState | ((aspect: number, fovDeg: number) => CameraControllerState)
         }
       >
     >
@@ -107,7 +107,6 @@ export function validateSceneDefinition(scene: SceneDefinition): void {
       body.daylightPhaseDeg != null &&
       (!isPositive(body.daylightPhaseDeg) ||
         body.daylightPhaseDeg >= 90 ||
-        !body.bodyFixedFrame ||
         body.kind === 'star' ||
         body.focusLongitudeRad != null ||
         scene.viewer.homePoses.has(body.id))
@@ -145,11 +144,8 @@ export function validateSceneDefinition(scene: SceneDefinition): void {
   }
 
   if (!bodies.has(scene.viewer.initialFocusId)) fail('Initial focus must name a scene body')
-  if (
-    bodies.get(scene.primaryLight.bodyId)?.kind !== 'star' ||
-    scene.bodies.filter((body) => body.kind === 'star').length !== 1
-  ) {
-    fail('Primary light must name the scene’s only star')
+  if (bodies.get(scene.primaryLight.bodyId)?.kind !== 'star') {
+    fail('Primary light must name a star in the scene')
   }
 
   const { primaryLight, viewer, time, kernelPack } = scene

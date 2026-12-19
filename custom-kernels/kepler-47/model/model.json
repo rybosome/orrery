@@ -1,0 +1,43 @@
+{
+  "solution": "Orosz et al. 2019 AJ 157:174, Tables 7 and 8, doi:10.3847/1538-3881/ab0ca0",
+  "state_file": "../research/results/states.csv",
+  "state_sha256": "f9664f2377628263ef75225fffd1d4eacc834ca526506e359553332fd418a43e",
+  "body_order": ["A", "B", "b", "d", "c"],
+  "dynamics": "Interacting point masses with binary-only 1PN (Mardling and Lin 2002 eq. 5), no tides. Geometric, no light-time offsets.",
+  "units": {
+    "mass": "solar",
+    "distance": "au",
+    "velocity": "au/day",
+    "k": 0.01720209895,
+    "au_km": 149597870.7,
+    "c_km_s": 299792.458
+  },
+  "frame": {
+    "name": "KEPLER47_OROSZ",
+    "origin": "five-body barycenter at epoch",
+    "axes": "Table 7, right-handed, XY sky, +Z toward observer, binary node zero, arbitrary roll",
+    "spin": null
+  },
+  "time": {
+    "scale": "TDB (assumed BJD convention)",
+    "epoch_jd": 2454965,
+    "offset_jd": 2455000,
+    "j2000_jd": 2451545,
+    "seconds_per_day": 86400
+  },
+  "playback": {
+    "start_utc": "2009-05-14T00:00:00Z",
+    "end_utc": "2013-05-11T00:00:00Z",
+    "lsk": "../../../public/static/kernels/naif/lsk/naif0012.tls"
+  },
+  "radii": {
+    "source": "Table 6 in nominal solar and equatorial terrestrial units",
+    "solar_km": 695700,
+    "earth_km": 6378.1,
+    "A": 0.936,
+    "B": 0.338,
+    "b": 3.05,
+    "d": 7.04,
+    "c": 4.65
+  }
+}

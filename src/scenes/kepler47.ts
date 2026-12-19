@@ -1,0 +1,98 @@
+import { kernels } from '@rybosome/tspice'
+import { Vector3 } from 'three'
+
+import model from '../../custom-kernels/kepler-47/model/model.json'
+import pack from '../../custom-kernels/kepler-47/pack.json'
+import type { CameraControllerState } from '../controls/CameraController.js'
+import { CAMERA_LIMITS } from '../controls/physicalScale.js'
+import type { SceneBodyDefinition, SceneDefinition } from './sceneDefinition.js'
+
+const day = model.time.seconds_per_day
+const [lsk, ...systemKernels] = pack.kernels
+const [primary] = pack.bodies
+const colors = { A: '#ffe1ac', B: '#ff9447', b: '#58c9ca', d: '#ed9950', c: '#a997ff' }
+type Body = keyof typeof colors
+
+const bodies = pack.bodies.map(({ modelBody, sceneId, name, guideDays }): SceneBodyDefinition => {
+  if (!Object.hasOwn(colors, modelBody)) throw new Error(`Unknown Kepler-47 body ${modelBody}`)
+  const id = modelBody as Body
+  const color = colors[id]
+  const star = id === 'A' || id === 'B'
+  const spanSec = guideDays * day
+  return {
+    id: sceneId,
+    body: name,
+    kind: star ? 'star' : 'planet',
+    daylightPhaseDeg: id === 'd' || id === 'c' ? 45 : undefined,
+    // Open barycentric paths. No fixed period or body-fixed attitude is implied.
+    orbitGuide: { center: pack.barycenter.name, spanSec, resampleEverySec: spanSec / 12 },
+    style: {
+      label: `Kepler-47 ${id}`,
+      radiusKm: model.radii[id] * (star ? model.radii.solar_km : model.radii.earth_km),
+      appearance: {
+        surface: { color, roughness: 1 },
+        emission: star ? { color, intensity: id === 'A' ? 3.5 : 4, bloom: true } : undefined,
+      },
+    },
+  }
+})
+
+const binary: CameraControllerState = {
+  target: new Vector3(),
+  radius: 88,
+  yaw: 2.25,
+  pitch: -0.98,
+  lookYaw: 0,
+  lookPitch: 0,
+  lookRoll: 0,
+}
+
+// Turn the long axis up a phone screen. Leave room for c at apoapsis,
+// including the offset of the camera pivot on the moving primary.
+function overview(aspect: number, fovDeg: number): CameraControllerState {
+  const portrait = aspect < 0.8
+  const field = Math.tan((fovDeg * Math.PI) / 360)
+  return {
+    ...binary,
+    radius: Math.hypot(165, 165 / (field * (portrait ? Math.min(0.88, 1.65 * aspect) : Math.min(1, aspect)))),
+    yaw: portrait ? 2.7 : 2.25,
+    pitch: portrait ? -0.44 : -0.85,
+    lookRoll: portrait ? Math.PI / 2 : 0,
+  }
+}
+
+/** Five interacting bodies in the local timing-fit frame of Orosz et al. (2019). */
+export const KEPLER47_SCENE = {
+  id: 'kepler-47',
+  title: 'Kepler-47',
+  kernelPack: kernels.custom({ origin: 'static/kernels/', pathBase: '' }).pick(lsk, ...systemKernels),
+  coordinates: { frame: pack.frame.name, observer: pack.barycenter.name, observerLabel: 'center of mass' },
+  bodies,
+  // A supplies the directional illumination. B is ~0.5% as bright in the optical (§2.2).
+  primaryLight: { bodyId: primary.sceneId, color: '#fff1db', intensity: 2.5 },
+  time: {
+    minUtc: model.playback.start_utc,
+    maxUtc: model.playback.end_utc,
+    initialEtSec: 358516866.2, // 2011-05-13 00:00 UTC, separated suns seen from b.
+    quantumSec: 0.1,
+    stepSec: 60,
+    rateLadder: [-day, -21600, -3600, -600, -60, -1, 0, 1, 60, 600, 3600, 21600, day],
+    resumeRates: { closeSecPerSec: 60, wideSecPerSec: 3600, maxSecPerSec: day },
+  },
+  viewer: {
+    orbitUp: 'y',
+    sky: { seed: 47019 },
+    initialFocusId: 'planet-b',
+    initialScalePreset: 'planetary',
+    initialOrbitPaths: false,
+    cameraFovDeg: 50,
+    homePoses: new Map([[primary.sceneId, binary]]),
+    scalePresets: {
+      planetary: { focusId: 'planet-b', planetMultiplier: 1, starMultiplier: 1 },
+      solar: { focusId: primary.sceneId, planetMultiplier: 100, starMultiplier: 5, cameraPose: overview },
+    },
+    orbitalNorth: new Vector3(0, -0.99997721, 0.00675069).normalize(),
+    radiusLimits: CAMERA_LIMITS,
+    ambientLightIntensity: 0.12,
+  },
+} satisfies SceneDefinition

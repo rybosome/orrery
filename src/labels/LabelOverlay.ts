@@ -52,6 +52,7 @@ interface LabelState {
   body: LabelBody
   screenPos: THREE.Vector2
   screenRadius: number
+  starRadius?: number
   ringHalfHeight?: number
   visible: boolean
   priority: number
@@ -281,6 +282,7 @@ function placeLabelsGreedy(labels: LabelState[], containerWidth: number, contain
   const sorted = [...labels].sort((a, b) => b.priority - a.priority)
 
   const placedRects: Rect[] = []
+  const stars = labels.filter((l) => l.visible && l.body.kind === 'star')
 
   for (const label of sorted) {
     if (!label.visible) {
@@ -313,6 +315,19 @@ function placeLabelsGreedy(labels: LabelState[], containerWidth: number, contain
         labelHeight,
         figure,
       )
+
+      // A companion can pass under the other star's label on a narrow screen.
+      // Extend the vertical leg of the leader to clear its apparent disk.
+      if (label.body.kind === 'star') {
+        for (const other of stars) {
+          if (other === label) continue
+          const { x, y } = other.screenPos
+          const r = (other.starRadius ?? 0) + 3
+          if (placement.labelX > x + r || placement.labelX + labelWidth < x - r) continue
+          if (placement.labelY > y + r || placement.labelY + labelHeight < y - r) continue
+          placement.labelY = corner === 'NE' || corner === 'NW' ? y - r - labelHeight : y + r
+        }
+      }
 
       const rect: Rect = {
         x: placement.labelX,
@@ -450,8 +465,12 @@ export class LabelOverlay {
       state.screenPos.set(screenPos.x, screenPos.y)
 
       // Compute apparent radius
-      const scaleMultiplier = body.id === 'SUN' ? sunScaleMultiplier : planetScaleMultiplier
+      const scaleMultiplier = body.kind === 'star' ? sunScaleMultiplier : planetScaleMultiplier
       const radiusWorld = body.radiusKm * this.kmToWorld * scaleMultiplier
+      if (body.kind === 'star') {
+        const focal = (height * this.camera.projectionMatrix.elements[5]) / 2
+        state.starRadius = (focal * radiusWorld) / worldPos.distanceTo(this.camera.position)
+      }
       if (body.oblate) {
         // Bound the figure by its equatorial sphere. Its tangent has sin(angle) = R / d.
         const d = worldPos.distanceTo(this.camera.position)

@@ -1,0 +1,13 @@
+{
+  "kernels": ["naif/lsk/naif0012.tls", "kepler-47/kepler-47.tf", "kepler-47/kepler-47.bsp"],
+  "barycenter": { "name": "KEPLER-47 BARYCENTER", "id": 1500047000 },
+  "frame": { "name": "KEPLER47_OROSZ", "id": 1500470 },
+  "coverageDaysFromEpoch": [-320, 1792],
+  "bodies": [
+    { "modelBody": "A", "sceneId": "star-a", "name": "KEPLER-47 STAR A", "id": 1500047001, "guideDays": 7.2 },
+    { "modelBody": "B", "sceneId": "star-b", "name": "KEPLER-47 STAR B", "id": 1500047002, "guideDays": 7.2 },
+    { "modelBody": "b", "sceneId": "planet-b", "name": "KEPLER-47 PLANET B", "id": 1500047003, "guideDays": 46 },
+    { "modelBody": "d", "sceneId": "planet-d", "name": "KEPLER-47 PLANET D", "id": 1500047004, "guideDays": 180 },
+    { "modelBody": "c", "sceneId": "planet-c", "name": "KEPLER-47 PLANET C", "id": 1500047005, "guideDays": 290 }
+  ]
+}
