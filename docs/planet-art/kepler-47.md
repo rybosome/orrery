@@ -2,7 +2,7 @@
 
 [Artwork workflow](README.md) · [Five-body model](../../custom-kernels/kepler-47/README.md) · [Viewer settings](../../src/scenes/kepler47.ts)
 
-**First studies in orbital order.** The Window is approved for b. The other two are written proposals only.
+**First studies in orbital order.** The Window is approved for b and The Bend for d. The collar on c is a written proposal.
 
 ## What we can measure
 
@@ -18,9 +18,9 @@ The nominal 2.07 Earth masses for b comes with errors of −2.07 and +23.70. The
 
 ## What we assume
 
-[Tidal calculations](https://arxiv.org/abs/2105.02336) predict spin under particular dissipation assumptions. [Banik (2025), Appendix B](https://arxiv.org/pdf/2501.09644#page=13) tries a 16-hour day borrowed from Neptune and a 7.45-day case tied to the binary in circulation experiments. Neither establishes a day length for b. The [kernel pack](../../custom-kernels/kepler-47/pack.json) supplies positions without a body-fixed frame. Use orbital north as a camera reference. For b’s illustration, use a 16-hour prograde turn and face the prime meridian toward the daylight camera at arrival.
+[Tidal calculations](https://arxiv.org/abs/2105.02336) predict spin under particular dissipation assumptions. [Banik (2025), Appendix B](https://arxiv.org/pdf/2501.09644#page=13) tries a 16-hour day borrowed from Neptune and a 7.45-day case tied to the binary in circulation experiments. Neither establishes a day length for b. The [kernel pack](../../custom-kernels/kepler-47/pack.json) supplies positions without a body-fixed frame. Use orbital north as a camera reference. For b’s illustration, use a 16-hour prograde turn and face the prime meridian toward the daylight camera at arrival. Use the same convention for d with a 20-hour turn.
 
-Compare equally sized, north-up disks at 48° phase with the key on the right. Then check the real arrival on 13 May 2011. From b, the suns are 6.745° apart and A spans 1.658°. A lights the planets. B glows. The opening view shows only a thin sunlit edge, so give the limb its own test. The teal, amber and lilac in the current scene identify bodies. The colors and weather below are inventions.
+Compare equally sized, north-up disks at 48° phase with the key on the right. Then check the real arrival on 13 May 2011. From b, the suns are 6.745° apart and A spans 1.658°. A lights the planets. B glows. The opening view shows only a thin sunlit edge, so give the limb its own test. The daylight camera for d stays at 45°. Use a separate 48° view for its study. The colors and weather below are inventions.
 
 ## b
 
@@ -32,9 +32,9 @@ At 19,453.205 km radius, one pixel across a 150-pixel disk represents about 259 
 
 ## d
 
-**The fork.** At 150 pixels follow a single bright current across a darker middle latitude until it splits around a long, dim tongue of cloud. Let one arm travel almost to the limb. End the shorter arm in open space so the two never enclose a spot. Keep the rest of this large globe quiet. Try pale gold over warm gray.
+**[The Bend](kepler-47d/README.md).** A long slate-blue wind lane sweeps across the disk and turns south on the sunlit side. The quieter north leaves the turn visible at 150 pixels. Inside the turn the shorter lanes widen into irregular cells. Keep the outer lane open. Where walls meet, let the pale cloud tops rise and cast soft shadows across the blue haze below.
 
-On approach the smooth arm pulls a row of small curls downstream. The shorter arm rolls into a few much larger eddies that detach in turn. Follow one filament around an eddy to see which way the flow bends. The fork tests wind shear at two scales. A low bulk density alone cannot tell us how many jets exist.
+The [four approved illustrations](kepler-47d/approved/record.json) replace the early fork proposal. The first studies explored a split stream, paired vortices and open cells. D3b stretched the cells out. D3b-3 turns the lanes south so their outline differs from b’s diagonal window.
 
 ## c
 

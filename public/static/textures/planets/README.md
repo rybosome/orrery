@@ -4,6 +4,10 @@ This directory contains runtime textures used by Orrery.
 
 Older demo textures are **256×128** PNGs. Earth, Mars, the Moon, Jupiter, Saturn and TRAPPIST-1 b, c and d also use higher-resolution maps.
 
+## Kepler-47 d · The Bend
+
+The [approved direction](../../../../docs/planet-art/kepler-47d/README.md) and [editable weather](../../../../tools/planet-art/kepler-47d/README.md) are original speculative artwork for Orrery. The three `kepler-47d-` files contain the sRGB lower deck, linear RGB data for coverage, brightness and crest height, and a linear survey of those same three fields at 14° E, 14° S. Vite makes 512-wide previews of the global pair. The survey loads only on approach.
+
 ## Jupiter · June 2019
 
 The [approved weather](../../../../docs/planet-art/jupiter/README.md) uses a fixed Hubble OPAL rotation in the IAU_JUPITER frame. The [production tools](../../../../tools/planet-art/jupiter/README.md) derive six files under `jupiter-2019/`. Credit NASA, ESA, A. A. Simon, M. H. Wong, the OPAL team and STScI/MAST, [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).

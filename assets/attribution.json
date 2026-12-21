@@ -287,6 +287,20 @@
       "credit": "The Window. Original procedural cloud fields, materials and renders for Kepler-47 b.",
       "rights": "Orrery",
       "url": "https://github.com/rybosome/orrery/tree/main/tools/planet-art/kepler-47b"
+    },
+    {
+      "id": "bend-concepts",
+      "creator": "Orrery",
+      "credit": "The Bend. Approved generated illustrations for a speculative view of Kepler-47 d.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/orrery/blob/main/docs/planet-art/kepler-47.md"
+    },
+    {
+      "id": "bend-planet",
+      "creator": "Orrery",
+      "credit": "The Bend. Original procedural cloud fields, materials and renders for a speculative view of Kepler-47 d.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/orrery/tree/main/tools/planet-art/kepler-47d"
     }
   ],
   "assets": [
@@ -1736,6 +1750,96 @@
       "description": "Low and overhead views of the opening",
       "modifications": "Arranged the approved study, Cycles and Orrery captures with labels and scaled the panels for comparison.",
       "generatedBy": "tools/planet-art/kepler-47b/plates.mjs"
+    },
+    {
+      "path": "docs/planet-art/kepler-47d/approved/D3b-3.png",
+      "sha256": "fcab4c06b94c545bd7479a940da7a76c4baccce997864b6981eab4aeab75286e",
+      "origin": "original",
+      "sources": [
+        "bend-concepts"
+      ],
+      "description": "The Bend · The bend"
+    },
+    {
+      "path": "docs/planet-art/kepler-47d/approved/D3b-3R.png",
+      "sha256": "1c78c7015c6d0305a2ef7ac6ec156463198f3690cd8035c0865d7f62b474bdb8",
+      "origin": "original",
+      "sources": [
+        "bend-concepts"
+      ],
+      "description": "The Bend · Inside the turn"
+    },
+    {
+      "path": "docs/planet-art/kepler-47d/approved/D3b-3L1.png",
+      "sha256": "34284fd45eb0fcb83fe35fc9e252e6c1317bba2ad9e7c58d137a63e75d4e0ec5",
+      "origin": "original",
+      "sources": [
+        "bend-concepts"
+      ],
+      "description": "The Bend · Along the lane"
+    },
+    {
+      "path": "docs/planet-art/kepler-47d/approved/D3b-3L2.png",
+      "sha256": "5fd9f9999c72f620ad3a0f016273e633b3f9d1202375fdecbd7fb3716ab903d9",
+      "origin": "original",
+      "sources": [
+        "bend-concepts"
+      ],
+      "description": "The Bend · Across the junction"
+    },
+    {
+      "path": "public/static/textures/planets/kepler-47d-2048-color.jpg",
+      "sha256": "533ae292369edfb9d36813ed98a160447bcee88abfeb8043b7a9b0c9202a990a",
+      "origin": "original",
+      "sources": [
+        "bend-planet"
+      ],
+      "description": "Kepler-47 d · slate lower cloud deck",
+      "generatedBy": "tools/planet-art/kepler-47d/pack.py"
+    },
+    {
+      "path": "public/static/textures/planets/kepler-47d-2048-optics.png",
+      "sha256": "15824aad2a183294206f0e25847b744742404a817b0670f3f60bfd262a861b9f",
+      "origin": "original",
+      "sources": [
+        "bend-planet"
+      ],
+      "description": "Kepler-47 d · linear cloud properties",
+      "generatedBy": "tools/planet-art/kepler-47d/pack.py"
+    },
+    {
+      "path": "public/static/textures/planets/kepler-47d-crossing.png",
+      "sha256": "49c399963c7322f72a698488c5954a7de5d2055dfdffb726dbe9965b42bb9370",
+      "origin": "original",
+      "sources": [
+        "bend-planet"
+      ],
+      "description": "Kepler-47 d · inner bend survey",
+      "generatedBy": "tools/planet-art/kepler-47d/pack.py"
+    },
+    {
+      "path": "docs/planet-art/kepler-47d/benchmark.jpg",
+      "sha256": "87421ab1b39a4b34e814767f77970e5970b33c39cf8da46e815647e262c393c3",
+      "origin": "derived",
+      "sources": [
+        "bend-concepts",
+        "bend-planet"
+      ],
+      "description": "The Bend · benchmark",
+      "generatedBy": "tools/planet-art/kepler-47d/plates.mjs",
+      "modifications": "Placed approved studies beside Cycles and Orrery views, scaled and labelled for comparison."
+    },
+    {
+      "path": "docs/planet-art/kepler-47d/junction.jpg",
+      "sha256": "7f5ebbdf8bf1cdf9f6f0df5ca04c273480c5675ff129c15883061151451eaaa9",
+      "origin": "derived",
+      "sources": [
+        "bend-concepts",
+        "bend-planet"
+      ],
+      "description": "The Bend · junction",
+      "generatedBy": "tools/planet-art/kepler-47d/plates.mjs",
+      "modifications": "Placed approved studies beside Cycles and Orrery views, scaled and labelled for comparison."
     }
   ]
 }
