@@ -195,7 +195,8 @@
     white-space: nowrap;
   }
   .chartCallout .panel > a.btn {
-    min-height: 30px;
+    min-height: 28px;
+    padding: 3px 5px;
     margin: 0;
   }
 }

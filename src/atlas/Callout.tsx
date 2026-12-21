@@ -24,7 +24,9 @@ export function placeCallout(root: HTMLElement, point: Point | null) {
   const atlas = !!root.closest('.atlasMap')
   // A landscape pane has space for a card beside the ruler.
   const besideRuler = atlas && right && w - width >= 170 && h < 350
-  const bottom = atlas && !besideRuler ? 44 : 9
+  // A single-row action fits below the return marker and above the scale.
+  const rulerSpace = height <= 44 ? 36 : 44
+  const bottom = atlas && !besideRuler ? rulerSpace : 9
   const roomAbove = y - height - 9
   const roomBelow = h - y - height - bottom
   const below = roomAbove < 16 ? roomBelow > roomAbove : y > h / 2 && roomBelow >= 14

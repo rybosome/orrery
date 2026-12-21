@@ -160,7 +160,17 @@ test('Kepler-47 connects both nearby systems through its atlas and shared sky ma
   await button(page, 'Inspect TRAPPIST-1').click()
   await expect(page.locator('.chartCallout section')).toContainText('3,329 light-years away')
   await expect(toTrappist).toHaveAttribute('href', '/trappist-1')
+  // The return action belongs below the pair, clear of the home label.
+  await page.setViewportSize({ width: 844, height: 390 })
+  await expect
+    .poll(async () => {
+      const chart = (await region.boundingBox())!
+      const card = (await page.locator('.chartCallout section').boundingBox())!
+      return card.y - chart.y - chart.height / 2
+    })
+    .toBeGreaterThan(15)
   await button(page, 'Close details').click()
+  await page.setViewportSize({ width: 1024, height: 710 })
 
   // Look toward local +Z, keeping b clear of the nearby pair.
   await page.getByRole('tab', { name: 'SYSTEM', exact: true }).click()

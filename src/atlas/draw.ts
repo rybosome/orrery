@@ -218,14 +218,14 @@ export function drawChart(ctx: CanvasRenderingContext2D, chart: Chart) {
     if (opacity > 0.45) hits.push({ target: system, x, y, radius: 19, box: area })
   }
 
-  function routeDistances(a: Point, b: Point, length: number, target: System) {
+  function routeDistances(a: Point, b: Point, target: System) {
     const { projected, label } = route(home, target)
     const half = projected > 1000 ? 53 : 43
     const midX = (a.x + b.x) / 2,
       midY = (a.y + b.y) / 2
     // Short routes need room for both markers. Place the readings on the
     // opposite side of the line from the destination's label or travel card.
-    const side = length >= 144 ? 0 : a.x > b.x ? 1 : -1
+    const side = Math.abs(a.x - b.x) >= half * 2 + 30 ? 0 : a.x > b.x ? 1 : -1
     const x = clamp(midX - side * Math.max(18, 94 - Math.abs(a.x - b.x) / 2), half + 5, w - half - 5)
     const y = midY + side * 52
     if (midX < 0 || midX > w || y < 54 || y > h - 52) return
@@ -256,7 +256,7 @@ export function drawChart(ctx: CanvasRenderingContext2D, chart: Chart) {
       ctx.setLineDash([3, 5])
       line(start.x, start.y, end.x, end.y, '#9eedbcbd')
       ctx.setLineDash([])
-      routeDistances(start, end, Math.hypot(start.x - end.x, start.y - end.y), target)
+      routeDistances(start, end, target)
     }
     // Kepler-47 has its own mark when the two nearby systems merge.
     const regionSize = Math.hypot(kepler.x, kepler.y) * pp
