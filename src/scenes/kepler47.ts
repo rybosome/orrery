@@ -1,5 +1,5 @@
 import { kernels } from '@rybosome/tspice'
-import { Vector3 } from 'three'
+import { Vector2, Vector3 } from 'three'
 
 import model from '../../custom-kernels/kepler-47/model/model.json'
 import pack from '../../custom-kernels/kepler-47/pack.json'
@@ -10,7 +10,7 @@ import type { SceneBodyDefinition, SceneDefinition } from './sceneDefinition.js'
 const day = model.time.seconds_per_day
 const [lsk, ...systemKernels] = pack.kernels
 const [primary] = pack.bodies
-const colors = { A: '#ffe1ac', B: '#ff9447', b: '#58c9ca', d: '#ed9950', c: '#a997ff' }
+const colors = { A: '#ffe1ac', B: '#ff9447', b: '#58c9ca', d: '#62758d', c: '#a997ff' }
 type Body = keyof typeof colors
 
 const orbitalNorth = new Vector3(0, -0.99997721, 0.00675069).normalize()
@@ -46,7 +46,18 @@ const bodies = pack.bodies.map(({ modelBody, sceneId, name, guideDays }): SceneB
                 epoch: initialEtSec,
                 period: 16 * 3600,
               }
-            : undefined,
+            : id === 'd'
+              ? {
+                  prefix: 'static/textures/planets/kepler-47d-',
+                  gap: 90 / radiusKm,
+                  north: orbitalNorth,
+                  // Project d’s 45° focus eye onto the same reference equator.
+                  meridian: new Vector3(2.56851587557019, -0.023631559506058098, 1.5376181025732667),
+                  epoch: initialEtSec,
+                  period: 20 * 3600,
+                  relief: { center: new Vector2(194 / 360, 76 / 180), rise: 65 / radiusKm },
+                }
+              : undefined,
         emission: star ? { color, intensity: id === 'A' ? 3.5 : 4, bloom: true } : undefined,
       },
     },

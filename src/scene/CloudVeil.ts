@@ -11,6 +11,8 @@ export interface VeilAppearance {
   meridian: THREE.Vector3
   epoch: number
   period: number
+  /** Where present the inset stores coverage, brightness and crest height. */
+  relief?: { center: THREE.Vector2; rise: number }
 }
 
 /** Solve the attitude directly at ET so seeks and reversals never integrate frame deltas. */
@@ -37,11 +39,13 @@ export function createCloudVeil(options: CreateBodyMeshOptions, style: VeilAppea
     veilInset: new THREE.Uniform<THREE.Texture | null>(null),
     veilSurvey: new THREE.Uniform(false),
     veilGap: new THREE.Uniform(style.gap),
+    veilSurveyCenter: new THREE.Uniform(style.relief?.center ?? new THREE.Vector2(190 / 360, 0.5)),
+    veilRise: new THREE.Uniform(style.relief?.rise ?? 0),
     veilSun: new THREE.Uniform(new THREE.Vector3(1, 0, 0)),
   }
   // Keep the scene's standard point light, ambient fill, depth and tone mapping.
-  // Only the unlit mixture of the two decks replaces diffuse color.
-  material.customProgramCacheKey = () => 'orrery-cloud-veil-v1'
+  // d also perturbs the surface normal using its crest height.
+  material.customProgramCacheKey = () => (style.relief ? 'orrery-cloud-relief-v1' : 'orrery-cloud-veil-v1')
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms)
     shader.vertexShader =
@@ -49,11 +53,13 @@ export function createCloudVeil(options: CreateBodyMeshOptions, style: VeilAppea
       varying vec3 veilN,veilEye,veilL;
       varying vec2 veilUV;
       uniform vec3 veilSun;
+      varying float veilRadius;
     ` +
       shader.vertexShader.replace(
         '#include <project_vertex>',
         `
       #include <project_vertex>
+      veilRadius=length(modelViewMatrix[0].xyz);
       veilN=normal;
       veilUV=uv;
       veilEye=-mvPosition.xyz*mat3(modelViewMatrix);
@@ -61,6 +67,7 @@ export function createCloudVeil(options: CreateBodyMeshOptions, style: VeilAppea
     `,
       )
     shader.fragmentShader =
+      (style.relief ? '#define VEIL_RELIEF\n' : '') +
       weather +
       shader.fragmentShader.replace(
         '#include <color_fragment>',
@@ -69,6 +76,17 @@ export function createCloudVeil(options: CreateBodyMeshOptions, style: VeilAppea
       if(veilReady) diffuseColor.rgb=cloudDecks();
     `,
       )
+    if (style.relief) {
+      shader.fragmentShader = shader.fragmentShader.replace(
+        '#include <normal_fragment_maps>',
+        `
+        #include <normal_fragment_maps>
+        vec3 raised = -vViewPosition / veilRadius + normal * veilHeight;
+        vec3 slope = cross(dFdx(raised), dFdy(raised));
+        if (veilReady && dot(slope, normal) > 0.) normal = normalize(mix(normal, normalize(slope), .7));
+      `,
+      )
+    }
   }
   const color = style.prefix + '2048-color.jpg'
   const optics = style.prefix + '2048-optics.png'

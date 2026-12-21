@@ -18,9 +18,9 @@ The nominal 2.07 Earth masses for b comes with errors of −2.07 and +23.70. The
 
 ## What we assume
 
-[Tidal calculations](https://arxiv.org/abs/2105.02336) predict spin under particular dissipation assumptions. [Banik (2025), Appendix B](https://arxiv.org/pdf/2501.09644#page=13) tries a 16-hour day borrowed from Neptune and a 7.45-day case tied to the binary in circulation experiments. Neither establishes a day length for b. The [kernel pack](../../custom-kernels/kepler-47/pack.json) supplies positions without a body-fixed frame. Use orbital north as a camera reference. For b’s illustration, use a 16-hour prograde turn and face the prime meridian toward the daylight camera at arrival.
+[Tidal calculations](https://arxiv.org/abs/2105.02336) predict spin under particular dissipation assumptions. [Banik (2025), Appendix B](https://arxiv.org/pdf/2501.09644#page=13) tries a 16-hour day borrowed from Neptune and a 7.45-day case tied to the binary in circulation experiments. Neither establishes a day length for b. The [kernel pack](../../custom-kernels/kepler-47/pack.json) supplies positions without a body-fixed frame. Use orbital north as a camera reference. For b’s illustration, use a 16-hour prograde turn and face the prime meridian toward the daylight camera at arrival. Use the same convention for d with a 20-hour turn.
 
-Compare equally sized, north-up disks at 48° phase with the key on the right. Then check the real arrival on 13 May 2011. From b, the suns are 6.745° apart and A spans 1.658°. A lights the planets. B glows. The opening view shows only a thin sunlit edge, so give the limb its own test. The teal, amber and lilac in the current scene identify bodies. The colors and weather below are inventions.
+Compare equally sized, north-up disks at 48° phase with the key on the right. Then check the real arrival on 13 May 2011. From b, the suns are 6.745° apart and A spans 1.658°. A lights the planets. B glows. The opening view shows only a thin sunlit edge, so give the limb its own test. The daylight camera for d stays at 45°. Use a separate 48° view for its study. The colors and weather below are inventions.
 
 ## b
 

@@ -81,7 +81,7 @@ await Promise.all(
     ...(await savedViews('trappist-1', ['crossing', 'cleft', 'breakwater'])),
     '/kepler-47',
     '/kepler-47/s/invalid',
-    ...(await savedViews('kepler-47', ['overview', 'daylight', 'phone'])),
+    ...(await savedViews('kepler-47', ['overview', 'daylight', 'phone', 'bend', 'bend-phone'])),
   ].map(waitForShell),
 )
 
@@ -92,11 +92,13 @@ await waitForDeployment(async () => {
 })
 
 for (const path of [
-  ...['2048-color.jpg', '2048-optics.png'].flatMap((channel) => [
-    '/static/textures/planets/kepler-47b-' + channel,
-    '/static/mips/kepler-47b-' + channel + '.png',
+  ...['kepler-47b-', 'kepler-47d-'].flatMap((prefix) => [
+    ...['2048-color.jpg', '2048-optics.png'].flatMap((channel) => [
+      '/static/textures/planets/' + prefix + channel,
+      '/static/mips/' + prefix + channel + '.png',
+    ]),
+    '/static/textures/planets/' + prefix + 'crossing.png',
   ]),
-  '/static/textures/planets/kepler-47b-crossing.png',
   '/static/textures/planets/jupiter-2019/full/color.jpg',
   '/static/textures/planets/jupiter-2019/full/wake.jpg',
   '/static/textures/planets/jupiter-2019/medium/color.jpg',

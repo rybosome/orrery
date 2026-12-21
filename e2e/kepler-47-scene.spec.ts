@@ -150,3 +150,35 @@ test('the B label clears the disk of A in the narrow binary view at playback end
     })
     .toBeGreaterThan(33)
 })
+
+test('d promotes both cloud fields on focus and restores its daylight link', async ({ page }) => {
+  test.setTimeout(120000)
+  const maps = new Set<string>()
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  page.on('console', (msg) => {
+    if (msg.type() === 'error' && msg.text().includes('Shader')) errors.push(msg.text())
+  })
+  page.on('response', (res) => {
+    const path = new URL(res.url()).pathname
+    if (res.ok() && path.includes('/kepler-47d-')) maps.add(path)
+  })
+  await page.goto('/kepler-47')
+  await expand(page)
+  await expect.poll(() => maps.size).toBe(2)
+  const preview = ['2048-color.jpg', '2048-optics.png'].map((file) => '/static/mips/kepler-47d-' + file + '.png')
+  expect(maps).toEqual(new Set(preview))
+  await tab(page, 'GUIDES')
+  await page.getByRole('combobox', { name: 'Focus' }).selectOption('planet-d')
+  const detail = ['2048-color.jpg', '2048-optics.png'].map((file) => '/static/textures/planets/kepler-47d-' + file)
+  await expect.poll(() => maps.size).toBe(4)
+  expect(maps).toEqual(new Set([...preview, ...detail]))
+  const { link, view } = await share(page)
+  expect(view.focusBodyId).toBe('planet-d')
+  await page.goto(link)
+  await expand(page)
+  const restored = (await share(page)).view
+  expect(restored.camera).toEqual(view.camera)
+  expect(restored.player.etSec).toBe(view.player.etSec)
+  expect(errors).toEqual([])
+})
