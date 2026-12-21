@@ -121,13 +121,13 @@ export function HelpOverlay({ isOpen, definition, onClose }: HelpOverlayProps) {
           <section className="helpSection">
             <h3 className="helpSectionTitle">Star atlas &amp; travel</h3>
             <p>
-              Open <strong>Controls → Atlas</strong> to find the other system, or look for the orange diamond in the
-              sky. Hover over the diamond to see its name. Click or tap either orange marker, then choose{' '}
+              Open <strong>Controls → Atlas</strong> and select a system below the map to see its route. You can also
+              select an orange diamond in the sky. Nearby destinations may share a marker. Choose{' '}
               <strong>Travel</strong>.
             </p>
             <p>
               Drag or use the arrow keys to pan. Scroll, pinch or press + and − to zoom. Hover over or tap the magnifier
-              to zoom or recenter. In the Milky Way, select the shared neighborhood marker to return.
+              to zoom or recenter. In the Milky Way, select a shared marker to zoom in.
             </p>
             <p>
               The rings and grid measure from your current system. <strong>Map</strong> matches those guides.{' '}

@@ -2,7 +2,7 @@
 
 Orrery is an interactive 3D planetary-system viewer that runs real [SPICE](https://naif.jpl.nasa.gov/naif/toolkit.html) ephemeris calculations directly in the browser. Powered by [`tspice`](https://github.com/rybosome/tspice) (a TypeScript/WebAssembly wrapper for NASA's SPICE toolkit), Three.js, and React, it renders real orbital geometry while clearly separating measured observations from modeling assumptions and artistic interpretation.
 
-[Explore Sol (our system)](https://orrery.ryboso.me/sol) · [Explore TRAPPIST-1](https://orrery.ryboso.me/trappist-1)
+[Explore Sol (our system)](https://orrery.ryboso.me/sol) · [Explore TRAPPIST-1](https://orrery.ryboso.me/trappist-1) · [Explore Kepler-47](https://orrery.ryboso.me/kepler-47)
 
 ![Earth and Sun in Orrery](public/orrery-earth-lighting.png)
 
@@ -10,10 +10,11 @@ Orrery is an interactive 3D planetary-system viewer that runs real [SPICE](https
 
 - **Sol (`/sol`)** — The Sun, eight planets, and Earth's Moon from 1950 to 2050 UTC, computed from unmodified NASA NAIF generic kernels.
 - **TRAPPIST-1 (`/trappist-1`)** — The nearby ultra-cool dwarf star and its seven rocky exoplanets from 2015 to 2019 UTC, driven by a custom eight-body SPICE kernel pack fit to transit-timing observations (Agol et al. 2021). Select a body and choose **Research & art** to explore the telescope measurements, orbital and spin assumptions, and artistic interpretations such as _The Drowned Ring_ on b, _The Crossing_ on c, [_The Cleft_](docs/planet-art/trappist-1d/README.md) on d and [_The Breakwater_](docs/planet-art/trappist-1e/README.md) on e. See [What we know about TRAPPIST-1](custom-kernels/trappist-1/README.md).
+- **Kepler-47 (`/kepler-47`)** — Three planets orbit two stars that eclipse each other every 7½ days. Follow b, d and c during the Kepler observations from 2009 to 2013. See [the five-body model](custom-kernels/kepler-47/README.md) and [the planets’ imagined weather](docs/planet-art/kepler-47.md).
 
-In either scene, click or tap any body to focus it and inspect live SPICE state vectors and physical properties. Expand **Controls** to scrub or play time, toggle orbit paths, labels, or reference axes, switch between `planetary` (true-to-scale) and `solar` (system-wide) presets, or generate a shareable snapshot link under **Controls → System**. Press `?` in the viewer for full camera controls and keyboard shortcuts.
+In any scene, click or tap any body to focus it and inspect live SPICE state vectors and physical properties. Expand **Controls** to scrub or play time, toggle orbit paths, labels, or reference axes, switch between `planetary` (true-to-scale) and `solar` (system-wide) presets, or generate a shareable snapshot link under **Controls → System**. Press `?` in the viewer for full camera controls and keyboard shortcuts.
 
-Open [**Controls → Atlas**](docs/star-atlas.md) to explore the solar neighborhood and zoom out to the Milky Way. Select the orange marker in the chart or the sky to travel between systems. The [atlas notes](docs/star-atlas.md#sources-and-adaptations) cover projection, catalog sampling, image credits and licenses.
+Open [**Controls → Atlas**](docs/star-atlas.md) to explore the solar neighborhood and zoom out to the Milky Way. Choose a system below the chart to see its route, or select an orange diamond in the sky to travel. The [atlas notes](docs/star-atlas.md#sources-and-adaptations) cover projection, catalog sampling, image credits and licenses.
 
 ### Jupiter’s weather
 
@@ -43,7 +44,7 @@ pnpm install
 pnpm run dev
 ```
 
-`pnpm install` automatically syncs the `tspice` WebAssembly backend into `public/static/backend-wasm/`. The local dev server opens `/sol` by default and serves `/trappist-1` at `/trappist-1`.
+`pnpm install` automatically syncs the `tspice` WebAssembly backend into `public/static/backend-wasm/`. The local dev server opens `/sol` by default and also serves `/trappist-1` and `/kepler-47`.
 
 ### Commands
 
@@ -81,5 +82,6 @@ A few core conventions tie the codebase together:
 ## Data & credits
 
 - **NAIF Generic Kernels:** The Sol scene ships unmodified kernels from NASA's Navigation and Ancillary Information Facility (`naif0012.tls`, `pck00011.tpc`, `de432s.bsp`) under `public/static/kernels/naif/`, redistributed in accordance with [NAIF's rules](https://naif.jpl.nasa.gov/naif/rules.html).
+- **Kepler-47 kernels** — See the [model and validation notes](custom-kernels/kepler-47/README.md) for the five-body fit and its limits.
 - **TRAPPIST-1 kernels:** Validated custom kernel pack under `public/static/kernels/trappist-1/`; see [the TRAPPIST-1 release notes](custom-kernels/trappist-1/release.md) for sources, checksums, and coverage.
 - **Image credits:** Full attribution for textures, icons, and artwork is maintained in [CREDITS.md](CREDITS.md) (generated from [assets/attribution.json](assets/attribution.json)).

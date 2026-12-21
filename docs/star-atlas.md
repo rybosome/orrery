@@ -1,11 +1,12 @@
 # Star atlas
 
-Expand **Controls** in Sol or TRAPPIST-1. **Atlas** is the first tab. It opens centered on the current system. Use the guide selector to switch between rings, a grid and no guides. Expanding the chart preserves the guides, center, selection and scale across the shorter viewport dimension. Switching tabs or closing the controls preserves the guide setting and resets the view when you reopen the atlas.
+Expand **Controls** in any scene. **Atlas** is the first tab. Sol and TRAPPIST-1 open on a 55 light-year field centered on home. Kepler-47 opens on a 5,000 light-year field with the binary and the Solar neighborhood in view. Use the guide selector to switch between rings, a grid and no guides. Expanding the chart preserves the guides, center, selection and scale across the shorter viewport dimension. Switching tabs or closing the controls preserves the guide setting and resets the view when you reopen the atlas.
 
 - Drag to pan. A vertical wheel or trackpad scroll always zooms. Horizontal wheel deltas are ignored. Pinch to zoom on a touch screen or trackpad. Hover over or tap the magnifier to reveal the zoom buttons and the target that recenters the map.
-- The orange mark leads to the other scene. Hover in the atlas to see the route. Click or tap to keep the route visible while the travel panel is open. In the sky, hover over the orange diamond to reveal its name or select the diamond directly to open the same panel. Travel opens the destination's default scene and time. Browser Back returns to the previous URL.
-- Select a reference star or labeled cluster to inspect its distance from the Sun. Select the shared neighborhood marker at larger scales to return to both systems.
-- Arrow keys pan, `+` and `-` zoom, `0` recenters the map on the current system, `G` cycles guides, `F` changes size and `?` opens help. Tab reaches both system selectors. Escape backs out one level at a time.
+- Choose a system below the chart to frame the route, even when the destination is outside the current view. You can also hover over an orange mark to preview a trip, then click or tap it to open the travel panel. Travel opens the destination's default scene and time. Browser Back returns to the previous URL.
+- In the sky, select an orange diamond to travel. From Kepler-47, Sol and TRAPPIST-1 are about 0.65° apart. When their markers would overlap, one diamond offers both destinations. A foreground body can hide either destination independently.
+- Select a reference star or labeled cluster to inspect its distance from the Sun. At large scales, select **All systems** to see the two regions, then the shared Solar neighborhood marker to separate Sol and TRAPPIST-1.
+- Arrow keys pan, `+` and `-` zoom, `0` recenters the map on the current system, `G` cycles guides, `F` changes size and `?` opens help. Tab reaches all three system selectors. Escape backs out one level at a time.
 
 ## Reading distances
 
@@ -13,11 +14,19 @@ The atlas looks down from Galactic north, with the Galactic center up. Screen ax
 
 The route between Sol and [TRAPPIST-1](https://exoplanetarchive.ipac.caltech.edu/overview/TRAPPIST-1) shows two distances. **Map** gives the projected distance in the Galactic plane, about 22.3 light-years. That puts the destination just beyond the 20 light-year ring. **3D** includes the difference in height perpendicular to the plane, giving the full 40.5 light-years shown in the travel panel.
 
-The sky uses a distant direction independent of camera translation. From Sol we use TRAPPIST-1's J2000 right ascension and declination. From TRAPPIST-1 we use +Z, the [kernel frame's direction toward the observer](../custom-kernels/trappist-1/README.md). The scene's displayed body spheres can occult the marker. These are fixed directions, with no parallax or proper motion correction.
+| Systems                  | Map (ly) | 3D (ly) |
+| ------------------------ | -------: | ------: |
+| Sol and TRAPPIST-1       |     22.3 |    40.5 |
+| Sol and Kepler-47        |    3,274 |   3,343 |
+| TRAPPIST-1 and Kepler-47 |    3,252 |   3,329 |
+
+We take the position of [Kepler-47](https://exoplanetarchive.ipac.caltech.edu/overview/Kepler-47) from the NASA Exoplanet Archive’s `pscomppars` table (RA 295.2978883°, Dec 46.9204303°, distance 1,025.02 pc). Distances are rounded for display. The distance estimate for Kepler-47 alone has an uncertainty of about 100 light-years.
+
+We subtract positions in equatorial coordinates to find each direction in the sky. Sol uses J2000. In the local frames of [TRAPPIST-1](../custom-kernels/trappist-1/README.md) and [Kepler-47](../custom-kernels/kepler-47/README.md), +Z points back toward Sol. The transit models leave the orientation around that line of sight free. For the illustration, projected Galactic north lies 40° from +Y toward +X at TRAPPIST-1 and −56° at Kepler-47. The Milky Way and the markers use the same rotation. These are fixed directions, independent of camera translation, without parallax or proper motion corrections.
 
 ## What the map shows
 
-The atlas loads its renderer and three local assets on first open. The two systems, route and guides work independently of the reference layers. Zooming blends nearby stars into clusters, then into a face-on illustration. The Sun is about 26,490 light-years from the Galactic center in this model. At large scales the two systems share a marker because their projected separation is too small to pick individually. Zoom stops where there is insufficient local coverage away from the Sun.
+The atlas loads its renderer and three local assets on first open. The three systems, routes and guides work independently of the reference layers. Zooming blends nearby stars into clusters, then into a face-on illustration. The Sun is about 26,490 light-years from the Galactic center in this model. Zoom stops where there is insufficient local coverage away from the Sun.
 
 Star brightness, the smoothed cluster light, arm labels and the alignment of the illustration are approximate. Survey coverage is uneven. A sparse area can simply mean that fewer objects were cataloged or retained there.
 

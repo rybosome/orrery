@@ -1,6 +1,6 @@
 /* Fill the Controls tab. Keep one live canvas when expanding the chart. */
 .sceneOverlay:has(.atlasPane) {
-  height: min(610px, calc(100% - 24px));
+  height: min(656px, calc(100% - 24px));
   z-index: 5;
   overflow: hidden;
 }
@@ -151,24 +151,54 @@
   padding: 8px;
   pointer-events: none;
 }
-.atlasMap .atlasKeyboard {
-  position: absolute;
-  top: 6px;
-  left: 50%;
-  transform: translateX(-50%);
-  width: auto;
-  padding: 5px;
-  background: #071416;
+.atlasRoutes {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 5px;
+  padding-top: 6px;
 }
-.atlasKeyboard:not(:focus-visible) {
-  clip-path: inset(50%);
-  pointer-events: none;
+.atlasRoutes .btn {
+  display: grid;
+  gap: 2px;
+  justify-items: center;
+  min-width: 0;
+  padding: 5px 1px;
+  font: 600 12px var(--font-mono);
+  color: #ffbc78;
 }
-
+.atlasRoutes .btn span {
+  color: #addebd;
+  font-size: 10px;
+  font-weight: 400;
+}
+.atlasRoutes .btn[aria-current] {
+  color: #91ffb0;
+}
+.atlasRoutes .btn[aria-pressed='true'] {
+  background: var(--active-bg);
+  border-color: currentColor;
+}
+.atlasExpanded + .atlasRoutes {
+  background: #061412;
+  padding: 6px;
+}
+@media (max-height: 540px) {
+  .atlasRoutes {
+    padding-top: 3px;
+  }
+  .atlasRoutes .btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-height: 28px;
+    font-size: 11px;
+  }
+}
 @media (max-width: 720px) {
   .sceneOverlay:has(.atlasPane) {
     max-height: calc(100% - 20px - env(safe-area-inset-bottom, 0px));
-    height: clamp(530px, 75%, 610px);
+    height: clamp(530px, 75%, 656px);
     padding: 10px;
     gap: 6px;
   }

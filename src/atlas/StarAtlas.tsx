@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Callout } from './Callout'
 import { mountChart } from './controller'
 import type { Guide } from './draw'
-import { projectedSeparation, separation, systems, type System, type Target, type Point } from './systems'
+import { route, systems, type System, type Target, type Point } from './systems'
 import { step } from './view'
 import './atlas.css'
 
@@ -145,7 +145,7 @@ export default function StarAtlas({
     document.addEventListener('keydown', key)
     return () => document.removeEventListener('keydown', key)
   }, [helpOpen, onHelp, onClose, selection, expanded, guide, setGuide, zoom])
-  return (
+  const map = (
     <div className={`atlasMap ${expanded ? 'atlasExpanded' : ''}`}>
       <div className="atlasTools">
         <label className="btn atlasGuide">
@@ -199,24 +199,7 @@ export default function StarAtlas({
         tabIndex={0}
         aria-label="Star map. Drag or use arrows to pan. Scroll, pinch or use plus and minus to zoom."
       />
-      {systems.map((s) => (
-        <button
-          key={s.scene}
-          type="button"
-          className="btn atlasKeyboard"
-          aria-description={
-            s === home
-              ? 'Current system'
-              : `${projectedSeparation.toFixed(1)} light-years on the map, ${separation} light-years in 3D`
-          }
-          onClick={() => {
-            chart.current?.center(s)
-            chart.current?.select(s)
-          }}
-        >
-          Inspect {s.title}
-        </button>
-      ))}
+
       <div
         className="atlasZoom"
         onPointerEnter={(e) => {
@@ -299,5 +282,37 @@ export default function StarAtlas({
         </div>
       )}
     </div>
+  )
+  return (
+    <>
+      {map}
+      <div className="atlasRoutes" role="group" aria-label="Systems">
+        {systems.map((s) => {
+          const trip = route(home, s)
+          return (
+            <button
+              key={s.scene}
+              type="button"
+              className="btn"
+              aria-label={'Inspect ' + s.title}
+              aria-description={
+                s === home
+                  ? 'Current system'
+                  : `${trip.projected.toFixed(1)} light-years on the map, ${trip.label} light-years in 3D`
+              }
+              aria-pressed={selection === s}
+              aria-current={s === home ? 'location' : undefined}
+              onClick={() => {
+                chart.current?.center(s)
+                chart.current?.select(s)
+              }}
+            >
+              {s.name}
+              <span>{s === home ? 'HERE' : trip.label + ' ly'}</span>
+            </button>
+          )
+        })}
+      </div>
+    </>
   )
 }

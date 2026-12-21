@@ -1,8 +1,9 @@
+import { deflateRawSync, inflateRawSync } from 'node:zlib'
 import { expect, test, type Page, type Locator } from '@playwright/test'
 
 const button = (page: Page, name: string) => page.getByRole('button', { name, exact: true })
 
-async function openAtlas(page: Page) {
+async function openAtlas(page: Page, region = 'Solar neighborhood') {
   const launch = button(page, 'Expand controls')
   await expect(launch).toBeVisible({ timeout: 60000 })
   await launch.click()
@@ -11,7 +12,7 @@ async function openAtlas(page: Page) {
   await expect(tabs.first()).toHaveAttribute('aria-selected', 'true')
   await expect(tabs.nth(1)).toHaveText('TIME')
   const map = page.getByRole('tabpanel', { name: 'ATLAS' }).locator('canvas')
-  await expect(map).toHaveAttribute('data-region', 'Solar neighborhood')
+  await expect(map).toHaveAttribute('data-region', region)
   return map
 }
 
@@ -136,6 +137,59 @@ test('the sky and atlas offer the same trip, with the destination reversed on ar
   expect(rect.y + rect.height).toBeLessThan((await there.boundingBox())!.y + (await there.boundingBox())!.height - 34)
   await back.click()
   await expect(page).toHaveURL(/\/sol$/)
+})
+
+test('Kepler-47 connects both nearby systems through its atlas and shared sky marker', async ({ page }) => {
+  test.setTimeout(240_000)
+  await page.emulateMedia({ reducedMotion: 'reduce' })
+  await page.setViewportSize({ width: 1024, height: 710 })
+  const toKepler = page.getByRole('link', { name: 'Travel to Kepler-47 b' })
+  const toTrappist = page.getByRole('link', { name: 'Travel to TRAPPIST-1 b' })
+  await page.goto('/sol')
+  await openAtlas(page)
+  await button(page, 'Inspect Kepler-47').click()
+  await expect(page.locator('.chartCallout section')).toContainText('3,343 light-years away')
+  await toKepler.click()
+  await expect(page).toHaveURL(/\/kepler-47$/)
+  const region = await openAtlas(page, 'Orion Arm')
+  // Selecting the neighborhood resolves the close pair on the map.
+  const { x, y, width, height } = (await region.boundingBox())!
+  const scale = Math.min(width, height) / 5000
+  await page.mouse.click(x + width / 2 + 1612.25 * scale, y + height / 2 + 284.08 * scale)
+  await expect(region).toHaveAttribute('data-region', 'Solar neighborhood')
+  await button(page, 'Inspect TRAPPIST-1').click()
+  await expect(page.locator('.chartCallout section')).toContainText('3,329 light-years away')
+  await expect(toTrappist).toHaveAttribute('href', '/trappist-1')
+  await button(page, 'Close details').click()
+
+  // Look toward local +Z, keeping b clear of the nearby pair.
+  await page.getByRole('tab', { name: 'SYSTEM', exact: true }).click()
+  await page.getByRole('button', { name: /Create snapshot URL/ }).click()
+  const path = await page.locator('.advancedSnapshotUrlValue').innerText()
+  const snapshot = JSON.parse(inflateRawSync(Buffer.from(path.split('/').at(-1)!, 'base64url')).toString())
+  Object.assign(snapshot.camera, {
+    radius: 0.29,
+    yaw: Math.PI / 2,
+    pitch: -0.26,
+    lookYaw: 0,
+    lookPitch: 0,
+    lookRoll: 0,
+  })
+  await page.goto('/kepler-47/s/' + deflateRawSync(JSON.stringify(snapshot)).toString('base64url'))
+  const marker = button(page, 'Explore Sol + TRAPPIST-1 in the sky')
+  await expect(marker).toBeVisible({ timeout: 60000 })
+  await marker.press('Enter')
+  await expect(page.getByRole('link', { name: 'Travel to Earth' })).toHaveAttribute('href', '/sol')
+  await expect(toTrappist).toHaveAttribute('href', '/trappist-1')
+  await page.keyboard.press('Escape')
+  await expect(marker).toBeFocused()
+  await marker.click()
+  await toTrappist.click()
+  await expect(page).toHaveURL(/\/trappist-1$/)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await openAtlas(page)
+  await button(page, 'Inspect Kepler-47').click()
+  await expect(toKepler).toHaveAttribute('href', '/kepler-47')
 })
 
 test('atlas preserves the guide and camera across sizes and recenters when reopened', async ({ page }) => {
