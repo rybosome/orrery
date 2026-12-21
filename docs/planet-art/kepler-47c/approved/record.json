@@ -1,0 +1,78 @@
+{
+  "preserve": "Keep the interrupted pearl collar high in the north, the indigo step and the continuous quiet periwinkle south of C1b. H1 fixes the offset ends and uninterrupted passage. L1 guides the shallow north curls, L2 the lower translucent sheet and light on the thin tips. Keep strands sparse.",
+  "notes": "All four approved for production. The low studies give relative heights and independent perspectives. Parents C1 and C2 are earlier palette and shape trials retained outside Git. Null denotes unavailable settings.",
+  "studies": [
+    {
+      "id": "C1b",
+      "title": "Indigo",
+      "brief": "C1 with C2’s pale periwinkle light and deepest indigo concentrated between the shelves.",
+      "parents": ["C1", "C2"],
+      "tool": "image_gen.imagegen",
+      "input": {
+        "prompt": "Scientific spacecraft portrait of Kepler-47 c. A precise COLOR EDIT ONLY of the first image. Image 1 (C1, two staggered white northern clouds) is the edit target and the authority on ALL shapes, weather, lighting, framing and scale. Image 2 (C2) is a palette reference only. Use its cool clear periwinkle and blue-violet colors. Do not transfer ANY shape or feature from image 2.\nPreserve the first image's exact quiet composition. Same long broad softly scalloped white cloud shelf across the upper left, tapering into several delicate combed tips right of center. Same shorter, thinner diffuse white shelf one step lower, to its right. Their tips pass each other at different latitudes. Retain the narrow strip of open darker air between them. Retain the nearly featureless, softly mottled lower two-thirds and its elusive hair-fine wisps. Keep the whites clean pearl white with existing subtle soft gray undersides, cloth-fine high haze, restrained natural scattered light.\n\nKeep the lit side a pale, luminous blue-lavender like the upper half of image 2. Use more saturated periwinkle midtones. Concentrate the richest deep ink-violet of image 2 ONLY in the already-existing narrow passage between the northern white cloud shelves, with a little of that cool indigo appearing softly in the shadowed northern hood. This small existing gap should be the single strongest violet color accent. Let the pigment diffuse softly at both ends. In the southern hemisphere retain the unbroken airy cool periwinkle midtone. The small indigo gap must read clearly when the image is tiny. No hard edges or drawn line.\n\nKeep original square black canvas and the entire round planet at the same position with equal black margins. Same gibbous phase, key from exactly screen right, north up, terminator on left. Preserve the painterly photographic softness and many fine scales. No extra features. Absolutely NO southern dark oval, spot, circular vortex, train of small companion clouds, extra bands, storms or dots. No stars, rings, lettering, panel layout or external glow. Output only one edited globe.",
+        "referenced_image_paths": ["C1.png", "C2.png"],
+        "transparent_background": false
+      },
+      "sha256": "bc5f2349ae65794b55142f0b68b2df672c520755ac51ab5c461f34cd59476077",
+      "shape_px": [1254, 1254],
+      "seed": null,
+      "model_revision": null,
+      "approval": "Approved for production",
+      "roles": {
+        "C1": "Edit target and weather pattern",
+        "C2": "Palette only"
+      }
+    },
+    {
+      "id": "C1b-H1",
+      "title": "Overhead",
+      "brief": "The northern shelf ends to the east. The southern shelf starts farther west. A narrow strip of indigo haze remains visible where they overlap.",
+      "parents": ["C1b"],
+      "tool": "image_gen.imagegen",
+      "input": {
+        "prompt": "Use case: scientific spacecraft concept illustration for Orrery, Kepler-47 c. Reference image 1 is the selected globe C1b. Create a NEW CLOSER VIEW of only the gap between its two passing northern cloud shelves, looking absolutely straight down from orbit at the atmosphere. One landscape 16:9 frame, full bleed. This is a regional close-up of the original weather, as if a probe has flown in. No planetary outline, no black backdrop and no visible horizon. The reference's violet cloudscape extends off all edges of the frame. North is up and east is right.\n\nMatch the part of the reference centered around 60 percent from the left and 31 percent down from the top of the entire square. Show a patch approximately 36 percent the diameter of the globe in width. The important shape is TWO OFFSET, PARTIALLY OVERLAPPING CLOUD SHELVES, passing like fingertips that miss each other. The longer, thick, pearly WHITE, high northern sheet sweeps IN from off the LEFT edge high in frame, fills much of the upper left, gently scalloped underside. It ENDS just right of center at about 70% across in a wind-combed, slightly blunted nose thinning into a few ragged overlapping fingers that curl right into clear lavender haze. The lower, smaller, flatter white southern sheet enters from the RIGHT edge across the bottom third, and thins to its western end about 28 percent across the frame from the left. Behind each free end, allow open periwinkle air, noticeably in the upper right and lower left. Do not run two continuous stripes clear across the picture.\n\nBetween these opposing, offset edges leave a completely OPEN AIRY middle passage of rich luminous INK VIOLET lower haze, visibly continuous from left to right, roughly one fifth of the frame high at the narrowest point. It rises very slightly toward the right, darkens to a soft violet pinch where the edges pass, and opens into hazy lighter periwinkle on either end. Translucent strands and a curl or two peel off the edge but stop short of touching the other shelf. Look through this blue-violet passage to see an immense lower deck of soft periwinkle microstreaks and subtle crosscurrents. It has no solid surface. Indigo comes from the cloud layer itself with some soft shadow beneath the higher verge.\n\nRetain the striking cool violet / pale lilac / softly lit clean pearl whites of the provided image. Add an order of magnitude more resolving detail to the original weather. Finest translucent silky striations drawn out by wind for long distances, nested low rolling tufts and subtle billows clustered into rhythmic pockets along the northern lip, a quieter and smoother southern edge, and empty expanses of almost smooth milky haze. Large-scale, quiet, delicate. Sun from frame right, restrained shadows fall to left. Carefully preserved highlights. Convincing optical softness and atmospheric depth of superb real scientific spacecraft photography at close range. No steep walls, blue sky, water, land, ravine, rock, mountains, literal fingers, storm eye, spiral, honeycomb, extra white banks, graphic bands, giant thunderheads, moons, stars, labels, borders or type. This is a single nadir photograph with no diagram or inset.",
+        "referenced_image_paths": ["C1b.png"],
+        "transparent_background": false
+      },
+      "sha256": "f6565cde3a3e28db4059e531c59d878b4530a3b1a39f132cfaeae839b37d706e",
+      "shape_px": [1672, 941],
+      "seed": null,
+      "model_revision": null,
+      "approval": "Approved for production"
+    },
+    {
+      "id": "C1b-L1",
+      "title": "Along the gap",
+      "brief": "The higher northern bank curls over the left side. A detached tip on the right marks the start of the lower shelf.",
+      "parents": ["C1b-H1", "C1b"],
+      "tool": "image_gen.imagegen",
+      "input": {
+        "prompt": "Use case: scientific-educational illustration. One utterly convincing low-oblique spacecraft view of the atmosphere of Kepler-47 c, a hazy world almost 60,000 km across. Landscape 16:9. Reference 1 is the overhead plan of THIS weather feature; change the camera to a very low grazing angle. Reference 2 is the parent planet, only for palette, optical softness and the immense planetary scale. Do not show the entire planet, a top-down map, or a collage. Frame this as the next photograph from a probe which has descended to skim the cloud tops. This is rich, translucent suspended atmospheric vapor all the way down.\n\nFly EAST directly down the long axis of the indigo passage in Reference 1, from its broad western entrance on the LEFT of the plan looking towards the tapered tips at its RIGHT. North now appears on SCREEN LEFT, south on SCREEN RIGHT. Aim 12 degrees down from level, just high enough to see both shelves stretch into the distance. The very gently bowed planet horizon lies across the TOP SIXTH of the frame with a thin band of near-black space above. Cloud-filled air for the rest of the frame. Vast scale and low relief. This is the view ALONG the passage. \nThe indigo opening begins broad at the bottom center and flows uninterrupted toward a vanishing point a little right of center. It is a lower horizontally streaked, dusky violet cloud deck hundreds of kilometers wide. It never becomes a river or a hole. Above it on the LEFT is the much larger northern floating cloud shelf. It is already passing by the camera at close left, its lip lifting in shallow delicate rolls, its eastern end tapering into two or three shredded tongues in the middle distance. On the RIGHT and a little LOWER, the thinner southern shelf has a distinct soft free tip entering from center-right at a distance, extending away to the right and thinning into long strands. Show a few of its tiny tufts disappearing under the wispy other layer FAR ahead. The two margins are staggered and uneven. Preserve clear negative space filled with soft indigo air in between, widening out again into milky haze beyond their tips. A few tiny wisps partly veil the lower haze in the foreground. The brightest grazing light catches the far right-facing edge of the tall left bank from ahead on the right.\n\nThe upper shelves are wind-swept, delicate, semi-transparent pale lavender-white with scalloped windward rims, broad soft cushion-like undulations and thousands of long horizontal filaments dissolving into the air. The edges trail off at uneven intervals. Where one level is above the other, the lower layer shows through faintly under the thin edge. Softly luminous, cool, clear periwinkle, true saturated indigo in the gap with pale wavy microstreaks slipping beneath the high layer. Pearl-white sunlight comes from outside the frame. Light on the cloud tops, blue-violet shadow underneath, gentle offset shadows and long rays through the wisps help separate two heights. Soft aerial perspective, distant details gradually lost in lavender haze. Keep the whites detailed. Stunningly realistic optics of a probe's color science camera, serene, uncluttered, natural. Subtle planetary curvature, fine smooth high haze limb. A dark gradient to inky space, no stars. NO graphic elements or text. No sun disk, no suns, no other worlds, no rings or aurora. No solid ground, ocean, canyon, slopes, crags or water, no sharp borders, no bright lines, no thunderstorms or giant towers or theatrical cloud mountains, no regular repeating structures or spiral storms.",
+        "referenced_image_paths": ["C1b-H1.png", "C1b.png"],
+        "transparent_background": false
+      },
+      "sha256": "a7dd7b2996ef071ac154b548f635dbcac64b83142a6f863c804e8620f7d17c2b",
+      "shape_px": [1672, 941],
+      "seed": null,
+      "model_revision": null,
+      "approval": "Approved for production"
+    },
+    {
+      "id": "C1b-L2",
+      "title": "Across the gap",
+      "brief": "Looking north across the low southern shelf, the tips of the higher shelf fade toward the east above the exposed indigo deck.",
+      "parents": ["C1b-H1", "C1b"],
+      "tool": "image_gen.imagegen",
+      "input": {
+        "prompt": "Use case: scientific-educational illustration. One utterly convincing low-oblique spacecraft view of the atmosphere of Kepler-47 c, a hazy world almost 60,000 km across. Landscape 16:9. Reference 1 is the overhead plan of THIS weather feature; change the camera to a very low grazing angle. Reference 2 is the parent planet, only for palette, optical softness and the immense planetary scale. Do not show the entire planet, a top-down map, or a collage. Frame this as the next photograph from a probe which has descended to skim the cloud tops. This is rich, translucent suspended atmospheric vapor all the way down.\n\nCamera looks NORTH across the narrow part of the gap, from above the thin southern shelf on the bottom of the reference plan. East at screen right. Low oblique view with strong foreshortening. See the two unequal atmospheric levels in profile. The curved horizon lies in the TOP FIFTH with just a narrow rim of hazy sky grading to deep space above. This is the view ACROSS the gap, with the indigo passage running sideways from left to right across the middle of the frame. \nNearest camera, bottom right, the airy flat low white southern sheet comes in from the RIGHT edge and peters out in tufted fingers toward lower left. The foreground lower left is pale periwinkle haze with a few very fine streaks. Beyond the near edge, look down onto a deep ink-violet layer of translucent streaked air, visible as a wide continuous band right across the image and slightly rising toward right. Beyond that, in the middle distance, the higher long northern cloud shelf sweeps in from LEFT, hovering high enough to reveal a softly shaded underside with a separated shadow on the indigo haze. It has a low scalloped bank of many nested wisps and clustered curling tufts, thinning to TWO OR THREE BRAIDED TAPERING TIPS slightly right of center. From there to the right horizon leave spacious violet sky haze. The taper appears brightly illuminated edge-on. Farther away, above and behind it, atmospheric perspective softens the planet's cloud tops into pale haze at the limb. The topmost detached windblown threads catch the low light from the right. Keep the indigo visible between the two staggered lips the whole way. Low relief at planetary scale.\n\nThe upper shelves are wind-swept, delicate, semi-transparent pale lavender-white with scalloped windward rims, broad soft cushion-like undulations and thousands of long horizontal filaments dissolving into the air. The edges trail off at uneven intervals. Where one level is above the other, the lower layer shows through faintly under the thin edge. Softly luminous, cool, clear periwinkle, true saturated indigo in the gap with pale wavy microstreaks slipping beneath the high layer. Pearl-white sunlight comes from outside the frame. Light on the cloud tops, blue-violet shadow underneath, gentle offset shadows and long rays through the wisps help separate two heights. Soft aerial perspective, distant details gradually lost in lavender haze. Keep the whites detailed. Stunningly realistic optics of a probe's color science camera, serene, uncluttered, natural. Subtle planetary curvature, fine smooth high haze limb. A dark gradient to inky space, no stars. NO graphic elements or text. No sun disk, no suns, no other worlds, no rings or aurora. No solid ground, ocean, canyon, slopes, crags or water, no sharp borders, no bright lines, no thunderstorms or giant towers or theatrical cloud mountains, no regular repeating structures or spiral storms.",
+        "referenced_image_paths": ["C1b-H1.png", "C1b.png"],
+        "transparent_background": false
+      },
+      "sha256": "f392d3257975a08f5220020a8eced7da6a174fb7f067aa852c39b159c17a9e3f",
+      "shape_px": [1672, 941],
+      "seed": null,
+      "model_revision": null,
+      "approval": "Approved for production"
+    }
+  ]
+}

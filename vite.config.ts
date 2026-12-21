@@ -37,7 +37,7 @@ function spiceAssets(): Plugin {
 // The liquid mask is small but still belongs to the complete startup group.
 // The six square regional maps only load on approach and need no previews.
 function startupMap(source: string) {
-  if (/\/kepler-47[bd]-/.test(source))
+  if (/\/kepler-47[bcd]-/.test(source))
     return mip(source, { width: 512, format: source.endsWith('-color.jpg') ? 'srgb' : ['opacity', 'linear', 'linear'] })
   if (!source.includes('/trappist-1e-')) return mip(source)
   return mip(source, { width: 512, format: source.endsWith('-albedo.jpg') ? 'srgb' : ['linear', 'linear', 'linear'] })
@@ -48,7 +48,7 @@ function previewMaps(): Plugin {
   const paths = readdirSync('public/' + folder)
     .filter((file) => {
       if (!/\.(jpg|png)$/.test(file)) return false
-      if (/^kepler-47[bd]-/.test(file)) return !file.endsWith('-crossing.png')
+      if (/^kepler-47[bcd]-/.test(file)) return !file.endsWith('-crossing.png')
       if (file.startsWith('trappist-1e-')) return !file.startsWith('trappist-1e-strait-')
       return statSync('public/' + folder + file).size > 500_000
     })

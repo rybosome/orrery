@@ -4,8 +4,8 @@ import { KEPLER47_SCENE } from '../scenes/kepler47.js'
 import { veilRotation } from './CloudVeil.js'
 
 const veiled = KEPLER47_SCENE.bodies.filter((b) => b.style.appearance.veil)
-it('reserves two decks for b and d', () => {
-  expect(veiled.map((b) => b.id)).toEqual(['planet-b', 'planet-d'])
+it('reserves two decks for the three planets', () => {
+  expect(veiled.map((b) => b.id)).toEqual(['planet-b', 'planet-d', 'planet-c'])
 })
 
 it.each([
@@ -23,6 +23,14 @@ it.each([
     gap: 90,
     eye: [2.568515876, -0.02363156, 1.537618103],
     key: [25328888.425, -990387.24, 100899371.05],
+    phase: 45,
+  },
+  {
+    id: 'planet-c',
+    hours: 18,
+    gap: 65,
+    eye: [2.612043403, -0.022153649, 1.462477404],
+    key: [37790361.985, -1201546.839, 133957303.554],
     phase: 45,
   },
 ])(

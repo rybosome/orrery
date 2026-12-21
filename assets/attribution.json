@@ -301,6 +301,20 @@
       "credit": "The Bend. Original procedural cloud fields, materials and renders for a speculative view of Kepler-47 d.",
       "rights": "Orrery",
       "url": "https://github.com/rybosome/orrery/tree/main/tools/planet-art/kepler-47d"
+    },
+    {
+      "id": "collar-concepts",
+      "creator": "Orrery",
+      "credit": "The Broken Collar. Approved generated illustrations for a speculative view of Kepler-47 c.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/orrery/blob/main/docs/planet-art/kepler-47.md"
+    },
+    {
+      "id": "collar-planet",
+      "creator": "Orrery",
+      "credit": "The Broken Collar. Original procedural cloud fields, materials and renders for a speculative view of Kepler-47 c.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/orrery/tree/main/tools/planet-art/kepler-47c"
     }
   ],
   "assets": [
@@ -1839,6 +1853,96 @@
       ],
       "description": "The Bend · junction",
       "generatedBy": "tools/planet-art/kepler-47d/plates.mjs",
+      "modifications": "Placed approved studies beside Cycles and Orrery views, scaled and labelled for comparison."
+    },
+    {
+      "path": "docs/planet-art/kepler-47c/approved/C1b.png",
+      "sha256": "bc5f2349ae65794b55142f0b68b2df672c520755ac51ab5c461f34cd59476077",
+      "origin": "original",
+      "sources": [
+        "collar-concepts"
+      ],
+      "description": "The Broken Collar · Indigo"
+    },
+    {
+      "path": "docs/planet-art/kepler-47c/approved/C1b-H1.png",
+      "sha256": "f6565cde3a3e28db4059e531c59d878b4530a3b1a39f132cfaeae839b37d706e",
+      "origin": "original",
+      "sources": [
+        "collar-concepts"
+      ],
+      "description": "The Broken Collar · Overhead"
+    },
+    {
+      "path": "docs/planet-art/kepler-47c/approved/C1b-L1.png",
+      "sha256": "a7dd7b2996ef071ac154b548f635dbcac64b83142a6f863c804e8620f7d17c2b",
+      "origin": "original",
+      "sources": [
+        "collar-concepts"
+      ],
+      "description": "The Broken Collar · Along the gap"
+    },
+    {
+      "path": "docs/planet-art/kepler-47c/approved/C1b-L2.png",
+      "sha256": "f392d3257975a08f5220020a8eced7da6a174fb7f067aa852c39b159c17a9e3f",
+      "origin": "original",
+      "sources": [
+        "collar-concepts"
+      ],
+      "description": "The Broken Collar · Across the gap"
+    },
+    {
+      "path": "public/static/textures/planets/kepler-47c-2048-color.jpg",
+      "sha256": "0e8a9fd0de0e0f08a187106111a8c234cc5eadcf817f1ea694684b5f71c90286",
+      "origin": "original",
+      "sources": [
+        "collar-planet"
+      ],
+      "description": "Kepler-47 c · periwinkle lower cloud deck",
+      "generatedBy": "tools/planet-art/kepler-47c/pack.py"
+    },
+    {
+      "path": "public/static/textures/planets/kepler-47c-2048-optics.png",
+      "sha256": "096c648b68ae6e591dee2f44466d3553a4762634ec9276b6af9070423c2b22fb",
+      "origin": "original",
+      "sources": [
+        "collar-planet"
+      ],
+      "description": "Kepler-47 c · linear cloud properties",
+      "generatedBy": "tools/planet-art/kepler-47c/pack.py"
+    },
+    {
+      "path": "public/static/textures/planets/kepler-47c-crossing.png",
+      "sha256": "6a86d40517dfbf6844f8855a35aa555596107cef204a4a3525070ae93402aa01",
+      "origin": "original",
+      "sources": [
+        "collar-planet"
+      ],
+      "description": "Kepler-47 c · indigo gap survey",
+      "generatedBy": "tools/planet-art/kepler-47c/pack.py"
+    },
+    {
+      "path": "docs/planet-art/kepler-47c/benchmark.jpg",
+      "sha256": "00fd9d4bea64004c1361616d466dfa8086e3f4e6927f5ce158b6e4823682f3b5",
+      "origin": "derived",
+      "sources": [
+        "collar-concepts",
+        "collar-planet"
+      ],
+      "description": "The Broken Collar · benchmark",
+      "generatedBy": "tools/planet-art/kepler-47c/plates.mjs",
+      "modifications": "Placed approved studies beside Cycles and Orrery views, scaled and labelled for comparison."
+    },
+    {
+      "path": "docs/planet-art/kepler-47c/passage.jpg",
+      "sha256": "0d2d41576fd2238628dc3dc0865de87599adff08142ff5a60b2b5030ccb7e660",
+      "origin": "derived",
+      "sources": [
+        "collar-concepts",
+        "collar-planet"
+      ],
+      "description": "The Broken Collar · passage",
+      "generatedBy": "tools/planet-art/kepler-47c/plates.mjs",
       "modifications": "Placed approved studies beside Cycles and Orrery views, scaled and labelled for comparison."
     }
   ]

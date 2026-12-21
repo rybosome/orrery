@@ -7,6 +7,7 @@ uniform vec2 veilSurveyCenter;
 #ifdef VEIL_RELIEF
 varying float veilRadius;
 uniform float veilRise;
+uniform vec3 veilBase, veilCrest;
 float veilHeight = 0.;
 #endif
 
@@ -58,13 +59,13 @@ vec3 cloudDecks() {
   vec3 fields = opticsAt(deckUV(n));
 #ifdef VEIL_RELIEF
   veilHeight = fields.r * fields.b * veilRise;
-  vec3 upper = fields.g * mix(vec3(1.,.823,.637), vec3(1.,.635,.367), fields.b);
+  vec3 upper = fields.g * mix(veilBase, veilCrest, fields.b);
 #else
   vec3 upper = fields.g * mix(vec3(1.,.995,.989), vec3(1.,.625,.36), fields.b);
 #endif
   // The ray misses the inner deck right at the limb.
 #ifdef VEIL_RELIEF
-  // Continue the slate haze across the narrow tangency zone.
+  // Continue the haze across the narrow tangency zone.
   float cover = mix(max(fields.r,.23), fields.r, smoothstep(0., .015, disc));
 #else
   float cover = mix(1., fields.r, smoothstep(0., .025, disc));

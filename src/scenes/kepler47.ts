@@ -16,6 +16,48 @@ type Body = keyof typeof colors
 const orbitalNorth = new Vector3(0, -0.99997721, 0.00675069).normalize()
 const initialEtSec = 358516866.2 // 2011-05-13 00:00 UTC, separated suns seen from b.
 
+// The pole, rotation periods and prime meridians are illustrative. Project each
+// daylight eye onto the common equator at arrival. Palette vectors are linear.
+function clouds(id: Body, radiusKm: number) {
+  if (id === 'A' || id === 'B') return
+  const common = { prefix: `static/textures/planets/kepler-47${id}-`, north: orbitalNorth, epoch: initialEtSec }
+  switch (id) {
+    case 'b':
+      return {
+        ...common,
+        gap: 50 / radiusKm,
+        period: 16 * 3600,
+        meridian: new Vector3(-0.23781427599473937, -0.024450925884387607, -2.9841159839018156),
+      }
+    case 'd':
+      return {
+        ...common,
+        gap: 90 / radiusKm,
+        period: 20 * 3600,
+        meridian: new Vector3(2.56851587557019, -0.023631559506058098, 1.5376181025732667),
+        relief: {
+          center: new Vector2(194 / 360, 76 / 180),
+          rise: 65 / radiusKm,
+          base: new Vector3(1, 0.823, 0.637),
+          crest: new Vector3(1, 0.635, 0.367),
+        },
+      }
+    case 'c':
+      return {
+        ...common,
+        gap: 65 / radiusKm,
+        period: 18 * 3600,
+        meridian: new Vector3(2.612043403285415, -0.02215364889482737, 1.4624774043436),
+        relief: {
+          center: new Vector2(192 / 360, 110 / 180),
+          rise: 45 / radiusKm,
+          base: new Vector3(0.59, 0.668, 1),
+          crest: new Vector3(0.815, 0.867, 1),
+        },
+      }
+  }
+}
+
 const bodies = pack.bodies.map(({ modelBody, sceneId, name, guideDays }): SceneBodyDefinition => {
   if (!Object.hasOwn(colors, modelBody)) throw new Error(`Unknown Kepler-47 body ${modelBody}`)
   const id = modelBody as Body
@@ -35,29 +77,7 @@ const bodies = pack.bodies.map(({ modelBody, sceneId, name, guideDays }): SceneB
       radiusKm,
       appearance: {
         surface: { color, roughness: 1 },
-        veil:
-          id === 'b'
-            ? {
-                prefix: 'static/textures/planets/kepler-47b-',
-                gap: 50 / radiusKm,
-                // Artistic convention only. Project the 48° daylight eye into the equator.
-                north: orbitalNorth,
-                meridian: new Vector3(-0.23781427599473937, -0.024450925884387607, -2.9841159839018156),
-                epoch: initialEtSec,
-                period: 16 * 3600,
-              }
-            : id === 'd'
-              ? {
-                  prefix: 'static/textures/planets/kepler-47d-',
-                  gap: 90 / radiusKm,
-                  north: orbitalNorth,
-                  // Project d’s 45° focus eye onto the same reference equator.
-                  meridian: new Vector3(2.56851587557019, -0.023631559506058098, 1.5376181025732667),
-                  epoch: initialEtSec,
-                  period: 20 * 3600,
-                  relief: { center: new Vector2(194 / 360, 76 / 180), rise: 65 / radiusKm },
-                }
-              : undefined,
+        veil: clouds(id, radiusKm),
         emission: star ? { color, intensity: id === 'A' ? 3.5 : 4, bloom: true } : undefined,
       },
     },

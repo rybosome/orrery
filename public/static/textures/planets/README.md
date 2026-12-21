@@ -4,6 +4,10 @@ This directory contains runtime textures used by Orrery.
 
 Older demo textures are **256×128** PNGs. Earth, Mars, the Moon, Jupiter, Saturn and TRAPPIST-1 b, c and d also use higher-resolution maps.
 
+## Kepler-47 c · The Broken Collar
+
+The [three maps](../../../../docs/planet-art/kepler-47c/README.md) come from [procedural weather](../../../../tools/planet-art/kepler-47c/README.md). The `kepler-47c-` JPEG stores the lower haze in sRGB. Both PNGs store linear coverage, brightness and crest height. Vite supplies 512-wide previews of the two global maps. Only nearby views request the inset centred on 12° E, 20° N.
+
 ## Kepler-47 d · The Bend
 
 The [approved direction](../../../../docs/planet-art/kepler-47d/README.md) and [editable weather](../../../../tools/planet-art/kepler-47d/README.md) are original speculative artwork for Orrery. The three `kepler-47d-` files contain the sRGB lower deck, linear RGB data for coverage, brightness and crest height, and a linear survey of those same three fields at 14° E, 14° S. Vite makes 512-wide previews of the global pair. The survey loads only on approach.

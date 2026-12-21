@@ -12,7 +12,7 @@ export interface VeilAppearance {
   epoch: number
   period: number
   /** Where present the inset stores coverage, brightness and crest height. */
-  relief?: { center: THREE.Vector2; rise: number }
+  relief?: { center: THREE.Vector2; rise: number; base: THREE.Vector3; crest: THREE.Vector3 }
 }
 
 /** Solve the attitude directly at ET so seeks and reversals never integrate frame deltas. */
@@ -41,10 +41,12 @@ export function createCloudVeil(options: CreateBodyMeshOptions, style: VeilAppea
     veilGap: new THREE.Uniform(style.gap),
     veilSurveyCenter: new THREE.Uniform(style.relief?.center ?? new THREE.Vector2(190 / 360, 0.5)),
     veilRise: new THREE.Uniform(style.relief?.rise ?? 0),
+    veilBase: new THREE.Uniform(style.relief?.base),
+    veilCrest: new THREE.Uniform(style.relief?.crest),
     veilSun: new THREE.Uniform(new THREE.Vector3(1, 0, 0)),
   }
   // Keep the scene's standard point light, ambient fill, depth and tone mapping.
-  // d also perturbs the surface normal using its crest height.
+  // On c and d the crest height also perturbs the surface normal.
   material.customProgramCacheKey = () => (style.relief ? 'orrery-cloud-relief-v1' : 'orrery-cloud-veil-v1')
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms)
@@ -81,8 +83,12 @@ export function createCloudVeil(options: CreateBodyMeshOptions, style: VeilAppea
         '#include <normal_fragment_maps>',
         `
         #include <normal_fragment_maps>
-        vec3 raised = -vViewPosition / veilRadius + normal * veilHeight;
-        vec3 slope = cross(dFdx(raised), dFdy(raised));
+        // Use the smooth tangent plane so a flat patch cannot reveal triangle edges.
+        vec3 dx = dFdx(-vViewPosition) / veilRadius;
+        vec3 dy = dFdy(-vViewPosition) / veilRadius;
+        dx += normal * (dFdx(veilHeight) - dot(normal, dx));
+        dy += normal * (dFdy(veilHeight) - dot(normal, dy));
+        vec3 slope = cross(dx, dy);
         if (veilReady && dot(slope, normal) > 0.) normal = normalize(mix(normal, normalize(slope), .7));
       `,
       )
