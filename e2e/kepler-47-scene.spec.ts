@@ -187,20 +187,21 @@ for (const id of ['d', 'c']) {
   })
 }
 
-test('the rolled arrival pans with a drag and Solar fits until the camera moves', async ({ page }) => {
-  test.setTimeout(120000)
+async function dragRight(page: Page) {
+  await page.mouse.move(775, 300)
+  await page.mouse.down()
+  await page.mouse.move(835, 300, { steps: 3 })
+  await page.mouse.up()
+}
+
+test('the rolled arrival pans with a drag and Solar follows viewport rotation', async ({ page }) => {
+  test.setTimeout(150000)
   await page.goto('/kepler-47')
   await expand(page)
   const home = (await share(page)).view
   expect(Math.abs(home.camera.lookRoll)).toBeCloseTo(Math.PI, 2)
-  const drag = async () => {
-    await page.mouse.move(775, 300)
-    await page.mouse.down()
-    await page.mouse.move(835, 300, { steps: 3 })
-    await page.mouse.up()
-  }
   await page.keyboard.down('Shift')
-  await drag()
+  await dragRight(page)
   await page.keyboard.up('Shift')
   const pan = (await share(page)).view
   // At arrival the camera sits near +Z, looking down -Z with -Y at the top.
@@ -218,7 +219,16 @@ test('the rolled arrival pans with a drag and Solar fits until the camera moves'
   await page.setViewportSize({ width: 960, height: 640 })
   await page.waitForTimeout(300)
   expect((await share(page)).view.camera).toEqual(wide.camera)
-  await drag()
+})
+
+test('a drag stops automatic framing and Solar respects an explicit orbit path choice', async ({ page }) => {
+  test.setTimeout(150000)
+  await page.goto('/kepler-47')
+  await expand(page)
+  await tab(page, 'SCALE')
+  await page.getByTitle('Solar scale preset').click()
+  const wide = (await share(page)).view
+  await dragRight(page)
   const moved = (await share(page)).view.camera
   expect(moved.yaw).toBeGreaterThan(wide.camera.yaw)
   await page.setViewportSize({ width: 1024, height: 768 })
