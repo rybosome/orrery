@@ -1920,6 +1920,30 @@
       ],
       "description": "Kepler-47 c · indigo gap survey",
       "generatedBy": "tools/planet-art/kepler-47c/pack.py"
+    },
+    {
+      "path": "docs/planet-art/kepler-47c/benchmark.jpg",
+      "sha256": "00fd9d4bea64004c1361616d466dfa8086e3f4e6927f5ce158b6e4823682f3b5",
+      "origin": "derived",
+      "sources": [
+        "collar-concepts",
+        "collar-planet"
+      ],
+      "description": "The Broken Collar · benchmark",
+      "generatedBy": "tools/planet-art/kepler-47c/plates.mjs",
+      "modifications": "Placed approved studies beside Cycles and Orrery views, scaled and labelled for comparison."
+    },
+    {
+      "path": "docs/planet-art/kepler-47c/passage.jpg",
+      "sha256": "0d2d41576fd2238628dc3dc0865de87599adff08142ff5a60b2b5030ccb7e660",
+      "origin": "derived",
+      "sources": [
+        "collar-concepts",
+        "collar-planet"
+      ],
+      "description": "The Broken Collar · passage",
+      "generatedBy": "tools/planet-art/kepler-47c/plates.mjs",
+      "modifications": "Placed approved studies beside Cycles and Orrery views, scaled and labelled for comparison."
     }
   ]
 }
