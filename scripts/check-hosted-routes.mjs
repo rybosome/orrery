@@ -81,7 +81,15 @@ await Promise.all(
     ...(await savedViews('trappist-1', ['crossing', 'cleft', 'breakwater'])),
     '/kepler-47',
     '/kepler-47/s/invalid',
-    ...(await savedViews('kepler-47', ['overview', 'daylight', 'phone', 'bend', 'bend-phone'])),
+    ...(await savedViews('kepler-47', [
+      'overview',
+      'daylight',
+      'phone',
+      'bend',
+      'bend-phone',
+      'collar',
+      'collar-phone',
+    ])),
   ].map(waitForShell),
 )
 
@@ -92,7 +100,7 @@ await waitForDeployment(async () => {
 })
 
 for (const path of [
-  ...['kepler-47b-', 'kepler-47d-'].flatMap((prefix) => [
+  ...['kepler-47b-', 'kepler-47d-', 'kepler-47c-'].flatMap((prefix) => [
     ...['2048-color.jpg', '2048-optics.png'].flatMap((channel) => [
       '/static/textures/planets/' + prefix + channel,
       '/static/mips/' + prefix + channel + '.png',

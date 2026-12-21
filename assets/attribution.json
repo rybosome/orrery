@@ -308,6 +308,13 @@
       "credit": "The Broken Collar. Approved generated illustrations for a speculative view of Kepler-47 c.",
       "rights": "Orrery",
       "url": "https://github.com/rybosome/orrery/blob/main/docs/planet-art/kepler-47.md"
+    },
+    {
+      "id": "collar-planet",
+      "creator": "Orrery",
+      "credit": "The Broken Collar. Original procedural cloud fields, materials and renders for a speculative view of Kepler-47 c.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/orrery/tree/main/tools/planet-art/kepler-47c"
     }
   ],
   "assets": [
@@ -1883,6 +1890,36 @@
         "collar-concepts"
       ],
       "description": "The Broken Collar · Across the gap"
+    },
+    {
+      "path": "public/static/textures/planets/kepler-47c-2048-color.jpg",
+      "sha256": "0e8a9fd0de0e0f08a187106111a8c234cc5eadcf817f1ea694684b5f71c90286",
+      "origin": "original",
+      "sources": [
+        "collar-planet"
+      ],
+      "description": "Kepler-47 c · periwinkle lower cloud deck",
+      "generatedBy": "tools/planet-art/kepler-47c/pack.py"
+    },
+    {
+      "path": "public/static/textures/planets/kepler-47c-2048-optics.png",
+      "sha256": "096c648b68ae6e591dee2f44466d3553a4762634ec9276b6af9070423c2b22fb",
+      "origin": "original",
+      "sources": [
+        "collar-planet"
+      ],
+      "description": "Kepler-47 c · linear cloud properties",
+      "generatedBy": "tools/planet-art/kepler-47c/pack.py"
+    },
+    {
+      "path": "public/static/textures/planets/kepler-47c-crossing.png",
+      "sha256": "6a86d40517dfbf6844f8855a35aa555596107cef204a4a3525070ae93402aa01",
+      "origin": "original",
+      "sources": [
+        "collar-planet"
+      ],
+      "description": "Kepler-47 c · indigo gap survey",
+      "generatedBy": "tools/planet-art/kepler-47c/pack.py"
     }
   ]
 }
