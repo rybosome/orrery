@@ -244,4 +244,65 @@ describe('giant map groups', () => {
     expect(broken.release).toHaveBeenCalledOnce()
     queue.dispose()
   })
+
+  it('adds a clamped linear survey only for sustained close focus with adequate memory', async () => {
+    const install = vi.fn()
+    const queue = createGiantMaps({
+      maps: { ...maps, full: { ...maps.medium, survey: 'crossing.png' } },
+      fullDiameterPx: 1152,
+      install,
+    })
+    await queue.ready
+    for (const [pixels, focused, low] of [
+      [1151, true, false],
+      [1400, true, true],
+      [1600, false, false],
+    ] as const) {
+      queue.setView(pixels, focused, low)
+      await vi.advanceTimersByTimeAsync(100)
+      expect(queue.level()).toBe('medium')
+      expect(requests()).not.toContain('crossing.png')
+    }
+    queue.setView(1200, true)
+    await vi.advanceTimersByTimeAsync(100)
+    expect(queue.level()).toBe('full')
+    const survey = install.mock.calls.at(-1)![0].survey
+    expect(survey.wrapS).toBe(THREE.ClampToEdgeWrapping)
+    expect(survey.wrapT).toBe(THREE.ClampToEdgeWrapping)
+    expect(load).toHaveBeenCalledWith('crossing.png', { colorSpace: THREE.NoColorSpace, highDetail: true })
+    queue.setView(870, true)
+    await vi.advanceTimersByTimeAsync(100)
+    expect(queue.level()).toBe('full')
+    queue.setView(800, true)
+    await vi.advanceTimersByTimeAsync(100)
+    expect(queue.level()).toBe('medium')
+    expect(install.mock.calls.at(-1)![0].survey).toBeUndefined()
+    queue.dispose()
+    for (const h of loaded) expect(h.release).toHaveBeenCalledOnce()
+  })
+
+  it('retains global detail when a direct approach cannot load its survey', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+    const queue = createGiantMaps({
+      maps: { ...maps, full: { ...maps.medium, survey: 'crossing.png' } },
+      install: vi.fn(),
+    })
+    await queue.ready
+    queue.setView(1800, true)
+    await vi.advanceTimersByTimeAsync(90)
+    expect(queue.level()).toBe('medium')
+    load.mockImplementation(async (path) => {
+      if (path === 'crossing.png') throw new Error('offline')
+      const item = handle(path)
+      loaded.push(item)
+      return item
+    })
+    await vi.advanceTimersByTimeAsync(1000)
+    expect(queue.level()).toBe('medium')
+    expect(warn).toHaveBeenCalledOnce()
+    expect(requests().filter((p) => p === 'crossing.png')).toHaveLength(1)
+    queue.dispose()
+    for (const h of loaded) expect(h.release).toHaveBeenCalledOnce()
+    warn.mockRestore()
+  })
 })

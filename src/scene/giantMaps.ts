@@ -1,10 +1,16 @@
 import * as THREE from 'three'
 import { loadTextureCached } from './loadTextureCached.js'
 
-/** Aligned color and linear optics, with an optional sRGB atlas or linear angular ring table. */
-export type GiantMapLevel = { color: string; optics: string; wake?: string; beam?: string }
+/** Aligned color and linear optics, with optional sRGB wake, linear survey or angular ring table. */
+export type GiantMapLevel = { color: string; optics: string; wake?: string; beam?: string; survey?: string }
 export type GiantMaps = { preview: GiantMapLevel; medium?: GiantMapLevel; full?: GiantMapLevel }
-export type GiantTextures = { color: THREE.Texture; optics: THREE.Texture; wake?: THREE.Texture; beam?: THREE.Texture }
+export type GiantTextures = {
+  color: THREE.Texture
+  optics: THREE.Texture
+  wake?: THREE.Texture
+  beam?: THREE.Texture
+  survey?: THREE.Texture
+}
 type Level = keyof GiantMaps
 type Group = { textures: GiantTextures; release: () => void }
 
@@ -15,6 +21,7 @@ async function loadGroup(urls: GiantMapLevel): Promise<Group> {
     loadTextureCached(urls.optics, { colorSpace: THREE.NoColorSpace, highDetail: true }),
   ]
   if (urls.wake) loads.push(loadTextureCached(urls.wake, { colorSpace: THREE.SRGBColorSpace, highDetail: true }))
+  if (urls.survey) loads.push(loadTextureCached(urls.survey, { colorSpace: THREE.NoColorSpace, highDetail: true }))
   if (urls.beam) loads.push(loadTextureCached(urls.beam, { colorSpace: THREE.NoColorSpace, highDetail: true }))
   const results = await Promise.allSettled(loads)
   const handles = results.flatMap((result) => (result.status === 'fulfilled' ? [result.value] : []))
@@ -30,6 +37,7 @@ async function loadGroup(urls: GiantMapLevel): Promise<Group> {
     color: handles[0].texture,
     optics: handles[1].texture,
     wake: urls.wake ? handles[2].texture : undefined,
+    survey: urls.survey ? handles[urls.wake ? 3 : 2].texture : undefined,
     beam: urls.beam ? handles.at(-1)!.texture : undefined,
   }
   const { beam } = textures
@@ -45,7 +53,7 @@ async function loadGroup(urls: GiantMapLevel): Promise<Group> {
       beam.needsUpdate = true
     }
   }
-  for (const key of ['color', 'optics', 'wake'] as const) {
+  for (const key of ['color', 'optics', 'wake', 'survey'] as const) {
     const texture = textures[key]
     if (!texture) continue
     const atlas = key === 'wake'
@@ -55,9 +63,9 @@ async function loadGroup(urls: GiantMapLevel): Promise<Group> {
       (!atlas && texture.image.width !== 2 * texture.image.height)
     ) {
       release()
-      throw new Error(atlas ? 'Invalid wake atlas' : 'Giant color and optics each require a 2:1 map')
+      throw new Error(atlas ? 'Invalid wake atlas' : 'Giant color, optics and surveys each require a 2:1 map')
     }
-    const wrapS = atlas ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping
+    const wrapS = atlas || key === 'survey' ? THREE.ClampToEdgeWrapping : THREE.RepeatWrapping
     // A shared optics field can remain live across medium and full swaps.
     if (texture.wrapS !== wrapS || texture.wrapT !== THREE.ClampToEdgeWrapping || texture.anisotropy !== 16) {
       texture.wrapS = wrapS
@@ -74,6 +82,7 @@ async function loadGroup(urls: GiantMapLevel): Promise<Group> {
  */
 export function createGiantMaps(options: {
   maps: GiantMaps
+  fullDiameterPx?: number
   install: (textures: GiantTextures, level: Level) => void
   deferUntil?: Promise<void>
   invalidate?: () => void
@@ -105,18 +114,22 @@ export function createGiantMaps(options: {
   function schedule() {
     clearTimeout(timer)
     if (disposed || !preview || pending || wanted === level || wanted === failed) return
-    const next = wanted
+    // A direct link into the survey must leave a usable globe behind
+    // even if the local inset is slow or fails to decode.
+    const requested = wanted
+    const next = requested === 'full' && level === 'preview' && maps.medium && maps.full?.survey ? 'medium' : requested
+    const relevant = () => !disposed && (wanted === next || wanted === requested)
     const urls = maps[next]!
     timer = setTimeout(async () => {
       pending = true
       try {
         const group = await loadGroup(urls)
-        if (disposed || wanted !== next) group.release()
+        if (!relevant()) group.release()
         else show(group, next)
       } catch (error) {
         // Keep the last complete group. Don't start another failing request every frame.
-        if (!disposed && wanted === next) {
-          failed = next
+        if (relevant()) {
+          failed = wanted
           console.warn('Keeping previous giant maps', urls, error)
         }
       } finally {
@@ -152,7 +165,8 @@ export function createGiantMaps(options: {
     setView(diameterPx: number, focused: boolean, lowMemory = false) {
       if (disposed) return
       // Hysteresis prevents zooming around a boundary from repeatedly evicting a group.
-      const wantsFull = focused && !lowMemory && diameterPx >= (wanted === 'full' ? 384 : 512)
+      const threshold = options.fullDiameterPx ?? 512
+      const wantsFull = focused && !lowMemory && diameterPx >= threshold * (wanted === 'full' ? 0.75 : 1)
       const wantsMedium = diameterPx >= (focused ? (wanted === 'preview' ? 100 : 72) : wanted === 'preview' ? 320 : 240)
       const next = maps.full && wantsFull ? 'full' : maps.medium && wantsMedium ? 'medium' : 'preview'
       // A medium request may already be pending when the viewer leaves this body.

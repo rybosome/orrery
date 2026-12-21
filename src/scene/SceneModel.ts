@@ -195,6 +195,8 @@ export interface BodyAppearanceStyle {
 
   /** Ocean with liquid coverage, two cloud elevations and a registered regional survey. */
   wet?: import('./WetBody.js').WetAppearance
+  /** Two cloud decks with an illustrative spin independent of SPICE. */
+  veil?: import('./CloudVeil.js').VeilAppearance
   surface: BodySurfaceStyle
 
   /** Fixed right-handed rotation in radians around body-local +Z (north). */
