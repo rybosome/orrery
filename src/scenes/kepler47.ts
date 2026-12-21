@@ -94,17 +94,34 @@ const binary: CameraControllerState = {
   lookRoll: 0,
 }
 
-// Turn the long axis up a phone screen. Leave room for c at apoapsis,
-// including the offset of the camera pivot on the moving primary.
+// Fit the projected orbital disk, including the displacement of A from the
+// barycenter. In millions of km the sampled envelope is 150.53 + 3.31 in
+// the orbital plane and 3.36 + 0.03 out of plane, before enlarging c.
 function overview(aspect: number, fovDeg: number): CameraControllerState {
-  const portrait = aspect < 0.8
+  const portrait = aspect < 1
   const field = Math.tan((fovDeg * Math.PI) / 360)
+  const long = field * Math.max(aspect, 1) * 0.82
+  const short = field * Math.min(aspect, 1) * 0.82
+  const elevation = (Math.min(44, 60 * Math.min(aspect, 1 / aspect)) * Math.PI) / 180
+  const sin = Math.sin(elevation),
+    cos = Math.cos(elevation)
+  const radius = 158,
+    height = 7
+
+  // Support of the bounding cylinder against the two short frustum planes.
+  // Aim between their limits to compensate for the larger near arc.
+  const near = radius * (sin + short * cos) + height * Math.abs(cos - short * sin)
+  const far = radius * Math.abs(sin - short * cos) + height * (cos + short * sin)
+  const offset = (near - far) / 2
+  const depth = Math.max((near + far) / (2 * short), radius * Math.hypot(1 / long, cos) + height * sin)
+  const aim = Math.atan2(offset, depth)
   return {
     ...binary,
-    radius: Math.hypot(165, 165 / (field * (portrait ? Math.min(0.88, 1.65 * aspect) : Math.min(1, aspect)))),
-    yaw: portrait ? 2.7 : 2.25,
-    pitch: portrait ? -0.44 : -0.85,
-    lookRoll: portrait ? Math.PI / 2 : 0,
+    radius: Math.hypot(depth, offset),
+    yaw: ((portrait ? -155 : -121) * Math.PI) / 180,
+    pitch: aim - elevation,
+    lookPitch: aim,
+    lookRoll: portrait ? Math.PI / 2 : Math.PI,
   }
 }
 
@@ -135,8 +152,14 @@ export const KEPLER47_SCENE = {
     cameraFovDeg: 50,
     homePoses: new Map([[primary.sceneId, binary]]),
     scalePresets: {
-      planetary: { focusId: 'planet-b', planetMultiplier: 1, starMultiplier: 1 },
-      solar: { focusId: primary.sceneId, planetMultiplier: 100, starMultiplier: 5, cameraPose: overview },
+      planetary: { focusId: 'planet-b', planetMultiplier: 1, starMultiplier: 1, orbitPaths: false },
+      solar: {
+        focusId: primary.sceneId,
+        planetMultiplier: 100,
+        starMultiplier: 5,
+        cameraPose: overview,
+        orbitPaths: true,
+      },
     },
     orbitalNorth,
     radiusLimits: CAMERA_LIMITS,

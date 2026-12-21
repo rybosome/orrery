@@ -186,3 +186,47 @@ for (const id of ['d', 'c']) {
     expect(errors).toEqual([])
   })
 }
+
+test('the rolled arrival pans with a drag and Solar fits until the camera moves', async ({ page }) => {
+  test.setTimeout(120000)
+  await page.goto('/kepler-47')
+  await expand(page)
+  const home = (await share(page)).view
+  expect(Math.abs(home.camera.lookRoll)).toBeCloseTo(Math.PI, 2)
+  const drag = async () => {
+    await page.mouse.move(775, 300)
+    await page.mouse.down()
+    await page.mouse.move(835, 300, { steps: 3 })
+    await page.mouse.up()
+  }
+  await page.keyboard.down('Shift')
+  await drag()
+  await page.keyboard.up('Shift')
+  const pan = (await share(page)).view
+  // At arrival the camera sits near +Z, looking down -Z with -Y at the top.
+  expect(pan.camera.target[0]).toBeGreaterThan(0)
+  await tab(page, 'SCALE')
+  await page.getByTitle('Solar scale preset').click()
+  const wide = (await share(page)).view
+  expect(wide.orbitPaths.enabled).toBe(true)
+  expect(wide.camera.radius).toBeLessThan(350)
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.waitForTimeout(300)
+  const tall = (await share(page)).view
+  expect(tall.camera.lookRoll).toBeCloseTo(Math.PI / 2)
+  expect(tall.camera.radius).toBeGreaterThan(wide.camera.radius)
+  await page.setViewportSize({ width: 960, height: 640 })
+  await page.waitForTimeout(300)
+  expect((await share(page)).view.camera).toEqual(wide.camera)
+  await drag()
+  const moved = (await share(page)).view.camera
+  expect(moved.yaw).toBeGreaterThan(wide.camera.yaw)
+  await page.setViewportSize({ width: 1024, height: 768 })
+  await page.waitForTimeout(300)
+  expect((await share(page)).view.camera).toEqual(moved)
+  await tab(page, 'ORBITS')
+  await page.getByText('Orbit Paths', { exact: true }).click()
+  await tab(page, 'SCALE')
+  await page.getByTitle('Solar scale preset').click()
+  expect((await share(page)).view.orbitPaths.enabled).toBe(false)
+})

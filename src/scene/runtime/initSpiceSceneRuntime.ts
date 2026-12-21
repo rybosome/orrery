@@ -532,33 +532,16 @@ async function buildSceneRuntime(
               orbitUp: controller.orbitUp,
             })
         }
-        const preset = compose?.() ?? homePreset
-        if (preset) {
-          if (framing && focusOn) focusOn(preset.target, { pose: preset })
-          else {
-            controller.restore(preset)
+        if (compose || homePreset) {
+          if (framing && focusOn) {
+            const pose = compose ? compose() : homePreset!
+            focusOn(pose.target, { pose })
+          } else if (compose) {
+            resizeComposition = controller.compose(camera, compose)
+          } else {
+            controller.restore(homePreset!)
             controller.applyToCamera(camera)
           }
-          if (compose) {
-            let pose = preset
-            resizeComposition = () => {
-              // An untouched composition follows viewport rotation. Free cameras stay free.
-              if (
-                camera.fov !== next.cameraFovDeg ||
-                !controller.target.equals(pose.target) ||
-                (['radius', 'yaw', 'pitch', 'lookYaw', 'lookPitch', 'lookRoll'] as const).some(
-                  (key) => controller[key] !== pose[key],
-                )
-              ) {
-                resizeComposition = undefined
-                return
-              }
-              pose = compose()
-              controller.restore(pose)
-              controller.applyToCamera(camera)
-            }
-          }
-
           lastAutoZoomFocusBody = next.focusBody
         } else {
           if (focusBodyMeta) {

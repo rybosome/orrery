@@ -51,7 +51,7 @@ export interface SceneDefinition {
   primaryLight: { bodyId: string; color: string; intensity: number }
   time: SceneTimeDefinition
   viewer: {
-    /** Orbit north in the kernel frame. Defaults to Sol's +Z. */
+    /** Axis used to encode the camera angles. Defaults to Sol's +Z. */
     orbitUp?: OrbitUp
     /** Unit normal to the orbital plane for framing a planet with its star. */
     orbitalNorth: Vector3
@@ -68,6 +68,8 @@ export interface SceneDefinition {
           focusId: string
           planetMultiplier: number
           starMultiplier: number
+          /** Default until the user chooses a guide setting or opens a saved view. */
+          orbitPaths?: boolean
           cameraPose?: CameraControllerState | ((aspect: number, fovDeg: number) => CameraControllerState)
         }
       >
