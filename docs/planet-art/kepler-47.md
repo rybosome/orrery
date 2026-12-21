@@ -2,7 +2,7 @@
 
 [Artwork workflow](README.md) · [Five-body model](../../custom-kernels/kepler-47/README.md) · [Viewer settings](../../src/scenes/kepler47.ts)
 
-**First studies in orbital order.** The Window is approved for b. The other two are written proposals only.
+**First studies in orbital order.** The Window is approved for b and The Bend for d. The collar on c is a written proposal.
 
 ## What we can measure
 
@@ -32,9 +32,9 @@ At 19,453.205 km radius, one pixel across a 150-pixel disk represents about 259 
 
 ## d
 
-**The fork.** At 150 pixels follow a single bright current across a darker middle latitude until it splits around a long, dim tongue of cloud. Let one arm travel almost to the limb. End the shorter arm in open space so the two never enclose a spot. Keep the rest of this large globe quiet. Try pale gold over warm gray.
+**[The Bend](kepler-47d/README.md).** A long slate-blue wind lane sweeps across the disk and turns south on the sunlit side. The quieter north leaves the turn visible at 150 pixels. Inside the turn the shorter lanes widen into irregular cells. Keep the outer lane open. Where walls meet, let the pale cloud tops rise and cast soft shadows across the blue haze below.
 
-On approach the smooth arm pulls a row of small curls downstream. The shorter arm rolls into a few much larger eddies that detach in turn. Follow one filament around an eddy to see which way the flow bends. The fork tests wind shear at two scales. A low bulk density alone cannot tell us how many jets exist.
+The [four approved illustrations](kepler-47d/approved/record.json) replace the early fork proposal. The first studies explored a split stream, paired vortices and open cells. D3b stretched the cells out. D3b-3 turns the lanes south so their outline differs from b’s diagonal window.
 
 ## c
 
