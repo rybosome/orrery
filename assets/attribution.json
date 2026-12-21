@@ -301,6 +301,13 @@
       "credit": "The Bend. Original procedural cloud fields, materials and renders for a speculative view of Kepler-47 d.",
       "rights": "Orrery",
       "url": "https://github.com/rybosome/orrery/tree/main/tools/planet-art/kepler-47d"
+    },
+    {
+      "id": "collar-concepts",
+      "creator": "Orrery",
+      "credit": "The Broken Collar. Approved generated illustrations for a speculative view of Kepler-47 c.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/orrery/blob/main/docs/planet-art/kepler-47.md"
     }
   ],
   "assets": [
@@ -1840,6 +1847,42 @@
       "description": "The Bend · junction",
       "generatedBy": "tools/planet-art/kepler-47d/plates.mjs",
       "modifications": "Placed approved studies beside Cycles and Orrery views, scaled and labelled for comparison."
+    },
+    {
+      "path": "docs/planet-art/kepler-47c/approved/C1b.png",
+      "sha256": "bc5f2349ae65794b55142f0b68b2df672c520755ac51ab5c461f34cd59476077",
+      "origin": "original",
+      "sources": [
+        "collar-concepts"
+      ],
+      "description": "The Broken Collar · Indigo"
+    },
+    {
+      "path": "docs/planet-art/kepler-47c/approved/C1b-H1.png",
+      "sha256": "f6565cde3a3e28db4059e531c59d878b4530a3b1a39f132cfaeae839b37d706e",
+      "origin": "original",
+      "sources": [
+        "collar-concepts"
+      ],
+      "description": "The Broken Collar · Overhead"
+    },
+    {
+      "path": "docs/planet-art/kepler-47c/approved/C1b-L1.png",
+      "sha256": "a7dd7b2996ef071ac154b548f635dbcac64b83142a6f863c804e8620f7d17c2b",
+      "origin": "original",
+      "sources": [
+        "collar-concepts"
+      ],
+      "description": "The Broken Collar · Along the gap"
+    },
+    {
+      "path": "docs/planet-art/kepler-47c/approved/C1b-L2.png",
+      "sha256": "f392d3257975a08f5220020a8eced7da6a174fb7f067aa852c39b159c17a9e3f",
+      "origin": "original",
+      "sources": [
+        "collar-concepts"
+      ],
+      "description": "The Broken Collar · Across the gap"
     }
   ]
 }

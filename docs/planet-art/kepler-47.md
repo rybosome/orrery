@@ -2,7 +2,7 @@
 
 [Artwork workflow](README.md) · [Five-body model](../../custom-kernels/kepler-47/README.md) · [Viewer settings](../../src/scenes/kepler47.ts)
 
-**First studies in orbital order.** The Window is approved for b and The Bend for d. The collar on c is a written proposal.
+**Approved in orbital order** · [The Window](kepler-47b/README.md) on b, [The Bend](kepler-47d/README.md) on d and [The Broken Collar](kepler-47c/README.md) on c.
 
 ## What we can measure
 
@@ -38,9 +38,9 @@ The [four approved illustrations](kepler-47d/approved/record.json) replace the e
 
 ## c
 
-**The broken collar.** At 150 pixels leave most of the globe a continuous midtone. Tuck a broad chalk-white arc high in the north, with one dark step down to a much shorter arc. Keep both ends far enough from the pole to separate in an equatorial view. Try a smoke-violet lower deck.
+**[The Broken Collar](kepler-47c/README.md).** At 150 pixels, look for a dark indigo step between two white cloud shelves high in the north. Keep most of the southern hemisphere a quiet field of periwinkle. C1b combines the simple silhouette of the first study with the richer violet of the second.
 
-On approach, two wind-stretched sheets overlap in longitude but miss each other in latitude. Follow the dim lane between them until small tufts disappear beneath the higher sheet. Check the gap from above as well as edge-on. [Tang et al.](https://arxiv.org/pdf/2510.02201#page=15) favor haze for c in an atmospheric evolution model, but the mass uncertainty also permits clear air. Test whether the gap survives a soft veil. Its placement is an invention.
+The [four approved studies](kepler-47c/approved/record.json) show how the shelves pass. H1 sets the spacing of the tips. L1 shows small curls unraveling along the northern edge. In L2 a thinner southern sheet lets the lower haze show through. The passage stays open. [Tang et al.](https://arxiv.org/pdf/2510.02201#page=15) favor haze for c in an atmospheric evolution model, but the mass uncertainty also permits clear air. The gap, colors and heights are invented.
 
 ## Spacecraft comparisons
 
