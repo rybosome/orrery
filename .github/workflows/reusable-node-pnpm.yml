@@ -20,6 +20,11 @@ on:
         description: Commands to run after `pnpm install` (multiline supported)
         required: true
         type: string
+      artifact_suffix:
+        description: Suffix to distinguish Playwright artifacts from parallel jobs
+        required: false
+        type: string
+        default: ''
       enable_cspice_cache:
         description: Enable the CSPICE cache used by `pnpm run check:native`.
         required: false
@@ -74,7 +79,7 @@ jobs:
         if: ${{ failure() }}
         uses: actions/upload-artifact@v4
         with:
-          name: playwright-artifacts-${{ inputs.runs_on }}-node${{ inputs.node_version }}
+          name: playwright-artifacts-${{ inputs.runs_on }}-node${{ inputs.node_version }}${{ inputs.artifact_suffix }}
           retention-days: 7
           path: |
             playwright-report
