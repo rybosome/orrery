@@ -1102,9 +1102,9 @@ export function SceneCanvas({
 
     three.controller.setRadiusLimits(definition.viewer.radiusLimits)
 
-    // Expose resetLookOffset to keyboard controls
+    const resetLookOffset = () => three.controller.resetLookOffset(definition.viewer.orbitalNorth)
     resetLookOffsetRef.current = () => {
-      three.controller.resetLookOffset()
+      resetLookOffset()
       three.controller.applyToCamera(three.camera)
       three.invalidate()
     }
@@ -1128,6 +1128,7 @@ export function SceneCanvas({
         invalidate: three.invalidate,
         renderOnce: three.renderOnce,
         computeFocusRadius,
+        resetLookOffset,
         sceneBodyIds: new Set(definition.bodies.map((body) => body.id)),
         setFocusBody,
         setSelectedBody: (body) => setSelectedBody(body),
@@ -1202,7 +1203,7 @@ export function SceneCanvas({
           computeFocusRadius,
           cancelFocusTween,
           focusOn,
-          resetLookOffset: () => three.controller.resetLookOffset(),
+          resetLookOffset,
           skipAutoZoomForNextFocusBodyRef,
           selectedBodyIdRef,
           invalidate: three.invalidate,
