@@ -1,8 +1,8 @@
 import { drawChart, hitAt, type Guide, type Pick } from './draw'
 import { layers, type Catalog } from './catalog'
 import { placeCallout, type Anchor } from './Callout'
-import type { Point, System, Target } from './systems'
-import { clamp, fade, nearby, overview, pan, wheelZoom, zoom, type View } from './view'
+import { kepler, sun, type Point, type System, type Target } from './systems'
+import { clamp, fade, overview, pan, wheelZoom, zoom, zoomPath, type View } from './view'
 
 type AtlasOptions = {
   canvas: HTMLCanvasElement
@@ -73,10 +73,11 @@ export function mountChart({ canvas, anchor, home, onSelect, report }: AtlasOpti
     else {
       const t = fade(0, 1, f)
       const span = from.span * (goal.span / from.span) ** t
-      // Follow the same solar-to-galactic curve during a long return trip.
-      const a = overview(home, from.span),
-        b = overview(home, goal.span),
-        at = overview(home, span)
+      // The narrower endpoint determines which local field to follow.
+      const path = zoomPath(home, from.span < goal.span ? from : goal)
+      const a = overview(path, from.span),
+        b = overview(path, goal.span),
+        at = overview(path, span)
       view = {
         span,
         x: at.x + (from.x - a.x) * (1 - t) + (goal.x - b.x) * t,
@@ -104,7 +105,7 @@ export function mountChart({ canvas, anchor, home, onSelect, report }: AtlasOpti
   }
   function fit() {
     select(null)
-    move(overview(home), clamp(Math.abs(Math.log(view.span / nearby)) * 215, 260, 1600))
+    move(overview(home), clamp(Math.abs(Math.log(view.span / overview(home).span)) * 215, 260, 1600))
   }
   function magnify(amount: number, immediate = false, pointer?: Point) {
     if (!amount) return
@@ -125,7 +126,7 @@ export function mountChart({ canvas, anchor, home, onSelect, report }: AtlasOpti
   }
   function center(target: Target) {
     if (target.kind === 'system') {
-      move(overview(home), 490)
+      move(overview(target === kepler ? kepler : home), 490)
       return
     }
     const span = target.kind === 'cluster' ? clamp(target.distance * 0.5, 470, 12500) : clamp(view.span / 2, 12, 150)
@@ -196,8 +197,13 @@ export function mountChart({ canvas, anchor, home, onSelect, report }: AtlasOpti
       if (!pointers.delete(e.pointerId)) return
       canvas.style.cursor = ''
       if (!dragged) {
-        if (down === 'neighborhood') fit()
-        else select(down)
+        if (down === 'systems') {
+          select(null)
+          move(overview(kepler), 720)
+        } else if (down === 'neighborhood') {
+          select(null)
+          move(overview(home === kepler ? sun : home), 720)
+        } else select(down)
       }
     },
     { signal },

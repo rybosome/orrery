@@ -1,6 +1,7 @@
 import { kernels } from '@rybosome/tspice'
 import { Vector2, Vector3 } from 'three'
 
+import { galacticNorth, kepler } from '../atlas/systems.js'
 import model from '../../custom-kernels/kepler-47/model/model.json'
 import pack from '../../custom-kernels/kepler-47/pack.json'
 import type { CameraControllerState } from '../controls/CameraController.js'
@@ -145,7 +146,7 @@ export const KEPLER47_SCENE = {
   },
   viewer: {
     orbitUp: 'y',
-    sky: { seed: 47019 },
+    sky: { seed: 47019, galacticNorth: galacticNorth(kepler) },
     initialFocusId: 'planet-b',
     initialScalePreset: 'planetary',
     initialOrbitPaths: false,

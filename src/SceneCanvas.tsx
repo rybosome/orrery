@@ -331,7 +331,6 @@ export function SceneCanvas({
 
   // Advanced tuning sliders (ephemeral, local state only)
   const homeSystem = systems.find((s) => s.scene === definition.id)
-  const destination = systems.find((s) => s !== homeSystem)
   const panes = homeSystem ? ADVANCED_PANES : ADVANCED_PANES.filter((p) => p.id !== 'atlas')
   const [atlasGuide, setAtlasGuide] = useState<Guide>('rings')
   const [advancedPane, setAdvancedPane] = useState<AdvancedPaneId>(panes[0].id)
@@ -2263,13 +2262,8 @@ export function SceneCanvas({
       {!isE2e && scaleBar && (
         <ScaleBar ref={scaleBarRef} enlarged={sunScaleMultiplier !== 1 || planetScaleMultiplier !== 1} />
       )}
-      {!isE2e && homeSystem && destination && (
-        <SkyDestination
-          ref={skyDestination}
-          home={homeSystem}
-          destination={destination}
-          onOpen={() => setOverlayOpen(false)}
-        />
+      {!isE2e && homeSystem && (
+        <SkyDestination ref={skyDestination} home={homeSystem} onOpen={() => setOverlayOpen(false)} />
       )}
       {/* Render HUD overlays */}
       {showRenderHud && <RenderHud stats={hudStats} />}

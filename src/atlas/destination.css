@@ -179,8 +179,48 @@
     padding-block: 4px;
   }
 }
+/* Fit the action above the marker on a landscape phone. */
+@container callout (min-width: 350px) and (max-width: 680px) and (max-height: 255px) {
+  .chartCallout .panel:has(> a) {
+    display: flex;
+    flex-direction: row-reverse;
+    gap: 8px;
+    width: 276px;
+    padding: 5px;
+  }
+  .chartCalloutHead:has(.chartShortDistance) strong {
+    display: none;
+  }
+  .chartShortDistance {
+    white-space: nowrap;
+  }
+  .chartCallout .panel > a.btn {
+    min-height: 28px;
+    padding: 3px 5px;
+    margin: 0;
+  }
+}
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
   }
+}
+
+.skyChoices {
+  display: grid;
+  gap: 7px;
+  margin-top: 8px;
+}
+.skyChoices a.btn {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  color: #ffbc78;
+  font-size: 12px;
+}
+.skyChoices span {
+  color: var(--phosphor-dim);
+  font-size: 11px;
 }

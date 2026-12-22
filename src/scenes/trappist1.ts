@@ -1,6 +1,7 @@
 import { kernels } from '@rybosome/tspice'
 import { MathUtils, Vector3 } from 'three'
 
+import { galacticNorth, trappist } from '../atlas/systems.js'
 import { CAMERA_LIMITS } from '../controls/physicalScale.js'
 import model from '../../custom-kernels/trappist-1/model/model.json'
 import pack from '../../custom-kernels/trappist-1/pack.json'
@@ -100,17 +101,6 @@ const bodies: SceneBodyDefinition[] = [
   }),
 ]
 
-// +Z points back to Earth, reversing the sign of TRAPPIST-1's Galactic latitude.
-// https://exoplanetarchive.ipac.caltech.edu/overview/TRAPPIST-1
-const earthLatitude = MathUtils.degToRad(56.64891)
-// The kernel leaves sky roll free. Measure from orbital north (+Y) toward +X.
-const skyRoll = MathUtils.degToRad(40)
-const galacticNorth = new Vector3(
-  Math.cos(earthLatitude) * Math.sin(skyRoll),
-  Math.cos(earthLatitude) * Math.cos(skyRoll),
-  Math.sin(earthLatitude),
-)
-
 const overview: CameraControllerState = {
   target: new Vector3(),
   radius: 26,
@@ -141,7 +131,7 @@ export const TRAPPIST1_SCENE = {
   },
   viewer: {
     orbitUp: 'y',
-    sky: { seed: 230630, galacticNorth },
+    sky: { seed: 230630, galacticNorth: galacticNorth(trappist) },
     initialFocusId: 'b',
     initialScalePreset: 'planetary',
     initialOrbitPaths: false,

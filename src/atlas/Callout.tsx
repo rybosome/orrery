@@ -1,7 +1,7 @@
 import { useLayoutEffect, useRef, type MouseEventHandler, type RefObject } from 'react'
 import { clamp } from './view'
 import { buildScenePath } from '../scenes/sceneRoute'
-import { separation, type Point, type System, type Target } from './systems'
+import { route, type Point, type System, type Target } from './systems'
 
 export type Anchor = RefObject<Point | null>
 
@@ -24,7 +24,9 @@ export function placeCallout(root: HTMLElement, point: Point | null) {
   const atlas = !!root.closest('.atlasMap')
   // A landscape pane has space for a card beside the ruler.
   const besideRuler = atlas && right && w - width >= 170 && h < 350
-  const bottom = atlas && !besideRuler ? 44 : 9
+  // A single-row action fits below the return marker and above the scale.
+  const rulerSpace = height <= 44 ? 36 : 44
+  const bottom = atlas && !besideRuler ? rulerSpace : 9
   const roomAbove = y - height - 9
   const roomBelow = h - y - height - bottom
   const below = roomAbove < 16 ? roomBelow > roomAbove : y > h / 2 && roomBelow >= 14
@@ -43,12 +45,14 @@ export function placeCallout(root: HTMLElement, point: Point | null) {
 /** The same anchored destination panel is used on the map and in the live sky. */
 export function Callout({
   target,
+  companion,
   home,
   anchor,
   onClose,
   onCenter,
 }: {
   target: Target
+  companion?: System
   home: System
   anchor: Anchor
   onClose: MouseEventHandler<HTMLButtonElement>
@@ -66,20 +70,29 @@ export function Callout({
   }, [target, anchor])
   const system = target.kind === 'system'
   const here = target === home
+  const separation = system && route(home, target).label
   return (
     <div className="chartCallout" ref={root}>
       <svg aria-hidden="true">
         <polyline className="labelLeader" />
       </svg>
-      <section className="panel" aria-label={system ? target.title : target.name}>
+      <section className="panel" aria-label={companion ? 'Solar neighborhood' : system ? target.title : target.name}>
         <div className="chartCalloutHead">
-          <strong>{system ? target.title : target.name}</strong>
-          {system && !here && <span className="chartShortDistance">{separation} ly</span>}
+          <strong>{companion ? 'Solar neighborhood' : system ? target.title : target.name}</strong>
+          {system && !here && !companion && <span className="chartShortDistance">{separation} ly</span>}
           <button type="button" className="btn" aria-label="Close details" onClick={onClose}>
             ×
           </button>
         </div>
-        {system ? (
+        {companion && system ? (
+          <div className="skyChoices">
+            {[target, companion].map((s) => (
+              <a key={s.scene} className="btn" href={buildScenePath(s.scene, import.meta.env.BASE_URL)}>
+                Travel to {s.arrival} <span aria-hidden="true">{route(home, s).label} ly</span>
+              </a>
+            ))}
+          </div>
+        ) : system ? (
           <>
             <div className="chartDistance">{here ? 'Current system' : `${separation} light-years away`}</div>
             <p className="systemDescription">{target.description}</p>

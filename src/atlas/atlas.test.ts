@@ -2,32 +2,53 @@ import { readFileSync } from 'node:fs'
 import { gunzipSync } from 'node:zlib'
 import { Object3D, PerspectiveCamera } from 'three'
 import { describe, expect, it } from 'vitest'
-import { projectDestination, projectedSeparation, sun, trappist, separation } from './systems'
+import { galacticNorth, projectDestination, kepler, route, sun, trappist, systems } from './systems'
 import { centerDistance, galaxy, nearby, overview, pan, step, wheelZoom, zoom } from './view'
 
 describe('sky directions', () => {
-  it.each([sun, trappist])('projects $name at infinity and honors the foreground bodies', (system) => {
-    const camera = new PerspectiveCamera(50, 1, 0.001, 10)
-    camera.position.set(32, 19, 73)
-    camera.lookAt(camera.position.clone().add(system.direction))
-    camera.updateMatrixWorld()
-    const p = projectDestination(system, camera, [])
-    expect(p?.x).toBeCloseTo(0.5)
-    expect(p?.y).toBeCloseTo(0.5)
-    const body = new Object3D()
-    body.position.copy(camera.position).addScaledVector(system.direction, 6)
-    expect(projectDestination(system, camera, [body])).toBeNull()
-    body.position.addScaledVector(system.direction, -12)
-    expect(projectDestination(system, camera, [body])).toEqual(p)
-    camera.lookAt(body.position)
-    camera.updateMatrixWorld()
-    expect(projectDestination(system, camera, [])).toBeNull()
-  })
+  it.each(systems.flatMap((home) => systems.filter((t) => t !== home).map((target) => ({ home, target }))))(
+    'projects $home.name to $target.name and honors foreground bodies',
+    ({ home, target }) => {
+      const { direction } = route(home, target)
+      const camera = new PerspectiveCamera(50, 1, 0.001, 10)
+      camera.position.set(32, 19, 73)
+      camera.lookAt(camera.position.clone().add(direction))
+      camera.updateMatrixWorld()
+      const p = projectDestination(direction, camera, [])
+      expect(p?.x).toBeCloseTo(0.5)
+      expect(p?.y).toBeCloseTo(0.5)
+      const body = new Object3D()
+      body.position.copy(camera.position).addScaledVector(direction, 6)
+      expect(projectDestination(direction, camera, [body])).toBeNull()
+      body.position.addScaledVector(direction, -12)
+      expect(projectDestination(direction, camera, [body])).toEqual(p)
+      camera.lookAt(body.position)
+      camera.updateMatrixWorld()
+      expect(projectDestination(direction, camera, [])).toBeNull()
+    },
+  )
 
   it('distinguishes the Galactic projection from the 3D separation', () => {
-    expect(projectedSeparation).toBeCloseTo(22.27)
-    expect(separation).toBe(40.5)
-    expect(sun.direction.toArray()).toEqual([0, 0, 1])
+    expect(route(sun, trappist).projected).toBeCloseTo(22.27)
+    expect(route(sun, trappist).distance).toBeCloseTo(40.5)
+    expect(route(sun, kepler).projected).toBeCloseTo(3274.17)
+    expect(route(sun, kepler).distance).toBeCloseTo(3343.17)
+    expect(route(kepler, trappist).projected).toBeCloseTo(3252.26)
+    expect(route(kepler, trappist).distance).toBeCloseTo(3328.77)
+    expect((route(kepler, sun).direction.angleTo(route(kepler, trappist).direction) * 180) / Math.PI).toBeCloseTo(0.65)
+    for (const home of [trappist, kepler]) {
+      expect(route(home, sun).direction.z).toBeCloseTo(1, 10)
+      expect(galacticNorth(home).length()).toBeCloseTo(1, 10)
+      for (const target of systems.filter((s) => s !== home)) {
+        const trip = route(home, target)
+        expect(trip.distance).toBeCloseTo(route(target, home).distance)
+        expect(trip.direction.dot(galacticNorth(home))).toBeCloseTo(
+          target.position.clone().sub(home.position).normalize().dot(galacticNorth(sun)),
+          10,
+        )
+      }
+    }
+    expect((Math.asin(galacticNorth(kepler).z) * 180) / Math.PI).toBeCloseTo(-11.66115, 4)
   })
 })
 
@@ -51,6 +72,23 @@ describe('atlas motion', () => {
       expect(v.y).toBeCloseTo(overview(home, v.span).y)
     }
     expect(zoom(home, v, -50)?.span).toBe(4)
+  })
+
+  it('opens both regions in the Kepler field and returns from either zoom path', () => {
+    const field = overview(kepler)
+    expect(field.span).toBe(5000)
+    for (const system of systems) {
+      expect(Math.abs(field.x - system.x)).toBeLessThan(0.4 * field.span)
+      expect(Math.abs(field.y - system.y)).toBeLessThan(0.4 * field.span)
+      expect(overview(system, field.span)).toEqual(field)
+    }
+    expect(zoom(kepler, field, -step)!.x).toBeLessThan(field.x)
+    expect(zoom(kepler, field, -5)).toBeNull()
+    let local = overview(sun)
+    while (local.span < field.span) {
+      local = zoom(kepler, local, step)!
+      expect(local.x).toBeCloseTo(overview(sun, local.span).x)
+    }
   })
 
   it('keeps a star under the pointer when zooming in for a closer look', () => {

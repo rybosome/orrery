@@ -1,4 +1,4 @@
-import type { Point, System } from './systems'
+import { kepler, sun, type Point, type System } from './systems'
 
 /** Light-years across the shorter viewport dimension. */
 export type View = Point & { span: number }
@@ -18,11 +18,26 @@ export function fade(a: number, b: number, n: number) {
   return t * t * (3 - 2 * t)
 }
 
-/** Start at the active system and converge on the same Galactic center from either scene. */
-export function overview(home: System, span = nearby): View {
-  const local = 1 - fade(nearby, 600, span)
+const regional = 5000
+
+/** Start at the home field and converge on a common Galactic center. */
+export function overview(home: System, span = home === kepler ? regional : nearby): View {
+  // The two local zoom paths meet halfway between the regions before
+  // zooming out together. Keep the original 55 ly view for the nearby pair.
+  const local = 1 - fade(1800, regional, span)
+  const region = 0.5 * (1 - local) * (1 - fade(regional, 14000, span))
+  const origin = home === kepler ? local : 1 - fade(nearby, 600, span)
   const disk = fade(5700, 109000, span) ** 0.72
-  return { span, x: home.x * local, y: home.y * local - centerDistance * disk }
+  return {
+    span,
+    x: home.x * origin + kepler.x * region,
+    y: home.y * origin + kepler.y * region - centerDistance * disk,
+  }
+}
+
+/** Keep the neighborhood in view after opening it from Kepler-47. */
+export function zoomPath(home: System, field: View) {
+  return home === kepler && field.span < regional && field.x > kepler.x / 2 ? sun : home
 }
 
 /** Bound empty space at the catalog and galaxy edges. */
@@ -47,14 +62,16 @@ export function pan(view: View, dx: number, dy: number): View {
 /** Return null at the local limit of detail away from the solar neighborhood. */
 export function zoom(home: System, view: View, delta: number, focus?: Point): View | null {
   const span = clamp(view.span * Math.exp(delta), 4, galaxy)
+  const path = zoomPath(home, view)
   // Below the opening scale, zoom into the point under the pointer.
   // Its offset is expressed in fractions of the shorter viewport dimension.
-  if (focus && delta < 0 && span < nearby) {
+  if (focus && delta < 0 && span < nearby && view.span <= nearby) {
     const deltaSpan = Math.min(view.span, nearby) - span
     return pan({ ...view, span }, focus.x * deltaSpan, focus.y * deltaSpan)
   }
-  const start = overview(home, view.span),
-    end = overview(home, span)
+  const start = overview(path, view.span),
+    end = overview(path, span)
+  if (path === kepler && delta < 0 && span < 1800 && Math.hypot(end.x, end.y) > 650 + span * 1.65) return null
   const dx = view.x - start.x,
     dy = view.y - start.y
   // Once panned far from the solar path, hold the point at the middle of the chart.
