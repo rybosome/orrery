@@ -550,8 +550,7 @@ export function installSceneInteractions(args: {
       touchState.lastY = ev.clientY
 
       if (touchState.mode === 'orbit') {
-        controller.yaw -= dx * orbitSensitivity
-        controller.pitch -= dy * orbitSensitivity
+        controller.orbit(-dx * orbitSensitivity, -dy * orbitSensitivity)
       } else if (touchState.mode === 'pan') {
         const width = canvas.clientWidth
         const height = canvas.clientHeight
@@ -626,8 +625,7 @@ export function installSceneInteractions(args: {
     mouseDown.lastY = ev.clientY
 
     if (mouseDown.mode === 'orbit') {
-      controller.yaw -= dx * orbitSensitivity
-      controller.pitch -= dy * orbitSensitivity
+      controller.orbit(-dx * orbitSensitivity, -dy * orbitSensitivity)
     } else if (mouseDown.mode === 'pan') {
       const width = canvas.clientWidth
       const height = canvas.clientHeight

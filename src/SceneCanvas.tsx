@@ -363,6 +363,8 @@ export function SceneCanvas({
   const [orbitSamplesPerOrbit, setOrbitSamplesPerOrbit] = useState(512)
   const [orbitMaxTotalPoints, setOrbitMaxTotalPoints] = useState(10_000)
   // The scene chooses whether its orbit guides are visible on arrival.
+  const explicitPaths = useRef(false)
+  const resizePreset = useRef<(() => void) | null>(null)
   const [orbitPathsEnabled, setOrbitPathsEnabled] = useState(definition.viewer.initialOrbitPaths ?? false)
   // Sun visual scale multiplier: 1 = true size, >1 = enlarged for visibility.
   // This is ephemeral (not persisted) and only affects the Sun's rendered radius.
@@ -633,6 +635,8 @@ export function SceneCanvas({
       }
 
       const settings = definition.viewer.scalePresets[preset]
+      resizePreset.current = null
+      if (!explicitPaths.current && settings.orbitPaths != null) setOrbitPathsEnabled(settings.orbitPaths)
       setPlanetScaleMultiplier(settings.planetMultiplier)
       setSunScaleMultiplier(settings.starMultiplier)
       setFocusBody(settings.focusId)
@@ -642,7 +646,9 @@ export function SceneCanvas({
           skipAutoZoomForNextFocusBodyRef.current = settings.focusId
         }
         const pose = settings.cameraPose
-        controller.restore(typeof pose === 'function' ? pose(camera.aspect, camera.fov) : pose)
+        if (typeof pose === 'function') {
+          resizePreset.current = controller.compose(camera, () => pose(camera.aspect, camera.fov))
+        } else controller.restore(pose)
       } else if (focusBodyRef.current === settings.focusId) {
         refocusBody(settings)
       }
@@ -869,6 +875,8 @@ export function SceneCanvas({
         },
 
         applyOrbitPaths: (next) => {
+          resizePreset.current = null
+          explicitPaths.current = true
           setOrbitPathsEnabled(next.enabled)
           setOrbitLineWidthPx(next.lineWidthPx)
           setOrbitSamplesPerOrbit(next.samplesPerOrbit)
@@ -1209,7 +1217,10 @@ export function SceneCanvas({
           skyDestination.current?.update(three.camera, pickables)
           scaleBarRef.current?.update(three.camera, three.controller.target, container.clientHeight)
         })
-        three.setOnDrawingBufferResize(runtime.onDrawingBufferResize)
+        three.setOnDrawingBufferResize((size) => {
+          runtime.onDrawingBufferResize(size)
+          resizePreset.current?.()
+        })
 
         updateSceneRef.current = runtime.updateScene
 
@@ -1699,7 +1710,10 @@ export function SceneCanvas({
                         className="asciiCheckboxInput"
                         type="checkbox"
                         checked={orbitPathsEnabled}
-                        onChange={(e) => setOrbitPathsEnabled(e.target.checked)}
+                        onChange={(e) => {
+                          explicitPaths.current = true
+                          setOrbitPathsEnabled(e.target.checked)
+                        }}
                       />
                       <span className="asciiCheckboxBox" aria-hidden="true" />
                       <span className="asciiCheckboxLabel">Orbit Paths</span>

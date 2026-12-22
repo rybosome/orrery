@@ -220,6 +220,29 @@ export class CameraController {
     }
   }
 
+  /** Refit on resize while the camera still matches the authored view. */
+  compose(camera: THREE.PerspectiveCamera, makePose: () => CameraControllerState) {
+    let pose = makePose()
+    this.restore(pose)
+    this.applyToCamera(camera)
+    const fov = camera.fov
+    let active = true
+    return () => {
+      if (!active) return
+      if (
+        camera.fov !== fov ||
+        !this.target.equals(pose.target) ||
+        (['radius', 'yaw', 'pitch', 'lookYaw', 'lookPitch', 'lookRoll'] as const).some((key) => this[key] !== pose[key])
+      ) {
+        active = false
+        return
+      }
+      pose = makePose()
+      this.restore(pose)
+      this.applyToCamera(camera)
+    }
+  }
+
   /** Take an immutable snapshot of the controller state (safe to store as a preset). */
   snapshot(): CameraControllerState {
     return {
@@ -255,19 +278,29 @@ export class CameraController {
     this.lookRoll = 0
   }
 
+  /** Resolve a screen-space orbit into the unrolled frame stored in shared views. */
+  orbit(yaw: number, pitch: number) {
+    const c = Math.cos(this.lookRoll)
+    const s = Math.sin(this.lookRoll)
+    this.yaw += c * yaw - s * pitch
+    this.pitch += s * yaw + c * pitch
+    this.clampState()
+  }
+
   /**
    * Updates the free-look offset based on pixel deltas.
    * This adjusts the view orientation without changing the orbit position.
    *
-   * @param dxPx - Horizontal pixel delta (positive = look right)
-   * @param dyPx - Vertical pixel delta (positive = look down)
+   * @param dxPx - Horizontal pixel delta (positive = drag right)
+   * @param dyPx - Vertical pixel delta (positive = drag down)
    * @param sensitivity - Radians per pixel (default: 0.003)
    */
   applyFreeLookDelta(dxPx: number, dyPx: number, sensitivity: number = 0.003) {
-    // Dragging right should look right (positive yaw in camera space)
-    this.lookYaw += dxPx * sensitivity
-    // Dragging down should look down (positive pitch in camera space)
-    this.lookPitch -= dyPx * sensitivity
+    // The camera looks down local -Z, so positive look yaw points left.
+    const c = Math.cos(this.lookRoll)
+    const s = Math.sin(this.lookRoll)
+    this.lookYaw += (c * dxPx - s * dyPx) * sensitivity
+    this.lookPitch -= (s * dxPx + c * dyPx) * sensitivity
     this.clampState()
   }
 
@@ -299,13 +332,7 @@ export class CameraController {
     const panX = -dxPx * worldPerPx
     const panY = dyPx * worldPerPx
 
-    const dir = new THREE.Vector3()
-    camera.getWorldDirection(dir)
-
-    const right = new THREE.Vector3().crossVectors(dir, camera.up).normalize()
-    const up = new THREE.Vector3().crossVectors(right, dir).normalize()
-
-    this.target.addScaledVector(right, panX)
-    this.target.addScaledVector(up, panY)
+    // camera.up is the lookAt reference, before the portrait or user roll.
+    this.target.add(new THREE.Vector3(panX, panY, 0).applyQuaternion(camera.quaternion))
   }
 }

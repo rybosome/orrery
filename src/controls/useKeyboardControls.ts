@@ -237,8 +237,7 @@ export function useKeyboardControls({
         }
 
         if (dyaw !== 0 || dpitch !== 0) {
-          controller.yaw += dyaw
-          controller.pitch += dpitch
+          controller.orbit(dyaw, dpitch)
           didMove = true
         }
 

@@ -66,3 +66,44 @@ test('legacy Z-up shares preserve their world pose in the Y-up controller', () =
   expect(restored.position.distanceTo(original.position)).toBeLessThan(1e-10)
   expect(restored.quaternion.angleTo(original.quaternion)).toBeLessThan(1e-7)
 })
+
+test.each([0, Math.PI / 2, -Math.PI / 2, Math.PI])(
+  'gestures follow the screen at roll %f in both orbit frames',
+  (roll) => {
+    for (const up of ['y', 'z'] as const) {
+      const camera = new THREE.PerspectiveCamera(50, 1, 0.001, 100)
+      camera.up.set(0, 0, 1)
+      const state = {
+        target: new THREE.Vector3(),
+        radius: 5,
+        yaw: 0,
+        pitch: 0,
+        lookYaw: 0,
+        lookPitch: 0,
+        lookRoll: roll,
+      }
+      const controller = new CameraController(state, { orbitUp: up })
+      controller.applyToCamera(camera)
+      const inverse = camera.quaternion.clone().invert()
+      const start = camera.position.clone()
+      controller.pan(80, 30, camera, { width: 1000, height: 1000 })
+      controller.applyToCamera(camera)
+      camera.updateMatrixWorld()
+      const point = new THREE.Vector3().project(camera)
+      expect(point.x * 500).toBeCloseTo(80, 6)
+      expect(point.y * 500).toBeCloseTo(-30, 6)
+      controller.restore(state)
+      controller.orbit(0.01, 0.02)
+      controller.applyToCamera(camera)
+      const delta = camera.position.clone().sub(start).applyQuaternion(inverse)
+      expect(delta.x).toBeCloseTo(0.05, 4)
+      expect(delta.y).toBeCloseTo(0.1, 4)
+      controller.restore(state)
+      controller.applyFreeLookDelta(10, 20, 0.001)
+      controller.applyToCamera(camera)
+      const dir = camera.getWorldDirection(new THREE.Vector3()).applyQuaternion(inverse)
+      expect(dir.x).toBeCloseTo(-0.01, 4)
+      expect(dir.y).toBeCloseTo(-0.02, 4)
+    }
+  },
+)
