@@ -16,6 +16,19 @@ To open the interactive Playwright UI:
 pnpm e2e:ui
 ```
 
+## CI shards
+
+CI runs four jobs with one Chromium worker each. The `kepler-47` and `trappist-1` jobs take their respective prefixed specs. The `shared` job covers the atlas, selection research and star postprocessing. The `sol` job takes everything else, so new files run automatically. All jobs use the same screenshot baselines and retain separate failure artifacts.
+
+To run one shard or verify that every test is collected exactly once across the four jobs, run
+
+```sh
+ORRERY_E2E_SHARD=kepler-47 pnpm run e2e
+node scripts/check-e2e-shards.mjs
+```
+
+Leave `ORRERY_E2E_SHARD` unset to run the entire suite locally.
+
 ## Update golden images
 
 From repo root:
