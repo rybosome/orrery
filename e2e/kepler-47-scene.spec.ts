@@ -240,3 +240,39 @@ test('a drag stops automatic framing and Solar respects an explicit orbit path c
   await page.getByTitle('Solar scale preset').click()
   expect((await share(page)).view.orbitPaths.enabled).toBe(false)
 })
+
+test('inspecting b and recentering keep center drags north and east', async ({ page }) => {
+  test.setTimeout(150000)
+  await page.goto('/kepler-47')
+  const canvas = page.locator('.sceneCanvas')
+  await expect(page.getByRole('button', { name: 'Expand controls' })).toBeVisible({ timeout: 25000 })
+  const capture = async () => {
+    await expand(page)
+    const { camera } = (await share(page)).view
+    await page.getByRole('button', { name: 'Collapse controls' }).click()
+    return camera
+  }
+  const drag = async (dx: number, dy: number) => {
+    const { x, y, width, height } = (await canvas.boundingBox())!
+    await page.mouse.move(x + width / 2, y + height / 2)
+    await page.mouse.down()
+    await page.mouse.move(x + width / 2 + dx, y + height / 2 + dy, { steps: 5 })
+    await page.mouse.up()
+  }
+  const home = await capture()
+  await canvas.click()
+  await expect(page.getByRole('complementary')).toHaveAccessibleName('Kepler-47 b')
+  await drag(0, -80)
+  const up = await capture()
+  // The controller uses +Y, while the planet's north pole is near -Y.
+  expect(up.pitch).toBeLessThan(home.pitch - 0.2)
+  expect(up.yaw).toBeCloseTo(home.yaw, 2)
+  expect(up.lookRoll).toBe(home.lookRoll)
+  expect(up.lookYaw).toBe(home.lookYaw)
+  await page.keyboard.press('Escape')
+  await drag(-80, 0)
+  const left = await capture()
+  expect(left.lookYaw).toBe(0)
+  expect(left.yaw).toBeLessThan(up.yaw - 0.2)
+  expect(left.pitch).toBeCloseTo(up.pitch, 2)
+})
