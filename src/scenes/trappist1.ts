@@ -36,6 +36,26 @@ function rockySurface(planet: Planet, focusLongitudeDeg: number, color: string, 
   return { appearance, focusLongitudeRad }
 }
 
+// The ice worlds use physical east longitudes and smaller material maps.
+function glacialSurface(planet: 'f' | 'g', focusLongitudeDeg: number, color: string, tint: string) {
+  const prefix = `static/textures/planets/trappist-1${planet}`
+  const appearance: BodyAppearanceStyle = {
+    surface: {
+      color,
+      highDetail: true,
+      texture: { url: `${prefix}-albedo-4k.jpg`, color: tint },
+      normalTexture: { url: `${prefix}-normal-2k.jpg` },
+      normalScale: 2,
+      roughnessTexture: { url: `${prefix}-roughness-2k.png` },
+      roughness: 1,
+      nightAlbedo: 0.04,
+      terminatorTwilight: 0.19,
+      twilightBelowHorizon: 0.12,
+    },
+  }
+  return { appearance, focusLongitudeRad: MathUtils.degToRad(focusLongitudeDeg) }
+}
+
 const starlight = { color: '#ffd0ad', intensity: 2.1 }
 const breakwaterRadiusKm = 5868
 
@@ -61,26 +81,9 @@ const planets: Record<Planet, { radiusKm: number; appearance: BodyAppearanceStyl
       },
     },
   },
-  // The Offset uses physical east longitude. The star starts 0.145916° west.
-  f: {
-    radiusKm: 6664,
-    focusLongitudeRad: MathUtils.degToRad(-52.145916),
-    appearance: {
-      surface: {
-        color: '#a4b5c8',
-        highDetail: true,
-        texture: { url: 'static/textures/planets/trappist-1f-albedo-4k.jpg', color: '#badbff' },
-        normalTexture: { url: 'static/textures/planets/trappist-1f-normal-2k.jpg' },
-        normalScale: 2,
-        roughnessTexture: { url: 'static/textures/planets/trappist-1f-roughness-2k.png' },
-        roughness: 1,
-        nightAlbedo: 0.04,
-        terminatorTwilight: 0.19,
-        twilightBelowHorizon: 0.12,
-      },
-    },
-  },
-  g: { radiusKm: 7204, appearance: solid('#9cabb7') },
+  // The Offset starts with the star 0.145916° west, The Comb with it 1.089680° east.
+  f: { radiusKm: 6664, ...glacialSurface('f', -52.145916, '#a4b5c8', '#badbff') },
+  g: { radiusKm: 7204, ...glacialSurface('g', -50.91032, '#9cabb7', '#c6e5ff') },
   h: { radiusKm: 4817, appearance: solid('#c6cdd6') },
 }
 

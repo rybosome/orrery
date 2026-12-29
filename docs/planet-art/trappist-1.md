@@ -1,6 +1,6 @@
 # Art direction for the seven TRAPPIST-1 planets
 
-**TRAPPIST-1 b, c, d, e and f have approved artwork.** The other two worlds are proposals for concept studies. This guide adapts [rybosome’s original planetary appearance plan](https://gist.github.com/rybosome/ff21be6b5b062e47592c7037686a154e). Use the [planet art workflow](README.md) to develop and review each world.
+**TRAPPIST-1 b, c, d, e, f and g have approved artwork.** The brief for h is a proposal for a concept study. This guide adapts [rybosome’s original planetary appearance plan](https://gist.github.com/rybosome/ff21be6b5b062e47592c7037686a154e). Use the [planet art workflow](README.md) to develop and review each world.
 
 ## One star, seven surfaces
 
@@ -44,13 +44,15 @@ The **Frozen Ocean** study became [The Offset](trappist-1f/README.md). In [the a
 
 In [the regional view](trappist-1f/approved/R1.png), trace the paired ridges to the break. Look for their displaced ends on the opposite bank. In [grazing light](trappist-1f/approved/L1.png), thin slabs cast long shadows over a smoother strip of young ice. The ocean, its frozen surface and the rock beneath it are speculative.
 
+### TRAPPIST-1 g — The Comb
+
+The **Glacial Giant** study became [The Comb](trappist-1g/README.md). Keep [C3b’s](trappist-1g/approved/C3b.png) upper snowfield quiet and the dark backbone connected. Leave a strip of pale ice beneath the hooked middle spur. Two ideas from earlier studies meet here. The dwindling summits of **The Fork** disappear under a short, spreading fan of ice from **The Amphitheatre**.
+
+In [the regional view](trappist-1g/approved/R1.png), follow the two streams as they meet beneath the hook. A faint line of debris fades downstream. In [low light](trappist-1g/approved/L1.png), look for broken shadows across smooth ice. The exposed rock must still carry the shape in full light. The landscape assumes enough water to bury low ridges while leaving the high divides bare. The amount of water on g is unknown.
+
 ## Proposed directions
 
 **The Long Throw** remains unassigned. This alternative from c’s studies features a broad, asymmetric fan of impact debris. Consider how much of a planet’s surface would be visible before adopting it. For example, [observations of h](https://doi.org/10.3847/1538-3881/aeb943) still allow a nitrogen and methane atmosphere. Keep a hazy interpretation open alongside the exposed-rock study below.
-
-### TRAPPIST-1 g — The Glacial Giant
-
-On g, give the dark mountains the strongest shapes. Fill separate basins with bright ice that narrows through passes and spreads into lower valleys. Leave exposed ridges rough enough to cast broken shadows over smoother glacial surfaces. Under full light, the connected spine of rock should distinguish g from f. Both the terrain and glaciation are hypothetical.
 
 ### TRAPPIST-1 h — The Distant Survivor
 

@@ -48,6 +48,8 @@ The [TRAPPIST-1 scene](../src/scenes/trappist1.ts) uses three atlases centered o
 
 [The Offset on f](planet-art/trappist-1f/README.md) centers the ice step at a 52° phase with the observer at 52.145916°W. Keep the atlas in physical east longitude. Generate a 512 × 256 preview for each global field, including the smaller roughness map. The [viewer checks](../tools/planet-art/trappist-1f/viewer/README.md) hold back the full maps to inspect the first frame, then restore the documented camera and compare the disk.
 
+[The Comb on g](planet-art/trappist-1g/README.md) puts the observer at 50.91032°W with the star at 1.08968°E at the midpoint of playback. Compare at 52° phase with north up and no longitude shift. Keep the 512 × 256 previews for all three maps, including files below the usual size threshold. [Check the hook](planet-preview.md#inspect-the-comb) before and after the full maps load.
+
 For a three-quarter portrait set `daylightPhaseDeg` between 0° and 90° on a planet, leaving its home pose and focus longitude unset. A fixed frame supplies the pole when available. For plain spheres such as Kepler-47 d and c, orbital north sets the camera roll. On ordinary focus or reset, Sol's four giants use 40° with sunlight from the right. The disk fits 76% of the shorter dimension or shrinks to keep the projected rings within 86% of both dimensions. The camera retains the sampled light and pole when an untouched view resizes. Playback, free orbit, explicit share poses and **Face the star** remain independent.
 
 ### Giant figures and rings
