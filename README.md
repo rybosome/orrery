@@ -28,6 +28,12 @@ Open **Controls → Guides → Focus → Jupiter**. The same June 2019 weather r
 
 Choose **Controls → Guides → Focus → Saturn**. Pause the clock and orbit through the ring plane. Watch the C ring slide across the cloud bands while its shadow stays fixed. The weather represents 29 August 2025. Sunlight follows the simulation date. [How the artwork was made](docs/planet-art/saturn/README.md) · [Rebuild the fields and Blender scene](tools/planet-art/saturn/README.md) · [Hubble OPAL and Cassini credits](CREDITS.md)
 
+### Uranus in northern spring
+
+![Uranus with the pale northern haze and ten narrow rings in the material preview](docs/planet-art/uranus/system.png)
+
+Choose **Controls → Guides → Focus → Uranus**. The initial view faces south. Set the clock to November 10, 2022 and refocus to see the pale northern haze. Two wisps sit close to its edge. [Observations and approved views](docs/planet-art/uranus/README.md) · [Rebuild the maps and Blender scene](tools/planet-art/uranus/README.md) · [Hubble OPAL and ring credits](CREDITS.md)
+
 ### Comparing distances
 
 Open [Sol](https://orrery.ryboso.me/sol) and [TRAPPIST-1](https://orrery.ryboso.me/trappist-1) at the same window size. Earth and b share a 50° lens and a 30,000 km field across the shorter dimension at the planet’s center. Both stars and planets are at true size. The zoom slider uses the same logarithmic range in both systems.

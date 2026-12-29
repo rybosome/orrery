@@ -35,6 +35,7 @@ const pagePath = body ? '/src/planet-preview/body.html' : '/src/planet-preview/i
 if (values.help) {
   console.log(`pnpm planet:preview --albedo FILE [--normal FILE] [--roughness-map FILE]
   [--normal-scale 0.25] [--roughness 0.9] [--phase 65] [--no-open | --capture DIR]
+pnpm planet:preview --body URANUS [--level preview|medium|full]
 pnpm planet:preview --body SATURN [--albedo FILE --optics FILE --beam FILE]
   [--layer atmosphere|reflection|transmission|through|ringShadow|planetShadow|indirect|direct|rings]
 pnpm planet:preview --body JUPITER [--albedo FILE --optics FILE] [--wake FILE] [--color-scale 1.2]
@@ -104,6 +105,8 @@ async function main() {
     if (values.normal || values['roughness-map'] || values.roughness || values['normal-scale'])
       throw new Error('Surface overrides require the standalone --albedo preview')
     if (Boolean(values.albedo) !== Boolean(values.optics)) throw new Error('Supply both --albedo and --optics')
+    if (body === 'URANUS' && (values.optics || values['color-scale']))
+      throw new Error('Uranus uses a single weather map. Use --level preview, medium or full.')
     if (body === 'E' && (values.optics || values.level || values['color-scale']))
       throw new Error('TRAPPIST-1 e uses the complete set of shipped surface and cloud maps')
     if (!values.albedo && body === 'JUPITER') {

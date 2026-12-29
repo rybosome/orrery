@@ -78,12 +78,16 @@ function start(config: Config) {
   if (!sceneConfig || !target) throw new Error('Unknown body ' + config.body)
   const { id: bodyId } = target
   const appearance: BodyAppearanceStyle = target.style.appearance
-  const { figure, rings, giantClouds, wet } = appearance
+  const { figure, rings, giantClouds, wet, uranusWeather } = appearance
   const radius = figure ? figure.equatorialRadiusKm / figure.meanRadiusKm : 1
   const ringedClouds = Boolean(config.files.beam || giantClouds?.maps.preview.beam)
   const giant = !!config.files.optics || !!giantClouds
   document.querySelector('h1')!.textContent = target.style.label ?? target.id
-  const files = giant ? { level: config.level, ...config.files } : config.files
+  const files = uranusWeather
+    ? { level: config.level, fields: uranusWeather[config.level] ?? uranusWeather.preview }
+    : giant
+      ? { level: config.level, ...config.files }
+      : config.files
   for (const [key, value] of Object.entries(files)) {
     const name = document.createElement('dt')
     name.textContent = key
@@ -316,19 +320,22 @@ function start(config: Config) {
           wake: config.files.wake ? '/maps/wake?v=' + revision : undefined,
         }
       : giantClouds?.maps[level]
+    const weather = uranusWeather?.[level]
     const next = createBodyMesh({
       bodyId,
-      appearance: pair
-        ? {
-            ...appearance,
-            surface: { ...appearance.surface, highDetail: true },
-            giantClouds: {
-              ...giantClouds,
-              maps: { preview: pair },
-              colorScale: config.colorScale ?? giantClouds?.colorScale ?? 1.2,
-            },
-          }
-        : appearance,
+      appearance: weather
+        ? { ...appearance, uranusWeather: { preview: weather } }
+        : pair
+          ? {
+              ...appearance,
+              surface: { ...appearance.surface, highDetail: true },
+              giantClouds: {
+                ...giantClouds,
+                maps: { preview: pair },
+                colorScale: config.colorScale ?? giantClouds?.colorScale ?? 1.2,
+              },
+            }
+          : appearance,
     })
     try {
       await Promise.all([next.ready, next.detail?.ready])

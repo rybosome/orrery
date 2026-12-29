@@ -170,6 +170,13 @@
       "url": "https://doi.org/10.17909/T9G593"
     },
     {
+      "id": "opal-uranus-2022",
+      "creator": "NASA, ESA, A. A. Simon, M. H. Wong and the OPAL team",
+      "credit": "HST WFC3/UVIS Uranus maps, GO 16995, November 9–10, 2022. STScI/MAST. Rotation B constrains the northern haze and the locations and relative contrast of two clouds.",
+      "rights": "CC BY 4.0",
+      "url": "https://doi.org/10.17909/T9G593"
+    },
+    {
       "id": "preview",
       "creator": "Orrery",
       "credit": "Orrery Earth screenshot for social sharing, confirmed by the maintainer.",
@@ -259,6 +266,13 @@
       "credit": "Vital Statistics for Uranus’s Rings. Narrow ring parameters after P. D. Nicholson et al., The rings of Uranus (2018).",
       "rights": "NASA",
       "url": "https://pds-rings.seti.org/uranus/uranus_rings_table.html"
+    },
+    {
+      "id": "uranus-weather",
+      "creator": "Orrery",
+      "credit": "Uranus in northern spring. Procedural atmosphere, display model, benchmark illustrations and viewer render. The maps contain no photographic pixels.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/orrery/tree/main/tools/planet-art/uranus"
     },
     {
       "id": "venus",
@@ -1680,6 +1694,42 @@
       "modifications": "Resized to 256 × 128 and exported as PNG."
     },
     {
+      "path": "public/static/textures/planets/uranus-2022/full.png",
+      "description": "Uranus v02 full weather, 2048 × 1024.",
+      "origin": "derived",
+      "sources": [
+        "opal-uranus-2022",
+        "uranus-weather"
+      ],
+      "modifications": "Generated displacement, local contrast and cloud density from a procedural reconstruction of the November 2022 weather. Inferred fine detail and southern coverage.",
+      "generatedBy": "tools/planet-art/uranus/release.mjs",
+      "sha256": "3c76da5b6ae98e74b5512671cf4b3a5d0168d2be9c70519f539b799cad27f7cf"
+    },
+    {
+      "path": "public/static/textures/planets/uranus-2022/medium.png",
+      "description": "Uranus v02 medium weather, 1024 × 512.",
+      "origin": "derived",
+      "sources": [
+        "opal-uranus-2022",
+        "uranus-weather"
+      ],
+      "modifications": "Generated displacement, local contrast and cloud density from a procedural reconstruction of the November 2022 weather. Inferred fine detail and southern coverage.",
+      "generatedBy": "tools/planet-art/uranus/release.mjs",
+      "sha256": "89c924f8a865a32e9441a29b19dc4bfd99938ce98e22c12fb8d4b9bc66225bd2"
+    },
+    {
+      "path": "public/static/textures/planets/uranus-2022/preview.png",
+      "description": "Uranus v02 preview weather, 256 × 128.",
+      "origin": "derived",
+      "sources": [
+        "opal-uranus-2022",
+        "uranus-weather"
+      ],
+      "modifications": "Generated displacement, local contrast and cloud density from a procedural reconstruction of the November 2022 weather. Inferred fine detail and southern coverage.",
+      "generatedBy": "tools/planet-art/uranus/release.mjs",
+      "sha256": "4839d780d46b36d5e318ec6c9f4f73713c7df53d4e45bbdea344336d635711d6"
+    },
+    {
       "path": "public/static/textures/planets/venus.png",
       "sha256": "35a0afa8a7a0e7dffa81c78a6c81bc12f68e4ecd08348be54cad6a13e889d546",
       "origin": "derived",
@@ -2072,6 +2122,139 @@
       ],
       "description": "The Offset under changing illumination",
       "modifications": "Arranged four Cycles views to compare phase, light direction and the far hemisphere."
+    },
+    {
+      "path": "docs/planet-art/uranus/benchmark/brow.png",
+      "description": "Uranus C22b benchmark. Polar boundary and collar.",
+      "origin": "derived",
+      "sources": [
+        "opal-uranus-2022",
+        "uranus-weather"
+      ],
+      "modifications": "Illustrated the haze, cloud positions and estimated weather using an analytic material.",
+      "generatedBy": "tools/planet-art/uranus/studio/portrait.glsl",
+      "sha256": "9baa3cdf008304b6b46a93580eee71df0f260a122e5be55d84eb76cd15d4d3e7"
+    },
+    {
+      "path": "docs/planet-art/uranus/benchmark/cloud164.png",
+      "description": "Uranus C22b benchmark. Higher cloud near 164° E.",
+      "origin": "derived",
+      "sources": [
+        "opal-uranus-2022",
+        "uranus-weather"
+      ],
+      "modifications": "Illustrated the haze, cloud positions and estimated weather using an analytic material.",
+      "generatedBy": "tools/planet-art/uranus/studio/portrait.glsl",
+      "sha256": "b06a976e422b1ec3a526cc6065a830e5da60e800692bd3371894f28afc161697"
+    },
+    {
+      "path": "docs/planet-art/uranus/benchmark/cloud188.png",
+      "description": "Uranus C22b benchmark. Lower cloud near 188° E.",
+      "origin": "derived",
+      "sources": [
+        "opal-uranus-2022",
+        "uranus-weather"
+      ],
+      "modifications": "Illustrated the haze, cloud positions and estimated weather using an analytic material.",
+      "generatedBy": "tools/planet-art/uranus/studio/portrait.glsl",
+      "sha256": "8ade7b31ed5ee9ab59be3a469dc93c0605935eda25b17e9bd466f09bfd1c7ca7"
+    },
+    {
+      "path": "docs/planet-art/uranus/benchmark/dusk.png",
+      "description": "Uranus C22b benchmark. Terminator.",
+      "origin": "derived",
+      "sources": [
+        "opal-uranus-2022",
+        "uranus-weather"
+      ],
+      "modifications": "Illustrated the haze, cloud positions and estimated weather using an analytic material.",
+      "generatedBy": "tools/planet-art/uranus/studio/portrait.glsl",
+      "sha256": "59bdfc2230cfc073c43db08a7a2269ba280bac1f45238e082f9d6814b71252c1"
+    },
+    {
+      "path": "docs/planet-art/uranus/benchmark/epoch.png",
+      "description": "Uranus C22b benchmark. Near opposition.",
+      "origin": "derived",
+      "sources": [
+        "opal-uranus-2022",
+        "uranus-weather"
+      ],
+      "modifications": "Illustrated the haze, cloud positions and estimated weather using an analytic material.",
+      "generatedBy": "tools/planet-art/uranus/studio/portrait.glsl",
+      "sha256": "ba65d072592d03cf0828b5ab59acbfc8ba7bd9c0ef85f1f6c045c0c05f4db856"
+    },
+    {
+      "path": "docs/planet-art/uranus/benchmark/limb.png",
+      "description": "Uranus C22b benchmark. Sunlit limb.",
+      "origin": "derived",
+      "sources": [
+        "opal-uranus-2022",
+        "uranus-weather"
+      ],
+      "modifications": "Illustrated the haze, cloud positions and estimated weather using an analytic material.",
+      "generatedBy": "tools/planet-art/uranus/studio/portrait.glsl",
+      "sha256": "b38b7928d6520e38800c8e7883686739cc1f664b15113b62c4daea229d5be041"
+    },
+    {
+      "path": "docs/planet-art/uranus/benchmark/north.png",
+      "description": "Uranus C22b benchmark. Northern globe.",
+      "origin": "derived",
+      "sources": [
+        "opal-uranus-2022",
+        "uranus-weather"
+      ],
+      "modifications": "Illustrated the haze, cloud positions and estimated weather using an analytic material.",
+      "generatedBy": "tools/planet-art/uranus/studio/portrait.glsl",
+      "sha256": "4783fb086478702a1e89663ba1b9e0b4981206eddf87ac2319c0bb255699f3c5"
+    },
+    {
+      "path": "docs/planet-art/uranus/benchmark/north150.png",
+      "description": "Uranus C22b benchmark. Northern globe at 150 pixels.",
+      "origin": "derived",
+      "sources": [
+        "opal-uranus-2022",
+        "uranus-weather"
+      ],
+      "modifications": "Illustrated the haze, cloud positions and estimated weather using an analytic material.",
+      "generatedBy": "tools/planet-art/uranus/studio/portrait.glsl",
+      "sha256": "058c55e7d6541d9d47f593d5d5595ea05648e7ae1dfd00f523443b47535e62c3"
+    },
+    {
+      "path": "docs/planet-art/uranus/benchmark/south.png",
+      "description": "Uranus C22b benchmark. Southern hemisphere.",
+      "origin": "derived",
+      "sources": [
+        "opal-uranus-2022",
+        "uranus-weather"
+      ],
+      "modifications": "Illustrated the haze, cloud positions and estimated weather using an analytic material.",
+      "generatedBy": "tools/planet-art/uranus/studio/portrait.glsl",
+      "sha256": "fccd229f4fdcd7a472fedbb805171d8312884f6833dfa056976168bc52877e31"
+    },
+    {
+      "path": "docs/planet-art/uranus/benchmark/thread-crop.png",
+      "description": "Uranus C22b benchmark. Ring transit.",
+      "origin": "derived",
+      "sources": [
+        "opal-uranus-2022",
+        "uranus-weather",
+        "uranus-ring-table"
+      ],
+      "modifications": "Illustrated the haze, cloud positions and estimated weather using an analytic material. Projected ten circular rings through the original coverage profile.",
+      "generatedBy": "tools/planet-art/uranus/studio/portrait.glsl",
+      "sha256": "2eb87c967a907f59ef6058c62f8126a03e519f51decbe7984db790051309496e"
+    },
+    {
+      "path": "docs/planet-art/uranus/system.png",
+      "description": "Uranus v02 with the rings open.",
+      "origin": "derived",
+      "sources": [
+        "opal-uranus-2022",
+        "uranus-weather",
+        "uranus-ring-table"
+      ],
+      "modifications": "Rendered the reconstructed atmosphere and ten narrow circular rings in the Orrery material preview.",
+      "sha256": "e5a89b15eb4d0922a0727a0259bb37bd9016f57e09c84a1ccfff0771f400d428"
     },
     {
       "path": "docs/trappist-1f.png",

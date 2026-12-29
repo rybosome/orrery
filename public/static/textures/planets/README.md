@@ -2,7 +2,7 @@
 
 This directory contains runtime textures used by Orrery.
 
-Older demo textures are **256×128** PNGs. Earth, Mars, the Moon, Jupiter, Saturn and TRAPPIST-1 b through f also use higher-resolution maps.
+Older demo textures are **256×128** PNGs. Earth, Mars, the Moon, Jupiter, Saturn, Uranus and TRAPPIST-1 b through f also use higher-resolution maps.
 
 ## Kepler-47 c · The Broken Collar
 
@@ -29,6 +29,10 @@ The [approved v06 system](../../../../docs/planet-art/saturn/README.md) uses thr
 - `optics.jpg` stores linear coverage, haze and convection at widths 256, 1024 and 2048.
 - `rings.png` carries a packed angular table in linear data, 68 rows high and 256, 2048 or 8192 samples wide. Do not regenerate these with ordinary mipmaps.
 - The original `saturn.png` and 4096-sample `saturn-ring-coverage.png` remain available to old links and regression tests. The coupled renderer reads the new triplets.
+
+## Uranus · November 2022
+
+The [v02 northern portrait](../../../../docs/planet-art/uranus/README.md) uses one linear data PNG per level under `uranus-2022/`. The preview is 256 × 128, medium 1024 × 512 and full 2048 × 1024. RGB stores latitude displacement, signed contrast and cloud density. The [rebuild instructions](../../../../tools/planet-art/uranus/README.md) include decoding and verification. The existing `uranus-ring-coverage.png` supplies the ten narrow rings. The legacy demo `uranus.png` remains available for old links.
 
 ## TRAPPIST-1 b · The Drowned Ring
 

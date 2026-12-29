@@ -190,6 +190,8 @@ export function isAerosolAppearanceLayer(layer: BodyLayerStyle): layer is Aeroso
 export interface BodyAppearanceStyle {
   /** Opaque cloud boundary with its own upper deck and haze response. */
   giantClouds?: import('./GiantClouds.js').GiantAppearance
+  /** One linear weather field per level, independent of the equatorial ring sheet. */
+  uranusWeather?: import('./Uranus.js').UranusWeather
   /** Optional oblate figure. Latitudes on its maps are planetographic. */
   figure?: { meanRadiusKm: number; equatorialRadiusKm: number; polarRadiusKm: number }
 
