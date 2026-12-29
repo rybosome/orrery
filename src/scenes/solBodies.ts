@@ -1,5 +1,6 @@
 import type { SceneBodyDefinition } from './sceneDefinition.js'
 
+import { venusMaps, venusResearch } from './venus.js'
 import { saturnClouds, saturnResearch } from './saturn.js'
 import { neptuneClouds, neptuneResearch } from './neptune.js'
 import { jupiterClouds, jupiterResearch } from './jupiter.js'
@@ -77,15 +78,14 @@ export const SOL_BODIES: readonly SceneBodyDefinition[] = [
     naifIds: { body: 299, barycenter: 2 },
     kind: 'planet',
     bodyFixedFrame: 'IAU_VENUS',
+    daylightPhaseDeg: 40,
+    daylightNorthDeg: -21,
+    research: venusResearch,
     style: {
       radiusKm: 6_051.8,
       appearance: {
-        surface: {
-          color: '#e9c46a',
-          texture: {
-            url: 'static/textures/planets/venus.png',
-          },
-        },
+        surface: { color: '#fcf9ed', highDetail: true },
+        venus: venusMaps,
       },
       label: 'Venus',
     },

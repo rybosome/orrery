@@ -122,6 +122,9 @@ for (const path of [
   ),
   ...['preview', 'medium', 'full'].map((level) => `/static/textures/planets/uranus-2022/${level}.png`),
   '/static/textures/planets/uranus-ring-coverage.png',
+  ...['weather-small.png', 'optics-small.png', 'weather.png', 'optics.png'].map(
+    (file) => `/static/textures/planets/venus/${file}`,
+  ),
   ...[
     'albedo.jpg',
     'normal.jpg',

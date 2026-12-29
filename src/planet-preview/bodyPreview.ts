@@ -80,8 +80,7 @@ function start(config: Config) {
   if (!sceneConfig || !target) throw new Error('Unknown body ' + config.body)
   const { id: bodyId } = target
   const appearance: BodyAppearanceStyle = target.style.appearance
-  const { figure, rings, giantClouds, wet, uranusWeather } = appearance
-  const venus = config.body === 'VENUS' && !!config.files.optics
+  const { figure, rings, giantClouds, wet, uranusWeather, venus } = appearance
   const radius = venus
     ? VENUS_CLOUD_RADIUS_KM / target.style.radiusKm
     : figure
@@ -378,7 +377,7 @@ function start(config: Config) {
           beam: config.files.beam ? '/maps/beam?v=' + revision : giantClouds?.maps[level]?.beam,
           wake: config.files.wake ? '/maps/wake?v=' + revision : undefined,
         }
-      : giantClouds?.maps[level]
+      : (venus?.[level] ?? giantClouds?.maps[level])
     const weather = uranusWeather?.[level]
     const next = createBodyMesh({
       bodyId,
