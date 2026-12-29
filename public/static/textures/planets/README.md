@@ -2,7 +2,7 @@
 
 This directory contains runtime textures used by Orrery.
 
-Older demo textures are **256×128** PNGs. Earth, Mars, the Moon, Jupiter, Saturn, Uranus and TRAPPIST-1 b through f also use higher-resolution maps.
+Older demo textures are **256×128** PNGs. Earth, Mars, the Moon, Jupiter, Saturn, Uranus, Neptune and TRAPPIST-1 b through f also use higher-resolution maps.
 
 ## Kepler-47 c · The Broken Collar
 
@@ -33,6 +33,16 @@ The [approved v06 system](../../../../docs/planet-art/saturn/README.md) uses thr
 ## Uranus · November 2022
 
 The [v02 northern portrait](../../../../docs/planet-art/uranus/README.md) uses one linear data PNG per level under `uranus-2022/`. The preview is 256 × 128, medium 1024 × 512 and full 2048 × 1024. RGB stores latitude displacement, signed contrast and cloud density. The [rebuild instructions](../../../../tools/planet-art/uranus/README.md) include decoding and verification. The existing `uranus-ring-coverage.png` supplies the ten narrow rings. The legacy demo `uranus.png` remains available for old links.
+
+## Neptune · August 1989
+
+The [approved v01 portrait](../../../../docs/planet-art/neptune/README.md) places the Great Dark Spot at 90° E, 22° S. [Voyager 2 ISS exposures](https://pds-rings.seti.org/voyager/iss/calib_images.html) from 14 August guided the [procedural weather](../../../../tools/planet-art/neptune/README.md). Credit NASA/JPL-Caltech and NASA PDS Ring-Moon Systems Node.
+
+Each level under `neptune-1989/` contains a pair of north-up, east-positive maps in planetographic latitude. Both maps have the same width at each level, 512 for preview, 2048 for medium and 4096 for full.
+
+- `color.png` stores lower cloud variations. Decode sRGB to linear light, multiply by 0.68 and subtract 0.36 to recover the signed values.
+- `optics.png` stores linear data. Multiply red by 2.5 to recover the high cloud signal. Green controls relative cloud height and blue controls haze.
+- The original `neptune.png` remains available to older links.
 
 ## TRAPPIST-1 b · The Drowned Ring
 

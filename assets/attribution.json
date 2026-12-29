@@ -163,6 +163,27 @@
       "url": "https://science.nasa.gov/3d-resources/neptune/"
     },
     {
+      "id": "neptune-iss",
+      "creator": "Voyager 2 ISS, NASA/JPL-Caltech and NASA PDS Ring-Moon Systems Node",
+      "credit": "M. R. Showalter, M. K. Gordon and D. Olson (2013), VG2-N-ISS-2/3/4/6-PROCESSED-V1.0, VGISS_8206. Calibrated images from 14 August 1989 guided the storms and streaks. The 17 August filters informed local contrast.",
+      "rights": "NASA",
+      "url": "https://pds-rings.seti.org/voyager/iss/calib_images.html"
+    },
+    {
+      "id": "neptune-spectrum",
+      "creator": "Allison Payne et al.",
+      "credit": "Geometric albedo spectra, supplement v1 to [Payne et al. (2026)](https://doi.org/10.3847/PSJ/ae2feb). Integrated the Neptune spectrum under solar illumination to estimate the base color.",
+      "rights": "CC BY 4.0",
+      "url": "https://doi.org/10.5281/zenodo.17470005"
+    },
+    {
+      "id": "neptune-weather",
+      "creator": "Orrery",
+      "credit": "Neptune v01. Procedural reconstruction of the weather on 14 August 1989, V89b illustrations, material and renders. The maps contain no spacecraft image pixels.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/orrery/tree/main/tools/planet-art/neptune"
+    },
+    {
       "id": "opal-jupiter-2019",
       "creator": "NASA, ESA, A. A. Simon, M. H. Wong and the OPAL team",
       "credit": "HST WFC3/UVIS OPAL, Jupiter, 26 June 2019, rotation A. High-level science products provided by STScI through MAST. The project reprojected and combined filter data, adjusted color and reconstructed clouds.",
@@ -436,6 +457,119 @@
       "modifications": "Rendered the reconstructed atmosphere and cropped a registered regional view.",
       "sha256": "99ce8477c41f95d6e136467a1057258f9bcdc12f1d7cf8cd07fbac149f34a028",
       "generatedBy": "tools/planet-art/jupiter/studio/capture.cjs"
+    },
+    {
+      "path": "docs/planet-art/neptune/benchmark/frames/far-away.png",
+      "description": "Neptune V89b, the quieter hemisphere at a disk diameter of 150 pixels",
+      "origin": "derived",
+      "sources": [
+        "neptune-iss",
+        "neptune-spectrum",
+        "neptune-weather"
+      ],
+      "modifications": "Illustrated the storm and companion clouds, enhanced local contrast and relit the oblate disk at 40° phase.",
+      "generatedBy": "tools/planet-art/neptune/reference.py",
+      "sha256": "9f995d1a4508052064289e8b9daffeaccc7360af37294437f2f82d018f62723a"
+    },
+    {
+      "path": "docs/planet-art/neptune/benchmark/frames/far.png",
+      "description": "Neptune V89b, the Great Dark Spot and companion clouds at a disk diameter of 150 pixels",
+      "origin": "derived",
+      "sources": [
+        "neptune-iss",
+        "neptune-spectrum",
+        "neptune-weather"
+      ],
+      "modifications": "Illustrated the storm and companion clouds, enhanced local contrast and relit the oblate disk at 40° phase.",
+      "generatedBy": "tools/planet-art/neptune/reference.py",
+      "sha256": "8179f3e4197e6e664688854bb0966912d0cd3c70ac31f245157a09bb50bed420"
+    },
+    {
+      "path": "docs/planet-art/neptune/benchmark/frames/focus-away.png",
+      "description": "Neptune V89b, the quieter hemisphere at ordinary focus",
+      "origin": "derived",
+      "sources": [
+        "neptune-iss",
+        "neptune-spectrum",
+        "neptune-weather"
+      ],
+      "modifications": "Illustrated the storm and companion clouds, enhanced local contrast and relit the oblate disk at 40° phase.",
+      "generatedBy": "tools/planet-art/neptune/reference.py",
+      "sha256": "e51d415d419084f477ca06d3fde601c1c05f71f6a0fc6498ef2681a0b6debd69"
+    },
+    {
+      "path": "docs/planet-art/neptune/benchmark/frames/focus.png",
+      "description": "Neptune V89b, the Great Dark Spot at ordinary focus",
+      "origin": "derived",
+      "sources": [
+        "neptune-iss",
+        "neptune-spectrum",
+        "neptune-weather"
+      ],
+      "modifications": "Illustrated the storm and companion clouds, enhanced local contrast and relit the oblate disk at 40° phase.",
+      "generatedBy": "tools/planet-art/neptune/reference.py",
+      "sha256": "58c350c7e92651e2ec84d6a43bdbd6bfc166664238f41a750f91a3553eeb5aeb"
+    },
+    {
+      "path": "docs/planet-art/neptune/cases.png",
+      "description": "Neptune’s bright limb in V89b, a single-map viewer trial and the two-map production model",
+      "origin": "derived",
+      "sources": [
+        "neptune-iss",
+        "neptune-spectrum",
+        "neptune-weather"
+      ],
+      "modifications": "Compared the illustrated limb with two renderings of the reconstructed atmosphere using the same camera and sunlight.",
+      "sha256": "abafa4b3024d89a7d6a409760097d67f1a6495dfe7c1674f1a6f603b1686f530"
+    },
+    {
+      "path": "docs/planet-art/neptune/match-detail.png",
+      "description": "Southern streamer detail in Neptune V89b, Cycles and Sol",
+      "origin": "derived",
+      "sources": [
+        "neptune-iss",
+        "neptune-spectrum",
+        "neptune-weather"
+      ],
+      "modifications": "Matched the illustrated weather to Cycles and interactive Sol renders at the same camera and phase.",
+      "sha256": "30a70e68f0953b16c4fc0bd2edd650ce994edf1aa4f8055dc7e4f177f4856ebc"
+    },
+    {
+      "path": "docs/planet-art/neptune/match-focus-away.png",
+      "description": "The quieter hemisphere of Neptune at ordinary focus in V89b, Cycles and Sol",
+      "origin": "derived",
+      "sources": [
+        "neptune-iss",
+        "neptune-spectrum",
+        "neptune-weather"
+      ],
+      "modifications": "Matched the illustrated weather to Cycles and interactive Sol renders at the same camera and phase.",
+      "sha256": "1a4bbe6b912810d2a557c5be788f08489956dd2e1c164efca2437ba8a7f23754"
+    },
+    {
+      "path": "docs/planet-art/neptune/match-focus.png",
+      "description": "Neptune’s Great Dark Spot at ordinary focus in V89b, Cycles and Sol",
+      "origin": "derived",
+      "sources": [
+        "neptune-iss",
+        "neptune-spectrum",
+        "neptune-weather"
+      ],
+      "modifications": "Matched the illustrated weather to Cycles and interactive Sol renders at the same camera and phase.",
+      "sha256": "189bf33e7cf854450444218431b4db2e1c671e4c4b3d30f3eb2588c057c803eb"
+    },
+    {
+      "path": "docs/planet-art/neptune/sol.png",
+      "description": "Neptune v01 at ordinary focus in Sol",
+      "origin": "derived",
+      "sources": [
+        "neptune-iss",
+        "neptune-spectrum",
+        "neptune-weather"
+      ],
+      "modifications": "Rendered the reconstructed atmosphere in the interactive viewer and cropped the canvas at the approved camera.",
+      "generatedBy": "tools/planet-art/neptune/viewer/capture.cjs",
+      "sha256": "b97b73b55d7f4cad1dc992a94fba1e500b1adcdd268c21d920e91365b64c5aca"
     },
     {
       "path": "docs/planet-art/saturn/benchmark/frames/B2-ansa.png",
@@ -1270,6 +1404,78 @@
       ],
       "description": "Moon demo texture",
       "modifications": "Resized to 256 × 128 and exported as PNG."
+    },
+    {
+      "path": "public/static/textures/planets/neptune-1989/full/color.png",
+      "description": "Neptune full lower cloud deck, signed color variation encoded in sRGB at 4096 × 2048",
+      "origin": "derived",
+      "sources": [
+        "neptune-iss",
+        "neptune-weather"
+      ],
+      "modifications": "Drew the storms and belts, inferred fine detail and polar weather, and filtered the lower cloud deck in linear light.",
+      "generatedBy": "tools/planet-art/neptune/weather.py",
+      "sha256": "8cf4b76ecb9b1dceb1bbee4f96e98c230ccc51906899c5b693ab738a5514d714"
+    },
+    {
+      "path": "public/static/textures/planets/neptune-1989/full/optics.png",
+      "description": "Neptune full high cloud signal, relative height and haze in linear RGB at 4096 × 2048",
+      "origin": "derived",
+      "sources": [
+        "neptune-iss",
+        "neptune-weather"
+      ],
+      "modifications": "Reconstructed the high clouds from the streaks and knots in Voyager images. Packed their strength with illustrative height and haze.",
+      "generatedBy": "tools/planet-art/neptune/weather.py",
+      "sha256": "4e869ef4e68ece865efa95ab15f77850a7906725007344f57993e797c30d48a5"
+    },
+    {
+      "path": "public/static/textures/planets/neptune-1989/medium/color.png",
+      "description": "Neptune medium lower cloud deck, signed color variation encoded in sRGB at 2048 × 1024",
+      "origin": "derived",
+      "sources": [
+        "neptune-iss",
+        "neptune-weather"
+      ],
+      "modifications": "Drew the storms and belts, inferred fine detail and polar weather, and filtered the lower cloud deck in linear light.",
+      "generatedBy": "tools/planet-art/neptune/weather.py",
+      "sha256": "234af4453809651f1041ae723efbcb932eebcbbd6cc1acd2f68a3264700f8bcf"
+    },
+    {
+      "path": "public/static/textures/planets/neptune-1989/medium/optics.png",
+      "description": "Neptune medium high cloud signal, relative height and haze in linear RGB at 2048 × 1024",
+      "origin": "derived",
+      "sources": [
+        "neptune-iss",
+        "neptune-weather"
+      ],
+      "modifications": "Reconstructed the high clouds from the streaks and knots in Voyager images. Packed their strength with illustrative height and haze.",
+      "generatedBy": "tools/planet-art/neptune/weather.py",
+      "sha256": "1ec4d304630dc669e7dd3cefe7f3c40f6952f35a14d82d86e4883aa506845c5b"
+    },
+    {
+      "path": "public/static/textures/planets/neptune-1989/preview/color.png",
+      "description": "Neptune preview lower cloud deck, signed color variation encoded in sRGB at 512 × 256",
+      "origin": "derived",
+      "sources": [
+        "neptune-iss",
+        "neptune-weather"
+      ],
+      "modifications": "Drew the storms and belts, inferred fine detail and polar weather, and filtered the lower cloud deck in linear light.",
+      "generatedBy": "tools/planet-art/neptune/weather.py",
+      "sha256": "e322c24c0d6d42552ac6d8485541c2545c88f2e7147174101bb2d1faf1da1775"
+    },
+    {
+      "path": "public/static/textures/planets/neptune-1989/preview/optics.png",
+      "description": "Neptune preview high cloud signal, relative height and haze in linear RGB at 512 × 256",
+      "origin": "derived",
+      "sources": [
+        "neptune-iss",
+        "neptune-weather"
+      ],
+      "modifications": "Reconstructed the high clouds from the streaks and knots in Voyager images. Packed their strength with illustrative height and haze.",
+      "generatedBy": "tools/planet-art/neptune/weather.py",
+      "sha256": "03cab47a878099c1112daeb71bb78855531873ac883aee56d86c1b7a3fc61a94"
     },
     {
       "path": "public/static/textures/planets/neptune.png",

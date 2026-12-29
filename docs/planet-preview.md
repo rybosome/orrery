@@ -66,13 +66,14 @@ Use a scene body ID to inspect its actual figure, material, light, layers and ri
 ```sh
 pnpm planet:preview --body SATURN
 pnpm planet:preview --body URANUS --level full
+pnpm planet:preview --body NEPTUNE --level full
 pnpm planet:preview --body EARTH --phase=-34 --et 86400 --display calibrated
 pnpm planet:preview --body JUPITER --albedo /path/to/color.jpg --optics /path/to/optics.png
 ```
 
 **Shipped** uses the viewer’s whole-frame bloom, exposure and tone curve. **Calibrated** sends the material’s linear output directly to sRGB. The saved PNG still has 8-bit display values. ET seconds drive the material updater, including Earth’s cloud drift. Body rotation belongs to the live SPICE viewer. For fixed-weather maps, the same location looks the same at every ET.
 
-For bodies with separate meshes for clouds or rings, **Surface only** hides the child layers. Jupiter and TRAPPIST-1 e have their own layer controls.
+For bodies with separate meshes for clouds or rings, **Surface only** hides the child layers. Jupiter, Saturn, Neptune and TRAPPIST-1 e have their own layer controls.
 
 ### Inspect the Breakwater
 
@@ -145,6 +146,12 @@ With `sunLongitude` and `sunLatitude` held fixed, move `latitude` from 26 throug
 ### Inspect Uranus
 
 Use `--level preview`, `medium` or `full` to load one packed weather map. Select **Surface only** (`clear`) to hide the rings while keeping the atmosphere. The `all` layer restores the normal ring coverage. The [matched camera check](../tools/planet-art/uranus/studio/README.md#viewer) compares the full material to ten [approved C22b views](planet-art/uranus/README.md), including the 150-pixel globe and the two cloud sites.
+
+### Inspect Neptune
+
+Use `--level preview`, `medium` or `full` to pin a [14 August 1989 weather pair](planet-art/neptune/README.md#repeat-the-portrait). To try a new export, supply both `--albedo color.png` and `--optics optics.png`. The first stores deviations in the deep clouds. The second holds linear cloud, height and haze values. Keep the default color scale of 0.68 for v01.
+
+At the same camera and light, compare `deep` with `upper`. The long streamer should survive closer to the bright limb than the darker storm. Use `haze` for deep attenuation, `clear` to remove both slant attenuations, `coverage` for high cloud signal and `opticalDepth` for the haze field. [Repeat the four Sol views](../tools/planet-art/neptune/viewer/README.md) to check the regular viewer with its normal sky.
 
 ### Repeat a camera
 

@@ -37,6 +37,7 @@ if (values.help) {
   [--normal-scale 0.25] [--roughness 0.9] [--phase 65] [--no-open | --capture DIR]
 pnpm planet:preview --body VENUS [--albedo WEATHER.png --optics OPTICS.png] [--level preview|full]
   [--et 535760153.36768335] [--layer direct|indirect|transmission|ringShadow|haze|intrinsic]
+pnpm planet:preview --body NEPTUNE [--level preview|medium|full] [--albedo FILE --optics FILE]
 pnpm planet:preview --body URANUS [--level preview|medium|full]
 pnpm planet:preview --body SATURN [--albedo FILE --optics FILE --beam FILE]
   [--layer atmosphere|reflection|transmission|through|ringShadow|planetShadow|indirect|direct|rings]

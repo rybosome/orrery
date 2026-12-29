@@ -1,0 +1,47 @@
+{
+  "master_sha256": "e9634f321f53f37f9e336d6da2b49af1b170d1b1754991fcac7f8608a430fcbf",
+  "maps": {
+    "preview/color.png": {
+      "width": 512,
+      "height": 256,
+      "bytes": 115034,
+      "sha256": "e322c24c0d6d42552ac6d8485541c2545c88f2e7147174101bb2d1faf1da1775",
+      "rgb": "28bbd1044c4c89648f77ac70d60fb8811e85caa14e28b34b7bbc5329aaaf198d"
+    },
+    "preview/optics.png": {
+      "width": 512,
+      "height": 256,
+      "bytes": 28317,
+      "sha256": "03cab47a878099c1112daeb71bb78855531873ac883aee56d86c1b7a3fc61a94",
+      "rgb": "56f53c2da21bd6d750476005dee0b4ba21eb1d1b055214c7b2a621cb075f9931"
+    },
+    "medium/color.png": {
+      "width": 2048,
+      "height": 1024,
+      "bytes": 1534392,
+      "sha256": "234af4453809651f1041ae723efbcb932eebcbbd6cc1acd2f68a3264700f8bcf",
+      "rgb": "ea61261a6c1b3f67de5c42501ce888d0d088c5f693e67197acab859955c805cc"
+    },
+    "medium/optics.png": {
+      "width": 2048,
+      "height": 1024,
+      "bytes": 227647,
+      "sha256": "1ec4d304630dc669e7dd3cefe7f3c40f6952f35a14d82d86e4883aa506845c5b",
+      "rgb": "501e803f972b76b7b9bc725c5959fb6541a848ed1c663f7672f4eb07c0f1d163"
+    },
+    "full/color.png": {
+      "width": 4096,
+      "height": 2048,
+      "bytes": 4730163,
+      "sha256": "8cf4b76ecb9b1dceb1bbee4f96e98c230ccc51906899c5b693ab738a5514d714",
+      "rgb": "a1687dd7ba8f54cd58346aafb8e52e397720be4112df40f50c53852799c46a89"
+    },
+    "full/optics.png": {
+      "width": 4096,
+      "height": 2048,
+      "bytes": 585210,
+      "sha256": "4e869ef4e68ece865efa95ab15f77850a7906725007344f57993e797c30d48a5",
+      "rgb": "c67bbde2120acb1b670d4f4d907f2d80fbaf73c938f4d3131cd63cd49e914e9c"
+    }
+  }
+}
