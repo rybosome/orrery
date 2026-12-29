@@ -1,0 +1,63 @@
+{
+  "revision": "843b4eaddce0e80c6ff40f5c9043f3e584187d0a",
+  "doc": {
+    "camera": {
+      "target": [0, 0, 0],
+      "radius": 0.04113490002418871,
+      "yaw": 2.5699596654905363,
+      "pitch": 0.1513001886350437,
+      "lookYaw": -0.0007765662531897187,
+      "lookPitch": -0.00009672686597066781,
+      "lookRoll": -0.0004340577486072442
+    },
+    "player": {
+      "etSec": 0,
+      "rateSecPerSec": 0,
+      "quantumSec": 0.1,
+      "stepSec": 60,
+      "scrubMinEtSec": -1577879958.8160586,
+      "scrubMaxEtSec": 1577966349.1839423,
+      "playing": false,
+      "direction": "paused"
+    },
+    "scale": {
+      "cameraFovDeg": 50,
+      "sunScaleMultiplier": 1,
+      "planetScaleMultiplier": 1
+    },
+    "guides": {
+      "showJ2000Axes": false,
+      "showBodyFixedAxes": false,
+      "labelsEnabled": false,
+      "labelOcclusionEnabled": false,
+      "scaleBar": false
+    },
+    "orbitPaths": {
+      "enabled": false,
+      "lineWidthPx": 1.5,
+      "samplesPerOrbit": 512,
+      "maxTotalPoints": 10000
+    },
+    "system": {
+      "animatedSky": true,
+      "skyTwinkle": false,
+      "showRenderHud": false
+    },
+    "rendering": {
+      "ambientLightIntensity": 0.45,
+      "sunLightIntensity": 2.1,
+      "sunEmissiveIntensity": 10,
+      "sunEmissiveColor": "#ffcc55",
+      "sunPostprocessExposure": 1.5,
+      "sunPostprocessToneMap": "acesLike",
+      "sunPostprocessBloomThreshold": 1.5,
+      "sunPostprocessBloomStrength": 0.15,
+      "sunPostprocessBloomRadius": 0.05,
+      "sunPostprocessBloomResolutionScale": 1
+    },
+    "v": 2,
+    "sceneId": "sol",
+    "focusBodyId": "VENUS"
+  },
+  "link": "/sol/s/dVPRbtswDPwX7dUJJNuS7bytW4p1aNegyTYMwx4Um0mEyJJnSW2Cov8-yknRJu3gJ_OO5zuSfiS1bKGXZPJIvOzX4MnkN03w-ZOQXjYqODKhY5ozluUVpTTNWVkWLCF7-UAm6ZiLquKVEBxRnoksIZ3y9SY2Mc4ySpEuMk7zrEiItnb7K_aNUJLSohBciJRnrKwKVh4Js0P_qBqLIhWl4FVBhShKBiPKD5Q7q_WzSJ7llBdFXgpapHmePqEDLffQx0jg51APAWIaD_g2g_5QS8jfII0P7ZGCmZyHbngTiLq6D8sbZaYHjRHDr5QFpi3HJROUl-KZI3dHTqTgLHBSY1ZmVZ5mBzPKrMlkJbWDhDSqh9ora8iEdDI4aMhTFJIaouPDOi7t_WfAHh59BDOP6E3QXnVaxWRs0DUY7w2CYuugGnBRzW3sw9cUp_RxFwtHC7F6YZv9pdpBc4JouQTtpkYuNfo6qd7WtQ4OfZ-jg_UL2R8L-H3bL5WfSb8ZPMC5mjLwUzV-M9uh3TGu1Mm20-BwM7exE2OzNCGt3C2sl3pmlfGoxDAGjaPa45raqCyNanGpzXy7JxPfh2hmu188KLONw3yV9g5MA_2X0LyY7IfSsBlUapcKjL9W642_Mh6MU34fjyLnwwLOgXS4lmCmrXJO3cMriNET5JPVFkdDPqxWdc05GcCZdb7rbQ3OTXeddaGH51GcgAtr4EZ22C7x9Vpt4U3_Bf4P7WLTA8bUzbsqA2XuMfDaH3_Mdyl3L7_7fwjgrA7xdueHc43Hdo_TiEcABq7w-wQpaHJl6-DijQ21H9Nv3-fk6R8"
+}

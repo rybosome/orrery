@@ -89,3 +89,7 @@ The eight global fields load as a single 512 × 256 preview group and refine tog
 ## Per-file sources
 
 See the [generated image credits](../../../../CREDITS.md) for sources, rights policies and processing details. Follow the [registration guide](../../../../assets/README.md) when replacing a map.
+
+### Venus
+
+Sol uses the [two linear Venus fields](venus/) at 512 × 256 and 4096 × 2048. The weather PNG stores wide-range RGB divided by 1.6. The optics channels encode upper cover, softened occlusion and the deeper level, scaled by 0.8 with a 0.5 bias. Both maps begin at 0° east, wrap at 360° and put north at the top. Keep the legacy radar texture separate from visible cloud work. See the [rebuild and credits](../../../../tools/planet-art/venus/fields/README.md).

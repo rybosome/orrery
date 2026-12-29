@@ -1,0 +1,40 @@
+{
+  "weather": {
+    "minimum": [0.23486287891864777, 0.258257120847702, 0.25419655442237854],
+    "maximum": [1.5816171169281006, 1.5722664594650269, 1.4545665979385376],
+    "clippedChannels": 0,
+    "tiers": {
+      "4096": {
+        "file": "weather.png",
+        "bytes": 5540288,
+        "sha256": "a279edfa3f67920e3c46834a2e61eb44fbf94d41a630e22e859696e2a9b54b7b",
+        "pixelSHA256": "9709bfc145cfe00f10f25bf603a92877b6d0622b1c3dcc640e46fc36c2f32701"
+      },
+      "512": {
+        "file": "weather-small.png",
+        "bytes": 143393,
+        "sha256": "c61b68391873ae1f1d2974b242d0aaa3a8fc829c67d9cb681c15eaa24f5d2f39",
+        "pixelSHA256": "6717673410c3a9c6ff668c117e113448b886b87fe0c8ef854eef80eafd0e89f3"
+      }
+    }
+  },
+  "optics": {
+    "minimum": [-0.4180065095424652, -0.3639773428440094, -0.36955761909484863],
+    "maximum": [0.574694812297821, 0.5295122861862183, 0.30316731333732605],
+    "clippedChannels": 0,
+    "tiers": {
+      "4096": {
+        "file": "optics.png",
+        "bytes": 4665784,
+        "sha256": "8faaea39c31c58d3e0a873de002314e755502d1c6e839b68620f304212728a92",
+        "pixelSHA256": "de3fe3facbbbed4b2e6dcf66e0723fb13e467c40e3b634818d1b776cf8153fb0"
+      },
+      "512": {
+        "file": "optics-small.png",
+        "bytes": 149818,
+        "sha256": "17fb36d0057c6a912251c7a9b652b4b422f8d49116c65c58c5b163329b09b2e7",
+        "pixelSHA256": "429b9d4ec2476b9ca928bb55a743e46a5dbea60002bc841f70a82b47cf748b04"
+      }
+    }
+  }
+}

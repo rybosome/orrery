@@ -118,6 +118,9 @@ for (const path of [
   ),
   '/static/textures/planets/saturn-ring-coverage.png',
   '/static/textures/planets/uranus-ring-coverage.png',
+  ...['weather-small.png', 'optics-small.png', 'weather.png', 'optics.png'].map(
+    (file) => `/static/textures/planets/venus/${file}`,
+  ),
   ...[
     'albedo.jpg',
     'normal.jpg',

@@ -14,6 +14,7 @@ import {
 
 describe('daylight portraits', () => {
   test('matches the approved Venus observer and screen north at the UVI epoch', () => {
+    const venus = SOL_SCENE.bodies.find((body) => body.id === 'VENUS')!
     const radiusWorld = VENUS_CLOUD_RADIUS_KM / KM_PER_UNIT
     // Geometric Sun in IAU_VENUS at 2016-12-23T10:14:45.184Z, from the v1 SPICE register.
     const toStar = new THREE.Vector3(-55631752.28540645, -92873225.77600434, 1853985.5951656867)
@@ -21,8 +22,8 @@ describe('daylight portraits', () => {
     const pose = daylightFocusPose({
       toStar,
       pole,
-      phaseDeg: 40,
-      northDeg: -21,
+      phaseDeg: venus.daylightPhaseDeg!,
+      northDeg: venus.daylightNorthDeg,
       radiusWorld,
       ringRadiusWorld: 0,
       fovDeg: 50,

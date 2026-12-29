@@ -1,0 +1,31 @@
+{
+  "credit": "Watanabe et al. (2025), Akatsuki UVI Bundle v5.0, ISAS/JAXA DARTS",
+  "doi": "10.17597/isas.darts/vco-00300",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "files": {
+    "uvi_20161223_101110_283_l3b_v21.fit": {
+      "sha256": "69a83e63c6280a6b06e9e8cd6e8b0fa289a9dd2d3cf6f9a7558b8160634b6a9f",
+      "url": "https://data.darts.isas.jaxa.jp/pub/pds4/data/vco/vco_uvi/data_map/l3b/r0035/uvi_20161223_101110_283_l3b_v21.fit",
+      "bytes": 29805120,
+      "lid": "urn:jaxa:darts:vco_uvi:data_map:uvi_20161223_101110_283_l3b",
+      "version": "1.0"
+    },
+    "uvi_20161223_101110_283_l3b_v21.lblx": {
+      "sha256": "225a9994ff310c254391e0f1cd0dd80f69caf7baed18d16d80e97396e94436fd",
+      "url": "https://data.darts.isas.jaxa.jp/pub/pds4/data/vco/vco_uvi/data_map/l3b/r0035/uvi_20161223_101110_283_l3b_v21.lblx",
+      "bytes": 21087
+    },
+    "uvi_20161223_101445_365_l3b_v21.fit": {
+      "sha256": "d315edcfe1d60192bec454f903b09df92160cd6d8ff6b40a69d1478cc1a82cb5",
+      "url": "https://data.darts.isas.jaxa.jp/pub/pds4/data/vco/vco_uvi/data_map/l3b/r0035/uvi_20161223_101445_365_l3b_v21.fit",
+      "bytes": 29805120,
+      "lid": "urn:jaxa:darts:vco_uvi:data_map:uvi_20161223_101445_365_l3b",
+      "version": "1.0"
+    },
+    "uvi_20161223_101445_365_l3b_v21.lblx": {
+      "sha256": "9df391a0204e75fafa59dc759cd8c3bbbfcbf963339c2c29e9dc64c0a07ed5e6",
+      "url": "https://data.darts.isas.jaxa.jp/pub/pds4/data/vco/vco_uvi/data_map/l3b/r0035/uvi_20161223_101445_365_l3b_v21.lblx",
+      "bytes": 21089
+    }
+  }
+}

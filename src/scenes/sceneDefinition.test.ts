@@ -72,14 +72,26 @@ describe('authored scene definitions', () => {
     })
   })
 
-  it('opts only the four Sol giants into a daylight portrait', () => {
+  it('uses the tilted Venus portrait and keeps all four giant portraits unchanged', () => {
     const portraits = SOL_SCENE.bodies.filter((b) => b.daylightPhaseDeg != null)
-    expect(portraits.map((b) => b.id)).toEqual(['JUPITER', 'SATURN', 'URANUS', 'NEPTUNE'])
+    expect(portraits.map((b) => b.id)).toEqual(['VENUS', 'JUPITER', 'SATURN', 'URANUS', 'NEPTUNE'])
     for (const body of portraits) {
       expect(body.daylightPhaseDeg).toBe(40)
+      expect(body.daylightNorthDeg).toBe(body.id === 'VENUS' ? -21 : undefined)
       expect(SOL_SCENE.viewer.homePoses.has(body.id)).toBe(false)
     }
     expect(getSceneDefinition('trappist-1')!.bodies.some((b) => b.daylightPhaseDeg != null)).toBe(false)
+  })
+
+  it('requires a valid projected pole and a daylight phase for tilted views', () => {
+    for (const change of [{ bodyFixedFrame: undefined }, { daylightPhaseDeg: undefined }, { daylightNorthDeg: 90 }]) {
+      expect(() =>
+        validateSceneDefinition({
+          ...SOL_SCENE,
+          bodies: SOL_SCENE.bodies.map((b) => (b.id === 'VENUS' ? { ...b, ...change } : b)),
+        }),
+      ).toThrow('Invalid daylight north')
+    }
   })
 
   it('requires a fixed frame for oblate figures even with a daylight portrait', () => {

@@ -1,15 +1,13 @@
 import * as THREE from 'three'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { RADIANCE_LAYER } from '../renderLayers.js'
-import { VENUS_CLOUD_RADIUS_KM } from '../scenes/venus.js'
+import { SOL_SCENE } from '../scenes/sol.js'
+import { VENUS_CLOUD_RADIUS_KM, venusMaps } from '../scenes/venus.js'
 import { createBodyMesh } from './BodyMesh.js'
 import { VENUS_WEATHER_ET, venusFlow, venusPhaseGain } from './Venus.js'
 import * as cache from './loadTextureCached.js'
 
-const venusMaps = {
-  preview: { color: 'weather-small.png', optics: 'optics-small.png' },
-  full: { color: 'weather.png', optics: 'optics.png' },
-}
+const venus = SOL_SCENE.bodies.find((b) => b.id === 'VENUS')!
 const handles: cache.CachedTextureHandle[] = []
 const load = async () => {
   const texture = new THREE.Texture()
@@ -19,7 +17,7 @@ const load = async () => {
   return handle
 }
 function setup() {
-  const body = createBodyMesh({ bodyId: 'VENUS', appearance: { surface: { color: '#fcf9ed' }, venus: venusMaps } })
+  const body = createBodyMesh({ bodyId: venus.id, appearance: venus.style.appearance })
   const shader = { uniforms: {} } as Parameters<typeof body.mesh.material.onBeforeCompile>[0]
   body.mesh.material.onBeforeCompile(shader, {} as THREE.WebGLRenderer)
   return { ...body, shader, uniforms: shader.uniforms }
@@ -36,6 +34,11 @@ afterEach(() => {
 
 it('keeps the cloud shell, solar radius and inverse-square energy independent of visual scale', async () => {
   const { mesh, ready, update, uniforms, dispose } = setup()
+  expect(venus.body).toBe(2)
+  expect(venus.naifIds?.body).toBe(299)
+  expect(venus.bodyFixedFrame).toBe('IAU_VENUS')
+  expect(venus.style.radiusKm).toBe(6051.8)
+  expect(venus.style.appearance.surface.texture).toBeUndefined()
   expect(mesh.layers.isEnabled(RADIANCE_LAYER)).toBe(true)
   expect(mesh.material.premultipliedAlpha).toBe(true)
   expect(mesh.material.map).toBeNull()

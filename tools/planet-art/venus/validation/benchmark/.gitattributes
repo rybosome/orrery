@@ -1,0 +1,5 @@
+# Preserve byte-for-byte copies of the approved WebGL camera and time samples.
+stills/stations.json -text linguist-generated=true
+passage/passage.json -text linguist-generated=true
+motion/minute.json -text linguist-generated=true
+motion/rates.json -text linguist-generated=true
