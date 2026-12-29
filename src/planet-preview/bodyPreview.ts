@@ -4,6 +4,7 @@ import { createStarPostprocessing } from '../renderer/createStarPostprocessing.j
 import { parseSceneCanvasRuntimeConfigFromLocationSearch } from '../runtimeConfig/sceneCanvasRuntimeConfig.js'
 import { createBodyMesh } from '../scene/BodyMesh.js'
 import { RADIANCE_LAYER } from '../renderLayers.js'
+import { VENUS_CLOUD_RADIUS_KM } from '../scenes/venus.js'
 import { saturnLayers, type GiantLayer } from '../scene/GiantClouds.js'
 import type { BodyAppearanceStyle } from '../scene/SceneModel.js'
 import { SOL_SCENE } from '../scenes/sol.js'
@@ -31,6 +32,7 @@ type Lighting = {
   layer: GiantLayer | keyof typeof wetLayers
 }
 type View = Lighting & {
+  circulation?: 'shear' | 'rigid' | 'frozen'
   roll?: number
   sunDistanceKm?: number
   longitude: number
@@ -78,10 +80,15 @@ function start(config: Config) {
   if (!sceneConfig || !target) throw new Error('Unknown body ' + config.body)
   const { id: bodyId } = target
   const appearance: BodyAppearanceStyle = target.style.appearance
-  const { figure, rings, giantClouds, wet, uranusWeather } = appearance
-  const radius = figure ? figure.equatorialRadiusKm / figure.meanRadiusKm : 1
+  const { figure, rings, giantClouds, wet, uranusWeather, venus } = appearance
+  const radius = venus
+    ? VENUS_CLOUD_RADIUS_KM / target.style.radiusKm
+    : figure
+      ? figure.equatorialRadiusKm / figure.meanRadiusKm
+      : 1
   const ringedClouds = Boolean(config.files.beam || giantClouds?.maps.preview.beam)
-  const giant = !!config.files.optics || !!giantClouds
+  const giant = !!config.files.optics || !!giantClouds || !!venus
+  const radiance = ringedClouds || !!venus
   document.querySelector('h1')!.textContent = target.style.label ?? target.id
   const files = uranusWeather
     ? { level: config.level, fields: uranusWeather[config.level] ?? uranusWeather.preview }
@@ -98,6 +105,14 @@ function start(config: Config) {
   const layers = giant
     ? {
         ...(ringedClouds ? saturnLayers : {}),
+        ...(venus
+          ? {
+              direct: 'Direct light',
+              indirect: 'Diffuse deck',
+              transmission: 'Sky transmission',
+              ringShadow: 'Solar transmission',
+            }
+          : {}),
         deep: 'Deep cloud',
         upper: 'Upper cloud',
         haze: giantClouds?.profile === 'neptune' ? 'Deep attenuation' : 'Haze',
@@ -116,7 +131,7 @@ function start(config: Config) {
 
   const renderer = new THREE.WebGLRenderer({
     canvas,
-    logarithmicDepthBuffer: ringedClouds,
+    logarithmicDepthBuffer: radiance,
     antialias: true,
     preserveDrawingBuffer: !!preset,
   })
@@ -125,7 +140,7 @@ function start(config: Config) {
   renderer.autoClear = false
   const scene = new THREE.Scene()
   const camera = new THREE.PerspectiveCamera(35, 1, 0.0001, 500)
-  if (ringedClouds) camera.layers.enable(RADIANCE_LAYER)
+  if (radiance) camera.layers.enable(RADIANCE_LAYER)
   camera.up.set(0, 0, 1)
   camera.position.set(0, -4.3, 0)
   const orbit = new OrbitControls(camera, canvas)
@@ -142,12 +157,17 @@ function start(config: Config) {
   let displayed: Body | undefined
   const revisions = new WeakMap<Body, number>()
   let updating = false
-  const longitude = wet && target.focusLongitudeRad != null ? THREE.MathUtils.radToDeg(target.focusLongitudeRad) : -90
+  const longitude = venus
+    ? 210.575
+    : wet && target.focusLongitudeRad != null
+      ? THREE.MathUtils.radToDeg(target.focusLongitudeRad)
+      : -90
   const initial: View = {
-    roll: 0,
+    roll: venus ? 21 : 0,
+    circulation: 'shear',
     sunDistanceKm: undefined,
     longitude: preset === 'far' ? longitude + 180 : longitude,
-    latitude: rings ? 18 : 0,
+    latitude: venus ? 12.9628 : rings ? 18 : 0,
     distance: preset === 'detail' ? 1.6 : 4.3 * Math.max(1, (rings?.outerRadiusRatio ?? 0) / radius),
     // Frame the Breakwater benchmark at 91% of the image height.
     fov: wet ? 29.444768 : 35,
@@ -159,6 +179,11 @@ function start(config: Config) {
     phase: preset === 'full' ? 0 : preset === 'grazing' ? 105 : config.phase,
   }
   let state = initial
+  const circulation = document.querySelector<HTMLSelectElement>('#circulation')!
+  if (venus) {
+    circulation.parentElement!.hidden = false
+    circulation.onchange = () => setView({ circulation: circulation.value as View['circulation'] })
+  }
 
   function draw() {
     const body = compare.checked ? reference : current
@@ -180,6 +205,7 @@ function start(config: Config) {
         ? camera.position.clone().normalize().applyAxisAngle(up, THREE.MathUtils.degToRad(state.phase))
         : polar(state.sunLongitude, state.sunLatitude ?? 0)
     light.position.copy(direction).multiplyScalar(1e6)
+    body.setVenusFlow?.(state.circulation ?? 'shear')
     body.update?.({
       sunDirWorld: direction,
       sunDistanceKm: state.sunDistanceKm,
@@ -192,7 +218,7 @@ function start(config: Config) {
     document.querySelector('#degrees')!.textContent = angle.toFixed(1) + '°'
     renderer.setRenderTarget(null)
     renderer.clear()
-    if (calibrated && !ringedClouds) renderer.render(scene, camera)
+    if (calibrated && !radiance) renderer.render(scene, camera)
     else {
       post ??= createStarPostprocessing(renderer, scene, camera, {
         mode: defaults.sunPostprocessMode,
@@ -205,7 +231,7 @@ function start(config: Config) {
           resolutionScale: defaults.sunBloomResolutionScale,
         },
       })
-      if (ringedClouds)
+      if (radiance)
         post?.update({
           exposure: calibrated ? 1 : defaults.sunExposure,
           toneMap: calibrated ? 'none' : defaults.sunToneMap,
@@ -247,6 +273,7 @@ function start(config: Config) {
     state = next
     layer.value = next.layer
     display.value = next.display
+    circulation.value = next.circulation ?? 'shear'
     time.value = String(next.etSec)
     camera.fov = next.fov
     camera.position.copy(polar(next.longitude, next.latitude)).multiplyScalar(next.distance * radius)
@@ -304,7 +331,38 @@ function start(config: Config) {
     if (old && old !== current) old.dispose()
   }
   setView(initial)
-  Object.assign(window, { planetPreview: { setView } })
+  // Measure linear radiance before display compression or the sky. A separate
+  // half-float target keeps values above unity in the forward-scattering lobe.
+  function measureVenus() {
+    if (!venus || state.display !== 'calibrated' || !displayed) throw new Error('Select calibrated Venus first')
+    const width = canvas.width,
+      height = canvas.height
+    const buffer = new THREE.WebGLRenderTarget(width, height, { type: THREE.HalfFloatType })
+    const original = renderer.getRenderTarget()
+    const rgba = new Uint16Array(width * height * 4)
+    try {
+      renderer.setRenderTarget(buffer)
+      renderer.clear()
+      renderer.render(scene, camera)
+      renderer.readRenderTargetPixels(buffer, 0, 0, width, height, rgba)
+    } finally {
+      renderer.setRenderTarget(original)
+      buffer.dispose()
+    }
+    const flux = [0, 0, 0]
+    const row: number[] = []
+    let maxGreen = 0
+    for (let i = 0; i < rgba.length; i += 4) {
+      const g = THREE.DataUtils.fromHalfFloat(rgba[i + 1])
+      flux[0] += THREE.DataUtils.fromHalfFloat(rgba[i])
+      flux[1] += g
+      flux[2] += THREE.DataUtils.fromHalfFloat(rgba[i + 2])
+      maxGreen = Math.max(maxGreen, g)
+      if (Math.floor(i / (width * 4)) === Math.floor(height / 2)) row.push(g)
+    }
+    return { flux, maxGreen, row }
+  }
+  Object.assign(window, { planetPreview: { setView, ...(venus ? { measureVenus } : {}) } })
 
   let latest = 0
   async function reload(revision: number) {
@@ -319,23 +377,25 @@ function start(config: Config) {
           beam: config.files.beam ? '/maps/beam?v=' + revision : giantClouds?.maps[level]?.beam,
           wake: config.files.wake ? '/maps/wake?v=' + revision : undefined,
         }
-      : giantClouds?.maps[level]
+      : (venus?.[level] ?? giantClouds?.maps[level])
     const weather = uranusWeather?.[level]
     const next = createBodyMesh({
       bodyId,
       appearance: weather
         ? { ...appearance, uranusWeather: { preview: weather } }
-        : pair
-          ? {
-              ...appearance,
-              surface: { ...appearance.surface, highDetail: true },
-              giantClouds: {
-                ...giantClouds,
-                maps: { preview: pair },
-                colorScale: config.colorScale ?? giantClouds?.colorScale ?? 1.2,
-              },
-            }
-          : appearance,
+        : venus && pair
+          ? { ...appearance, venus: { preview: pair } }
+          : pair
+            ? {
+                ...appearance,
+                surface: { ...appearance.surface, highDetail: true },
+                giantClouds: {
+                  ...giantClouds,
+                  maps: { preview: pair },
+                  colorScale: config.colorScale ?? giantClouds?.colorScale ?? 1.2,
+                },
+              }
+            : appearance,
     })
     try {
       await Promise.all([next.ready, next.detail?.ready])

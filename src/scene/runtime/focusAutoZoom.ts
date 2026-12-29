@@ -14,6 +14,7 @@ export function daylightFocusPose(options: {
   toStar: THREE.Vector3
   pole: THREE.Vector3
   phaseDeg: number
+  northDeg?: number
   radiusWorld: number
   ringRadiusWorld: number
   fovDeg: number
@@ -23,14 +24,25 @@ export function daylightFocusPose(options: {
   const { toStar, pole, phaseDeg, radiusWorld, ringRadiusWorld, fovDeg, aspect, orbitUp } = options
   const sun = toStar.clone().normalize()
   const up = pole.clone().projectOnPlane(sun)
+  const phase = THREE.MathUtils.degToRad(phaseDeg)
   // At a solar pole the projected spin axis gives no reliable roll reference.
   if (up.lengthSq() < 1e-8) {
     if (Math.abs(sun.z) < 0.9) up.set(0, 0, 1)
     else up.set(0, 1, 0)
     up.projectOnPlane(sun)
+  } else if (options.northDeg != null) {
+    // Rotate the observer around the Sun direction to leave the light horizontal.
+    // In this basis the projected pole has x = cos(phase) sin(turn) + k,
+    // y = cos(turn), in units of the pole's projection perpendicular to the Sun.
+    const k = (pole.dot(sun) * Math.sin(phase)) / up.length()
+    const slope = Math.tan(THREE.MathUtils.degToRad(options.northDeg))
+    const c = Math.cos(phase)
+    const offset = k / Math.hypot(c, slope)
+    // The requested tilt can be unreachable close to a solar pole.
+    if (Math.abs(offset) <= 1) up.applyAxisAngle(sun, Math.atan2(slope, c) - Math.asin(offset))
   }
   up.normalize()
-  const back = sun.applyAxisAngle(up, -THREE.MathUtils.degToRad(phaseDeg))
+  const back = sun.applyAxisAngle(up, -phase)
   const right = up.clone().cross(back).normalize()
   let distance = surfaceViewDistance(radiusWorld, fovDeg, aspect, 0.76)
 

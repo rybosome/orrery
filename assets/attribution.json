@@ -2,6 +2,13 @@
   "$schema": "./attribution.schema.json",
   "sources": [
     {
+      "id": "akatsuki-uvi",
+      "creator": "Watanabe et al. · ISAS/JAXA DARTS",
+      "credit": "Akatsuki UVI L3b maps of Venus, 23 December 2016. Ultraviolet observations at 365 nm and 283 nm.",
+      "rights": "CC BY 4.0",
+      "url": "https://doi.org/10.17597/isas.darts/vco-00300"
+    },
+    {
       "id": "archive-earth",
       "creator": "NASA Visible Earth / GSFC",
       "credit": "Historical Blue Marble land, ocean and ice map used in the tspice-viewer capture at 256 × 128.",
@@ -2610,6 +2617,100 @@
       ],
       "description": "Orrery screenshot of TRAPPIST-1 g",
       "modifications": "Captured the focused planet in the TRAPPIST-1 scene."
+    },
+    {
+      "path": "public/static/textures/planets/venus/optics-small.png",
+      "sha256": "17fb36d0057c6a912251c7a9b652b4b422f8d49116c65c58c5b163329b09b2e7",
+      "origin": "derived",
+      "sources": [
+        "akatsuki-uvi"
+      ],
+      "description": "Venus, startup linear cover, cast and lower cloud fields.",
+      "modifications": "Registered UV features and masks, selective contrast, reconstructed circulation and poles, linear encoding and filtering.",
+      "generatedBy": "tools/planet-art/venus/fields/bake.py"
+    },
+    {
+      "path": "public/static/textures/planets/venus/optics.png",
+      "sha256": "8faaea39c31c58d3e0a873de002314e755502d1c6e839b68620f304212728a92",
+      "origin": "derived",
+      "sources": [
+        "akatsuki-uvi"
+      ],
+      "description": "Venus, full linear cover, cast and lower cloud fields.",
+      "modifications": "Registered UV features and masks, selective contrast, reconstructed circulation and poles, linear encoding and filtering.",
+      "generatedBy": "tools/planet-art/venus/fields/bake.py"
+    },
+    {
+      "path": "public/static/textures/planets/venus/weather-small.png",
+      "sha256": "c61b68391873ae1f1d2974b242d0aaa3a8fc829c67d9cb681c15eaa24f5d2f39",
+      "origin": "derived",
+      "sources": [
+        "akatsuki-uvi"
+      ],
+      "description": "Venus, startup linear upper cloud color.",
+      "modifications": "Registered UV features and masks, selective contrast, reconstructed circulation and poles, linear encoding and filtering.",
+      "generatedBy": "tools/planet-art/venus/fields/bake.py"
+    },
+    {
+      "path": "public/static/textures/planets/venus/weather.png",
+      "sha256": "a279edfa3f67920e3c46834a2e61eb44fbf94d41a630e22e859696e2a9b54b7b",
+      "origin": "derived",
+      "sources": [
+        "akatsuki-uvi"
+      ],
+      "description": "Venus, full linear upper cloud color.",
+      "modifications": "Registered UV features and masks, selective contrast, reconstructed circulation and poles, linear encoding and filtering.",
+      "generatedBy": "tools/planet-art/venus/fields/bake.py"
+    },
+    {
+      "path": "docs/planet-art/venus/approved/crescent.png",
+      "sha256": "092b67f8a9d29a0a45d3c637c60e3b79305a4231cf64c0dcb1d679a7dfe3df54",
+      "origin": "derived",
+      "sources": [
+        "akatsuki-uvi"
+      ],
+      "description": "Venus v1 approved 135° phase control.",
+      "modifications": "Registered and filtered UV maps with interpreted color, cloud depth, illumination and haze."
+    },
+    {
+      "path": "docs/planet-art/venus/approved/fold.png",
+      "sha256": "d597c1d35b2ec5274e2238d3bbdf327ab34d7e06d01c415fb9e1908e0f8f7c5e",
+      "origin": "derived",
+      "sources": [
+        "akatsuki-uvi"
+      ],
+      "description": "Venus v1 approved branching fold.",
+      "modifications": "Registered and filtered UV maps with interpreted color, cloud depth, illumination and haze."
+    },
+    {
+      "path": "docs/planet-art/venus/approved/glance.png",
+      "sha256": "737faabea82d4eacc21566da93a088ea3515d21e709e40938e4567befa0be981",
+      "origin": "derived",
+      "sources": [
+        "akatsuki-uvi"
+      ],
+      "description": "Venus v1 approved 150 px study.",
+      "modifications": "Registered and filtered UV maps with interpreted color, cloud depth, illumination and haze."
+    },
+    {
+      "path": "docs/planet-art/venus/approved/near.png",
+      "sha256": "236e64112f3c481cbc69702fbd223e7dcb4be4b3abbdfc10abef2660a12714d5",
+      "origin": "derived",
+      "sources": [
+        "akatsuki-uvi"
+      ],
+      "description": "Venus v1 approved approach.",
+      "modifications": "Registered and filtered UV maps with interpreted color, cloud depth, illumination and haze."
+    },
+    {
+      "path": "docs/planet-art/venus/approved/tilted.png",
+      "sha256": "6581a229ba01799500f9bbd1f72ef66749052209444a738767c809a788a391f9",
+      "origin": "derived",
+      "sources": [
+        "akatsuki-uvi"
+      ],
+      "description": "Venus v1 approved daylight focus.",
+      "modifications": "Registered and filtered UV maps with interpreted color, cloud depth, illumination and haze."
     }
   ]
 }

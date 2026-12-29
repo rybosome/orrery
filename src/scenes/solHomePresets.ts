@@ -8,11 +8,6 @@ const solHomePoses = {
     quaternion: new THREE.Quaternion(0.889, 0.095, 0.048, 0.446),
     target: new THREE.Vector3(0, 0, 0),
   }),
-  VENUS: CameraController.stateFromPose({
-    position: new THREE.Vector3(-0.0342, 0.022, 0.0062),
-    quaternion: new THREE.Quaternion(-0.312, 0.572, 0.666, -0.363),
-    target: new THREE.Vector3(0, 0, 0),
-  }),
   EARTH: CameraController.stateFromPose({
     position: new THREE.Vector3(0.0137, 0.0294, 0.0095),
     quaternion: new THREE.Quaternion(0.13, 0.585, 0.782, 0.174),

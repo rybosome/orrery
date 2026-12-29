@@ -4,6 +4,7 @@ import { describe, expect, test } from 'vitest'
 import { CameraController } from '../../controls/CameraController.js'
 import { CAMERA_LIMITS, KM_PER_UNIT } from '../../controls/physicalScale.js'
 import { SOL_SCENE } from '../../scenes/sol.js'
+import { VENUS_CLOUD_RADIUS_KM } from '../../scenes/venus.js'
 import {
   bodyFixedFocusPose,
   daylightFocusPose,
@@ -12,6 +13,56 @@ import {
 } from './focusAutoZoom.js'
 
 describe('daylight portraits', () => {
+  test('matches the approved Venus observer and screen north at the UVI epoch', () => {
+    const venus = SOL_SCENE.bodies.find((body) => body.id === 'VENUS')!
+    const radiusWorld = VENUS_CLOUD_RADIUS_KM / KM_PER_UNIT
+    // Geometric Sun in IAU_VENUS at 2016-12-23T10:14:45.184Z, from the v1 SPICE register.
+    const toStar = new THREE.Vector3(-55631752.28540645, -92873225.77600434, 1853985.5951656867)
+    const pole = new THREE.Vector3(0, 0, 1)
+    const pose = daylightFocusPose({
+      toStar,
+      pole,
+      phaseDeg: venus.daylightPhaseDeg!,
+      northDeg: venus.daylightNorthDeg,
+      radiusWorld,
+      ringRadiusWorld: 0,
+      fovDeg: 50,
+      aspect: 1406 / 926,
+      orbitUp: 'z',
+    })
+    expect(pose.radius * KM_PER_UNIT).toBeCloseTo(18326.691555, 5)
+    expect(THREE.MathUtils.radToDeg(pose.yaw) + 360).toBeCloseTo(202.19515018, 7)
+    expect(THREE.MathUtils.radToDeg(pose.pitch)).toBeCloseTo(17.96289593, 7)
+    expect(THREE.MathUtils.radToDeg(pose.lookRoll)).toBeCloseTo(-21, 8)
+  })
+
+  test.each([-3, 0, 3])('keeps north 21° left and sunlight horizontal at subsolar latitude %s°', (latitude) => {
+    const pole = new THREE.Vector3(0.2, -0.5, 0.8).normalize()
+    const toStar = new THREE.Vector3(1, 0, 0).projectOnPlane(pole).normalize()
+    toStar.addScaledVector(pole, Math.tan(THREE.MathUtils.degToRad(latitude)))
+    const pose = daylightFocusPose({
+      toStar,
+      pole,
+      phaseDeg: 40,
+      northDeg: -21,
+      radiusWorld: VENUS_CLOUD_RADIUS_KM / KM_PER_UNIT,
+      ringRadiusWorld: 0,
+      fovDeg: 50,
+      aspect: 0.48,
+      orbitUp: 'z',
+    })
+    const camera = new THREE.PerspectiveCamera(50, 0.48)
+    camera.up.set(0, 0, 1)
+    new CameraController(pose, CAMERA_LIMITS).applyToCamera(camera)
+    camera.updateMatrixWorld()
+    const light = toStar.clone().transformDirection(camera.matrixWorldInverse)
+    const north = pole.clone().transformDirection(camera.matrixWorldInverse)
+    expect(THREE.MathUtils.radToDeg(camera.position.angleTo(toStar))).toBeCloseTo(40, 8)
+    expect(light.x).toBeGreaterThan(0)
+    expect(light.y).toBeCloseTo(0, 9)
+    expect(THREE.MathUtils.radToDeg(Math.atan2(north.x, north.y))).toBeCloseTo(-21, 8)
+  })
+
   test.each([0.43, 1, 1.52, 3.7])('fits the disk and projected rings at aspect %s', (aspect) => {
     const toStar = new THREE.Vector3(-3, -4, 0)
     for (const body of SOL_SCENE.bodies) {

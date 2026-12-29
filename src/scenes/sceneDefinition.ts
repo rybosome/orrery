@@ -27,6 +27,8 @@ export interface SceneBodyDefinition extends SceneBody {
   focusLongitudeRad?: number
   /** Daylight portrait on focus, measured from the current direction toward the star. */
   daylightPhaseDeg?: number
+  /** Angle of projected body north from screen up, positive toward screen right. */
+  daylightNorthDeg?: number
   orbitGuide?: { center: BodyRef; spanSec: number; resampleEverySec: number; periodSec?: number }
 }
 
@@ -114,6 +116,12 @@ export function validateSceneDefinition(scene: SceneDefinition): void {
         scene.viewer.homePoses.has(body.id))
     ) {
       fail(`Invalid daylight focus for "${body.id}"`)
+    }
+    if (
+      body.daylightNorthDeg != null &&
+      (body.daylightPhaseDeg == null || !body.bodyFixedFrame || !(Math.abs(body.daylightNorthDeg) < 90))
+    ) {
+      fail(`Invalid daylight north for "${body.id}"`)
     }
     const { textureLongitudeOffsetRad, emission, figure } = body.style.appearance
     if (
