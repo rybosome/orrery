@@ -28,6 +28,16 @@ async function positions(canvas: Locator, fromTrappist = false) {
   return { sun, trappist }
 }
 
+async function selectKepler(page: Page) {
+  const map = await openAtlas(page)
+  // Ten zoom steps bring both regions into view, centered near their midpoint.
+  for (let i = 0; i < 10; i++) await page.keyboard.press('-')
+  await expect(map).toHaveAttribute('data-region', 'Orion Arm')
+  const { x, y, width, height } = (await map.boundingBox())!
+  const scale = Math.min(width, height) / (55 * 1.58 ** 10)
+  await page.mouse.click(x + width / 2 - 1612.25 * scale, y + height / 2 - 284.08 * scale)
+}
+
 async function isOrange(canvas: Locator, p: { x: number; y: number }) {
   return canvas.evaluate((el, point) => {
     const map = el as HTMLCanvasElement
@@ -94,9 +104,7 @@ test('the sky and atlas offer the same trip, with the destination reversed on ar
 
   const map = await openAtlas(page)
   await expect.poll(() => layers.length).toBe(3)
-  await expect(button(page, 'Inspect TRAPPIST-1')).toHaveAccessibleDescription(
-    '22.3 light-years on the map, 40.5 light-years in 3D',
-  )
+  await expect(page.getByRole('group', { name: 'Systems', exact: true })).toHaveCount(0)
   const { sun, trappist } = await positions(map)
   expect(await isOrange(map, sun)).toBe(false)
   expect(await isOrange(map, trappist)).toBe(true)
@@ -146,8 +154,7 @@ test('Kepler-47 connects both nearby systems through its atlas and shared sky ma
   const toKepler = page.getByRole('link', { name: 'Travel to Kepler-47 b' })
   const toTrappist = page.getByRole('link', { name: 'Travel to TRAPPIST-1 b' })
   await page.goto('/sol')
-  await openAtlas(page)
-  await button(page, 'Inspect Kepler-47').click()
+  await selectKepler(page)
   await expect(page.locator('.chartCallout section')).toContainText('3,343 light-years away')
   await toKepler.click()
   await expect(page).toHaveURL(/\/kepler-47$/)
@@ -157,16 +164,17 @@ test('Kepler-47 connects both nearby systems through its atlas and shared sky ma
   const scale = Math.min(width, height) / 5000
   await page.mouse.click(x + width / 2 + 1612.25 * scale, y + height / 2 + 284.08 * scale)
   await expect(region).toHaveAttribute('data-region', 'Solar neighborhood')
-  await button(page, 'Inspect TRAPPIST-1').click()
+  const { trappist } = await positions(region)
+  await page.mouse.click(trappist.x, trappist.y)
   await expect(page.locator('.chartCallout section')).toContainText('3,329 light-years away')
   await expect(toTrappist).toHaveAttribute('href', '/trappist-1')
-  // The return action belongs below the pair, clear of the home label.
+  // The travel action sits above both markers in the neighborhood view.
   await page.setViewportSize({ width: 844, height: 390 })
   await expect
     .poll(async () => {
-      const chart = (await region.boundingBox())!
+      const pair = await positions(region)
       const card = (await page.locator('.chartCallout section').boundingBox())!
-      return card.y - chart.y - chart.height / 2
+      return pair.trappist.y - (card.y + card.height)
     })
     .toBeGreaterThan(15)
   await button(page, 'Close details').click()
@@ -197,8 +205,7 @@ test('Kepler-47 connects both nearby systems through its atlas and shared sky ma
   await toTrappist.click()
   await expect(page).toHaveURL(/\/trappist-1$/)
   await page.setViewportSize({ width: 390, height: 844 })
-  await openAtlas(page)
-  await button(page, 'Inspect Kepler-47').click()
+  await selectKepler(page)
   await expect(toKepler).toHaveAttribute('href', '/kepler-47')
 })
 

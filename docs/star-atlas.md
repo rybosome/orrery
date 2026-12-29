@@ -3,10 +3,10 @@
 Expand **Controls** in any scene. **Atlas** is the first tab. Sol and TRAPPIST-1 open on a 55 light-year field centered on home. Kepler-47 opens on a 5,000 light-year field with the binary and the Solar neighborhood in view. Use the guide selector to switch between rings, a grid and no guides. Expanding the chart preserves the guides, center, selection and scale across the shorter viewport dimension. Switching tabs or closing the controls preserves the guide setting and resets the view when you reopen the atlas.
 
 - Drag to pan. A vertical wheel or trackpad scroll always zooms. Horizontal wheel deltas are ignored. Pinch to zoom on a touch screen or trackpad. Hover over or tap the magnifier to reveal the zoom buttons and the target that recenters the map.
-- Choose a system below the chart to frame the route, even when the destination is outside the current view. You can also hover over an orange mark to preview a trip, then click or tap it to open the travel panel. Travel opens the destination's default scene and time. Browser Back returns to the previous URL.
+- Zoom out to find Kepler-47 from Sol or TRAPPIST-1. Hover over an orange mark to preview a trip, then click or tap it to open the travel panel. Travel opens the destination's default scene and time. Browser Back returns to the previous URL.
 - In the sky, select an orange diamond to travel. From Kepler-47, Sol and TRAPPIST-1 are about 0.65° apart. When their markers would overlap, one diamond offers both destinations. A foreground body can hide either destination independently.
 - Select a reference star or labeled cluster to inspect its distance from the Sun. At large scales, select **All systems** to see the two regions, then the shared Solar neighborhood marker to separate Sol and TRAPPIST-1.
-- Arrow keys pan, `+` and `-` zoom, `0` recenters the map on the current system, `G` cycles guides, `F` changes size and `?` opens help. Tab reaches all three system selectors. Escape backs out one level at a time.
+- Arrow keys pan, `+` and `-` zoom, `0` recenters the map on the current system, `G` cycles guides, `F` changes size and `?` opens help. Escape backs out one level at a time.
 
 ## Reading distances
 

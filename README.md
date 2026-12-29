@@ -14,7 +14,7 @@ Orrery is an interactive 3D planetary-system viewer that runs real [SPICE](https
 
 In any scene, click or tap any body to focus it and inspect live SPICE state vectors and physical properties. Expand **Controls** to scrub or play time, toggle orbit paths, labels, or reference axes, switch between `planetary` (true-to-scale) and `solar` (system-wide) presets, or generate a shareable snapshot link under **Controls → System**. Press `?` in the viewer for full camera controls and keyboard shortcuts.
 
-Open [**Controls → Atlas**](docs/star-atlas.md) to explore the solar neighborhood and zoom out to the Milky Way. Choose a system below the chart to see its route, or select an orange diamond in the sky to travel. The [atlas notes](docs/star-atlas.md#sources-and-adaptations) cover projection, catalog sampling, image credits and licenses.
+Open [**Controls → Atlas**](docs/star-atlas.md) to explore the solar neighborhood and zoom out to the Milky Way. Select a system on the map to see its route, or select an orange diamond in the sky to travel. The [atlas notes](docs/star-atlas.md#sources-and-adaptations) cover projection, catalog sampling, image credits and licenses.
 
 ### Jupiter’s weather
 

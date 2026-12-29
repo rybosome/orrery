@@ -2,7 +2,7 @@ import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { Callout } from './Callout'
 import { mountChart } from './controller'
 import type { Guide } from './draw'
-import { route, systems, type System, type Target, type Point } from './systems'
+import type { System, Target, Point } from './systems'
 import { step } from './view'
 import './atlas.css'
 
@@ -145,7 +145,7 @@ export default function StarAtlas({
     document.addEventListener('keydown', key)
     return () => document.removeEventListener('keydown', key)
   }, [helpOpen, onHelp, onClose, selection, expanded, guide, setGuide, zoom])
-  const map = (
+  return (
     <div className={`atlasMap ${expanded ? 'atlasExpanded' : ''}`}>
       <div className="atlasTools">
         <label className="btn atlasGuide">
@@ -282,37 +282,5 @@ export default function StarAtlas({
         </div>
       )}
     </div>
-  )
-  return (
-    <>
-      {map}
-      <div className="atlasRoutes" role="group" aria-label="Systems">
-        {systems.map((s) => {
-          const trip = route(home, s)
-          return (
-            <button
-              key={s.scene}
-              type="button"
-              className="btn"
-              aria-label={'Inspect ' + s.title}
-              aria-description={
-                s === home
-                  ? 'Current system'
-                  : `${trip.projected.toFixed(1)} light-years on the map, ${trip.label} light-years in 3D`
-              }
-              aria-pressed={selection === s}
-              aria-current={s === home ? 'location' : undefined}
-              onClick={() => {
-                chart.current?.center(s)
-                chart.current?.select(s)
-              }}
-            >
-              {s.name}
-              <span>{s === home ? 'HERE' : trip.label + ' ly'}</span>
-            </button>
-          )
-        })}
-      </div>
-    </>
   )
 }
