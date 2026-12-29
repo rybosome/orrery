@@ -8,6 +8,8 @@ The [TRAPPIST-1 d workflow](../tools/planet-art/trappist-1d/README.md) compares 
 
 For [TRAPPIST-1 e](planet-art/trappist-1e/README.md), [follow the reflection of the star](#inspect-the-breakwater) across the water and check how each cloud layer hides it.
 
+For [TRAPPIST-1 f](planet-art/trappist-1f/README.md), [inspect the step](#inspect-the-offset) in full light and trace the two large plates as the shadows return.
+
 ## Try it with Mars
 
 After `pnpm install`, run this from the repository root.
@@ -103,6 +105,29 @@ window.planetPreview.setView({
 ```
 
 See [e’s production tools](../tools/planet-art/trappist-1e/README.md) to rebuild the maps. Reload the page after replacing the complete set.
+
+### Inspect The Offset
+
+```sh
+pnpm planet:preview --body f --phase 52
+```
+
+For the approved globe, use a square viewport and set the camera in the browser console.
+
+```js
+window.planetPreview.setView({
+  display: 'shipped',
+  longitude: -52.145916,
+  latitude: 0,
+  distance: 4.3,
+  fov: 29.444768,
+  sunLongitude: -0.145916,
+  sunLatitude: 0,
+  etSec: 560649668.682,
+})
+```
+
+Set `sunLongitude` to `-52.145916` for full light. Both turns of the dark seam should still read clearly. Move it to `28.854084` to catch the broken white ice in grazing light. See [the camera settings](../tools/planet-art/trappist-1f/views.json) for the regional and far-side views and [the viewer checks](../tools/planet-art/trappist-1f/viewer/README.md) for startup and close approach.
 
 ### Inspect Jupiter
 

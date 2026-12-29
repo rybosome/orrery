@@ -1,0 +1,200 @@
+{
+  "matched": {
+    "lon": -52.145916,
+    "lat": 0,
+    "sunLon": -0.145916,
+    "sunLat": 0,
+    "distance": 4.3,
+    "fov": 29.444768,
+    "aspect": 1
+  },
+  "full": {
+    "lon": -52.145916,
+    "lat": 0,
+    "sunLon": -52.145916,
+    "sunLat": 0,
+    "distance": 4.3,
+    "fov": 29.444768,
+    "aspect": 1
+  },
+  "quarter": {
+    "lon": -90.145916,
+    "lat": 0,
+    "sunLon": -0.145916,
+    "sunLat": 0,
+    "distance": 4.3,
+    "fov": 29.444768,
+    "aspect": 1
+  },
+  "grazing": {
+    "lon": -52.145916,
+    "lat": 0,
+    "sunLon": 28.854084,
+    "sunLat": 0,
+    "distance": 4.3,
+    "fov": 29.444768,
+    "aspect": 1
+  },
+  "reverse": {
+    "lon": -52.145916,
+    "lat": 0,
+    "sunLon": -104.145916,
+    "sunLat": 0,
+    "distance": 4.3,
+    "fov": 29.444768,
+    "aspect": 1
+  },
+  "far": {
+    "lon": 133,
+    "lat": 12,
+    "sunLon": 176,
+    "sunLat": 0,
+    "distance": 4.3,
+    "fov": 29.444768,
+    "aspect": 1
+  },
+  "north": {
+    "lon": -52.145916,
+    "lat": 90,
+    "sunLon": -0.145916,
+    "sunLat": 33,
+    "distance": 4.3,
+    "fov": 29.444768,
+    "aspect": 1
+  },
+  "south": {
+    "lon": -52.145916,
+    "lat": -90,
+    "sunLon": -0.145916,
+    "sunLat": -33,
+    "distance": 4.3,
+    "fov": 29.444768,
+    "aspect": 1
+  },
+  "seam": {
+    "lon": 180,
+    "lat": 0,
+    "sunLon": -150,
+    "sunLat": 0,
+    "distance": 4.3,
+    "fov": 29.444768,
+    "aspect": 1
+  },
+  "distant": {
+    "lon": -52.145916,
+    "lat": 0,
+    "sunLon": -0.145916,
+    "sunLat": 0,
+    "distance": 21.166498078,
+    "fov": 29.444768,
+    "aspect": 1
+  },
+  "region": {
+    "lon": -46.33,
+    "lat": 5.397,
+    "sunLon": -0.145916,
+    "sunLat": 0,
+    "distance": 2.4,
+    "fov": 18.86568298,
+    "aspect": 1.5
+  },
+  "approach": {
+    "lon": -47.91,
+    "lat": 6.91,
+    "sunLon": -0.145916,
+    "sunLat": 0,
+    "distance": 1.340136385,
+    "fov": 27.27807857,
+    "aspect": 1.5
+  },
+  "edge": {
+    "lon": -47.3878,
+    "lat": 6.0003,
+    "sunLon": -0.145916,
+    "sunLat": 0,
+    "distance": 1.113378795,
+    "fov": 27.27807857,
+    "aspect": 1.5
+  },
+  "edgeLow": {
+    "lon": -47.3878,
+    "lat": 6.0003,
+    "sunLon": 36,
+    "sunLat": 0,
+    "distance": 1.037105787,
+    "fov": 27.27807857,
+    "aspect": 1.5
+  },
+  "edgeReverse": {
+    "lon": -47.3878,
+    "lat": 6.0003,
+    "sunLon": -130,
+    "sunLat": 0,
+    "distance": 1.037105787,
+    "fov": 27.27807857,
+    "aspect": 1.5
+  },
+  "day": {
+    "lon": -0.145916,
+    "lat": 0,
+    "sunLon": -0.145916,
+    "sunLat": 0,
+    "distance": 4.3,
+    "fov": 29.444768,
+    "aspect": 1
+  },
+  "east": {
+    "lon": 51.854084,
+    "lat": 0,
+    "sunLon": -0.145916,
+    "sunLat": 0,
+    "distance": 4.3,
+    "fov": 29.444768,
+    "aspect": 1
+  },
+  "west": {
+    "lon": -120.145916,
+    "lat": 0,
+    "sunLon": -0.145916,
+    "sunLat": 0,
+    "distance": 4.3,
+    "fov": 29.444768,
+    "aspect": 1
+  },
+  "joinStep": {
+    "lon": -46.33,
+    "lat": 5.397,
+    "sunLon": -0.145916,
+    "sunLat": 0,
+    "distance": 3.4,
+    "fov": 27.7458758,
+    "aspect": 1
+  },
+  "joinEdge": {
+    "lon": -47.3878,
+    "lat": 6.0003,
+    "sunLon": -0.145916,
+    "sunLat": 0,
+    "distance": 1.38,
+    "fov": 33.41110868,
+    "aspect": 1
+  },
+  "joinBack": {
+    "lon": -47.3878,
+    "lat": 6.0003,
+    "sunLon": -111,
+    "sunLat": 0,
+    "distance": 1.38,
+    "fov": 33.41110868,
+    "aspect": 1
+  },
+  "seamDetail": {
+    "lon": 180,
+    "lat": 0,
+    "sunLon": -136,
+    "sunLat": 0,
+    "distance": 1.329829222,
+    "fov": 27.27807857,
+    "aspect": 1.5
+  }
+}

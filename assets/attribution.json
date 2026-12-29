@@ -315,6 +315,20 @@
       "credit": "The Broken Collar. Original procedural cloud fields, materials and renders for a speculative view of Kepler-47 c.",
       "rights": "Orrery",
       "url": "https://github.com/rybosome/orrery/tree/main/tools/planet-art/kepler-47c"
+    },
+    {
+      "id": "offset-concepts",
+      "creator": "Orrery",
+      "credit": "Original generated studies of The Offset on TRAPPIST-1 f. The ice, ocean and exposed islands are speculative.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/orrery/blob/main/docs/planet-art/trappist-1f/README.md"
+    },
+    {
+      "id": "offset-terrain",
+      "creator": "Orrery",
+      "credit": "The Offset. Original procedural ice terrain, materials, pressure ridge geometry and renders for TRAPPIST-1 f.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/orrery/tree/main/tools/planet-art/trappist-1f"
     }
   ],
   "assets": [
@@ -1944,6 +1958,130 @@
       "description": "The Broken Collar · passage",
       "generatedBy": "tools/planet-art/kepler-47c/plates.mjs",
       "modifications": "Placed approved studies beside Cycles and Orrery views, scaled and labelled for comparison."
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1f-albedo-4k.jpg",
+      "sha256": "99c669e8b93f3676ebbfa08420db8f677bda03d908963a982753f72a567c69e0",
+      "origin": "original",
+      "sources": [
+        "offset-terrain"
+      ],
+      "description": "TRAPPIST-1 f unlit sRGB color (4096 × 2048)",
+      "generatedBy": "tools/planet-art/trappist-1f/rebuild.sh"
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1f-normal-2k.jpg",
+      "sha256": "b5ff735cfaacabba6abaeb5958050f0a5c95c0c8f47ad7fe55227031d0eb1f85",
+      "origin": "original",
+      "sources": [
+        "offset-terrain"
+      ],
+      "description": "TRAPPIST-1 f linear tangent normals (2048 × 1024)",
+      "generatedBy": "tools/planet-art/trappist-1f/rebuild.sh"
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1f-roughness-2k.png",
+      "sha256": "cc11d4ad6b2f236b4ddd4c969a0e1db3d0863e438019b6135ee30155b39bd01c",
+      "origin": "original",
+      "sources": [
+        "offset-terrain"
+      ],
+      "description": "TRAPPIST-1 f linear roughness (2048 × 1024)",
+      "generatedBy": "tools/planet-art/trappist-1f/rebuild.sh"
+    },
+    {
+      "path": "docs/planet-art/trappist-1f/approved/O2c.png",
+      "sha256": "3a8209af9aad7289e3541ea7876967cc2c3e7886b9b1757a9e5cd116fba31fb7",
+      "origin": "original",
+      "sources": [
+        "offset-concepts"
+      ],
+      "description": "The Offset · whole disk study"
+    },
+    {
+      "path": "docs/planet-art/trappist-1f/approved/R1.png",
+      "sha256": "25fe26683b6447fde232ee18470351a2a6dbae7ee7e263dc8addacf9c0d5d61b",
+      "origin": "original",
+      "sources": [
+        "offset-concepts"
+      ],
+      "description": "The Offset · central step study"
+    },
+    {
+      "path": "docs/planet-art/trappist-1f/approved/L1.png",
+      "sha256": "84bfbc467f7bbb2fcd563c8aa90d61fe62a672ea34b8b5608e00db6537a5084d",
+      "origin": "original",
+      "sources": [
+        "offset-concepts"
+      ],
+      "description": "The Offset · pressure ridge under grazing light study"
+    },
+    {
+      "path": "docs/planet-art/trappist-1f/benchmark.jpg",
+      "sha256": "1981cb08c10f87abbfa0c436e7c8255eaf72f5a0e7f235adf122e182420263c7",
+      "origin": "derived",
+      "sources": [
+        "offset-concepts",
+        "offset-terrain"
+      ],
+      "description": "TRAPPIST-1 f global comparison",
+      "modifications": "Aligned the O2c benchmark, Cycles globe and Orrery material preview at the same disk diameter."
+    },
+    {
+      "path": "docs/planet-art/trappist-1f/central-step.jpg",
+      "sha256": "400b986fe83f8bc5a953910b36c53ba61bbf7ccc1efad2437923ed9dd166025a",
+      "origin": "derived",
+      "sources": [
+        "offset-concepts",
+        "offset-terrain"
+      ],
+      "description": "TRAPPIST-1 f regional comparison",
+      "modifications": "Placed the R1 study beside the Cycles render of the central step."
+    },
+    {
+      "path": "docs/planet-art/trappist-1f/ridge.jpg",
+      "sha256": "ae53396a86abdcf28870a6b1999c0594a6b2bb524535aabda61b562eeb9a2f54",
+      "origin": "derived",
+      "sources": [
+        "offset-concepts",
+        "offset-terrain"
+      ],
+      "description": "Pressure ridge at a compressed ice margin",
+      "modifications": "Paired L1 with a Cycles render of the local ice geometry."
+    },
+    {
+      "path": "docs/planet-art/trappist-1f/gray.png",
+      "sha256": "f2a17656ca22a7d3c45947bc85cddece3a5b77d43c4ddebcb51fec662b3f9ab4",
+      "origin": "derived",
+      "sources": [
+        "terrain",
+        "crossing-terrain",
+        "cleft-terrain",
+        "breakwater-planet",
+        "offset-terrain"
+      ],
+      "description": "TRAPPIST-1 b through f at 52° phase",
+      "modifications": "Reduced the five Cycles globes to grayscale at 150 pixels per disk."
+    },
+    {
+      "path": "docs/planet-art/trappist-1f/relight.jpg",
+      "sha256": "31daa155a1461a1aeb064a51b4d36e721604f2bb486c82e3d10a0754aed116d0",
+      "origin": "derived",
+      "sources": [
+        "offset-terrain"
+      ],
+      "description": "The Offset under changing illumination",
+      "modifications": "Arranged four Cycles views to compare phase, light direction and the far hemisphere."
+    },
+    {
+      "path": "docs/trappist-1f.png",
+      "sha256": "55dfcffdc41a09c4e3489bda4c2892aa3173b55138f501b471360992185bbf5e",
+      "origin": "derived",
+      "sources": [
+        "offset-terrain"
+      ],
+      "description": "Orrery screenshot of TRAPPIST-1 f",
+      "modifications": "Captured the focused planet in the TRAPPIST-1 scene."
     }
   ]
 }

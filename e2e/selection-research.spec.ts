@@ -47,7 +47,7 @@ test('selection separates the model, sources and artwork', async ({ page }) => {
 })
 
 test('research follows the inspected body when focus changes', async ({ page }) => {
-  // Five successive targets, including the two cloud layers on e, render in software on CI.
+  // Six successive targets, including the two cloud layers on e, render in software on CI.
   // This is the total interaction budget. The 25s startup and individual assertions stay bounded.
   test.setTimeout(process.env.CI ? 180_000 : 90_000)
   const { controls, panel, read } = await selectTrappistB(page)
@@ -79,6 +79,16 @@ test('research follows the inspected body when focus changes', async ({ page }) 
   await expect(panel.getByRole('link', { name: /Piaulet-Ghorayeb/ })).toHaveAttribute(
     'href',
     'https://doi.org/10.3847/1538-4357/adf207',
+  )
+  await focus.selectOption('f')
+  await inspect.click()
+  await expect(panel).toHaveAccessibleName('TRAPPIST-1 f')
+  await expect(panel).toContainText('Imagined surface')
+  await expect(panel).toContainText('The Offset')
+  await expect(panel.getByRole('link', { name: /Transit times/ })).toHaveAttribute('href', /#L371-L403$/)
+  await expect(panel.getByRole('link', { name: /Lim et al/ })).toHaveAttribute(
+    'href',
+    'https://doi.org/10.3847/1538-3881/ae990a',
   )
   await focus.selectOption('star')
   await inspect.click()

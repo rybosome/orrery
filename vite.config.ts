@@ -39,8 +39,12 @@ function spiceAssets(): Plugin {
 function startupMap(source: string) {
   if (/\/kepler-47[bcd]-/.test(source))
     return mip(source, { width: 512, format: source.endsWith('-color.jpg') ? 'srgb' : ['opacity', 'linear', 'linear'] })
-  if (!source.includes('/trappist-1e-')) return mip(source)
-  return mip(source, { width: 512, format: source.endsWith('-albedo.jpg') ? 'srgb' : ['linear', 'linear', 'linear'] })
+  if (/\/trappist-1[ef]-/.test(source))
+    return mip(source, {
+      width: 512,
+      format: /-albedo(-4k)?\.jpg$/.test(source) ? 'srgb' : ['linear', 'linear', 'linear'],
+    })
+  return mip(source)
 }
 
 function previewMaps(): Plugin {
@@ -49,6 +53,8 @@ function previewMaps(): Plugin {
     .filter((file) => {
       if (!/\.(jpg|png)$/.test(file)) return false
       if (/^kepler-47[bcd]-/.test(file)) return !file.endsWith('-crossing.png')
+      // Even f’s smaller material maps need the same 512-wide preview as its ice color.
+      if (file.startsWith('trappist-1f-')) return true
       if (file.startsWith('trappist-1e-')) return !file.startsWith('trappist-1e-strait-')
       return statSync('public/' + folder + file).size > 500_000
     })

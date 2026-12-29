@@ -104,17 +104,25 @@ export const trappistResearch = {
     interpretation:
       'We call the chain of volcanic islands The Breakwater. In our imagined history, the islands hold back a shelf of ice. Follow its long point toward a wisp of cloud. Two more islands rise out of the dark water beyond it.',
   },
-  f: transitResearch(
-    'f',
-    371,
-    403,
-    'We chose a pale tan for planet f so you can pick it out between the dark ocean we imagined on e and blue-gray g. The same color covers the whole planet.',
-  ),
+  f: {
+    artworkLabel: 'Imagined surface',
+    observations:
+      'Our orbit study includes 33 crossings of planet f in front of its star. During five later crossings, Webb recorded light at different wavelengths. The star flared during each visit. These observations cannot tell us whether the surface is frozen.',
+    observationSources: [
+      { ...timings, url: `${timings.url}#L371-L403` },
+      { label: 'Lim et al. (2026)', url: 'https://doi.org/10.3847/1538-3881/ae990a' },
+    ],
+    assumptions:
+      'We use the crossing times to trace the orbit. We assume roughly the same side faces the star throughout the year. We imagine an ocean cold enough for a sheet of ice to cover it.',
+    modelSources: [orbits, rotation, notes],
+    interpretation:
+      'We call the sharp step in the dark ice The Offset. In our imagined history, two plates slipped past each other. Broken white ice piled up on one side and the gap froze over. A few rocky islands rise through the ice on the other side.',
+  },
   g: transitResearch(
     'g',
     404,
     433,
-    'We used blue-gray for planet g to distinguish it from planet f. We have no map of oceans, clouds or land to draw here.',
+    'We chose a uniform blue-gray for planet g. We have no map of oceans, clouds or land to draw here.',
   ),
   h: transitResearch(
     'h',
