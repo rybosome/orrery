@@ -14,10 +14,13 @@ export type GiantTextures = {
 type Level = keyof GiantMaps
 type Group<T> = { textures: T; release: () => void }
 
-async function loadGroup(urls: GiantMapLevel): Promise<Group<GiantTextures>> {
+async function loadGroup(urls: GiantMapLevel, linearColor = false): Promise<Group<GiantTextures>> {
   // A failed sibling must not strand a successful handle, even when it resolves last.
   const loads = [
-    loadTextureCached(urls.color, { colorSpace: THREE.SRGBColorSpace, highDetail: true }),
+    loadTextureCached(urls.color, {
+      colorSpace: linearColor ? THREE.NoColorSpace : THREE.SRGBColorSpace,
+      highDetail: true,
+    }),
     loadTextureCached(urls.optics, { colorSpace: THREE.NoColorSpace, highDetail: true }),
   ]
   if (urls.wake) loads.push(loadTextureCached(urls.wake, { colorSpace: THREE.SRGBColorSpace, highDetail: true }))
@@ -82,6 +85,8 @@ async function loadGroup(urls: GiantMapLevel): Promise<Group<GiantTextures>> {
  */
 export function createGiantMaps(options: {
   maps: GiantMaps
+  /** Wide-range linear fields, such as the Venus cloud pair. */
+  linearColor?: boolean
   fullDiameterPx?: number
   install: (textures: GiantTextures, level: Level) => void
   deferUntil?: Promise<void>
@@ -89,9 +94,9 @@ export function createGiantMaps(options: {
 }) {
   return createMapLevels({
     ...options,
-    load: loadGroup,
+    load: (urls: GiantMapLevel) => loadGroup(urls, options.linearColor),
     stageMedium: !!options.maps.full?.survey,
-    retryPreview: !!options.maps.preview.beam,
+    retryPreview: !!options.maps.preview.beam || !!options.linearColor,
   })
 }
 
@@ -164,8 +169,7 @@ export function createMapLevels<M, T>(options: {
       return await load(maps.preview)
     } catch (error) {
       if (!options.retryPreview || disposed) throw error
-      // A transient failure cannot leave a focused planet without its rings
-      // for the rest of the session. Retry the complete startup group once.
+      // Retry the complete startup group once after a transient failure.
       return load(maps.preview)
     }
   }

@@ -14,6 +14,7 @@ import { createFrameAxes, mat3ToMatrix4 } from '../FrameAxes.js'
 import { OrbitPaths } from '../orbits/OrbitPaths.js'
 import { rebasePositionKm } from '../precision.js'
 import type { SceneDefinition } from '../../scenes/sceneDefinition.js'
+import { VENUS_CLOUD_RADIUS_KM } from '../../scenes/venus.js'
 import { LabelOverlay, type LabelBody, type LabelOverlayUpdateOptions } from '../../labels/LabelOverlay.js'
 import type { TimeStore } from '../../time/timeStore.js'
 import { computeViewerScrubRangeEt } from '../../time/viewerTimeBounds.js'
@@ -185,7 +186,7 @@ async function buildSceneRuntime(
       refine: !isE2e && bodyId === args.initialFocusId ? { firstFrame, invalidate } : undefined,
     })
 
-    if (body.style.appearance.giantClouds?.maps.preview.beam) {
+    if (body.style.appearance.venus || body.style.appearance.giantClouds?.maps.preview.beam) {
       camera.layers.enable(RADIANCE_LAYER)
       resources.add(() => camera.layers.disable(RADIANCE_LAYER))
     }
@@ -218,9 +219,12 @@ async function buildSceneRuntime(
       bodyFixedFrame: body.bodyFixedFrame,
       focusLongitudeRad: body.focusLongitudeRad,
       daylightPhaseDeg: body.daylightPhaseDeg,
+      daylightNorthDeg: body.daylightNorthDeg,
       outerRingRadiusRatio: body.style.appearance.rings?.outerRadiusRatio,
       // Keep scale, ephemerides and ring units tied to the mean radius.
-      extentKm: body.style.appearance.figure?.equatorialRadiusKm ?? body.style.radiusKm,
+      extentKm: body.style.appearance.venus
+        ? VENUS_CLOUD_RADIUS_KM
+        : (body.style.appearance.figure?.equatorialRadiusKm ?? body.style.radiusKm),
       radiusKm: body.style.radiusKm,
       mesh,
       axes,
@@ -525,6 +529,7 @@ async function buildSceneRuntime(
               toStar,
               pole,
               phaseDeg,
+              northDeg: focusBodyMeta.daylightNorthDeg,
               radiusWorld: focusBodyMeta.extentKm * unit,
               ringRadiusWorld: focusBodyMeta.radiusKm * unit * (focusBodyMeta.outerRingRadiusRatio ?? 0),
               fovDeg: next.cameraFovDeg,

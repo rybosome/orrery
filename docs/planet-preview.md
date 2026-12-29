@@ -177,3 +177,11 @@ Longitudes increase eastward. Latitude is planetocentric and the vertical field 
 ### Filter a map
 
 The optional second argument to `mip` in [planet-mips.mjs](../scripts/planet-mips.mjs) selects area averaging. For example, `mip(path, { width: 256, format: 'srgb' })` averages in linear light, weighted by opacity. For packed data use `format: ['opacity', { opticalDepth: 0.08 }, 'linear']` when green stores the depth divided by 0.08. It averages transmission before recovering depth. Use `'transmission'` for a channel already storing transmitted fraction. The original one-argument path preserves approved rocky startup maps. Weather releases contain their own filtered levels from the high-precision authoring pipeline.
+
+## Venus
+
+Supply two **linear data** maps with `pnpm planet:preview --body VENUS --albedo path/to/weather.png --optics path/to/optics.png`. The preview starts at the weather epoch, ET 535760153.36768335. Ordinary Sol retains its existing Venus material until the scene opts in.
+
+Use the Cloud motion selector to compare shear, uniform drift and the frozen weather. Set ET or phase, freeze a reference, then change the view or swap maps. The layer selector isolates intrinsic color, cloud cover, optical depth, lower and upper layers, direct light, diffuse light, haze, solar transmission and sky transmission. Use the calibrated display for linear measurements. The normal shipped display applies the viewer curve.
+
+In a capture view, `window.planetPreview.setView` accepts distance in cloud radii, longitude east and latitude north in degrees, phase, roll, ET seconds, solar longitude, solar latitude and physical Sun distance in km. For the selected near portrait set roll to 21, corresponding to north leaning left. Specifying solar longitude holds the Sun fixed during camera movement. Setting phase alone returns to camera-relative lighting. Use `circulation` values `shear`, `rigid` or `frozen`. With calibrated Venus selected, `window.planetPreview.measureVenus()` reads linear RGB integrals, the maximum green sample and the central green row from a half-float target.

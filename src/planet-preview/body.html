@@ -27,6 +27,14 @@
         <input id="phase" type="range" min="-180" max="180" step="any" />
         <label for="time">ET seconds</label>
         <input id="time" type="number" step="any" />
+        <div hidden>
+          <label for="circulation">Cloud motion</label>
+          <select id="circulation">
+            <option value="shear">Latitude shear</option>
+            <option value="rigid">Uniform drift</option>
+            <option value="frozen">Freeze at observation</option>
+          </select>
+        </div>
         <label for="display">Display</label>
         <select id="display">
           <option value="shipped">Shipped</option>
