@@ -1,6 +1,6 @@
 # Making a planetary surface for Orrery
 
-[Saturn · Honey and pearl](saturn/README.md) · [Jupiter · a wake in motion](jupiter/README.md) · [Three Kepler-47 briefs](kepler-47.md) · [The Window](kepler-47b/README.md) · [The Bend](kepler-47d/README.md) · [The Broken Collar](kepler-47c/README.md) · [Seven TRAPPIST-1 briefs](trappist-1.md) · [How b was made](trappist-1b/README.md) · [How c was made](trappist-1c/README.md) · [How d was made](trappist-1d/README.md) · [How e was made](trappist-1e/README.md) · [Live material preview](../planet-preview.md)
+[Saturn · Honey and pearl](saturn/README.md) · [Jupiter · a wake in motion](jupiter/README.md) · [Three Kepler-47 briefs](kepler-47.md) · [The Window](kepler-47b/README.md) · [The Bend](kepler-47d/README.md) · [The Broken Collar](kepler-47c/README.md) · [Seven TRAPPIST-1 briefs](trappist-1.md) · [How b was made](trappist-1b/README.md) · [How c was made](trappist-1c/README.md) · [How d was made](trappist-1d/README.md) · [How e was made](trappist-1e/README.md) · [How f was made](trappist-1f/README.md) · [Live material preview](../planet-preview.md)
 
 ![The approved concept for b, the displaced Cycles globe and an Orrery material preview with the 4K export](trappist-1b/benchmark.jpg)
 
@@ -15,6 +15,10 @@ On d the dark plain changes direction around a small piece of brighter crust. Th
 On e the dark water between the ice and the clouds stays visible down to a thumbnail. As you approach, a single white point splits into two shores. A channel threads between them past the rocks that hold the ice in place.
 
 ![The Breakwater in the approved W9 illustration and a matched Cycles render](trappist-1e/benchmark.jpg)
+
+On f, follow the dark band up the step. A single pale crescent separates into two broad plates and hundreds of smaller fragments. A thin crack crosses the smaller plate and runs on through the dark ice.
+
+![The Offset in the approved O2c illustration, a matched Cycles render and the Orrery material preview](trappist-1f/benchmark.jpg)
 
 ## 1. Gather evidence and agree on a benchmark
 

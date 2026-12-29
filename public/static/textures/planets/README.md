@@ -2,7 +2,7 @@
 
 This directory contains runtime textures used by Orrery.
 
-Older demo textures are **256×128** PNGs. Earth, Mars, the Moon, Jupiter, Saturn and TRAPPIST-1 b, c and d also use higher-resolution maps.
+Older demo textures are **256×128** PNGs. Earth, Mars, the Moon, Jupiter, Saturn and TRAPPIST-1 b through f also use higher-resolution maps.
 
 ## Kepler-47 c · The Broken Collar
 
@@ -75,6 +75,16 @@ The high-detail 4096 × 2048 set totals 14.23 MB. Rotate the atlas 43.876° east
 | low-normal.jpg                      |         2048 |             — | Lower cloud normals                                                 |
 
 The eight global fields load as a single 512 × 256 preview group and refine together at focus. Six additional files with the `strait-` prefix form a square gnomonic survey centered at 44.85°W, 8.7°S. The survey covers 3,050 km across the tangent plane. The shader intersects two cloud layers along the star and camera rays. Ice has no liquid reflection.
+
+## TRAPPIST-1 f · The Offset
+
+[The Offset](../../../../docs/planet-art/trappist-1f/README.md) imagines a frozen ocean. The [generator](../../../../tools/planet-art/trappist-1f/README.md) exports three global maps in body-fixed east longitude with north up. All three get a 512 × 256 preview. Filter the color in linear light and preserve the material channels as linear data.
+
+| File after `trappist-1f-` | Size        | Contents                                        |
+| ------------------------- | ----------- | ----------------------------------------------- |
+| `albedo-4k.jpg`           | 4096 × 2048 | Unlit sRGB ice, refrozen seams and exposed rock |
+| `normal-2k.jpg`           | 2048 × 1024 | Tangent normal in east, north and outward order |
+| `roughness-2k.png`        | 2048 × 1024 | Smoother young ice and rougher crushed margins  |
 
 ## Per-file sources
 

@@ -1,6 +1,6 @@
 # Art direction for the seven TRAPPIST-1 planets
 
-**TRAPPIST-1 b, c, d and e have approved artwork.** The other three worlds are proposals for concept studies. This guide adapts [rybosome’s original planetary appearance plan](https://gist.github.com/rybosome/ff21be6b5b062e47592c7037686a154e). Use the [planet art workflow](README.md) to develop and review each world.
+**TRAPPIST-1 b, c, d, e and f have approved artwork.** The other two worlds are proposals for concept studies. This guide adapts [rybosome’s original planetary appearance plan](https://gist.github.com/rybosome/ff21be6b5b062e47592c7037686a154e). Use the [planet art workflow](README.md) to develop and review each world.
 
 ## One star, seven surfaces
 
@@ -38,13 +38,15 @@ The **Ocean Oasis** brief became [The Breakwater](trappist-1e/README.md). In [th
 
 In [the strait](trappist-1e/approved/H3.png), a thin high cloud passes between the point and two islands. [Look beneath it](trappist-1e/approved/R3.png) for the narrow passage through the ice. Farther in, [three floes](trappist-1e/approved/S2.png) gather beside the rocks. Use the same coastline for clear skies and high cloud. [Webb’s measurements](https://doi.org/10.3847/2041-8213/adf62e) leave even the presence of an atmosphere uncertain.
 
+### TRAPPIST-1 f — The Offset
+
+The **Frozen Ocean** study became [The Offset](trappist-1f/README.md). In [the approved O2c globe](trappist-1f/approved/O2c.png), follow a dark band of refrozen ice up a sharp step between quiet blue-gray plains. Keep the crescent of crushed white ice on the western bank and the dark islands on the other. Two large plates sit in the middle of the crescent. Finer fragments taper away at each end.
+
+In [the regional view](trappist-1f/approved/R1.png), trace the paired ridges to the break. Look for their displaced ends on the opposite bank. In [grazing light](trappist-1f/approved/L1.png), thin slabs cast long shadows over a smoother strip of young ice. The ocean, its frozen surface and the rock beneath it are speculative.
+
 ## Proposed directions
 
 **The Long Throw** remains unassigned. This alternative from c’s studies features a broad, asymmetric fan of impact debris. Consider how much of a planet’s surface would be visible before adopting it. For example, [observations of h](https://doi.org/10.3847/1538-3881/aeb943) still allow a nitrogen and methane atmosphere. Keep a hazy interpretation open alongside the exposed-rock study below.
-
-### TRAPPIST-1 f — The Frozen Ocean
-
-Let one broad expanse of pale blue-gray ice dominate. A few long fractures divide it into plates. Younger cracks cut across pressure ridges, and small islands of dark rock interrupt the sheet. Use grazing light to reveal rough seams between smoother fields. Keep clouds sparse. This interpretation assumes a large water inventory.
 
 ### TRAPPIST-1 g — The Glacial Giant
 

@@ -16,6 +16,7 @@ for (const [planet, radius] of [
   ['c', 0.02001],
   ['d', 0.01438],
   ['e', 0.01679],
+  ['f', 0.01907],
 ] as const) {
   test(`TRAPPIST-1 opens on b, restores a shared view of ${planet} and can return to b`, async ({ page }) => {
     // The two navigations, preset switches and several live frames of e run on SwiftShader.
@@ -26,14 +27,17 @@ for (const [planet, radius] of [
     page.on('response', (response) => {
       if (response.ok() || response.status() === 304) loaded.add(new URL(response.url()).pathname)
     })
-    const expectSurfaces = async (initialFocus: 'b' | 'c' | 'd' | 'e') => {
-      // The rocky surfaces use three maps. The ocean needs eight fields for a coherent first frame.
-      const paths = ['albedo-4k.jpg', 'normal-4k.jpg', 'roughness-4k.png'].flatMap((channel) => [
-        ...(initialFocus === 'e' ? [] : [`/static/mips/trappist-1${initialFocus}-${channel}.png`]),
-        `/static/textures/planets/trappist-1b-${channel}`,
-        `/static/textures/planets/trappist-1c-${channel}`,
-        `/static/textures/planets/trappist-1d-${channel}`,
-      ])
+    const expectSurfaces = async (initialFocus: 'b' | 'c' | 'd' | 'e' | 'f') => {
+      const paths: string[] = []
+      for (const id of ['b', 'c', 'd', 'f']) {
+        const detail = id === 'f' ? '2k' : '4k'
+        for (const channel of ['albedo-4k.jpg', `normal-${detail}.jpg`, `roughness-${detail}.png`]) {
+          const file = `trappist-1${id}-${channel}`
+          if (initialFocus === id) paths.push(`/static/mips/${file}.png`)
+          paths.push(`/static/textures/planets/${file}`)
+        }
+      }
+      // The ocean needs eight fields for a coherent first frame.
       if (planet === 'e') {
         for (const file of [
           'albedo.jpg',
@@ -104,18 +108,20 @@ for (const [planet, radius] of [
   })
 }
 
-test('TRAPPIST-1 e keeps its illuminated hemisphere when focus moves to the host', async ({ page }) => {
-  await page.goto('/trappist-1?e2e=1')
-  await page.waitForFunction(() => window.__tspice_viewer__rendered_scene)
-  const [planet, star] = await page.evaluate(async () => {
-    const probe = window.__tspice_viewer__e2e?.sampleBodyLighting
-    if (!probe) throw new Error('Missing lighting probe')
-    return [await probe('e', 'e'), await probe('e', 'star')]
+for (const id of ['e', 'f']) {
+  test(`TRAPPIST-1 ${id} keeps its illuminated hemisphere when focus moves to the host`, async ({ page }) => {
+    await page.goto('/trappist-1?e2e=1')
+    await page.waitForFunction(() => window.__tspice_viewer__rendered_scene)
+    const [planet, star] = await page.evaluate(async (bodyId) => {
+      const probe = window.__tspice_viewer__e2e?.sampleBodyLighting
+      if (!probe) throw new Error('Missing lighting probe')
+      return [await probe(bodyId, bodyId), await probe(bodyId, 'star')]
+    }, id)
+    expect(planet.lit - planet.dark).toBeGreaterThan(25)
+    expect(Math.abs(planet.lit - star.lit)).toBeLessThanOrEqual(3)
+    expect(Math.abs(planet.dark - star.dark)).toBeLessThanOrEqual(3)
   })
-  expect(planet.lit - planet.dark).toBeGreaterThan(25)
-  expect(Math.abs(planet.lit - star.lit)).toBeLessThanOrEqual(3)
-  expect(Math.abs(planet.dark - star.dark)).toBeLessThanOrEqual(3)
-})
+}
 
 test('dragging orbits b on independent axes and Reset restores the star view', async ({ page }) => {
   await page.setViewportSize({ width: 1000, height: 650 })

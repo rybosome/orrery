@@ -61,7 +61,25 @@ const planets: Record<Planet, { radiusKm: number; appearance: BodyAppearanceStyl
       },
     },
   },
-  f: { radiusKm: 6664, appearance: solid('#bbad99') },
+  // The Offset uses physical east longitude. The star starts 0.145916° west.
+  f: {
+    radiusKm: 6664,
+    focusLongitudeRad: MathUtils.degToRad(-52.145916),
+    appearance: {
+      surface: {
+        color: '#a4b5c8',
+        highDetail: true,
+        texture: { url: 'static/textures/planets/trappist-1f-albedo-4k.jpg', color: '#badbff' },
+        normalTexture: { url: 'static/textures/planets/trappist-1f-normal-2k.jpg' },
+        normalScale: 2,
+        roughnessTexture: { url: 'static/textures/planets/trappist-1f-roughness-2k.png' },
+        roughness: 1,
+        nightAlbedo: 0.04,
+        terminatorTwilight: 0.19,
+        twilightBelowHorizon: 0.12,
+      },
+    },
+  },
   g: { radiusKm: 7204, appearance: solid('#9cabb7') },
   h: { radiusKm: 4817, appearance: solid('#c6cdd6') },
 }
