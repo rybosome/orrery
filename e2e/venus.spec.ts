@@ -5,7 +5,9 @@ import type { SceneSnapshotV2 } from '../src/snapshot/sceneSnapshotV2.js'
 
 test('Venus takes its tilted daylight pose on focus and reset, leaving a saved orbit alone', async ({ page }) => {
   test.setTimeout(120_000)
-  await page.setViewportSize({ width: 1440, height: 960 })
+  // Keep the focused disk above the 205 px detail threshold while limiting
+  // the number of fragments drawn on software WebGL during the round trip.
+  await page.setViewportSize({ width: 800, height: 500 })
   const requests = new Set<string>()
   page.on('request', (request) => requests.add(new URL(request.url()).pathname))
   const expand = page.getByRole('button', { name: 'Expand controls' })
@@ -37,9 +39,9 @@ test('Venus takes its tilted daylight pose on focus and reset, leaving a saved o
   expect(doc.camera.lookRoll).toBeCloseTo(-0.050537489, 6)
   expect(doc.camera.radius).toBeCloseTo(0.01832669155, 8)
 
-  await page.mouse.move(560, 400)
+  await page.mouse.move(320, 210)
   await page.mouse.down()
-  await page.mouse.move(810, 520, { steps: 8 })
+  await page.mouse.move(450, 275, { steps: 4 })
   await page.mouse.up()
   await expand.click()
   const moved = await share()
