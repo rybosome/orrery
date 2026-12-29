@@ -51,6 +51,20 @@
       "url": "https://eoimages.gsfc.nasa.gov/images/imagerecords/57000/57747/cloud_combined_2048.jpg"
     },
     {
+      "id": "comb-concepts",
+      "creator": "Orrery",
+      "credit": "Original generated studies for The Comb on TRAPPIST-1 g. The mountains and ice are speculative.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/orrery/blob/main/docs/planet-art/trappist-1g/README.md"
+    },
+    {
+      "id": "comb-terrain",
+      "creator": "Orrery",
+      "credit": "The Comb. Original procedural terrain, glaciers, rock geometry, materials and renders for TRAPPIST-1 g.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/orrery/tree/main/tools/planet-art/trappist-1g"
+    },
+    {
       "id": "comparison",
       "creator": "tspice-viewer contributors",
       "credit": "Historical screenshots of the viewer for the texture tint comparison in tspice #155.",
@@ -2337,6 +2351,121 @@
       "modifications": "Arranged four Cycles views to compare phase, light direction and the far hemisphere."
     },
     {
+      "path": "public/static/textures/planets/trappist-1g-albedo-4k.jpg",
+      "sha256": "95ac38d7c9b8018b1fcd5ed6872df8d383314d9c4e8589a7396d4edd5eac179f",
+      "origin": "original",
+      "sources": [
+        "comb-terrain"
+      ],
+      "description": "TRAPPIST-1 g unlit sRGB color (4096 × 2048)",
+      "generatedBy": "tools/planet-art/trappist-1g/rebuild.sh"
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1g-normal-2k.jpg",
+      "sha256": "4cc1d54a66a5c92691a2446853aa6febc649ed2ad158ef544ed9b5c743b4e8b0",
+      "origin": "original",
+      "sources": [
+        "comb-terrain"
+      ],
+      "description": "TRAPPIST-1 g linear tangent normals (2048 × 1024)",
+      "generatedBy": "tools/planet-art/trappist-1g/rebuild.sh"
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1g-roughness-2k.png",
+      "sha256": "069e8ae9c2e1c69ad8da47384b0e66641c667dc9a8623f643689efabb8b12527",
+      "origin": "original",
+      "sources": [
+        "comb-terrain"
+      ],
+      "description": "TRAPPIST-1 g linear roughness (2048 × 1024)",
+      "generatedBy": "tools/planet-art/trappist-1g/rebuild.sh"
+    },
+    {
+      "path": "docs/planet-art/trappist-1g/approved/C3b.png",
+      "sha256": "2325bc9058efc97691067051492996b6d2ca6055c4b5de9cbdd728bd73efe008",
+      "origin": "original",
+      "sources": [
+        "comb-concepts"
+      ],
+      "description": "The Comb · whole disk study"
+    },
+    {
+      "path": "docs/planet-art/trappist-1g/approved/R1.png",
+      "sha256": "c5cb44ac86b986b6684873fb9bd8918ce821178aca1b269364d092303047ece4",
+      "origin": "original",
+      "sources": [
+        "comb-concepts"
+      ],
+      "description": "The Comb · glacier confluence study"
+    },
+    {
+      "path": "docs/planet-art/trappist-1g/approved/L1.png",
+      "sha256": "1d3805d7e82cb6c3427d941003a95bff3734e960acf652bac2f68bb9edc29a1f",
+      "origin": "original",
+      "sources": [
+        "comb-concepts"
+      ],
+      "description": "The Comb · rock and ice margin study"
+    },
+    {
+      "path": "docs/planet-art/trappist-1g/benchmark.jpg",
+      "sha256": "8973776f5d23761a8a30b88cc78964798bae4562cbf1fb8e7ac5678106f6ca92",
+      "origin": "derived",
+      "sources": [
+        "comb-concepts",
+        "comb-terrain"
+      ],
+      "description": "TRAPPIST-1 g global comparison",
+      "modifications": "Aligned C3b, the Cycles globe and the Orrery material at the same disk diameter."
+    },
+    {
+      "path": "docs/planet-art/trappist-1g/confluence.jpg",
+      "sha256": "4389f2aba4d8aec996e5d18a8c0339713a02a6c927077b3cb2fb934cf55c5e43",
+      "origin": "derived",
+      "sources": [
+        "comb-concepts",
+        "comb-terrain"
+      ],
+      "description": "TRAPPIST-1 g regional comparison",
+      "modifications": "Placed R1 beside the Cycles and Orrery views of the glaciers meeting at the hook."
+    },
+    {
+      "path": "docs/planet-art/trappist-1g/margin.jpg",
+      "sha256": "38adfb65121478e8f219c4c02c81917f5425684de37c70e41b345d99f4de1021",
+      "origin": "derived",
+      "sources": [
+        "comb-concepts",
+        "comb-terrain"
+      ],
+      "description": "TRAPPIST-1 g at the ice margin",
+      "modifications": "Paired L1 with the local Cycles render of rock and ice under grazing light."
+    },
+    {
+      "path": "docs/planet-art/trappist-1g/gray.png",
+      "sha256": "ed1beb89c30d581b0e7482386927d3e782ec5bd54966f8282417f121ab311cc7",
+      "origin": "derived",
+      "sources": [
+        "terrain",
+        "crossing-terrain",
+        "cleft-terrain",
+        "breakwater-planet",
+        "offset-terrain",
+        "comb-terrain"
+      ],
+      "description": "TRAPPIST-1 b through g at 52° phase",
+      "modifications": "Compared six Cycles globes in grayscale at 150 pixels per disk."
+    },
+    {
+      "path": "docs/planet-art/trappist-1g/relight.jpg",
+      "sha256": "e9176b821bdc50063acc17fd271b7043a8c2364d232133f773e1f9b5db1333bf",
+      "origin": "derived",
+      "sources": [
+        "comb-terrain"
+      ],
+      "description": "The Comb under changing illumination",
+      "modifications": "Compared four Cycles views under full, reversed, grazing and far-side light."
+    },
+    {
       "path": "docs/planet-art/uranus/benchmark/brow.png",
       "description": "Uranus C22b benchmark. Polar boundary and collar.",
       "origin": "derived",
@@ -2477,6 +2606,16 @@
         "offset-terrain"
       ],
       "description": "Orrery screenshot of TRAPPIST-1 f",
+      "modifications": "Captured the focused planet in the TRAPPIST-1 scene."
+    },
+    {
+      "path": "docs/trappist-1g.png",
+      "sha256": "82f7427fde616af8fd915672a6b7d31ca0e7d3fe2c60852dc91bdbde04fe1f5b",
+      "origin": "derived",
+      "sources": [
+        "comb-terrain"
+      ],
+      "description": "Orrery screenshot of TRAPPIST-1 g",
       "modifications": "Captured the focused planet in the TRAPPIST-1 scene."
     },
     {

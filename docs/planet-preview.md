@@ -10,6 +10,8 @@ For [TRAPPIST-1 e](planet-art/trappist-1e/README.md), [follow the reflection of 
 
 For [TRAPPIST-1 f](planet-art/trappist-1f/README.md), [inspect the step](#inspect-the-offset) in full light and trace the two large plates as the shadows return.
 
+For [TRAPPIST-1 g](planet-art/trappist-1g/README.md), [follow the ice](#inspect-the-comb) around the hooked spur and check the dark divide under reversed light.
+
 ## Try it with Mars
 
 After `pnpm install`, run this from the repository root.
@@ -130,6 +132,31 @@ window.planetPreview.setView({
 ```
 
 Set `sunLongitude` to `-52.145916` for full light. Both turns of the dark seam should still read clearly. Move it to `28.854084` to catch the broken white ice in grazing light. See [the camera settings](../tools/planet-art/trappist-1f/views.json) for the regional and far-side views and [the viewer checks](../tools/planet-art/trappist-1f/viewer/README.md) for startup and close approach.
+
+### Inspect The Comb
+
+```sh
+pnpm planet:preview --body g --phase 52
+```
+
+Use a square viewport for the globe. In the browser console, match the approved C3b framing.
+
+```js
+window.planetPreview.setView({
+  display: 'shipped',
+  longitude: -50.91032,
+  latitude: 0,
+  distance: 4.3,
+  fov: 29.444768,
+  sunLongitude: 1.08968,
+  sunLatitude: 0,
+  etSec: 560649668.682,
+})
+```
+
+For the [regional comparison](planet-art/trappist-1g/confluence.jpg), keep the camera in place. Resize the viewport to 1260 × 840 CSS pixels and add `fov: 6.74105732`, `offsetX: -551.214` and `offsetY: 509.814` to the view, replacing the original `fov`. Look for the pale strip beneath the tip and the last two groups of summits.
+
+Restore the square view with both offsets at zero. Set `sunLongitude` to `-50.91032` for full light, `-102.91032` to reverse the light or `30.08968` for grazing light. The hook should remain dark even when the shadows disappear. See [the camera settings](../tools/planet-art/trappist-1g/views.json) for the far side and [the viewer checks](../tools/planet-art/trappist-1g/viewer/README.md) for startup and close approach.
 
 ### Inspect Jupiter
 

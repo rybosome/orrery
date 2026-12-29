@@ -17,6 +17,7 @@ for (const [planet, radius] of [
   ['d', 0.01438],
   ['e', 0.01679],
   ['f', 0.01907],
+  ['g', 0.02061],
 ] as const) {
   test(`TRAPPIST-1 opens on b, restores a shared view of ${planet} and can return to b`, async ({ page }) => {
     // The two navigations, preset switches and several live frames of e run on SwiftShader.
@@ -27,10 +28,10 @@ for (const [planet, radius] of [
     page.on('response', (response) => {
       if (response.ok() || response.status() === 304) loaded.add(new URL(response.url()).pathname)
     })
-    const expectSurfaces = async (initialFocus: 'b' | 'c' | 'd' | 'e' | 'f') => {
+    const expectSurfaces = async (initialFocus: 'b' | 'c' | 'd' | 'e' | 'f' | 'g') => {
       const paths: string[] = []
-      for (const id of ['b', 'c', 'd', 'f']) {
-        const detail = id === 'f' ? '2k' : '4k'
+      for (const id of ['b', 'c', 'd', 'f', 'g']) {
+        const detail = id === 'f' || id === 'g' ? '2k' : '4k'
         for (const channel of ['albedo-4k.jpg', `normal-${detail}.jpg`, `roughness-${detail}.png`]) {
           const file = `trappist-1${id}-${channel}`
           if (initialFocus === id) paths.push(`/static/mips/${file}.png`)
@@ -108,7 +109,7 @@ for (const [planet, radius] of [
   })
 }
 
-for (const id of ['e', 'f']) {
+for (const id of ['e', 'f', 'g']) {
   test(`TRAPPIST-1 ${id} keeps its illuminated hemisphere when focus moves to the host`, async ({ page }) => {
     await page.goto('/trappist-1?e2e=1')
     await page.waitForFunction(() => window.__tspice_viewer__rendered_scene)

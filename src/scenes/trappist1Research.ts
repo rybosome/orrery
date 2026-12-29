@@ -12,19 +12,6 @@ const timings = {
   url: 'https://github.com/ericagol/TRAPPIST1_Spitzer/blob/0a417ab77425a016eed2b492efa8a556631ac152/data/T1_timings_20191203.txt',
 }
 
-// The authors group the 447 measured times by planet, starting with b.
-function transitResearch(planet: string, first: number, last: number, interpretation: string): BodyResearch {
-  return {
-    artworkLabel: 'Illustrative color',
-    observations: `The star dims a little each time planet ${planet} passes in front of it. Astronomers timed ${last - first + 1} of these crossings for the study we use.`,
-    observationSources: [orbits, { ...timings, url: `${timings.url}#L${first}-L${last}` }],
-    assumptions:
-      'We use those timings to calculate where the planet travels between crossings. We assume it turns once per orbit, keeping roughly the same side toward the star.',
-    modelSources: [rotation, notes],
-    interpretation,
-  }
-}
-
 /** Reading notes for the surfaces, light and motions in this scene. */
 export const trappistResearch = {
   star: {
@@ -118,16 +105,26 @@ export const trappistResearch = {
     interpretation:
       'We call the sharp step in the dark ice The Offset. In our imagined history, two plates slipped past each other. Broken white ice piled up on one side and the gap froze over. A few rocky islands rise through the ice on the other side.',
   },
-  g: transitResearch(
-    'g',
-    404,
-    433,
-    'We chose a uniform blue-gray for planet g. We have no map of oceans, clouds or land to draw here.',
-  ),
-  h: transitResearch(
-    'h',
-    434,
-    447,
-    'We gave the outermost planet a pale gray surface. Its brightness here is an artistic choice. The transit times cannot tell us whether ice covers the ground.',
-  ),
+  g: {
+    artworkLabel: 'Imagined surface',
+    observations:
+      'Our orbit study includes 30 crossings of planet g in front of its star. The planet receives about a quarter as much starlight per square meter as Earth does. These measurements cannot tell us whether ice covers the surface.',
+    observationSources: [{ ...timings, url: `${timings.url}#L404-L433` }, orbits],
+    assumptions:
+      'We use the crossing times to trace the orbit. We assume roughly the same side faces the star throughout the year. We imagine a cold world where ice fills the valleys and only the highest ridges stand clear.',
+    modelSources: [orbits, rotation, notes],
+    interpretation:
+      'We call this branching mountain divide The Comb. Follow two glaciers around the hooked spur. They meet and spread into a fan beside the last peaks of a ridge buried in ice.',
+  },
+  h: {
+    artworkLabel: 'Illustrative color',
+    observations:
+      'The star dims a little each time planet h passes in front of it. Astronomers timed 14 of these crossings for the study we use.',
+    observationSources: [orbits, { ...timings, url: `${timings.url}#L434-L447` }],
+    assumptions:
+      'We use those timings to calculate where the planet travels between crossings. We assume it turns once per orbit, keeping roughly the same side toward the star.',
+    modelSources: [rotation, notes],
+    interpretation:
+      'We gave the outermost planet a pale gray surface. Its brightness here is an artistic choice. The transit times cannot tell us whether ice covers the ground.',
+  },
 } satisfies Record<string, BodyResearch>

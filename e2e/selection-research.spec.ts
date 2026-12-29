@@ -90,6 +90,13 @@ test('research follows the inspected body when focus changes', async ({ page }) 
     'href',
     'https://doi.org/10.3847/1538-3881/ae990a',
   )
+  await focus.selectOption('g')
+  await inspect.click()
+  await expect(panel).toHaveAccessibleName('TRAPPIST-1 g')
+  await expect(panel).toContainText('30 crossings')
+  await expect(panel).toContainText('Imagined surface')
+  await expect(panel).toContainText('The Comb')
+  await expect(panel.getByRole('link', { name: /Transit times/ })).toHaveAttribute('href', /#L404-L433$/)
   await focus.selectOption('star')
   await inspect.click()
   await expect(panel).toHaveAccessibleName('TRAPPIST-1')

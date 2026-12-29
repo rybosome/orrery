@@ -78,7 +78,7 @@ await Promise.all(
     '/sol/s/invalid',
     '/trappist-1',
     '/trappist-1/s/invalid',
-    ...(await savedViews('trappist-1', ['crossing', 'cleft', 'breakwater', 'offset'])),
+    ...(await savedViews('trappist-1', ['crossing', 'cleft', 'breakwater', 'offset', 'comb'])),
     '/kepler-47',
     '/kepler-47/s/invalid',
     ...(await savedViews('kepler-47', [
@@ -141,17 +141,14 @@ for (const path of [
   ...['albedo.jpg', 'normal.jpg', 'water.png', 'low.png', 'high.png', 'high-normal.jpg'].map(
     (channel) => '/static/textures/planets/trappist-1e-strait-' + channel,
   ),
-  ...['albedo-4k.jpg', 'normal-2k.jpg', 'roughness-2k.png'].flatMap((channel) => [
-    '/static/textures/planets/trappist-1f-' + channel,
-    '/static/mips/trappist-1f-' + channel + '.png',
-  ]),
   ...trappistPack.kernels.map((kernel) => `/static/kernels/${kernel}`),
-  ...['b', 'c', 'd'].flatMap((planet) =>
-    ['albedo-4k.jpg', 'normal-4k.jpg', 'roughness-4k.png'].flatMap((channel) => {
+  ...['b', 'c', 'd', 'f', 'g'].flatMap((planet) => {
+    const size = planet === 'f' || planet === 'g' ? '2k' : '4k'
+    return ['albedo-4k.jpg', `normal-${size}.jpg`, `roughness-${size}.png`].flatMap((channel) => {
       const file = `trappist-1${planet}-${channel}`
       return [`/static/textures/planets/${file}`, `/static/mips/${file}.png`]
-    }),
-  ),
+    })
+  }),
 ]) {
   const expected = await readFile(new URL(`../dist${path}`, import.meta.url))
   const served = Buffer.from(await (await get(path)).arrayBuffer())

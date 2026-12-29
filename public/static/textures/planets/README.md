@@ -2,7 +2,7 @@
 
 This directory contains runtime textures used by Orrery.
 
-Older demo textures are **256×128** PNGs. Earth, Mars, the Moon, Jupiter, Saturn, Uranus, Neptune and TRAPPIST-1 b through f also use higher-resolution maps.
+Older demo textures are **256×128** PNGs. Venus, Earth, Mars, the Moon, Jupiter, Saturn, Uranus, Neptune and TRAPPIST-1 b through g also use higher-resolution maps.
 
 ## Kepler-47 c · The Broken Collar
 
@@ -99,6 +99,16 @@ The eight global fields load as a single 512 × 256 preview group and refine tog
 | `albedo-4k.jpg`           | 4096 × 2048 | Unlit sRGB ice, refrozen seams and exposed rock |
 | `normal-2k.jpg`           | 2048 × 1024 | Tangent normal in east, north and outward order |
 | `roughness-2k.png`        | 2048 × 1024 | Smoother young ice and rougher crushed margins  |
+
+## TRAPPIST-1 g · The Comb
+
+[The Comb](../../../../docs/planet-art/trappist-1g/README.md) shows glaciers flowing between exposed ridges. The [generator](../../../../tools/planet-art/trappist-1g/README.md) places all three global maps in body-fixed east longitude with north up. Give each map a 512 × 256 startup preview. Filter the color in linear light and keep normals and roughness linear. The scene uses normal strength 2.
+
+| File after `trappist-1g-` | Size        | Contents                                        |
+| ------------------------- | ----------- | ----------------------------------------------- |
+| `albedo-4k.jpg`           | 4096 × 2048 | Unlit sRGB snow, ice, debris and dark rock      |
+| `normal-2k.jpg`           | 2048 × 1024 | Tangent normal in east, north and outward order |
+| `roughness-2k.png`        | 2048 × 1024 | Smoother ice and rougher mountain slopes        |
 
 ## Per-file sources
 
