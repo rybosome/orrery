@@ -121,7 +121,7 @@ export function HelpOverlay({ isOpen, definition, onClose }: HelpOverlayProps) {
           <section className="helpSection">
             <h3 className="helpSectionTitle">Star atlas &amp; travel</h3>
             <p>
-              Open <strong>Controls → Atlas</strong> and select a system below the map to see its route. You can also
+              Open <strong>Controls → Atlas</strong> and select a system on the map to see its route. You can also
               select an orange diamond in the sky. Nearby destinations may share a marker. Choose{' '}
               <strong>Travel</strong>.
             </p>
