@@ -12,9 +12,9 @@ export type GiantTextures = {
   survey?: THREE.Texture
 }
 type Level = keyof GiantMaps
-type Group = { textures: GiantTextures; release: () => void }
+type Group<T> = { textures: T; release: () => void }
 
-async function loadGroup(urls: GiantMapLevel, linearColor = false): Promise<Group> {
+async function loadGroup(urls: GiantMapLevel, linearColor = false): Promise<Group<GiantTextures>> {
   // A failed sibling must not strand a successful handle, even when it resolves last.
   const loads = [
     loadTextureCached(urls.color, {
@@ -92,9 +92,28 @@ export function createGiantMaps(options: {
   deferUntil?: Promise<void>
   invalidate?: () => void
 }) {
-  const { maps, install, invalidate } = options
-  let preview: Group | undefined
-  let detail: Group | undefined
+  return createMapLevels({
+    ...options,
+    load: (urls: GiantMapLevel) => loadGroup(urls, options.linearColor),
+    stageMedium: !!options.maps.full?.survey,
+    retryPreview: !!options.maps.preview.beam || !!options.linearColor,
+  })
+}
+
+/** Shared tier selection and lifetime for paired giant maps and packed fields. */
+export function createMapLevels<M, T>(options: {
+  maps: { preview: M; medium?: M; full?: M }
+  load: (source: M) => Promise<Group<T>>
+  install: (textures: T, level: Level) => void
+  fullDiameterPx?: number
+  stageMedium?: boolean
+  retryPreview?: boolean
+  deferUntil?: Promise<void>
+  invalidate?: () => void
+}) {
+  const { maps, install, invalidate, load } = options
+  let preview: Group<T> | undefined
+  let detail: Group<T> | undefined
   let level: Level = 'preview'
   let wanted: Level = 'preview'
   let disposed = false
@@ -102,7 +121,7 @@ export function createGiantMaps(options: {
   let timer: ReturnType<typeof setTimeout> | undefined
   let failed: Level | undefined
 
-  function show(group: Group, next: Level) {
+  function show(group: Group<T>, next: Level) {
     const previous = detail
     try {
       install(group.textures, next)
@@ -122,13 +141,14 @@ export function createGiantMaps(options: {
     // A direct link into the survey must leave a usable globe behind
     // even if the local inset is slow or fails to decode.
     const requested = wanted
-    const next = requested === 'full' && level === 'preview' && maps.medium && maps.full?.survey ? 'medium' : requested
+    const next =
+      requested === 'full' && level === 'preview' && maps.medium && options.stageMedium ? 'medium' : requested
     const relevant = () => !disposed && (wanted === next || wanted === requested)
     const urls = maps[next]!
     timer = setTimeout(async () => {
       pending = true
       try {
-        const group = await loadGroup(urls, options.linearColor)
+        const group = await load(urls)
         if (!relevant()) group.release()
         else show(group, next)
       } catch (error) {
@@ -146,11 +166,11 @@ export function createGiantMaps(options: {
 
   async function startup() {
     try {
-      return await loadGroup(maps.preview, options.linearColor)
+      return await load(maps.preview)
     } catch (error) {
-      if ((!maps.preview.beam && !options.linearColor) || disposed) throw error
-      // Retry the complete ring or linear cloud group once after a transient failure.
-      return loadGroup(maps.preview, options.linearColor)
+      if (!options.retryPreview || disposed) throw error
+      // Retry the complete startup group once after a transient failure.
+      return load(maps.preview)
     }
   }
   const ready = (async () => {

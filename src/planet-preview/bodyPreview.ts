@@ -80,7 +80,7 @@ function start(config: Config) {
   if (!sceneConfig || !target) throw new Error('Unknown body ' + config.body)
   const { id: bodyId } = target
   const appearance: BodyAppearanceStyle = target.style.appearance
-  const { figure, rings, giantClouds, wet } = appearance
+  const { figure, rings, giantClouds, wet, uranusWeather } = appearance
   const venus = config.body === 'VENUS' && !!config.files.optics
   const radius = venus
     ? VENUS_CLOUD_RADIUS_KM / target.style.radiusKm
@@ -91,7 +91,11 @@ function start(config: Config) {
   const giant = !!config.files.optics || !!giantClouds || !!venus
   const radiance = ringedClouds || !!venus
   document.querySelector('h1')!.textContent = target.style.label ?? target.id
-  const files = giant ? { level: config.level, ...config.files } : config.files
+  const files = uranusWeather
+    ? { level: config.level, fields: uranusWeather[config.level] ?? uranusWeather.preview }
+    : giant
+      ? { level: config.level, ...config.files }
+      : config.files
   for (const [key, value] of Object.entries(files)) {
     const name = document.createElement('dt')
     name.textContent = key
@@ -375,10 +379,12 @@ function start(config: Config) {
           wake: config.files.wake ? '/maps/wake?v=' + revision : undefined,
         }
       : giantClouds?.maps[level]
+    const weather = uranusWeather?.[level]
     const next = createBodyMesh({
       bodyId,
-      appearance:
-        venus && pair
+      appearance: weather
+        ? { ...appearance, uranusWeather: { preview: weather } }
+        : venus && pair
           ? { ...appearance, venus: { preview: pair } }
           : pair
             ? {

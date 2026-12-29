@@ -4,6 +4,7 @@ import { createCloudVeil } from './CloudVeil.js'
 import { createWetBody } from './WetBody.js'
 import { isTextureCacheClearedError, loadTextureCached } from './loadTextureCached.js'
 import { createVenus } from './Venus.js'
+import { createUranus } from './Uranus.js'
 import { createSaturn } from './Saturn.js'
 import { createGiantClouds, type GiantLayer } from './GiantClouds.js'
 import type { createGiantMaps } from './giantMaps.js'
@@ -434,6 +435,7 @@ export function createBodyMesh(options: CreateBodyMeshOptions): {
   if (options.appearance.veil) return createCloudVeil(options, options.appearance.veil)
   if (options.appearance.wet) return createWetBody(options, options.appearance.wet)
   if (options.appearance.venus) return createVenus(options, options.appearance.venus)
+  if (options.appearance.uranusWeather) return createUranus(options, options.appearance.uranusWeather)
   const giant = options.appearance.giantClouds
   if (giant?.maps.preview.beam) return createSaturn(options, giant)
   if (giant) return createGiantClouds(options, giant)
