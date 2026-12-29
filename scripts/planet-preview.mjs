@@ -37,6 +37,7 @@ if (values.help) {
   [--normal-scale 0.25] [--roughness 0.9] [--phase 65] [--no-open | --capture DIR]
 pnpm planet:preview --body VENUS [--albedo WEATHER.png --optics OPTICS.png] [--level preview|full]
   [--et 535760153.36768335] [--layer direct|indirect|transmission|ringShadow|haze|intrinsic]
+pnpm planet:preview --body URANUS [--level preview|medium|full]
 pnpm planet:preview --body SATURN [--albedo FILE --optics FILE --beam FILE]
   [--layer atmosphere|reflection|transmission|through|ringShadow|planetShadow|indirect|direct|rings]
 pnpm planet:preview --body JUPITER [--albedo FILE --optics FILE] [--wake FILE] [--color-scale 1.2]
@@ -108,6 +109,8 @@ async function main() {
     if (Boolean(values.albedo) !== Boolean(values.optics)) throw new Error('Supply both --albedo and --optics')
     if (body === 'VENUS' && (level === 'medium' || values.wake || values['color-scale']))
       throw new Error('Venus uses paired linear fields at preview or full resolution')
+    if (body === 'URANUS' && (values.optics || values['color-scale']))
+      throw new Error('Uranus uses a single weather map. Use --level preview, medium or full.')
     if (body === 'E' && (values.optics || values.level || values['color-scale']))
       throw new Error('TRAPPIST-1 e uses the complete set of shipped surface and cloud maps')
     if (!values.albedo && body === 'JUPITER') {

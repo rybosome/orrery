@@ -1,0 +1,1237 @@
+{
+  "profile": "public/static/textures/planets/uranus-ring-coverage.png",
+  "profileSha256": "7f80794dd030e557a4d699c656a067ba103b6b4fd9cbd5492a46c5bc4f374b0f",
+  "deviceScaleFactor": 1,
+  "preview": {
+    "north150": {
+      "width": 180,
+      "height": 180,
+      "settings": {
+        "roll": -46.02378849058273,
+        "longitude": 173.81205679803833,
+        "latitude": 40.617031994413885,
+        "distance": 5.8,
+        "fov": 23.71738834611081,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "clear",
+        "display": "shipped",
+        "sunLatitude": 58.19209757986432,
+        "sunLongitude": -128.3225638581739
+      },
+      "position": [-4.410998522164865, 0.47824864215634255, 3.8051279990551827],
+      "light": [-0.3268316696410545, -0.41350576545083395, 0.8498200054473657],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 40.00000000000001
+    },
+    "north": {
+      "width": 1200,
+      "height": 1200,
+      "settings": {
+        "roll": -46.02378849058273,
+        "longitude": 173.81205679803833,
+        "latitude": 40.617031994413885,
+        "distance": 5.8,
+        "fov": 22.40983838855711,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "clear",
+        "display": "shipped",
+        "sunLatitude": 58.19209757986432,
+        "sunLongitude": -128.3225638581739
+      },
+      "position": [-4.410998522164865, 0.47824864215634255, 3.8051279990551827],
+      "light": [-0.3268316696410545, -0.41350576545083395, 0.8498200054473657],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 40.00000000000001
+    },
+    "brow": {
+      "width": 1660,
+      "height": 1080,
+      "settings": {
+        "roll": -46.02378849058273,
+        "longitude": 173.81205679803833,
+        "latitude": 40.617031994413885,
+        "distance": 5.8,
+        "fov": 6.759575549393814,
+        "offsetX": -32,
+        "offsetY": 116,
+        "etSec": 0,
+        "layer": "clear",
+        "display": "shipped",
+        "sunLatitude": 58.19209757986432,
+        "sunLongitude": -128.3225638581739
+      },
+      "position": [-4.410998522164865, 0.47824864215634255, 3.8051279990551827],
+      "light": [-0.3268316696410545, -0.41350576545083395, 0.8498200054473657],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 40.00000000000001
+    },
+    "limb": {
+      "width": 720,
+      "height": 1080,
+      "settings": {
+        "roll": -46.02378849058273,
+        "longitude": 173.81205679803833,
+        "latitude": 40.617031994413885,
+        "distance": 5.8,
+        "fov": 6.932480673090518,
+        "offsetX": 1300,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "clear",
+        "display": "shipped",
+        "sunLatitude": 58.19209757986432,
+        "sunLongitude": -128.3225638581739
+      },
+      "position": [-4.410998522164865, 0.47824864215634255, 3.8051279990551827],
+      "light": [-0.3268316696410545, -0.41350576545083395, 0.8498200054473657],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 40.00000000000001
+    },
+    "epoch": {
+      "width": 1200,
+      "height": 1200,
+      "settings": {
+        "roll": -92.3541,
+        "longitude": 174.045129,
+        "latitude": 58.1384062554574,
+        "distance": 395,
+        "fov": 0.3284211143663834,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "clear",
+        "display": "shipped",
+        "sunLatitude": 58.189634195156515,
+        "sunLongitude": 174.106167
+      },
+      "position": [-208.99403564702934, 21.799739482550706, 338.08953646067715],
+      "light": [-0.524323180510264, 0.05412649260240811, 0.8497973435932606],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 0.060505713365007874
+    },
+    "south": {
+      "width": 1200,
+      "height": 1200,
+      "settings": {
+        "roll": 20.96873221373469,
+        "longitude": -78.64439680761217,
+        "latitude": -23.0972323455545,
+        "distance": 5.8,
+        "fov": 22.41393083526004,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "clear",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [1.0586234126124199, -5.271264484284629, -2.2929710034030153],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 39.99999999999999
+    },
+    "south150": {
+      "width": 180,
+      "height": 180,
+      "settings": {
+        "roll": 20.96873221373469,
+        "longitude": -78.64439680761217,
+        "latitude": -23.0972323455545,
+        "distance": 5.8,
+        "fov": 23.721706184201306,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "clear",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [1.0586234126124199, -5.271264484284629, -2.2929710034030153],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 39.99999999999999
+    },
+    "equator": {
+      "width": 1200,
+      "height": 1200,
+      "settings": {
+        "roll": 0,
+        "longitude": 174,
+        "latitude": 0,
+        "distance": 5.8,
+        "fov": 22.41626523715989,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "clear",
+        "display": "shipped",
+        "sunLatitude": 0,
+        "sunLongitude": 214
+      },
+      "position": [-5.813031847549982, 0.6109742669117649, 2.220446049250313e-16],
+      "light": [-0.8290375725550418, -0.5591929034707467, 0],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 40.000000000000014
+    },
+    "west": {
+      "width": 1200,
+      "height": 1200,
+      "settings": {
+        "roll": 0,
+        "longitude": 353,
+        "latitude": 0,
+        "distance": 5.8,
+        "fov": 22.41626523715989,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "clear",
+        "display": "shipped",
+        "sunLatitude": 0,
+        "sunLongitude": 33
+      },
+      "position": [5.801483523414683, -0.7123326070079061, 5.551115123125783e-16],
+      "light": [0.8386705679454242, 0.5446390350150271, 0],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 39.999999999999986
+    },
+    "polar": {
+      "width": 970,
+      "height": 970,
+      "settings": {
+        "roll": 3.0385942187617145e-14,
+        "longitude": -161.32256385817382,
+        "latitude": 87,
+        "distance": 5.04763467735985,
+        "fov": 50.005642562182224,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": 58.19209757986432,
+        "sunLongitude": -128.3225638581739
+      },
+      "position": [-0.25220442014929934, -0.08525580047916037, 5.079870971469235],
+      "light": [-0.3268316696410545, -0.41350576545083395, 0.8498200054473657],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 29.332682865366866
+    },
+    "system": {
+      "width": 1970,
+      "height": 1780,
+      "settings": {
+        "roll": -46.02378849058273,
+        "longitude": 173.81205679803833,
+        "latitude": 40.617031994413885,
+        "distance": 5.8,
+        "fov": 44.57056381084633,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": 58.19209757986432,
+        "sunLongitude": -128.3225638581739
+      },
+      "position": [-4.410998522164865, 0.47824864215634255, 3.8051279990551827],
+      "light": [-0.3268316696410545, -0.41350576545083395, 0.8498200054473657],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 40.00000000000001
+    },
+    "system150": {
+      "width": 378,
+      "height": 350,
+      "settings": {
+        "roll": -46.02378849058273,
+        "longitude": 173.81205679803833,
+        "latitude": 40.617031994413885,
+        "distance": 5.8,
+        "fov": 44.41988558153861,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": 58.19209757986432,
+        "sunLongitude": -128.3225638581739
+      },
+      "position": [-4.410998522164865, 0.47824864215634255, 3.8051279990551827],
+      "light": [-0.3268316696410545, -0.41350576545083395, 0.8498200054473657],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 40.00000000000001
+    },
+    "thread": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": -15,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.440381034662422, -5.837730199758535, -1.6953912873408887],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 34.070269721708115
+    },
+    "bare": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": -15,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "clear",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.440381034662422, -5.837730199758535, -1.6953912873408887],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 34.070269721708115
+    },
+    "thread-crop": {
+      "width": 1180,
+      "height": 460,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": -15,
+        "distance": 6.5,
+        "fov": 9.700651054499575,
+        "offsetX": 404,
+        "offsetY": -206,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.440381034662422, -5.837730199758535, -1.6953912873408887],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 34.070269721708115
+    },
+    "dusk": {
+      "width": 720,
+      "height": 1080,
+      "settings": {
+        "roll": -46.02378849058273,
+        "longitude": 173.81205679803833,
+        "latitude": 40.617031994413885,
+        "distance": 5.8,
+        "fov": 6.932480673090518,
+        "offsetX": -1130,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "clear",
+        "display": "shipped",
+        "sunLatitude": 58.19209757986432,
+        "sunLongitude": -128.3225638581739
+      },
+      "position": [-4.410998522164865, 0.47824864215634255, 3.8051279990551827],
+      "light": [-0.3268316696410545, -0.41350576545083395, 0.8498200054473657],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 40.00000000000001
+    },
+    "cloud164": {
+      "width": 1550,
+      "height": 860,
+      "settings": {
+        "roll": 0,
+        "longitude": 173.81205679803833,
+        "latitude": 40.617031994413885,
+        "distance": 5.8,
+        "fov": 1.2143493270823151,
+        "offsetX": -1086,
+        "offsetY": 2,
+        "etSec": 0,
+        "layer": "clear",
+        "display": "shipped",
+        "sunLatitude": 58.19209757986432,
+        "sunLongitude": -128.3225638581739
+      },
+      "position": [-4.410998522164865, 0.47824864215634255, 3.8051279990551827],
+      "light": [-0.3268316696410545, -0.41350576545083395, 0.8498200054473657],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 40.00000000000001,
+      "siteEastGraphic": [164, 41.5],
+      "browXY": [691.7582953880143, 248.27353045491094]
+    },
+    "cloud188": {
+      "width": 1550,
+      "height": 860,
+      "settings": {
+        "roll": 0,
+        "longitude": 173.81205679803833,
+        "latitude": 40.617031994413885,
+        "distance": 5.8,
+        "fov": 1.2143493270823151,
+        "offsetX": 1717,
+        "offsetY": 997,
+        "etSec": 0,
+        "layer": "clear",
+        "display": "shipped",
+        "sunLatitude": 58.19209757986432,
+        "sunLongitude": -128.3225638581739
+      },
+      "position": [-4.410998522164865, 0.47824864215634255, 3.8051279990551827],
+      "light": [-0.3268316696410545, -0.41350576545083395, 0.8498200054473657],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 40.00000000000001,
+      "siteEastGraphic": [188, 34],
+      "browXY": [968.9758923593008, 858.5507313225806]
+    },
+    "bare-crop": {
+      "width": 1180,
+      "height": 460,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": -15,
+        "distance": 6.5,
+        "fov": 9.700651054499575,
+        "offsetX": 404,
+        "offsetY": -206,
+        "etSec": 0,
+        "layer": "clear",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.440381034662422, -5.837730199758535, -1.6953912873408887],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 34.070269721708115
+    },
+    "sweep/S14": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": -14,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.451421448699637, -5.864140402725797, -1.584706696735565],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 34.629292210279736
+    },
+    "sweep/S13": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": -13,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.4617151360161267, -5.888764331719185, -1.4735393891190167],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 35.20544383548189
+    },
+    "sweep/S12": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": -12,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.4712589610550153, -5.9115944860513885, -1.3619232271300454],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 35.79788559124306
+    },
+    "sweep/S11": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": -11,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.4800500166747432, -5.932623911436243, -1.2498922101328445],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 36.405809836513136
+    },
+    "sweep/S10": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": -10,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.488085625034608, -5.951846202107055, -1.1374804638604594],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 37.02844124424254
+    },
+    "sweep/S09": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": -9,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.4953633384104608, -5.969255502767874, -1.024722230019763],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 37.665037293450276
+    },
+    "sweep/S08": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": -8,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.5018809399403064, -5.984846510377077, -0.9116518558610922],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 38.31488837395879
+    },
+    "sweep/S07": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": -7,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.5076364442995813, -5.9986144757627065, -0.7983037837157569],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 38.97731756808237
+    },
+    "sweep/S06": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": -6,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.512628098305903, -6.010555205069137, -0.6847125405045613],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 39.65168016759932
+    },
+    "sweep/S05": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": -5,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.5168543814531055, -6.020665061034547, -0.5709127272205681],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 40.33736297809703
+    },
+    "sweep/S04": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": -4,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.5203140063744014, -6.0289409640988705, -0.456939008389309],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 41.033783456550324
+    },
+    "sweep/S03": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": -3,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.5230059192345258, -6.035380393341871, -0.34282610150962434],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 41.740388721981965
+    },
+    "sweep/S02": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": -2,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.5249293000507445, -6.039981387251016, -0.22860876647839135],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 42.45665447340584
+    },
+    "sweep/S01": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": -1,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.526083562942628, -6.042742544318993, -0.11432179500230433],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 43.18208384405551
+    },
+    "sweep/N00": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": 0,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.5264683563105184, -6.043663023470607, 0],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 43.91620621619904
+    },
+    "plane-bare": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": 0,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "clear",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.5264683563105184, -6.043663023470607, 0],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 43.91620621619904
+    },
+    "sweep/N01": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": 1,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.526083562942628, -6.042742544318993, 0.11432179500230433],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 44.65857601665219
+    },
+    "sweep/N02": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": 2,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.5249293000507445, -6.039981387251016, 0.22860876647838957],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 45.40877150941493
+    },
+    "sweep/N03": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": 3,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.5230059192345253, -6.035380393341871, 0.3428261015096252],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 46.16639359865048
+    },
+    "sweep/N04": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": 4,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.5203140063744014, -6.0289409640988705, 0.45693900838930723],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 46.93106465246452
+    },
+    "sweep/N05": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": 5,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.5168543814531055, -6.020665061034547, 0.5709127272205698],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 47.702427355590565
+    },
+    "sweep/N06": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": 6,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.5126280983059033, -6.010555205069137, 0.6847125405045613],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 48.48014359709741
+    },
+    "sweep/N07": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": 7,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.507636444299581, -5.998614475762706, 0.7983037837157596],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 49.26389339757293
+    },
+    "sweep/N08": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": 8,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.5018809399403064, -5.9848465103770785, 0.9116518558610922],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 50.053373878856426
+    },
+    "sweep/N09": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": 9,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.4953633384104608, -5.969255502767876, 1.0247222300197594],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 50.84829827826019
+    },
+    "sweep/N10": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": 10,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.4880856250346075, -5.951846202107054, 1.1374804638604594],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 51.648395008297385
+    },
+    "sweep/N11": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": 11,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.4800500166747432, -5.932623911436243, 1.2498922101328445],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 52.453406762193936
+    },
+    "sweep/N12": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": 12,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.4712589610550153, -5.911594486051391, 1.3619232271300445],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 53.26308966487357
+    },
+    "sweep/N13": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": 13,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.4617151360161267, -5.8887643317191865, 1.4735393891190167],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 54.07721246864648
+    },
+    "sweep/N14": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": 14,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.4514214486996373, -5.864140402725797, 1.584706696735565],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 54.895555792479676
+    },
+    "sweep/N15": {
+      "width": 2080,
+      "height": 1060,
+      "settings": {
+        "roll": 3.2011320200869325e-15,
+        "longitude": -67.3133195138387,
+        "latitude": 15,
+        "distance": 6.5,
+        "fov": 22.128017042680153,
+        "offsetX": 0,
+        "offsetY": 0,
+        "etSec": 0,
+        "layer": "all",
+        "display": "shipped",
+        "sunLatitude": -30.803926590260385,
+        "sunLongitude": -34.31331951383869
+      },
+      "position": [2.4403810346624217, -5.837730199758533, 1.6953912873408878],
+      "light": [0.709443774869465, -0.48419143795345143, -0.5121017298462613],
+      "radius": 1.0077675262203296,
+      "measuredPhase": 55.71791140346603
+    }
+  },
+  "crossing": [
+    {
+      "latitude": -15,
+      "key": "thread"
+    },
+    {
+      "latitude": -14,
+      "key": "sweep/S14"
+    },
+    {
+      "latitude": -13,
+      "key": "sweep/S13"
+    },
+    {
+      "latitude": -12,
+      "key": "sweep/S12"
+    },
+    {
+      "latitude": -11,
+      "key": "sweep/S11"
+    },
+    {
+      "latitude": -10,
+      "key": "sweep/S10"
+    },
+    {
+      "latitude": -9,
+      "key": "sweep/S09"
+    },
+    {
+      "latitude": -8,
+      "key": "sweep/S08"
+    },
+    {
+      "latitude": -7,
+      "key": "sweep/S07"
+    },
+    {
+      "latitude": -6,
+      "key": "sweep/S06"
+    },
+    {
+      "latitude": -5,
+      "key": "sweep/S05"
+    },
+    {
+      "latitude": -4,
+      "key": "sweep/S04"
+    },
+    {
+      "latitude": -3,
+      "key": "sweep/S03"
+    },
+    {
+      "latitude": -2,
+      "key": "sweep/S02"
+    },
+    {
+      "latitude": -1,
+      "key": "sweep/S01"
+    },
+    {
+      "latitude": 0,
+      "key": "sweep/N00"
+    },
+    {
+      "latitude": 1,
+      "key": "sweep/N01"
+    },
+    {
+      "latitude": 2,
+      "key": "sweep/N02"
+    },
+    {
+      "latitude": 3,
+      "key": "sweep/N03"
+    },
+    {
+      "latitude": 4,
+      "key": "sweep/N04"
+    },
+    {
+      "latitude": 5,
+      "key": "sweep/N05"
+    },
+    {
+      "latitude": 6,
+      "key": "sweep/N06"
+    },
+    {
+      "latitude": 7,
+      "key": "sweep/N07"
+    },
+    {
+      "latitude": 8,
+      "key": "sweep/N08"
+    },
+    {
+      "latitude": 9,
+      "key": "sweep/N09"
+    },
+    {
+      "latitude": 10,
+      "key": "sweep/N10"
+    },
+    {
+      "latitude": 11,
+      "key": "sweep/N11"
+    },
+    {
+      "latitude": 12,
+      "key": "sweep/N12"
+    },
+    {
+      "latitude": 13,
+      "key": "sweep/N13"
+    },
+    {
+      "latitude": 14,
+      "key": "sweep/N14"
+    },
+    {
+      "latitude": 15,
+      "key": "sweep/N15"
+    }
+  ]
+}

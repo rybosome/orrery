@@ -3,6 +3,7 @@ import type { SceneBodyDefinition } from './sceneDefinition.js'
 import { venusMaps, venusResearch } from './venus.js'
 import { saturnClouds, saturnResearch } from './saturn.js'
 import { jupiterClouds, jupiterResearch } from './jupiter.js'
+import { uranusResearch } from './uranus.js'
 
 const DAY_SEC = 86_400
 
@@ -259,18 +260,17 @@ export const SOL_BODIES: readonly SceneBodyDefinition[] = [
     naifIds: { body: 799, barycenter: 7 },
     kind: 'planet',
     bodyFixedFrame: 'IAU_URANUS',
+    research: uranusResearch,
     daylightPhaseDeg: 40,
     style: {
       radiusKm: 25_362,
       appearance: {
         figure: { meanRadiusKm: 25_362, equatorialRadiusKm: 25_559, polarRadiusKm: 24_973 },
-        surface: {
-          color: '#8ecae6',
-          ...giantTwilight,
-          texture: {
-            color: '#ffffff',
-            url: 'static/textures/planets/uranus.png',
-          },
+        surface: { color: '#8ecae6' },
+        uranusWeather: {
+          preview: 'static/textures/planets/uranus-2022/preview.png',
+          medium: 'static/textures/planets/uranus-2022/medium.png',
+          full: 'static/textures/planets/uranus-2022/full.png',
         },
         rings: {
           // Narrow main rings from Six through Epsilon, with transparent margins.

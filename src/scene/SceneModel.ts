@@ -192,6 +192,8 @@ export interface BodyAppearanceStyle {
   venus?: import('./giantMaps.js').GiantMaps
   /** Giant-planet atmosphere and optional coupled ring material. */
   giantClouds?: import('./GiantClouds.js').GiantAppearance
+  /** One linear weather field per level, independent of the equatorial ring sheet. */
+  uranusWeather?: import('./Uranus.js').UranusWeather
   /** Optional oblate figure. Latitudes on its maps are planetographic. */
   figure?: { meanRadiusKm: number; equatorialRadiusKm: number; polarRadiusKm: number }
 

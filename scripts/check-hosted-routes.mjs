@@ -117,6 +117,7 @@ for (const path of [
     ['color.jpg', 'optics.jpg', 'rings.png'].map((file) => `/static/textures/planets/saturn-2025/${level}/${file}`),
   ),
   '/static/textures/planets/saturn-ring-coverage.png',
+  ...['preview', 'medium', 'full'].map((level) => `/static/textures/planets/uranus-2022/${level}.png`),
   '/static/textures/planets/uranus-ring-coverage.png',
   ...['weather-small.png', 'optics-small.png', 'weather.png', 'optics.png'].map(
     (file) => `/static/textures/planets/venus/${file}`,
