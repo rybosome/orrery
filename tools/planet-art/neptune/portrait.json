@@ -1,0 +1,16 @@
+{
+  "id": "V89b / v01",
+  "epoch": "1989-08-14",
+  "storm_meridian_E": 90,
+  "samples_per_degree": 11,
+  "width": 8192,
+  "seed": 19890814,
+  "flow": 1.0,
+  "cirrus": 1.0,
+  "breakup": 1.0,
+  "jet_texture": 1.0,
+  "quiet_strength": 1.0,
+  "height_scale_km": 60,
+  "export_widths": [512, 2048, 4096],
+  "encoding": { "offset": 0.36, "deep_span": 0.68, "cloud_span": 2.5 }
+}

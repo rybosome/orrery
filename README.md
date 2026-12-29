@@ -34,6 +34,12 @@ Choose **Controls → Guides → Focus → Saturn**. Pause the clock and orbit t
 
 Choose **Controls → Guides → Focus → Uranus**. The initial view faces south. Set the clock to November 10, 2022 and refocus to see the pale northern haze. Two wisps sit close to its edge. [Observations and approved views](docs/planet-art/uranus/README.md) · [Rebuild the maps and Blender scene](tools/planet-art/uranus/README.md) · [Hubble OPAL and ring credits](CREDITS.md)
 
+### Neptune’s southern streamer
+
+![Neptune in Sol with a line of bright cloud curving under the Great Dark Spot](docs/planet-art/neptune/sol.png)
+
+Choose **Controls → Guides → Focus → Neptune**. Look for a broken white line along the Great Dark Spot. Turn to the opposite hemisphere to find a shorter streak above a faint southern oval. This portrait follows Voyager 2 observations from 14 August 1989. The same weather rotates with Neptune throughout the simulation. [Find the storm in Sol](docs/planet-art/neptune/README.md#repeat-the-portrait) · [Rebuild the maps and Blender scene](tools/planet-art/neptune/README.md) · [Voyager 2 and color credits](CREDITS.md)
+
 ### Comparing distances
 
 Open [Sol](https://orrery.ryboso.me/sol) and [TRAPPIST-1](https://orrery.ryboso.me/trappist-1) at the same window size. Earth and b share a 50° lens and a 30,000 km field across the shorter dimension at the planet’s center. Both stars and planets are at true size. The zoom slider uses the same logarithmic range in both systems.

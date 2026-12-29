@@ -35,6 +35,7 @@ const pagePath = body ? '/src/planet-preview/body.html' : '/src/planet-preview/i
 if (values.help) {
   console.log(`pnpm planet:preview --albedo FILE [--normal FILE] [--roughness-map FILE]
   [--normal-scale 0.25] [--roughness 0.9] [--phase 65] [--no-open | --capture DIR]
+pnpm planet:preview --body NEPTUNE [--level preview|medium|full] [--albedo FILE --optics FILE]
 pnpm planet:preview --body URANUS [--level preview|medium|full]
 pnpm planet:preview --body SATURN [--albedo FILE --optics FILE --beam FILE]
   [--layer atmosphere|reflection|transmission|through|ringShadow|planetShadow|indirect|direct|rings]

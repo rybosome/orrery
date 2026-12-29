@@ -23,6 +23,7 @@ it('keeps the real Jupiter frame and scale under the June 2019 weather', () => {
   expect(SOL_SCENE.bodies.filter((body) => body.style.appearance.giantClouds).map((body) => body.id)).toEqual([
     'JUPITER',
     'SATURN',
+    'NEPTUNE',
   ])
 })
 
