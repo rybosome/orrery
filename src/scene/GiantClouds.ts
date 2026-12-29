@@ -4,6 +4,8 @@ import type { CreateBodyMeshOptions, BodyMeshUpdate } from './BodyMesh.js'
 import { createBodyGeometry } from './bodyFigure.js'
 import { createGiantMaps, type GiantMaps } from './giantMaps.js'
 import radiance from './giantClouds.glsl?raw'
+import neptuneRadiance from './neptune.glsl?raw'
+import neptuneVertex from './neptuneVertex.glsl?raw'
 
 // Residual after integrating the cloud model over a distant disk. Fit to
 // Mayorga et al. (2016), table 2, RED/GRN/BL1. Anchor the three channels
@@ -50,6 +52,8 @@ export function giantLayerId(layer: GiantLayer) {
 /** Coupled radiance inputs and optional preview overrides for a cloudy body. */
 export interface GiantAppearance {
   maps: GiantMaps
+  /** Select independent photometry without changing the mesh, loader or rotation. */
+  profile?: 'neptune'
   /** Linear headroom after the hardware sRGB decode. */
   colorScale: number
   layer?: GiantLayer
@@ -79,10 +83,13 @@ export function createGiantClouds(options: CreateBodyMeshOptions, cloud: GiantAp
   }
   // Preserve the standard material interface used by the inspector and preview.
   // We replace the illumination loop entirely. No Lambert term or global fill.
-  material.customProgramCacheKey = () => 'orrery-giant-atmosphere-v1'
+  const neptune = cloud.profile === 'neptune'
+  material.customProgramCacheKey = () => (neptune ? 'orrery-neptune-v01' : 'orrery-giant-atmosphere-v1')
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms)
-    shader.vertexShader = `
+    shader.vertexShader = neptune
+      ? neptuneVertex
+      : `
       varying vec3 vN;
       varying vec3 vEye;
       varying vec2 vWeather;
@@ -96,11 +103,12 @@ export function createGiantClouds(options: CreateBodyMeshOptions, cloud: GiantAp
         gl_Position = projectionMatrix * mvPosition;
         #include <logdepthbuf_vertex>
       }`
-    shader.fragmentShader = radiance
+    shader.fragmentShader = neptune ? neptuneRadiance : radiance
   }
   const eye = new THREE.Vector3()
   const center = new THREE.Vector3()
   mesh.onBeforeRender = (_renderer, _scene, camera) => {
+    if (neptune) return
     eye.setFromMatrixPosition(camera.matrixWorld)
     center.setFromMatrixPosition(mesh.matrixWorld)
     const cosine = eye.sub(center).normalize().dot(uniforms.toSun.value)
