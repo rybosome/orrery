@@ -1,6 +1,6 @@
 # Making a planetary surface for Orrery
 
-[Uranus in northern spring](uranus/README.md) · [Saturn · Honey and pearl](saturn/README.md) · [Jupiter · a wake in motion](jupiter/README.md) · [Three Kepler-47 briefs](kepler-47.md) · [The Window](kepler-47b/README.md) · [The Bend](kepler-47d/README.md) · [The Broken Collar](kepler-47c/README.md) · [Seven TRAPPIST-1 briefs](trappist-1.md) · [How b was made](trappist-1b/README.md) · [How c was made](trappist-1c/README.md) · [How d was made](trappist-1d/README.md) · [How e was made](trappist-1e/README.md) · [How f was made](trappist-1f/README.md) · [Live material preview](../planet-preview.md)
+[Neptune · the southern streamer](neptune/README.md) · [Uranus in northern spring](uranus/README.md) · [Saturn · Honey and pearl](saturn/README.md) · [Jupiter · a wake in motion](jupiter/README.md) · [Three Kepler-47 briefs](kepler-47.md) · [The Window](kepler-47b/README.md) · [The Bend](kepler-47d/README.md) · [The Broken Collar](kepler-47c/README.md) · [Seven TRAPPIST-1 briefs](trappist-1.md) · [How b was made](trappist-1b/README.md) · [How c was made](trappist-1c/README.md) · [How d was made](trappist-1d/README.md) · [How e was made](trappist-1e/README.md) · [How f was made](trappist-1f/README.md) · [Live material preview](../planet-preview.md)
 
 ![The approved concept for b, the displaced Cycles globe and an Orrery material preview with the 4K export](trappist-1b/benchmark.jpg)
 

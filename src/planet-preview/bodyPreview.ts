@@ -100,11 +100,11 @@ function start(config: Config) {
         ...(ringedClouds ? saturnLayers : {}),
         deep: 'Deep cloud',
         upper: 'Upper cloud',
-        haze: 'Haze',
+        haze: giantClouds?.profile === 'neptune' ? 'Deep attenuation' : 'Haze',
         clear: 'No haze',
         intrinsic: 'Intrinsic color',
-        coverage: 'Coverage',
-        opticalDepth: 'Optical depth',
+        coverage: giantClouds?.profile === 'neptune' ? 'Cloud signal' : 'Coverage',
+        opticalDepth: giantClouds?.profile === 'neptune' ? 'Haze field' : 'Optical depth',
       }
     : { clear: 'Surface only' }
   if (wet) {

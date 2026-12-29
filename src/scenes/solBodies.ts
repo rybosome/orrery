@@ -1,13 +1,11 @@
 import type { SceneBodyDefinition } from './sceneDefinition.js'
 
 import { saturnClouds, saturnResearch } from './saturn.js'
+import { neptuneClouds, neptuneResearch } from './neptune.js'
 import { jupiterClouds, jupiterResearch } from './jupiter.js'
 import { uranusResearch } from './uranus.js'
 
 const DAY_SEC = 86_400
-
-// Approximate fill for legacy cloud maps. The full scattering material owns its light response.
-const giantTwilight = { nightAlbedo: 0.008, twilightBelowHorizon: 0.04, terminatorTwilight: 0.14 }
 
 function orbitGuide(periodDays: number, center = 'SUN'): NonNullable<SceneBodyDefinition['orbitGuide']> {
   const periodSec = periodDays * DAY_SEC
@@ -290,19 +288,14 @@ export const SOL_BODIES: readonly SceneBodyDefinition[] = [
     naifIds: { body: 899, barycenter: 8 },
     kind: 'planet',
     bodyFixedFrame: 'IAU_NEPTUNE',
+    research: neptuneResearch,
     daylightPhaseDeg: 40,
     style: {
       radiusKm: 24_622,
       appearance: {
         figure: { meanRadiusKm: 24_622, equatorialRadiusKm: 24_764, polarRadiusKm: 24_341 },
-        surface: {
-          color: '#4361ee',
-          ...giantTwilight,
-          texture: {
-            color: '#ffffff',
-            url: 'static/textures/planets/neptune.png',
-          },
-        },
+        surface: { color: '#92b5c5', highDetail: true },
+        giantClouds: neptuneClouds,
       },
       label: 'Neptune',
     },
