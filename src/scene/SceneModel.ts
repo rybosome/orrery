@@ -189,6 +189,8 @@ export function isAerosolAppearanceLayer(layer: BodyLayerStyle): layer is Aeroso
 /** Composite appearance style (surface + optional rings + optional layers). */
 export interface BodyAppearanceStyle {
   /** Opaque cloud boundary with its own upper deck and haze response. */
+  venus?: import('./giantMaps.js').GiantMaps
+  /** Giant-planet atmosphere and optional coupled ring material. */
   giantClouds?: import('./GiantClouds.js').GiantAppearance
   /** Optional oblate figure. Latitudes on its maps are planetographic. */
   figure?: { meanRadiusKm: number; equatorialRadiusKm: number; polarRadiusKm: number }

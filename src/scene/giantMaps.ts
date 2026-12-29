@@ -14,10 +14,13 @@ export type GiantTextures = {
 type Level = keyof GiantMaps
 type Group = { textures: GiantTextures; release: () => void }
 
-async function loadGroup(urls: GiantMapLevel): Promise<Group> {
+async function loadGroup(urls: GiantMapLevel, linearColor = false): Promise<Group> {
   // A failed sibling must not strand a successful handle, even when it resolves last.
   const loads = [
-    loadTextureCached(urls.color, { colorSpace: THREE.SRGBColorSpace, highDetail: true }),
+    loadTextureCached(urls.color, {
+      colorSpace: linearColor ? THREE.NoColorSpace : THREE.SRGBColorSpace,
+      highDetail: true,
+    }),
     loadTextureCached(urls.optics, { colorSpace: THREE.NoColorSpace, highDetail: true }),
   ]
   if (urls.wake) loads.push(loadTextureCached(urls.wake, { colorSpace: THREE.SRGBColorSpace, highDetail: true }))
@@ -82,6 +85,8 @@ async function loadGroup(urls: GiantMapLevel): Promise<Group> {
  */
 export function createGiantMaps(options: {
   maps: GiantMaps
+  /** Wide-range linear fields, such as the Venus cloud pair. */
+  linearColor?: boolean
   fullDiameterPx?: number
   install: (textures: GiantTextures, level: Level) => void
   deferUntil?: Promise<void>
@@ -123,7 +128,7 @@ export function createGiantMaps(options: {
     timer = setTimeout(async () => {
       pending = true
       try {
-        const group = await loadGroup(urls)
+        const group = await loadGroup(urls, options.linearColor)
         if (!relevant()) group.release()
         else show(group, next)
       } catch (error) {
@@ -141,12 +146,11 @@ export function createGiantMaps(options: {
 
   async function startup() {
     try {
-      return await loadGroup(maps.preview)
+      return await loadGroup(maps.preview, options.linearColor)
     } catch (error) {
-      if (!maps.preview.beam || disposed) throw error
-      // A transient failure cannot leave a focused planet without its rings
-      // for the rest of the session. Retry the complete startup group once.
-      return loadGroup(maps.preview)
+      if ((!maps.preview.beam && !options.linearColor) || disposed) throw error
+      // Retry the complete ring or linear cloud group once after a transient failure.
+      return loadGroup(maps.preview, options.linearColor)
     }
   }
   const ready = (async () => {

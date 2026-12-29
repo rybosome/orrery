@@ -35,6 +35,8 @@ const pagePath = body ? '/src/planet-preview/body.html' : '/src/planet-preview/i
 if (values.help) {
   console.log(`pnpm planet:preview --albedo FILE [--normal FILE] [--roughness-map FILE]
   [--normal-scale 0.25] [--roughness 0.9] [--phase 65] [--no-open | --capture DIR]
+pnpm planet:preview --body VENUS [--albedo WEATHER.png --optics OPTICS.png] [--level preview|full]
+  [--et 535760153.36768335] [--layer direct|indirect|transmission|ringShadow|haze|intrinsic]
 pnpm planet:preview --body SATURN [--albedo FILE --optics FILE --beam FILE]
   [--layer atmosphere|reflection|transmission|through|ringShadow|planetShadow|indirect|direct|rings]
 pnpm planet:preview --body JUPITER [--albedo FILE --optics FILE] [--wake FILE] [--color-scale 1.2]
@@ -104,6 +106,8 @@ async function main() {
     if (values.normal || values['roughness-map'] || values.roughness || values['normal-scale'])
       throw new Error('Surface overrides require the standalone --albedo preview')
     if (Boolean(values.albedo) !== Boolean(values.optics)) throw new Error('Supply both --albedo and --optics')
+    if (body === 'VENUS' && (level === 'medium' || values.wake || values['color-scale']))
+      throw new Error('Venus uses paired linear fields at preview or full resolution')
     if (body === 'E' && (values.optics || values.level || values['color-scale']))
       throw new Error('TRAPPIST-1 e uses the complete set of shipped surface and cloud maps')
     if (!values.albedo && body === 'JUPITER') {
@@ -141,7 +145,7 @@ async function main() {
     display: values.display ?? 'shipped',
     layer: values.layer ?? 'all',
     colorScale: numeric('color-scale', undefined, Infinity, Number.MIN_VALUE),
-    etSec: numeric('et', 0, Infinity, -Infinity),
+    etSec: numeric('et', body === 'VENUS' ? 535760153.36768335 : 0, Infinity, -Infinity),
     phase: numeric('phase', body ? 40 : 65, 180, body ? -180 : 0),
     roughness: numeric('roughness', 0.9, 1),
     normalScale: numeric('normal-scale', 0.25, Infinity),
