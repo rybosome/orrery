@@ -97,6 +97,17 @@ test('research follows the inspected body when focus changes', async ({ page }) 
   await expect(panel).toContainText('Imagined surface')
   await expect(panel).toContainText('The Comb')
   await expect(panel.getByRole('link', { name: /Transit times/ })).toHaveAttribute('href', /#L404-L433$/)
+  await focus.selectOption('h')
+  await inspect.click()
+  await expect(panel).toHaveAccessibleName('TRAPPIST-1 h')
+  await expect(panel).toContainText('14 crossings')
+  await expect(panel).toContainText('Imagined surface')
+  await expect(panel).toContainText('The Missing Rim')
+  await expect(panel.getByRole('link', { name: /Transit times/ })).toHaveAttribute('href', /#L434-L447$/)
+  await expect(panel.getByRole('link', { name: /Peacock et al/ })).toHaveAttribute(
+    'href',
+    'https://doi.org/10.3847/1538-3881/aeb943',
+  )
   await focus.selectOption('star')
   await inspect.click()
   await expect(panel).toHaveAccessibleName('TRAPPIST-1')

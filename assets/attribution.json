@@ -385,6 +385,20 @@
       "credit": "The Offset. Original procedural ice terrain, materials, pressure ridge geometry and renders for TRAPPIST-1 f.",
       "rights": "Orrery",
       "url": "https://github.com/rybosome/orrery/tree/main/tools/planet-art/trappist-1f"
+    },
+    {
+      "id": "missing-rim-concepts",
+      "creator": "Orrery",
+      "credit": "Original generated studies for The Missing Rim on TRAPPIST-1 h. The terrain and frost are imagined.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/orrery/blob/main/docs/planet-art/trappist-1h/README.md"
+    },
+    {
+      "id": "missing-rim-terrain",
+      "creator": "Orrery",
+      "credit": "The Missing Rim. Original procedural terrain, impact basins, frost, materials and renders for TRAPPIST-1 h.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/orrery/tree/main/tools/planet-art/trappist-1h"
     }
   ],
   "assets": [
@@ -2711,6 +2725,132 @@
       ],
       "description": "Venus v1 approved daylight focus.",
       "modifications": "Registered and filtered UV maps with interpreted color, cloud depth, illumination and haze."
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1h-albedo-4k.jpg",
+      "sha256": "f01fc2bec03bb196dd0109f8adc13b82f6b6942f404b29308d6895e9a95de68c",
+      "origin": "original",
+      "sources": [
+        "missing-rim-terrain"
+      ],
+      "description": "TRAPPIST-1 h unlit sRGB color (4096 × 2048)",
+      "generatedBy": "tools/planet-art/trappist-1h/rebuild.py"
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1h-normal-2k.jpg",
+      "sha256": "da1556ac3474dbcc16a84f66a227f8a6136152dba98ece34e9b5f0a4e83a0a6f",
+      "origin": "original",
+      "sources": [
+        "missing-rim-terrain"
+      ],
+      "description": "TRAPPIST-1 h linear tangent normals (2048 × 1024)",
+      "generatedBy": "tools/planet-art/trappist-1h/rebuild.py"
+    },
+    {
+      "path": "public/static/textures/planets/trappist-1h-roughness-2k.jpg",
+      "sha256": "4918b9d4ab07c179aaa91d72df562805d045ec9e6d0b92915000ecb041094489",
+      "origin": "original",
+      "sources": [
+        "missing-rim-terrain"
+      ],
+      "description": "TRAPPIST-1 h linear roughness (2048 × 1024)",
+      "generatedBy": "tools/planet-art/trappist-1h/rebuild.py"
+    },
+    {
+      "path": "docs/planet-art/trappist-1h/approved/M1d.png",
+      "sha256": "9d002bf47a6701a2ed63910c0dba5db3ba80c98c8b1df3024992e75720848735",
+      "origin": "original",
+      "sources": [
+        "missing-rim-concepts"
+      ],
+      "description": "The Missing Rim · whole disk study"
+    },
+    {
+      "path": "docs/planet-art/trappist-1h/approved/R2.png",
+      "sha256": "e2ee36cffd8eab3a55ce3e7888a470a352ed77c07240562c1f301640039786e9",
+      "origin": "original",
+      "sources": [
+        "missing-rim-concepts"
+      ],
+      "description": "The Missing Rim · western hollow study"
+    },
+    {
+      "path": "docs/planet-art/trappist-1h/approved/L3.png",
+      "sha256": "9e9b8ba933ae52b5fa260eb643a6b0c0e030f30aece3742e5a48e069b17e55de",
+      "origin": "original",
+      "sources": [
+        "missing-rim-concepts"
+      ],
+      "description": "The Missing Rim · grazing light study"
+    },
+    {
+      "path": "docs/planet-art/trappist-1h/benchmark.jpg",
+      "sha256": "27dd75b8d3c943c02d24c01c3dea990d7969e30d6a41cc1756b0ed116e95351a",
+      "origin": "derived",
+      "sources": [
+        "missing-rim-concepts",
+        "missing-rim-terrain"
+      ],
+      "description": "TRAPPIST-1 h global comparison",
+      "modifications": "Aligned M1d, the Cycles globe and the Orrery material at the same phase and disk diameter."
+    },
+    {
+      "path": "docs/planet-art/trappist-1h/hollows.jpg",
+      "sha256": "8e4d1859bb2247aaf9e2f4e9a290e4cf30d140bcd031f3d51d516eb79ee9b2b2",
+      "origin": "derived",
+      "sources": [
+        "missing-rim-concepts",
+        "missing-rim-terrain"
+      ],
+      "description": "TRAPPIST-1 h regional comparison",
+      "modifications": "Compared R2 with rendered views of the western hollow."
+    },
+    {
+      "path": "docs/planet-art/trappist-1h/spur.jpg",
+      "sha256": "fb4df78d9b5ff1484d5f5db1ba287dbf9b3b553d135af2c61b31ce6e52931929",
+      "origin": "derived",
+      "sources": [
+        "missing-rim-concepts",
+        "missing-rim-terrain"
+      ],
+      "description": "The Missing Rim under grazing light",
+      "modifications": "Placed L3 beside the local Cycles render of the fork in the frost."
+    },
+    {
+      "path": "docs/planet-art/trappist-1h/relight.jpg",
+      "sha256": "6a5f25b06c5eb6e1401b029fe55512b0903aa4b6e70b0512a034de42d7a4db2d",
+      "origin": "derived",
+      "sources": [
+        "missing-rim-terrain"
+      ],
+      "description": "The Missing Rim under changing light",
+      "modifications": "Compared Cycles views of the same terrain under different illumination."
+    },
+    {
+      "path": "docs/planet-art/trappist-1h/family.png",
+      "sha256": "01cc77b6c33c731e8468d66da94571fc0b006c27cd422e665a78754007c4e28c",
+      "origin": "derived",
+      "sources": [
+        "terrain",
+        "crossing-terrain",
+        "cleft-terrain",
+        "breakwater-planet",
+        "offset-terrain",
+        "comb-terrain",
+        "missing-rim-terrain"
+      ],
+      "description": "TRAPPIST-1 b through h at 52° phase",
+      "modifications": "Compared seven Cycles globes in color and grayscale at 150 pixels per disk."
+    },
+    {
+      "path": "docs/trappist-1h.png",
+      "sha256": "dcf43fec2a56933b7d4360504c1f5be541f87b85f0c7eae10ca3a9dd4898ad09",
+      "origin": "derived",
+      "sources": [
+        "missing-rim-terrain"
+      ],
+      "description": "Orrery screenshot of TRAPPIST-1 h",
+      "modifications": "Captured the focused planet in the TRAPPIST-1 scene."
     }
   ]
 }

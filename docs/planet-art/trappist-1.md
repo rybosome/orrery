@@ -1,10 +1,10 @@
 # Art direction for the seven TRAPPIST-1 planets
 
-**TRAPPIST-1 b, c, d, e, f and g have approved artwork.** The brief for h is a proposal for a concept study. This guide adapts [rybosome’s original planetary appearance plan](https://gist.github.com/rybosome/ff21be6b5b062e47592c7037686a154e). Use the [planet art workflow](README.md) to develop and review each world.
+**All seven TRAPPIST-1 planets have approved artwork.** This guide adapts [rybosome’s original planetary appearance plan](https://gist.github.com/rybosome/ff21be6b5b062e47592c7037686a154e). Use the [planet art workflow](README.md) to develop and review each world.
 
 ## One star, seven surfaces
 
-[Transit and timing observations](https://doi.org/10.3847/PSJ/abd022) constrain the planets’ sizes, masses and orbits. For b, the [JWST thermal phase curve](https://doi.org/10.1038/s41550-026-02806-9) favors exposed rock over most thick-atmosphere scenarios. The observations leave the geography and visible colors unresolved. The progression from bare rock through open water to ice is an artistic hypothesis. Each world can change independently as the evidence improves.
+[Transit and timing observations](https://doi.org/10.3847/PSJ/abd022) constrain the planets’ sizes, masses and orbits. For b, the [JWST thermal phase curve](https://doi.org/10.1038/s41550-026-02806-9) favors exposed rock over most thick-atmosphere scenarios. The observations leave the geography and visible colors unresolved. The distribution of bare rock, open water and ice is an artistic hypothesis. Each world can change independently as the evidence improves.
 
 Use a consistent spacecraft camera treatment. Compare equal-sized disks against black under the same light, with a nearly neutral white balance that leaves a little warmth from the red dwarf. Keep shadows, glints and the day–night boundary out of the albedo. Give each world a large pattern that survives at thumbnail size. At closer range, let smaller features explain how that pattern formed.
 
@@ -50,10 +50,12 @@ The **Glacial Giant** study became [The Comb](trappist-1g/README.md). Keep [C3b�
 
 In [the regional view](trappist-1g/approved/R1.png), follow the two streams as they meet beneath the hook. A faint line of debris fades downstream. In [low light](trappist-1g/approved/L1.png), look for broken shadows across smooth ice. The exposed rock must still carry the shape in full light. The landscape assumes enough water to bury low ridges while leaving the high divides bare. The amount of water on g is unknown.
 
-## Proposed directions
+### TRAPPIST-1 h — The Missing Rim
 
-**The Long Throw** remains unassigned. This alternative from c’s studies features a broad, asymmetric fan of impact debris. Consider how much of a planet’s surface would be visible before adopting it. For example, [observations of h](https://doi.org/10.3847/1538-3881/aeb943) still allow a nitrogen and methane atmosphere. Keep a hazy interpretation open alongside the exposed-rock study below.
+The **Distant Survivor** study became [The Missing Rim](trappist-1h/README.md). Preserve the uneven pair of northern ridges in [M1d](trappist-1h/approved/M1d.png). Let the eye complete the circle across the quiet floor. A younger impact took out the eastern wall. Keep the southern arc faint.
 
-### TRAPPIST-1 h — The Distant Survivor
+In [the western hollows](trappist-1h/approved/R2.png), break the silver into smaller pockets beneath a ragged bank. In [the low view](trappist-1h/approved/L3.png), a dark spur splits the frost into two unequal arms. We assume a clear view of the surface. [Webb’s observations of h](https://doi.org/10.3847/1538-3881/aeb943) also allow a hazy atmosphere.
 
-Return to dark rock with a quieter palette than b. Overlap subdued ancient basins until only short arcs survive. Gather small patches of pale frost in sheltered depressions, leaving most ridges bare. Keep the overall contrast low and allow deep local shadows under oblique light. This study assumes little atmospheric scattering. The frost composition, crater history and atmosphere remain open questions.
+## Other studies
+
+**The Long Throw** remains unassigned. We explored its asymmetric fan of impact debris on c and again on h. **The Veil** explored how a thinner patch of haze might reveal part of h’s surface while hiding the rest.

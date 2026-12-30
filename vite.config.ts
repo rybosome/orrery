@@ -39,7 +39,7 @@ function spiceAssets(): Plugin {
 function startupMap(source: string) {
   if (/\/kepler-47[bcd]-/.test(source))
     return mip(source, { width: 512, format: source.endsWith('-color.jpg') ? 'srgb' : ['opacity', 'linear', 'linear'] })
-  if (/\/trappist-1[efg]-/.test(source))
+  if (/\/trappist-1[efgh]-/.test(source))
     return mip(source, {
       width: 512,
       format: /-albedo(-4k)?\.jpg$/.test(source) ? 'srgb' : ['linear', 'linear', 'linear'],
@@ -53,8 +53,8 @@ function previewMaps(): Plugin {
     .filter((file) => {
       if (!/\.(jpg|png)$/.test(file)) return false
       if (/^kepler-47[bcd]-/.test(file)) return !file.endsWith('-crossing.png')
-      // The smaller material maps on f and g need the same 512-wide previews as their ice color.
-      if (/^trappist-1[fg]-/.test(file)) return true
+      // Keep the 512-wide material previews on f, g and h even below the size cutoff.
+      if (/^trappist-1[fgh]-/.test(file)) return true
       if (file.startsWith('trappist-1e-')) return !file.startsWith('trappist-1e-strait-')
       return statSync('public/' + folder + file).size > 500_000
     })
