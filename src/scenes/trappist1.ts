@@ -16,7 +16,13 @@ type Planet = keyof typeof periods
 
 // The source atlases center the approved view on 90°W. Move that meridian
 // into daylight in the synchronous body frame, with the star on the right.
-function rockySurface(planet: Planet, focusLongitudeDeg: number, color: string, normalScale: number, tint = '#ffffff') {
+function rockySurface(
+  planet: 'b' | 'c' | 'd',
+  focusLongitudeDeg: number,
+  color: string,
+  normalScale: number,
+  tint = '#ffffff',
+) {
   const focusLongitudeRad = MathUtils.degToRad(focusLongitudeDeg)
   const prefix = `static/textures/planets/trappist-1${planet}`
   const appearance: BodyAppearanceStyle = {
@@ -59,10 +65,8 @@ function glacialSurface(planet: 'f' | 'g', focusLongitudeDeg: number, color: str
 const starlight = { color: '#ffd0ad', intensity: 2.1 }
 const breakwaterRadiusKm = 5868
 
-const solid = (color: string): BodyAppearanceStyle => ({ surface: { color, roughness: 1 } })
-
 // Agol et al. (2021), Table 6, R [10^8 cm] converted directly to km.
-const planets: Record<Planet, { radiusKm: number; appearance: BodyAppearanceStyle; focusLongitudeRad?: number }> = {
+const planets: Record<Planet, { radiusKm: number; appearance: BodyAppearanceStyle; focusLongitudeRad: number }> = {
   b: { radiusKm: 7119, ...rockySurface('b', -53, '#795644', 1.7) }, // The Drowned Ring
   c: { radiusKm: 6995, ...rockySurface('c', -39, '#d3aa82', 1.75) }, // The Crossing
   d: { radiusKm: 5026, ...rockySurface('d', -46.124, '#566575', 1.6, '#c6e2ff') }, // The Cleft
@@ -84,7 +88,25 @@ const planets: Record<Planet, { radiusKm: number; appearance: BodyAppearanceStyl
   // The Offset starts with the star 0.145916° west, The Comb with it 1.089680° east.
   f: { radiusKm: 6664, ...glacialSurface('f', -52.145916, '#a4b5c8', '#badbff') },
   g: { radiusKm: 7204, ...glacialSurface('g', -50.91032, '#9cabb7', '#c6e5ff') },
-  h: { radiusKm: 4817, appearance: solid('#c6cdd6') },
+  // The Missing Rim uses physical east longitudes. The star starts 0.32373589° west.
+  h: {
+    radiusKm: 4817,
+    focusLongitudeRad: MathUtils.degToRad(-52.32373589),
+    appearance: {
+      surface: {
+        color: '#c6cdd6',
+        highDetail: true,
+        texture: { url: 'static/textures/planets/trappist-1h-albedo-4k.jpg', color: '#cee5ff' },
+        normalTexture: { url: 'static/textures/planets/trappist-1h-normal-2k.jpg' },
+        normalScale: 1.75,
+        roughnessTexture: { url: 'static/textures/planets/trappist-1h-roughness-2k.jpg' },
+        roughness: 1,
+        nightAlbedo: 0.04,
+        terminatorTwilight: 0.1,
+        twilightBelowHorizon: 0.015,
+      },
+    },
+  },
 }
 
 const [clockKernel, ...systemKernels] = pack.kernels

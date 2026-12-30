@@ -1,6 +1,6 @@
 # Making a planetary surface for Orrery
 
-[Venus · Into evening](venus/README.md) · [Neptune · the southern streamer](neptune/README.md) · [Uranus in northern spring](uranus/README.md) · [Saturn · Honey and pearl](saturn/README.md) · [Jupiter · a wake in motion](jupiter/README.md) · [Three Kepler-47 briefs](kepler-47.md) · [The Window](kepler-47b/README.md) · [The Bend](kepler-47d/README.md) · [The Broken Collar](kepler-47c/README.md) · [Seven TRAPPIST-1 briefs](trappist-1.md) · [How b was made](trappist-1b/README.md) · [How c was made](trappist-1c/README.md) · [How d was made](trappist-1d/README.md) · [How e was made](trappist-1e/README.md) · [How f was made](trappist-1f/README.md) · [How g was made](trappist-1g/README.md) · [Live material preview](../planet-preview.md)
+[Venus · Into evening](venus/README.md) · [Neptune · the southern streamer](neptune/README.md) · [Uranus in northern spring](uranus/README.md) · [Saturn · Honey and pearl](saturn/README.md) · [Jupiter · a wake in motion](jupiter/README.md) · [Three Kepler-47 briefs](kepler-47.md) · [The Window](kepler-47b/README.md) · [The Bend](kepler-47d/README.md) · [The Broken Collar](kepler-47c/README.md) · [Seven TRAPPIST-1 briefs](trappist-1.md) · [How b was made](trappist-1b/README.md) · [How c was made](trappist-1c/README.md) · [How d was made](trappist-1d/README.md) · [How e was made](trappist-1e/README.md) · [How f was made](trappist-1f/README.md) · [How g was made](trappist-1g/README.md) · [How h was made](trappist-1h/README.md) · [Live material preview](../planet-preview.md)
 
 ![The approved concept for b, the displaced Cycles globe and an Orrery material preview with the 4K export](trappist-1b/benchmark.jpg)
 
@@ -23,6 +23,10 @@ On f, follow the dark band up the step. A single pale crescent separates into tw
 On g, the hooked middle spur divides two glaciers. Follow the pale strip around its tip. The glaciers run side by side until the last ridge sinks beneath a short fan of blue ice.
 
 ![The Comb in the approved C3b illustration, a matched Cycles render and the Orrery material preview](trappist-1g/benchmark.jpg)
+
+On h, two short ridges and a faint southern arc mark the edge of an ancient basin. The missing part of the circle tells us where a younger impact struck. Zoom in on the silver flecks to the west to see where bare rock divides the frost.
+
+![The Missing Rim in the approved M1d illustration, a matched Cycles render and the Orrery material preview](trappist-1h/benchmark.jpg)
 
 ## 1. Gather evidence and agree on a benchmark
 

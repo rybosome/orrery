@@ -110,6 +110,16 @@ The eight global fields load as a single 512 × 256 preview group and refine tog
 | `normal-2k.jpg`           | 2048 × 1024 | Tangent normal in east, north and outward order |
 | `roughness-2k.png`        | 2048 × 1024 | Smoother ice and rougher mountain slopes        |
 
+## TRAPPIST-1 h · The Missing Rim
+
+[The Missing Rim](../../../../docs/planet-art/trappist-1h/README.md) shows an impact cutting through an older basin. Three groups of frost pockets lie under the western wall. The [generator](../../../../tools/planet-art/trappist-1h/README.md) uses physical east longitudes with north up. All three maps start with 512 × 256 previews. Filter color in linear light and treat the other two maps as linear data. The scene uses normal strength 1.75.
+
+| File after `trappist-1h-` | Size        | Contents                                        |
+| ------------------------- | ----------- | ----------------------------------------------- |
+| `albedo-4k.jpg`           | 4096 × 2048 | Unlit sRGB rock and frost                       |
+| `normal-2k.jpg`           | 2048 × 1024 | Tangent normal in east, north and outward order |
+| `roughness-2k.jpg`        | 2048 × 1024 | Smoother deposits and rougher exposed rock      |
+
 ## Per-file sources
 
 See the [generated image credits](../../../../CREDITS.md) for sources, rights policies and processing details. Follow the [registration guide](../../../../assets/README.md) when replacing a map.

@@ -12,6 +12,8 @@ For [TRAPPIST-1 f](planet-art/trappist-1f/README.md), [inspect the step](#inspec
 
 For [TRAPPIST-1 g](planet-art/trappist-1g/README.md), [follow the ice](#inspect-the-comb) around the hooked spur and check the dark divide under reversed light.
 
+For [TRAPPIST-1 h](planet-art/trappist-1h/README.md), [trace the broken rim](#inspect-the-missing-rim) across the dark plain and zoom in on the western frost pockets.
+
 ## Try it with Mars
 
 After `pnpm install`, run this from the repository root.
@@ -157,6 +159,33 @@ window.planetPreview.setView({
 For the [regional comparison](planet-art/trappist-1g/confluence.jpg), keep the camera in place. Resize the viewport to 1260 × 840 CSS pixels and add `fov: 6.74105732`, `offsetX: -551.214` and `offsetY: 509.814` to the view, replacing the original `fov`. Look for the pale strip beneath the tip and the last two groups of summits.
 
 Restore the square view with both offsets at zero. Set `sunLongitude` to `-50.91032` for full light, `-102.91032` to reverse the light or `30.08968` for grazing light. The hook should remain dark even when the shadows disappear. See [the camera settings](../tools/planet-art/trappist-1g/views.json) for the far side and [the viewer checks](../tools/planet-art/trappist-1g/viewer/README.md) for startup and close approach.
+
+### Inspect The Missing Rim
+
+```sh
+pnpm planet:preview --body h --phase 52
+```
+
+Use a square viewport. In the browser console, match the approved M1d globe.
+
+```js
+window.planetPreview.setView({
+  display: 'shipped',
+  longitude: -52.32373589,
+  latitude: 0,
+  distance: 4.3,
+  fov: 29.444768,
+  sunLongitude: -0.32373589,
+  sunLatitude: 0,
+  etSec: 560649668.682,
+  offsetX: 0,
+  offsetY: 0,
+})
+```
+
+For the [middle hollow](planet-art/trappist-1h/hollows.jpg), resize the viewport to 1536 × 1024 CSS pixels. Repeat the call with `fov: 1.82529660464`, `offsetX: -4842.36126316` and `offsetY: -43.07536842`. Look for a low ridge across the waist and the largest cluster of silver flecks below it on the left. The smallest pockets soften in the browser.
+
+Restore the square viewport and the original view above. Set `sunLongitude` to `-52.32373589` for full light, `28.67626411` for grazing light or `-104.32373589` to reverse the light. The two northern outcrops should stay separate. For cast shadows, use the [Cycles models](../tools/planet-art/trappist-1h/README.md) with the [same cameras](../tools/planet-art/trappist-1h/blend/views.json).
 
 ### Inspect Jupiter
 

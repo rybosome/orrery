@@ -18,6 +18,7 @@ for (const [planet, radius] of [
   ['e', 0.01679],
   ['f', 0.01907],
   ['g', 0.02061],
+  ['h', 0.01378],
 ] as const) {
   test(`TRAPPIST-1 opens on b, restores a shared view of ${planet} and can return to b`, async ({ page }) => {
     // The two navigations, preset switches and several live frames of e run on SwiftShader.
@@ -28,11 +29,12 @@ for (const [planet, radius] of [
     page.on('response', (response) => {
       if (response.ok() || response.status() === 304) loaded.add(new URL(response.url()).pathname)
     })
-    const expectSurfaces = async (initialFocus: 'b' | 'c' | 'd' | 'e' | 'f' | 'g') => {
+    const expectSurfaces = async (initialFocus: 'b' | 'c' | 'd' | 'e' | 'f' | 'g' | 'h') => {
       const paths: string[] = []
-      for (const id of ['b', 'c', 'd', 'f', 'g']) {
-        const detail = id === 'f' || id === 'g' ? '2k' : '4k'
-        for (const channel of ['albedo-4k.jpg', `normal-${detail}.jpg`, `roughness-${detail}.png`]) {
+      for (const id of ['b', 'c', 'd', 'f', 'g', 'h']) {
+        const detail = ['b', 'c', 'd'].includes(id) ? '4k' : '2k'
+        const roughness = id === 'h' ? 'roughness-2k.jpg' : `roughness-${detail}.png`
+        for (const channel of ['albedo-4k.jpg', `normal-${detail}.jpg`, roughness]) {
           const file = `trappist-1${id}-${channel}`
           if (initialFocus === id) paths.push(`/static/mips/${file}.png`)
           paths.push(`/static/textures/planets/${file}`)
@@ -109,7 +111,7 @@ for (const [planet, radius] of [
   })
 }
 
-for (const id of ['e', 'f', 'g']) {
+for (const id of ['e', 'f', 'g', 'h']) {
   test(`TRAPPIST-1 ${id} keeps its illuminated hemisphere when focus moves to the host`, async ({ page }) => {
     await page.goto('/trappist-1?e2e=1')
     await page.waitForFunction(() => window.__tspice_viewer__rendered_scene)
@@ -118,7 +120,8 @@ for (const id of ['e', 'f', 'g']) {
       if (!probe) throw new Error('Missing lighting probe')
       return [await probe(bodyId, bodyId), await probe(bodyId, 'star')]
     }, id)
-    expect(planet.lit - planet.dark).toBeGreaterThan(25)
+    // The probe reads linear 8-bit color. Dark rock on h spans about 15 levels here.
+    expect(planet.lit - planet.dark).toBeGreaterThan(id === 'h' ? 10 : 25)
     expect(Math.abs(planet.lit - star.lit)).toBeLessThanOrEqual(3)
     expect(Math.abs(planet.dark - star.dark)).toBeLessThanOrEqual(3)
   })

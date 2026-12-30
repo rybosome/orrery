@@ -117,14 +117,17 @@ export const trappistResearch = {
       'We call this branching mountain divide The Comb. Follow two glaciers around the hooked spur. They meet and spread into a fan beside the last peaks of a ridge buried in ice.',
   },
   h: {
-    artworkLabel: 'Illustrative color',
+    artworkLabel: 'Imagined surface',
     observations:
-      'The star dims a little each time planet h passes in front of it. Astronomers timed 14 of these crossings for the study we use.',
-    observationSources: [orbits, { ...timings, url: `${timings.url}#L434-L447` }],
+      'Our orbit study includes 14 crossings of planet h in front of its star. Webb watched two later crossings. Patches on the star affected the first measurement. The second showed no clear signs of an atmosphere.',
+    observationSources: [
+      { ...timings, url: `${timings.url}#L434-L447` },
+      { label: 'Peacock et al. (2026)', url: 'https://doi.org/10.3847/1538-3881/aeb943' },
+    ],
     assumptions:
-      'We use those timings to calculate where the planet travels between crossings. We assume it turns once per orbit, keeping roughly the same side toward the star.',
-    modelSources: [rotation, notes],
+      'We use the crossing times to trace the orbit. We assume roughly the same side faces the star throughout the year. We chose a clear sky, though the measurements also allow a hazy atmosphere of nitrogen and methane.',
+    modelSources: [orbits, rotation, notes],
     interpretation:
-      'We gave the outermost planet a pale gray surface. Its brightness here is an artistic choice. The transit times cannot tell us whether ice covers the ground.',
+      'We call this broken circle The Missing Rim. In our imagined history, a younger impact cut away the eastern wall. Look across the dark plain to the west. The pale flecks are frost in deep hollows.',
   },
 } satisfies Record<string, BodyResearch>
