@@ -130,7 +130,7 @@
 }
 .guideBody .guideIntro {
   margin: 6px 0 15px;
-  max-width: 83ch;
+  max-width: 100ch;
 }
 .systemSurvey .guideCaption,
 .systemSurvey figcaption,
@@ -182,13 +182,13 @@
   font-weight: 600;
   white-space: nowrap;
 }
-.timingChoices {
+.surveyChoices {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   margin-top: 12px;
   gap: 3px;
 }
-.timingChoices button {
+.surveyChoices button {
   font: 12px var(--font-mono);
   min-height: 32px;
   padding: 4px 0;
@@ -196,7 +196,7 @@
   border: 1px solid var(--rule);
   color: var(--muted);
 }
-.timingChoices button[aria-pressed='true'] {
+.surveyChoices button[aria-pressed='true'] {
   border-color: var(--phosphor-fg);
   background: var(--phosphor-fg);
   color: #031008;
@@ -242,7 +242,7 @@
     transition: width 180ms ease-out;
   }
 }
-.systemSurvey .transits,
+.observedFigures,
 .systemSurvey .modelFigure,
 .worldsLineup {
   border-block: 1px solid var(--rule);
@@ -250,15 +250,51 @@
   margin-bottom: 16px;
   flex: 1 0 auto;
 }
-.systemSurvey .transits {
+.observedFigures {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(304px, 1fr);
+  margin-bottom: 0;
+}
+.observedFigures figure {
   padding: 14px 18px;
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  min-width: 0;
+}
+.observedFigures figure + figure {
+  border-left: 1px solid var(--rule);
+  background-color: #04100a;
+}
+.observedFigures figcaption {
+  margin-bottom: 8px;
+}
+.durations {
+  justify-content: space-between;
+  gap: 10px;
+}
+.durations > div {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 9px;
+  font: 13px var(--font-mono);
+  color: var(--copy);
+}
+.durations strong {
+  color: var(--phosphor-bright);
+  font-weight: normal;
+}
+.durations .timingTrack {
+  grid-column: 1/-1;
+}
+.systemSurvey .durations p {
+  font-size: 12px;
+  color: var(--muted);
 }
 .transitRow {
-  flex: 1 0 28px;
+  flex: 1 0 26px;
   display: grid;
+  min-height: 0;
+  grid-template-rows: minmax(0, 1fr);
   align-items: center;
   grid-template-columns: 24px 1fr 40px;
   gap: 10px;
@@ -267,26 +303,33 @@
 .transitRow svg {
   display: block;
   overflow: visible;
+  /* Fill the row without the SVG's default height setting the chart size. */
+  height: 0;
+  min-height: 100%;
 }
 .transitRow span {
   color: var(--copy);
   text-align: right;
 }
 .timingDates {
-  margin: 0 50px 0 34px;
+  margin: 8px 50px 0 34px;
   display: flex;
   justify-content: space-between;
 }
+.transits + .transits .timingDates span {
+  flex: 1;
+  text-align: center;
+}
 .modelFigure {
   display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px 24px;
+  grid-template-columns: minmax(0, 0.8fr) minmax(352px, 1.2fr);
+  gap: 8px 24px;
   align-items: center;
   padding: 12px 24px;
 }
 .modelFigure svg {
   width: 100%;
-  height: 256px;
+  height: 244px;
   font: 12px var(--font-mono);
 }
 .modelFigure text {
@@ -302,7 +345,7 @@
   font: 13px var(--font-mono);
 }
 .modelFigure :is(td, th) {
-  padding: 7px 0;
+  padding: 6px 0;
   border-bottom: 1px solid var(--rule);
 }
 .modelFigure tr :first-child {
@@ -314,13 +357,35 @@
   color: var(--muted);
   font-size: 12px;
 }
+.modelFigure tbody td:last-child {
+  color: var(--phosphor-bright);
+}
+.systemSurvey .modelDetails p {
+  font-size: 13px;
+  margin-top: 10px;
+  max-width: 65ch;
+}
 .modelFigure figcaption {
   grid-column: 1/-1;
+}
+.lineupIntro {
+  display: flex;
+  gap: 20px;
+  justify-content: space-between;
+  align-items: center;
+}
+.lineupIntro .surveyChoices {
+  margin: 0 0 10px;
+  flex: none;
+  grid-template-columns: repeat(2, minmax(118px, 1fr));
+}
+.lineupIntro .surveyChoices button {
+  padding-inline: 10px;
 }
 .worldsLineup {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 14px 0 0;
+  margin: 0;
   gap: 2px;
   align-content: center;
   padding-block: 14px;
@@ -466,6 +531,28 @@
   }
 }
 @media (max-width: 720px) {
+  .guideHead [role='tablist'] {
+    min-width: 0;
+  }
+  .observedFigures {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .observedFigures figure + figure {
+    border-top: 1px solid var(--rule);
+    border-left: none;
+  }
+  .observedFigures figure {
+    padding: 9px 10px;
+  }
+  .observedFigures .transitRow {
+    flex-basis: 22px;
+  }
+  .lineupIntro {
+    display: block;
+  }
+  .lineupIntro .guideIntro {
+    margin-bottom: 9px;
+  }
   .guideOverview {
     grid-template-columns: 1fr;
     gap: 20px;
@@ -473,7 +560,7 @@
   .timingCheck li {
     min-height: 35px;
   }
-  .timingChoices button {
+  .surveyChoices button {
     min-height: 40px;
   }
   .overviewNotes section {
@@ -518,6 +605,7 @@
     font-size: 12px;
     padding: 5px 8px;
     min-height: 38px;
+    min-width: 0;
     white-space: nowrap;
   }
   .guideBody .fieldGuide {
@@ -609,19 +697,25 @@
     gap: 3px;
     max-width: none;
   }
-  .systemSurvey .transits {
-    padding: 13px 8px;
-  }
   .transitRow {
     grid-template-columns: 12px 1fr 24px;
     gap: 7px;
     font-size: 12px;
   }
   .timingDates {
-    margin: 0 31px 0 19px;
+    margin: 5px 31px 0 19px;
   }
   .modelFigure {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .modelFigure :is(table, thead th) {
+    font-size: 11px;
+  }
+  .modelFigure th {
+    padding-inline: 2px;
+  }
+  .modelFigure td {
+    white-space: nowrap;
   }
 }
 @media (max-width: 380px) {

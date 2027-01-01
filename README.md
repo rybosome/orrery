@@ -24,7 +24,7 @@ Read **Observations** for what astronomers measured, **Reconstruction** for how 
 
 ![The TRAPPIST-1 survey showing how many modeled transits fell within one minute of the measured times](docs/system-survey.png)
 
-**Observed** shows measured transits, **Modeled** explains the orbits and **Imagined** compares planet portraits at their relative sizes. Choose a portrait to open its **Field guide** entry with sources and artwork notes.
+**Observed** pairs the full transit record with a close-up of one sequence. **Modeled** shows how gravity shifts transit times in TRAPPIST-1 and why crossings vary in length in Kepler-47. In **Imagined**, compare the planets at their relative sizes or choose **Equal size** to inspect the details. Select a portrait to open its **Field guide** entry with sources and artwork notes.
 
 When inspecting a planet in either system or the star in TRAPPIST-1, choose **+ → Field guide** to open its entry directly. In Sol, the inspector shows data only. Find imagery dates and credits in **Help → Sources & credits**.
 

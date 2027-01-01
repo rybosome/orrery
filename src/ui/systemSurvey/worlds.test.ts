@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest'
 import { getSceneDefinition } from '../../scenes/sceneCatalog.js'
-import { systems } from './worlds.js'
+import { keplerSequence, october2017, systems } from './worlds.js'
 
 it.each(['trappist-1', 'kepler-47'] as const)('covers the planets of %s in orbital order', (id) => {
   const { worlds, overview } = systems[id]
@@ -37,6 +37,32 @@ it('grounds the starlight comparison in the relative sizes of the nearly circula
   // Relative orbital radii scale as P^(2/3) and incident flux as 1/r².
   const yearRatio = worlds.at(-1)!.periodDays / worlds[0].periodDays
   expect(Math.round(yearRatio ** (4 / 3))).toBe(29)
+})
+
+it('finds all seven planets and the close pair of midpoints in the five-day view', () => {
+  const { worlds } = systems['trappist-1']
+  const days = worlds.map(({ timings }) =>
+    timings
+      .filter((t) => t >= october2017.start && t < october2017.end)
+      .map((t) => 9 + (5 * (t - october2017.start)) / (october2017.end - october2017.start)),
+  )
+  expect(days.map((row) => row.length)).toEqual([4, 2, 1, 1, 1, 1, 1])
+  const [b, , d] = days
+  expect(Math.floor(b[2])).toBe(12)
+  expect((d[0] - b[2]) * 1440).toBeCloseTo(9.06, 2)
+  expect(worlds[0].modelComparison).toBe('4.6 min')
+  expect(worlds[4].modelComparison).toBe('60.5 min')
+})
+
+it('keeps measured Kepler durations and their uncertainties distinct from the modeled range', () => {
+  const { worlds } = systems['kepler-47']
+  expect(keplerSequence.map((event) => event.position)).toEqual(worlds[0].timings.slice(2, 5))
+  expect(keplerSequence.map(({ date, hours, error }) => [date, hours, error])).toEqual([
+    ['8 Oct 2009', 2.94, 0.69],
+    ['25 Nov 2009', 10.83, 2.66],
+    ['12 Jan 2010', 3.47, 0.66],
+  ])
+  expect(worlds.map((world) => world.modelComparison)).toEqual(['3.2–10.4 h', '0.9–4.2 h', '4.3–6.2 h'])
 })
 
 it('omits nine Kepler-47 transits without measurements and uses fitted periods', () => {

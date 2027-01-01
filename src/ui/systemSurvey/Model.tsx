@@ -19,12 +19,12 @@ const snapshots = { 'trappist-1': project(trappist), 'kepler-47': project(kepler
 
 /** One orbital-plane projection paired with the physical dimensions of each world. */
 export function Model({ scene }: { scene: keyof typeof systems }) {
-  const { modelTitle, modeled, worlds } = systems[scene]
+  const { modelTitle, modeled, modelColumn, modelCaption, worlds } = systems[scene]
   const starCount = snapshots[scene].length - worlds.length
   return (
     <>
       <h3>{modelTitle}</h3>
-      <p className="compareIntro">{modeled}</p>
+      <p className="guideIntro">{modeled}</p>
       <figure className="modelFigure">
         <svg
           viewBox="-120 -120 240 240"
@@ -42,6 +42,11 @@ export function Model({ scene }: { scene: keyof typeof systems }) {
                 r={i < starCount ? 4 : 3}
                 fill={i < starCount ? 'var(--phosphor-bright)' : 'currentColor'}
               />
+              {i < starCount && starCount > 1 && (
+                <text x={x} y={y + (i === 0 ? -9 : 17)} textAnchor="middle" fill="var(--phosphor-bright)">
+                  {name}
+                </text>
+              )}
               {i >= starCount && (
                 <text x={x + (x > 0 ? 6 : -6)} y={y + 4} textAnchor={x > 0 ? 'start' : 'end'} fill="currentColor">
                   {name}
@@ -50,26 +55,31 @@ export function Model({ scene }: { scene: keyof typeof systems }) {
             </g>
           ))}
         </svg>
-        <table>
-          <thead>
-            <tr>
-              <th>Planet</th>
-              <th>Orbit (days)</th>
-              <th>Radius (km)</th>
-            </tr>
-          </thead>
-          <tbody>
-            {worlds.map((world) => (
-              <tr key={world.id}>
-                <th scope="row">{world.letter}</th>
-                <td>{world.periodDays.toFixed(2)}</td>
-                <td>{Math.round(world.radiusKm).toLocaleString('en-US')}</td>
+        <div className="modelDetails">
+          <table>
+            <thead>
+              <tr>
+                <th>Planet</th>
+                <th>Orbit (days)</th>
+                <th>Radius (km)</th>
+                <th>{modelColumn}</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody>
+              {worlds.map((world) => (
+                <tr key={world.id}>
+                  <th scope="row">{world.letter}</th>
+                  <td>{world.periodDays.toFixed(2)}</td>
+                  <td>{Math.round(world.radiusKm).toLocaleString('en-US')}</td>
+                  <td>{world.modelComparison}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+          <p>{modelCaption}</p>
+        </div>
         <figcaption>
-          View from above. Rings mark distances from the center of mass at one instant. Dots are enlarged.
+          View from above. Rings show distances from the center of mass at one instant. Dots are enlarged.
         </figcaption>
       </figure>
     </>

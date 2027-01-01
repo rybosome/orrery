@@ -1,6 +1,8 @@
 import { readFileSync } from 'node:fs'
 import { spiceClients } from '@rybosome/tspice'
 import { expect, it } from 'vitest'
+import binary from '../../../custom-kernels/kepler-47/model/model.json'
+import keplerPack from '../../../custom-kernels/kepler-47/pack.json'
 import model from '../../../custom-kernels/trappist-1/model/model.json'
 import pack from '../../../custom-kernels/trappist-1/pack.json'
 import measured from '../../../custom-kernels/trappist-1/research/raw/agol-2021/T1_timings_20191203.txt?raw'
@@ -50,6 +52,38 @@ it('reproduces the TRAPPIST-1 timing windows from the released orbits', async ()
       ;(gaps[body.modelBody] ??= []).push(Math.abs(at - observed))
     }
     expect(Math.round(checkWindows('trappist-1', gaps))).toBe(25)
+  } finally {
+    await dispose()
+  }
+})
+
+it('shows Kepler-47 b overtaking star A only in the middle of the three featured transits', async () => {
+  const { spice, dispose } = await spiceClients.toSync({ backend: 'wasm' })
+  const { j2000_jd, offset_jd, seconds_per_day } = binary.time
+  try {
+    for (const path of keplerPack.kernels) {
+      spice.kit.loadKernel({ path, bytes: new Uint8Array(readFileSync('public/static/kernels/' + path)) })
+    }
+    // In the Orosz frame, X runs along the stars’ apparent path and +Z points toward us.
+    function acrossSky(id: string, time: number) {
+      const target = keplerPack.bodies.find((body) => body.modelBody === id)!.name
+      const state = (at: number) =>
+        spice.kit.getState({ target, observer: keplerPack.barycenter.name, frame: keplerPack.frame.name, at })
+      return state(time + state(time).position[2] / binary.units.c_km_s).velocity[0]
+    }
+    const crossings = kepler
+      .trim()
+      .split(/\r?\n/)
+      .map((line) => line.split(','))
+      .filter(([body, cycle]) => body === 'b' && ['4', '5', '6'].includes(cycle))
+    const sameDirection = crossings.map(([, , day]) => {
+      const at = (Number(day) + offset_jd - j2000_jd) * seconds_per_day
+      const star = acrossSky('A', at)
+      const planet = acrossSky('b', at)
+      expect(Math.abs(planet)).toBeGreaterThan(Math.abs(star))
+      return star * planet > 0
+    })
+    expect(sameDirection).toEqual([false, true, false])
   } finally {
     await dispose()
   }

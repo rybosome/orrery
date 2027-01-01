@@ -1,6 +1,7 @@
 import { useEffect, useId, useLayoutEffect, useRef, useState, type KeyboardEvent } from 'react'
 import { ResearchPanel, Sources } from '../ResearchPanel.js'
-import { project, systems, type SurveySystem, type World } from './worlds.js'
+import { project, systems, type World } from './worlds.js'
+import { Observed } from './Observed.js'
 import { Model } from './Model.js'
 import './systemSurvey.css'
 
@@ -48,7 +49,7 @@ function Overview({ scene }: Pick<SurveyRequest, 'scene'>) {
           </strong>
           , the model placed the midpoint within <strong>{interval}</strong> of the measured time.
         </p>
-        <div className="timingChoices" role="group" aria-label="Timing window">
+        <div className="surveyChoices" role="group" aria-label="Timing window">
           {check.windows.map(({ seconds }, i) => (
             <button type="button" key={seconds} aria-pressed={selected === i} onClick={() => setSelected(i)}>
               {seconds < 60 ? seconds + ' sec' : seconds / 60 + ' min'}
@@ -78,45 +79,26 @@ function Overview({ scene }: Pick<SurveyRequest, 'scene'>) {
   )
 }
 
-function Observed({ system }: { system: SurveySystem }) {
-  return (
-    <>
-      <h3>{system.observationsTitle}</h3>
-      <p className="guideIntro">{system.observed}</p>
-      <figure className="transits">
-        <figcaption>Each mark is a measured transit. Counts are at right.</figcaption>
-        {system.worlds.map(({ letter, timings }) => (
-          <div className="transitRow" key={letter}>
-            <strong>{letter}</strong>
-            <svg width="100%" height="18" aria-hidden="true">
-              <line x2="100%" y1="9" y2="9" stroke="var(--rule)" />
-              {timings.map((time) => {
-                const x = time * 100 + '%'
-                return <line key={time} className="transitMark" x1={x} x2={x} y1="1" y2="17" stroke="currentColor" />
-              })}
-            </svg>
-            <span>
-              {timings.length}
-              <span className="sr-only"> measured transits</span>
-            </span>
-          </div>
-        ))}
-        <div className="timingDates">
-          <span>{system.timingStart}</span>
-          <span>{system.timingEnd}</span>
-        </div>
-      </figure>
-      <Sources links={system.overview.observations.sources} />
-    </>
-  )
-}
-
 function Imagined({ scene, read }: { scene: SurveyRequest['scene']; read: (id: string) => void }) {
-  const { name, worlds } = systems[scene]
+  const { name, worlds, imaginedTitle, imagined } = systems[scene]
+  const [equalSize, setEqualSize] = useState(false)
   const max = Math.max(...worlds.map((w) => w.radiusKm))
   return (
     <>
-      <h3>{scene === 'trappist-1' ? 'Seven imagined landscapes' : 'Three imagined skies'}</h3>
+      <div className="lineupIntro">
+        <div>
+          <h3>{imaginedTitle}</h3>
+          <p className="guideIntro">{imagined}</p>
+        </div>
+        <div className="surveyChoices" role="group" aria-label="Portrait scale">
+          <button type="button" aria-pressed={!equalSize} onClick={() => setEqualSize(false)}>
+            Relative size
+          </button>
+          <button type="button" aria-pressed={equalSize} onClick={() => setEqualSize(true)}>
+            Equal size
+          </button>
+        </div>
+      </div>
       <div className="worldsLineup">
         {worlds.map((world) => (
           <button
@@ -127,7 +109,11 @@ function Imagined({ scene, read }: { scene: SurveyRequest['scene']; read: (id: s
             onClick={() => read(world.id)}
           >
             <span className="worldPortrait">
-              <img src={portrait(scene, world)} alt="" style={{ width: (100 * world.radiusKm) / max + '%' }} />
+              <img
+                src={portrait(scene, world)}
+                alt=""
+                style={{ width: equalSize ? '100%' : (100 * world.radiusKm) / max + '%' }}
+              />
             </span>
             <span className="worldLetter">{world.letter}</span>
             <span className="worldText" id={'summary-' + world.id}>
@@ -137,9 +123,7 @@ function Imagined({ scene, read }: { scene: SurveyRequest['scene']; read: (id: s
           </button>
         ))}
       </div>
-      <p className="guideCaption">
-        Relative sizes, from the innermost planet out. Select a world to open its field guide.
-      </p>
+      <p className="guideCaption">From the innermost planet out. Select a world to open its field guide.</p>
       <Sources links={[{ label: 'Art studies', url: `${project}/docs/planet-art/${scene}.md` }]} />
     </>
   )
@@ -317,11 +301,11 @@ export default function SystemSurvey({ scene, from, body, onClose }: SurveyReque
         tabIndex={tab === 'Field guide' ? undefined : 0}
       >
         {tab === 'Overview' && <Overview scene={scene} />}
-        {tab === 'Observed' && <Observed system={system} />}
+        {tab === 'Observed' && <Observed scene={scene} />}
         {tab === 'Modeled' && (
           <>
             <Model scene={scene} />
-            <Sources links={system.overview.reconstruction.sources} />
+            <Sources links={system.modelSources} />
           </>
         )}
         {tab === 'Imagined' && (
