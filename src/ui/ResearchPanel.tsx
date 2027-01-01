@@ -1,6 +1,7 @@
 import type { BodyResearch, ResearchSource } from '../scenes/sceneDefinition.js'
 
-function Sources({ links }: { links: readonly ResearchSource[] }) {
+/** Citation links shared by the system survey and imagery credits. */
+export function Sources({ links }: { links: readonly ResearchSource[] }) {
   return (
     <div className="researchLinks">
       {links.map(({ url, label }) => (
@@ -14,11 +15,11 @@ function Sources({ links }: { links: readonly ResearchSource[] }) {
 }
 
 /** Keep the three levels of evidence together so a reader can compare them. */
-export function ResearchPanel({ research }: { research: BodyResearch }) {
+export function ResearchPanel({ research, artSource }: { research: BodyResearch; artSource?: ResearchSource }) {
   return (
     <div className="researchPanel">
       <section>
-        <h3>Observations</h3>
+        <h3>Observed</h3>
         <p>{research.observations}</p>
         <Sources links={research.observationSources} />
       </section>
@@ -28,8 +29,9 @@ export function ResearchPanel({ research }: { research: BodyResearch }) {
         <Sources links={research.modelSources} />
       </section>
       <section className="researchInterpretation">
-        <h3>Speculative interpretation</h3>
+        <h3>Imagined</h3>
         <p>{research.interpretation}</p>
+        {artSource && <Sources links={[artSource]} />}
       </section>
     </div>
   )

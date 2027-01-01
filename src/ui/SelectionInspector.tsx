@@ -1,12 +1,13 @@
-import { Fragment, useEffect, useId, useMemo, useState } from 'react'
+import { Fragment, useEffect, useMemo, useState } from 'react'
 import type { SpiceAsync } from '@rybosome/tspice'
 import type { BodyRef, FrameId } from '../spice/types.js'
 import type { SceneBodyDefinition } from '../scenes/sceneDefinition.js'
 import { getNaifExtras, type NaifExtras } from '../data/naifExtras.js'
 import { useTimeStoreSelector, type TimeStore } from '../time/timeStore.js'
-import { ResearchPanel } from './ResearchPanel.js'
+import { GuideIcon } from './GuideIcon.js'
 
 interface SelectionInspectorProps {
+  onGuide?: () => void
   timeStore: TimeStore
   selectedBody: string
   focusBody: string
@@ -173,11 +174,7 @@ export function SelectionInspector(props: SelectionInspectorProps) {
   const { selectedBody, bodiesById } = props
   const body = bodiesById.get(selectedBody)
   const bodyLabel = body?.style.label ?? selectedBody
-  const research = body?.research
   const [showAdvanced, setShowAdvanced] = useState(false)
-  const [showResearch, setShowResearch] = useState(false)
-  const reading = research && showResearch
-  const panelId = useId()
   const label = showAdvanced ? 'Show basic info' : 'Show advanced info'
   const dataToggle = (
     <button
@@ -194,7 +191,7 @@ export function SelectionInspector(props: SelectionInspectorProps) {
 
   return (
     <aside
-      className={`selectionInspector${research ? ' selectionInspectorWithResearch' : ''}`}
+      className="selectionInspector"
       aria-label={bodyLabel}
       onKeyDown={(event) => {
         // Leave activation and scrolling keys to the inspector instead of the camera.
@@ -204,37 +201,19 @@ export function SelectionInspector(props: SelectionInspectorProps) {
       <div className="selectionInspectorHeader">
         <div>
           <span className="selectionInspectorTitle">{bodyLabel}</span>
-          {research && <div className="selectionArtworkLabel">{research.artworkLabel}</div>}
-        </div>
-        {research ? (
-          <button
-            type="button"
-            className="btn researchToggle"
-            aria-expanded={showResearch}
-            aria-controls={panelId}
-            onClick={() => setShowResearch((open) => !open)}
-          >
-            Research &amp; art <span aria-hidden="true">{showResearch ? '−' : '+'}</span>
-          </button>
-        ) : (
-          dataToggle
-        )}
-      </div>
-      {research && (
-        <div id={panelId} hidden={!reading} className="selectionInspectorScroll" key={selectedBody} tabIndex={0}>
-          {reading && <ResearchPanel research={research} />}
-        </div>
-      )}
-      {!reading && (
-        <>
-          {research && (
-            <div className="selectionModelHeader">
-              Model data
-              {dataToggle}
-            </div>
+          {props.onGuide && (
+            <div className="selectionArtworkLabel">{body?.research?.artworkLabel ?? 'Imagined clouds'}</div>
           )}
-          <ModelData key={selectedBody} {...props} showAdvanced={showAdvanced} />
-        </>
+        </div>
+        {dataToggle}
+      </div>
+      <ModelData key={selectedBody} {...props} showAdvanced={showAdvanced} />
+      {showAdvanced && props.onGuide && (
+        <button type="button" className="selectionGuide" onClick={props.onGuide} aria-haspopup="dialog">
+          <GuideIcon />
+          Field guide <span>{bodyLabel}</span>
+          <span aria-hidden="true">›</span>
+        </button>
       )}
     </aside>
   )

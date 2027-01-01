@@ -39,11 +39,12 @@
 .skyMarker:focus:not(:focus-visible) {
   box-shadow: none;
 }
-.skyMarker:not(:is(:hover, :focus-visible)) .labelBox,
-.skyMarker[aria-expanded='true'] .labelBox {
+.skyMarker:not(.split) svg,
+.skyMarker:not(.split):not(:is(:hover, :focus-visible)) .labelBox,
+.skyMarker:not(.split)[aria-expanded='true'] .labelBox {
   display: none;
 }
-.skyMarker:where([aria-expanded='false']):where(:hover, :focus-visible):after {
+.skyMarker:where(:not(.split)[aria-expanded='false']):where(:hover, :focus-visible):after {
   content: '';
   position: absolute;
   top: 18px;
@@ -80,6 +81,40 @@
 }
 .skyMarker:is(:hover, :focus-visible) .labelBox {
   border-color: var(--phosphor-bright);
+}
+/* For close directions, keep the true positions visible and label both hit areas. */
+.skyMarker.split svg {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: visible;
+  pointer-events: none;
+  fill: var(--phosphor-bright);
+}
+.skyMarker.split line {
+  stroke: var(--phosphor-dim);
+}
+.skyMarker.split:after {
+  content: '';
+  position: absolute;
+  inset: -8px;
+  transform: none;
+}
+.skyMarker.split .labelBox {
+  inset: 26px auto auto 50%;
+  transform: translateX(-50%);
+  padding: 3px 6px;
+  font-size: 11px;
+  line-height: 14px;
+  background: #040e0ae6;
+}
+.skyMarker.split[aria-expanded='true'] .labelBox {
+  color: var(--phosphor-bright);
+  border-color: currentColor;
+}
+.skyDestination:has(.chartCallout.below) .skyMarker.split .labelBox {
+  top: auto;
+  bottom: 26px;
 }
 .chartCallout {
   container: callout / size;
@@ -139,19 +174,96 @@
 .chartCallout .panel > .btn:hover {
   background: var(--active-bg);
 }
-.chartShortDistance {
-  display: none;
+.chartCallout .systemStop {
+  width: min(260px, calc(100% - 62px));
+  background: #040e0afa;
+  padding: 11px 14px;
 }
-@container callout (max-height: 345px) and (max-width: 680px) {
-  .chartShortDistance {
-    display: block;
-    font: 11px var(--font-mono);
+.systemStop .chartCalloutHead {
+  gap: 12px;
+  font: 600 14px var(--font-ui);
+}
+.systemStop .chartShortDistance {
+  display: block;
+  margin-right: auto;
+  color: #69c493;
+  font: 12px var(--font-mono);
+}
+.systemStop .chartCalloutHead button {
+  border-color: transparent;
+  color: #8ddca3;
+}
+.systemStop .systemDescription {
+  font-size: 13px;
+  margin: 4px 0 10px;
+}
+.surveyActions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+}
+.surveyActions :is(button, a) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-height: 34px;
+  font: 500 12px var(--font-ui);
+  text-decoration: none;
+}
+.surveyActions button {
+  color: #8fe8b3;
+  background: none;
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+}
+.surveyActions button:is(:hover, :focus-visible) {
+  color: var(--phosphor-bright);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+.surveyActions a {
+  background: #10351f;
+  padding: 4px 12px;
+}
+.surveyActions a:only-child {
+  width: 100%;
+  justify-content: space-between;
+}
+.surveyActions a:hover {
+  background: #1a492e;
+}
+.surveyActions button:only-child {
+  width: 100%;
+  justify-content: flex-start;
+  border-top: 1px solid #1e543b;
+}
+@container callout (max-width: 310px) {
+  .systemStop .chartCalloutHead {
+    gap: 6px;
+    font-size: 12px;
   }
-  .chartCalloutHead:has(.chartShortDistance) + .chartDistance {
+  .systemStop .chartCalloutHead strong {
+    white-space: nowrap;
+  }
+  .systemStop .chartShortDistance {
+    font-size: 10px;
+  }
+  .surveyActions {
+    gap: 4px;
+  }
+  .surveyActions :is(button, a) {
+    font-size: 11px;
+    gap: 3px;
+    white-space: nowrap;
+  }
+  .surveyActions a {
+    padding-inline: 6px;
+  }
+  .surveyActions svg {
     display: none;
-  }
-  .chartCallout .panel > .btn {
-    margin-top: 3px;
   }
 }
 /* A short, narrow chart has no room beside the pair. Keep the marker
@@ -179,48 +291,20 @@
     padding-block: 4px;
   }
 }
-/* Fit the action above the marker on a landscape phone. */
-@container callout (min-width: 350px) and (max-width: 680px) and (max-height: 255px) {
-  .chartCallout .panel:has(> a) {
-    display: flex;
-    flex-direction: row-reverse;
-    gap: 8px;
-    width: 276px;
-    padding: 5px;
+/* Keep both actions above the marker on a landscape phone. */
+@container callout (min-width: 350px) and (max-width: 680px) and (max-height: 345px) {
+  .chartCallout .systemStop {
+    padding: 3px 9px;
   }
-  .chartCalloutHead:has(.chartShortDistance) strong {
-    display: none;
+  .surveyActions :is(a, button) {
+    min-height: 30px;
   }
   .chartShortDistance {
     white-space: nowrap;
-  }
-  .chartCallout .panel > a.btn {
-    min-height: 28px;
-    padding: 3px 5px;
-    margin: 0;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
   }
-}
-
-.skyChoices {
-  display: grid;
-  gap: 7px;
-  margin-top: 8px;
-}
-.skyChoices a.btn {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 8px;
-  min-height: 40px;
-  color: #ffbc78;
-  font-size: 12px;
-}
-.skyChoices span {
-  color: var(--phosphor-dim);
-  font-size: 11px;
 }

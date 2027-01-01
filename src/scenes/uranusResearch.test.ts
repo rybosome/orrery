@@ -2,7 +2,7 @@ import { assert, expect, it } from 'vitest'
 
 import { resolveSceneRoute } from './sceneRoute.js'
 
-it('links the Sol inspector to the fixed northern portrait and the changing rings', () => {
+it('links the Sol credits to the fixed northern portrait and the changing rings', () => {
   const route = resolveSceneRoute('/sol', '/')
   assert(route.kind === 'scene')
   const research = route.scene.bodies.find((body) => body.id === 'URANUS')?.research

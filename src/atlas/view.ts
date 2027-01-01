@@ -12,6 +12,23 @@ export function clamp(n: number, a: number, b: number) {
   return Math.min(b, Math.max(a, n))
 }
 
+export type SkyMarker = Point & { source?: Point }
+
+/** Only displaced controls need a leader back to the projected direction. */
+export function layoutSkyMarkers(points: (Point | null)[], width: number, height: number): (SkyMarker | null)[] {
+  const [a, b] = points
+  if (!a || !b || Math.hypot(a.x - b.x, a.y - b.y) >= 48) return points
+
+  // Place the names side by side and leave the space above and below for the card.
+  const offset = a.x <= b.x ? 40 : -40
+  const x = clamp((a.x + b.x) / 2, 88, width - 88)
+  const y = clamp((a.y + b.y) / 2, 40, height - 40)
+  return [
+    { x: x - offset, y, source: a },
+    { x: x + offset, y, source: b },
+  ]
+}
+
 /** A continuous fade, with zero slope at either endpoint. */
 export function fade(a: number, b: number, n: number) {
   const t = clamp((n - a) / (b - a), 0, 1)

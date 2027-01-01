@@ -68,9 +68,14 @@ run(async ({ p, open, close, tab, visit, select, snapshot, shot, settle, focus, 
     const panel = p.getByRole('complementary', { name: 'Venus' })
     await panel.waitFor()
     await panel.getByRole('button', { name: 'Show advanced info' }).click()
-    await panel.getByRole('button', { name: 'Research & art' }).click()
-    await panel.getByText(/Akatsuki ultraviolet/).waitFor()
+    assert.equal(await panel.getByRole('button', { name: /Research & art|Field guide/ }).count(), 0)
+    await p.getByRole('button', { name: 'Orrery help' }).click()
+    const help = p.getByRole('dialog', { name: 'Orrery Help' })
+    await help.getByText('Sources & credits', { exact: true }).click()
+    await help.getByText('Venus · Into evening').click()
+    await help.getByText(/Akatsuki ultraviolet/).waitFor()
     save('inspection/research.png', await p.screenshot())
+    await help.getByRole('button', { name: 'Close help' }).click()
     await visit(
       encode({ ...tilted.doc, guides: { ...tilted.doc.guides, labelsEnabled: true, labelOcclusionEnabled: true } }),
     )

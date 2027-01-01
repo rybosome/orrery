@@ -44,7 +44,7 @@ The 512-pixel startup pair transfers 143,351 bytes. The 2,048 and 4,096 pairs ad
 
 ## Repeat the portrait
 
-In Sol, select **Controls → Guides → Focus → Neptune**. At the initial epoch the main storm is largely hidden. At 40° daylight phase on 1 January 2000 UTC, look near 15:42 for the storm, 17:55 for the sunlit limb and 23:41 for the reverse. Open **Inspect → Research & art** for sources and assumptions.
+In Sol, select **Controls → Guides → Focus → Neptune**. At the initial epoch the main storm is largely hidden. At 40° daylight phase on 1 January 2000 UTC, look near 15:42 for the storm, 17:55 for the sunlit limb and 23:41 for the reverse. Open **Help → Sources & credits → Neptune** for sources and assumptions.
 
 For a fixed comparison, run `pnpm planet:preview --body NEPTUNE --level full`. Open the [body preview](../../planet-preview.md#repeat-a-camera) with `?view=review` on an 884 × 884 canvas and enter this in the browser console.
 

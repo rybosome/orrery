@@ -38,12 +38,17 @@ test('Sol streams the Saturn triplet on focus and restores the same season and c
   await ready()
   await page.getByRole('button', { name: 'Inspect', exact: true }).click()
   const panel = page.getByRole('complementary', { name: 'Saturn' })
-  await panel.getByRole('button', { name: 'Research & art' }).click()
-  await expect(panel).toContainText('August 2025')
-  await expect(panel.getByRole('link', { name: /UVIS/ })).toHaveAttribute(
+  await expect(panel).toContainText('Distance from Sun')
+  await expect(panel).not.toContainText('August 2025')
+  await page.getByRole('button', { name: 'Orrery help' }).click()
+  const help = page.getByRole('dialog', { name: 'Orrery Help' })
+  await help.getByText('Sources & credits', { exact: true }).click()
+  await help.getByText('Saturn · August 2025 weather').click()
+  await expect(help.getByRole('link', { name: /UVIS/ })).toHaveAttribute(
     'href',
     'https://pds-rings.seti.org/cassini/uvis/',
   )
+  await help.getByRole('button', { name: 'Close help' }).click()
   await tab('TIME')
   await page.getByTitle('Step forward 60s').click()
   const { link, doc } = await snapshot()

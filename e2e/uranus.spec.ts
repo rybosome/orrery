@@ -68,17 +68,22 @@ test('Sol streams Uranus weather and restores the pale north cap above a bluer d
   await expect(page.getByRole('combobox', { name: 'Focus' })).toHaveValue('URANUS')
   await page.getByRole('button', { name: 'Inspect', exact: true }).click()
   const panel = page.getByRole('complementary', { name: 'Uranus' })
-  await panel.getByRole('button', { name: 'Research & art' }).click()
-  await expect(panel).toContainText('November 2022')
-  await expect(panel).toContainText('Epsilon')
-  await expect(panel.getByRole('link', { name: /French et al/ })).toHaveAttribute(
+  await expect(panel).toContainText('Distance from Sun')
+  await expect(panel).not.toContainText('November 2022')
+  await page.getByRole('button', { name: 'Orrery help' }).click()
+  const help = page.getByRole('dialog', { name: 'Orrery Help' })
+  await help.getByText('Sources & credits', { exact: true }).click()
+  await help.getByText('Uranus · November 2022 weather').click()
+  await expect(help.getByText(/The Epsilon ring widens/)).toBeVisible()
+  await expect(help.getByRole('link', { name: /French et al/ })).toHaveAttribute(
     'href',
     'https://arxiv.org/abs/2401.04634',
   )
-  await expect(panel.getByRole('link', { name: /Hubble OPAL/ })).toHaveAttribute(
+  await expect(help.getByRole('link', { name: /Hubble OPAL/ })).toHaveAttribute(
     'href',
     'https://doi.org/10.17909/T9G593',
   )
+  await help.getByRole('button', { name: 'Close help' }).click()
   expect(errors).toEqual([])
 })
 

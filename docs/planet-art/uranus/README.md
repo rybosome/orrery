@@ -4,7 +4,7 @@
 
 ![The pale northern haze and Epsilon in the November Sol view](rings/nov.png)
 
-In Sol, choose **Controls → Guides → Focus → Uranus**. The starting view faces the quieter southern hemisphere. Follow Epsilon from the dark sky on the left across the brighter Milky Way. Set the clock to 10 November 2022 around 11:10 UTC and refocus to see the sunlit north. Open **Inspect → Research & art** for the observations and assumptions. [The browser test](../../../e2e/uranus.spec.ts) restores the northern camera directly.
+In Sol, choose **Controls → Guides → Focus → Uranus**. The starting view faces the quieter southern hemisphere. Follow Epsilon from the dark sky on the left across the brighter Milky Way. Set the clock to 10 November 2022 around 11:10 UTC and refocus to see the sunlit north. Open **Help → Sources & credits → Uranus** for the observations and assumptions. [The browser test](../../../e2e/uranus.spec.ts) restores the northern camera directly.
 
 ## What to look for
 

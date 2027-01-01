@@ -24,7 +24,7 @@ For a scene that needs its own SPICE data, see [Custom SPICE kernels](../custom-
 
 ## Appearance and alignment
 
-For bodies with research notes, add `research` to the scene body definition. The inspector shows `artworkLabel` beside the name even when the notes are closed. Describe what telescopes measured in `observations`, the choices that connect those measurements to the scene in `assumptions`, and the invented details in `interpretation`. Link the measurements and model choices to their respective sources. See the [TRAPPIST-1 examples](../src/scenes/trappist1Research.ts).
+For bodies with research notes, add `research` to the scene body definition. In Sol, `artworkLabel` identifies the entry under **Help → Sources & credits**. For bodies with a field guide, the inspector shows the label beneath the name. Describe what telescopes measured in `observations`, the choices that connect those measurements to the scene in `assumptions`, and the invented details in `interpretation`. Link the measurements and model choices to their respective sources. See the [TRAPPIST-1 examples](../src/scenes/trappist1Research.ts).
 
 Set each body’s surface color and optional textures, roughness, and atmosphere. Maps use a right-handed body-local frame with north at +Z. A positive `textureLongitudeOffsetRad` rotates the surface texture geometry around body-local +Z before the SPICE body-frame orientation is applied. Frame axes continue to show the SPICE orientation. Cloud maps inherit the same fixed alignment by default, and a drift rate of zero keeps authored cloud landmarks fixed.
 
