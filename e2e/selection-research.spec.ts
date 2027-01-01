@@ -1,6 +1,8 @@
 import { expect, test, type Page } from '@playwright/test'
 
-test.use({ viewport: { width: 1100, height: 700 } })
+// These checks use CSS layout and accessible names. Keep the desktop viewport
+// but give the software renderer fewer pixels to redraw behind the survey.
+test.use({ viewport: { width: 1100, height: 700 }, deviceScaleFactor: 0.5 })
 
 async function selectArrival(page: Page, system: 'TRAPPIST-1' | 'Kepler-47' = 'TRAPPIST-1') {
   await page.goto('/' + system.toLowerCase())
@@ -57,7 +59,7 @@ test('the expanded inspector opens the field guide at the selected world and res
 test('field guide follows inspection and comparing other planets leaves focus and selection alone', async ({
   page,
 }) => {
-  test.setTimeout(process.env.CI ? 180_000 : 90_000)
+  test.setTimeout(process.env.CI ? 240_000 : 90_000)
   const { controls, panel, expand, read, dialog, guide, entry, close } = await selectArrival(page)
   await controls.click()
   await page.getByRole('tab', { name: 'GUIDES', exact: true }).click()
@@ -106,7 +108,39 @@ test('field guide follows inspection and comparing other planets leaves focus an
   await dialog.getByRole('tab', { name: 'Overview' }).press('End')
   await expect(entry).toContainText('The Breakwater')
 
-  // Read each world's own sources without loading its scene textures or moving the camera.
+  await dialog.getByRole('tab', { name: 'Imagined' }).click()
+  await dialog.getByRole('button', { name: 'Read about TRAPPIST-1 c', exact: true }).click()
+  await expect(guide).toHaveAttribute('aria-selected', 'true')
+  await expect(entry).toContainText('The Crossing')
+  await expect(entry).toContainText('Venus')
+  await expect(entry).toContainText('thin, cloudless layer of carbon dioxide')
+  await expect(entry.getByRole('link', { name: /Zieba/ })).toHaveAttribute(
+    'href',
+    'https://doi.org/10.1038/s41586-023-06232-z',
+  )
+  await close.click()
+  await expect(focus).toHaveValue('e')
+  await expect(panel).toHaveAccessibleName('TRAPPIST-1 e')
+
+  await focus.selectOption('star')
+  await inspect.click()
+  await expect(panel).toHaveAccessibleName('TRAPPIST-1')
+  await read.click()
+  await expect(entry).toContainText('205 km')
+  await expect(entry.getByRole('link', { name: /Opening positions/ })).toHaveAttribute(
+    'href',
+    /epoch-checkpoints\.csv#L18$/,
+  )
+  await close.click()
+  await inspect.click()
+  await expect(panel).toHaveCount(0)
+})
+
+test('TRAPPIST-1 portraits open the corresponding field guide entries and sources', async ({ page }) => {
+  test.setTimeout(process.env.CI ? 150_000 : 60_000)
+  const { panel, expand, read, dialog, guide, entry, close } = await selectArrival(page)
+  await expand.click()
+  await read.click()
   async function readWorld(id: string, feature: string) {
     await dialog.getByRole('tab', { name: 'Imagined' }).click()
     await dialog.getByRole('button', { name: 'Read about TRAPPIST-1 ' + id, exact: true }).click()
@@ -114,13 +148,6 @@ test('field guide follows inspection and comparing other planets leaves focus an
     await expect(entry).toContainText(feature)
   }
 
-  await readWorld('c', 'The Crossing')
-  await expect(entry).toContainText('Venus')
-  await expect(entry).toContainText('thin, cloudless layer of carbon dioxide')
-  await expect(entry.getByRole('link', { name: /Zieba/ })).toHaveAttribute(
-    'href',
-    'https://doi.org/10.1038/s41586-023-06232-z',
-  )
   await readWorld('d', 'The Cleft')
   await expect(entry.getByRole('link', { name: /Piaulet-Ghorayeb/ })).toHaveAttribute(
     'href',
@@ -145,24 +172,11 @@ test('field guide follows inspection and comparing other planets leaves focus an
     'https://doi.org/10.3847/1538-3881/aeb943',
   )
   await close.click()
-  await expect(focus).toHaveValue('e')
-  await expect(panel).toHaveAccessibleName('TRAPPIST-1 e')
-
-  await focus.selectOption('star')
-  await inspect.click()
-  await expect(panel).toHaveAccessibleName('TRAPPIST-1')
-  await read.click()
-  await expect(entry).toContainText('205 km')
-  await expect(entry.getByRole('link', { name: /Opening positions/ })).toHaveAttribute(
-    'href',
-    /epoch-checkpoints\.csv#L18$/,
-  )
-  await close.click()
-  await inspect.click()
-  await expect(panel).toHaveCount(0)
+  await expect(panel).toHaveAccessibleName('TRAPPIST-1 b')
 })
 
 test('the Kepler-47 guide compares the three planets in orbital order', async ({ page }) => {
+  test.setTimeout(process.env.CI ? 120_000 : 60_000)
   const { panel, expand, read, dialog, guide, entry, close } = await selectArrival(page, 'Kepler-47')
   await expect(panel).toContainText('Imagined')
   await expand.click()

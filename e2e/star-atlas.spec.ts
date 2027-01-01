@@ -67,7 +67,9 @@ async function midpointInk(canvas: Locator) {
 }
 
 test('the sky and atlas offer the same trip, with the destination reversed on arrival', async ({ page }) => {
-  test.setTimeout(165_000)
+  // Both round trips keep the full-resolution map for pixel checks and
+  // render three scenes on software WebGL. Only extend the overall CI budget.
+  test.setTimeout(process.env.CI ? 300_000 : 165_000)
   await page.setViewportSize({ width: 1024, height: 710 })
   const layers: string[] = []
   page.on('request', (r) => {
@@ -191,7 +193,7 @@ test('the sky and atlas offer the same trip, with the destination reversed on ar
 })
 
 test('Kepler-47 gives both close sky directions independent cards matching the atlas', async ({ page }) => {
-  test.setTimeout(240_000)
+  test.setTimeout(process.env.CI ? 300_000 : 240_000)
   await page.emulateMedia({ reducedMotion: 'reduce' })
   await page.setViewportSize({ width: 1024, height: 710 })
   const toKepler = page.getByRole('link', { name: 'Travel to Kepler-47 b' })
