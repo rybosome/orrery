@@ -1,6 +1,6 @@
 # What we know about TRAPPIST-1
 
-[Open TRAPPIST-1 in Orrery](https://orrery.ryboso.me/trappist-1). Select a planet or the star and choose **Research & art**. The numbers in **Model data** describe our reconstruction at the time on the playback clock.
+[Open TRAPPIST-1 in Orrery](https://orrery.ryboso.me/trappist-1). Select a planet or the star and choose **+ → Field guide**. The numbers in the inspector describe our reconstruction at the time on the playback clock.
 
 ## What did telescopes see?
 

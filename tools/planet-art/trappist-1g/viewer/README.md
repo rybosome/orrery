@@ -22,7 +22,7 @@ Compare `matched.png` with C3b. The star is 52° to the right of the observer. I
 
 ## Verify the scene and share link
 
-[scene.mjs](scene.mjs) checks the built files and reproduces each startup map from its source. It serves `dist` on loopback, selects g in **Guides → Focus** and opens the system guide’s saved view in a new browser context. It compares the camera, time and disk pixels and checks **Research & art**. The observer starts at 50.91032° W. The surface tint is `#c6e5ff` and normal scale is 2.
+[scene.mjs](scene.mjs) checks the built files and reproduces each startup map from its source. It serves `dist` on loopback, selects g in **Guides → Focus** and opens the system guide’s saved view in a new browser context. It compares the camera, time and disk pixels and checks the **Field guide** entry. The observer starts at 50.91032° W. The surface tint is `#c6e5ff` and normal scale is 2.
 
 The script holds back all three full maps for the first draw, releases color alone and checks that all three channels finish fading in. It also exercises playback, system scale, a 2 GB device-memory hint, a failed full normal request, disabled postprocessing and three closer approaches. Inspect the PNGs and `scene.json`. Append `quick` for just the focus, playback, system, inspector and staged restoration tests. To run on an accessible HTTPS deployment of the same build, set `ORRERY_PREVIEW` to its origin. The browser starts without login cookies.
 

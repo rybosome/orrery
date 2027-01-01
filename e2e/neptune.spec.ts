@@ -41,12 +41,17 @@ test('Sol streams the Neptune pair on focus and restores the same weather and ca
   await ready()
   await page.getByRole('button', { name: 'Inspect', exact: true }).click()
   const panel = page.getByRole('complementary', { name: 'Neptune' })
-  await panel.getByRole('button', { name: 'Research & art' }).click()
-  await expect(panel).toContainText('14 August 1989')
-  await expect(panel.getByRole('link', { name: /Voyager 2 ISS/ })).toHaveAttribute(
+  await expect(panel).toContainText('Distance from Sun')
+  await expect(panel).not.toContainText('14 August 1989')
+  await page.getByRole('button', { name: 'Orrery help' }).click()
+  const help = page.getByRole('dialog', { name: 'Orrery Help' })
+  await help.getByText('Sources & credits', { exact: true }).click()
+  await help.getByText('Neptune · 14 August 1989 weather').click()
+  await expect(help.getByRole('link', { name: /Voyager 2 ISS/ })).toHaveAttribute(
     'href',
     'https://pds-rings.seti.org/voyager/iss/calib_images.html',
   )
+  await help.getByRole('button', { name: 'Close help' }).click()
   await tab('TIME')
   await page.getByTitle('Step forward 60s').click()
   const { link, doc } = await snapshot()

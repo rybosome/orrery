@@ -3,9 +3,45 @@ import { gunzipSync } from 'node:zlib'
 import { Object3D, PerspectiveCamera } from 'three'
 import { describe, expect, it } from 'vitest'
 import { galacticNorth, projectDestination, kepler, route, sun, trappist, systems } from './systems'
-import { centerDistance, galaxy, nearby, overview, pan, step, wheelZoom, zoom } from './view'
+import { centerDistance, galaxy, layoutSkyMarkers, nearby, overview, pan, step, wheelZoom, zoom } from './view'
 
 describe('sky directions', () => {
+  it('leaves clear and occulted directions alone', () => {
+    const a = { x: 100, y: 50 }
+    const b = { x: 100, y: 130 }
+    for (const points of [
+      [a, b],
+      [null, b],
+      [a, null],
+      [null, null],
+    ]) {
+      expect(layoutSkyMarkers(points, 320, 640)).toBe(points)
+    }
+  })
+
+  it('separates coincident directions even at corners, preserving the original projections', () => {
+    for (const origin of [
+      { x: 0, y: 0 },
+      { x: 320, y: 640 },
+    ]) {
+      const [left, right] = layoutSkyMarkers([origin, origin], 320, 640)
+      expect(right!.x - left!.x).toBeGreaterThanOrEqual(44)
+      expect(left!.x).toBeGreaterThanOrEqual(44)
+      expect(right!.x).toBeLessThanOrEqual(320 - 44)
+      expect(left!.y).toBeGreaterThanOrEqual(36)
+      expect(left!.y).toBeLessThanOrEqual(640 - 36)
+    }
+    const points = [
+      { x: 163, y: 302 },
+      { x: 157, y: 298 },
+    ]
+    expect(layoutSkyMarkers(points, 320, 640)).toEqual([
+      { x: 200, y: 300, source: points[0] },
+      { x: 120, y: 300, source: points[1] },
+    ])
+    expect(points[0]).toEqual({ x: 163, y: 302 })
+  })
+
   it.each(systems.flatMap((home) => systems.filter((t) => t !== home).map((target) => ({ home, target }))))(
     'projects $home.name to $target.name and honors foreground bodies',
     ({ home, target }) => {

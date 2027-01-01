@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react'
-import { Callout } from './Callout'
+import { Callout, type OpenSurvey } from './Callout'
 import { mountChart } from './controller'
 import type { Guide } from './draw'
 import type { System, Target, Point } from './systems'
@@ -32,16 +32,18 @@ export default function StarAtlas({
   home,
   guide,
   setGuide,
-  helpOpen,
+  modalOpen,
   onHelp,
   onClose,
+  onSystemSurvey,
 }: {
   home: System
   guide: Guide
   setGuide: (guide: Guide) => void
-  helpOpen: boolean
+  modalOpen: boolean
   onHelp: () => void
   onClose: () => void
+  onSystemSurvey: OpenSurvey
 }) {
   const [expanded, expand] = useState(false)
   const [showGuide, setShowGuide] = useState(false)
@@ -91,7 +93,7 @@ export default function StarAtlas({
     canvas.current?.focus({ preventScroll: true })
   }
   useEffect(() => {
-    if (helpOpen) return
+    if (modalOpen) return
     const key = (e: KeyboardEvent) => {
       if (e.altKey || e.metaKey || e.ctrlKey || e.defaultPrevented) return
       if (e.target instanceof HTMLSelectElement && e.key.startsWith('Arrow')) return
@@ -144,7 +146,7 @@ export default function StarAtlas({
     }
     document.addEventListener('keydown', key)
     return () => document.removeEventListener('keydown', key)
-  }, [helpOpen, onHelp, onClose, selection, expanded, guide, setGuide, zoom])
+  }, [modalOpen, onHelp, onClose, selection, expanded, guide, setGuide, zoom])
   return (
     <div className={`atlasMap ${expanded ? 'atlasExpanded' : ''}`}>
       <div className="atlasTools">
@@ -274,6 +276,7 @@ export default function StarAtlas({
           anchor={anchor}
           onClose={deselect}
           onCenter={() => chart.current?.center(selection)}
+          onSystemSurvey={onSystemSurvey}
         />
       )}
       {message && (

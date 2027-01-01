@@ -9,12 +9,24 @@ Orrery is an interactive 3D planetary-system viewer that runs real [SPICE](https
 ## Scenes
 
 - **Sol (`/sol`)** — The Sun, eight planets, and Earth's Moon from 1950 to 2050 UTC, computed from unmodified NASA NAIF generic kernels.
-- **TRAPPIST-1 (`/trappist-1`)** — The nearby ultra-cool dwarf star and its seven rocky exoplanets from 2015 to 2019 UTC, driven by a custom eight-body SPICE kernel pack fit to transit-timing observations (Agol et al. 2021). Select a body and choose **Research & art** to explore the telescope measurements, orbital and spin assumptions, and artistic interpretations such as _The Drowned Ring_ on b, _The Crossing_ on c, [_The Cleft_](docs/planet-art/trappist-1d/README.md) on d, [_The Breakwater_](docs/planet-art/trappist-1e/README.md) on e, [_The Offset_](docs/planet-art/trappist-1f/README.md) on f, [_The Comb_](docs/planet-art/trappist-1g/README.md) on g and [_The Missing Rim_](docs/planet-art/trappist-1h/README.md) on h. See [What we know about TRAPPIST-1](custom-kernels/trappist-1/README.md).
+- **TRAPPIST-1 (`/trappist-1`)** — The nearby ultra-cool dwarf star and its seven rocky exoplanets from 2015 to 2019 UTC, driven by a custom eight-body SPICE kernel pack fit to transit-timing observations (Agol et al. 2021). Select a body and choose **+ → Field guide** to explore the telescope measurements, orbital and spin assumptions, and artistic interpretations such as _The Drowned Ring_ on b, _The Crossing_ on c, [_The Cleft_](docs/planet-art/trappist-1d/README.md) on d, [_The Breakwater_](docs/planet-art/trappist-1e/README.md) on e, [_The Offset_](docs/planet-art/trappist-1f/README.md) on f, [_The Comb_](docs/planet-art/trappist-1g/README.md) on g and [_The Missing Rim_](docs/planet-art/trappist-1h/README.md) on h. See [What we know about TRAPPIST-1](custom-kernels/trappist-1/README.md).
 - **Kepler-47 (`/kepler-47`)** — Three planets orbit two stars that eclipse each other every 7½ days. Follow b, d and c during the Kepler observations from 2009 to 2013. See [the five-body model](custom-kernels/kepler-47/README.md) and [the planets’ imagined weather](docs/planet-art/kepler-47.md).
 
 In any scene, click or tap any body to focus it and inspect live SPICE state vectors and physical properties. Expand **Controls** to scrub or play time, toggle orbit paths, labels, or reference axes, switch between `planetary` (true-to-scale) and `solar` (system-wide) presets, or generate a shareable snapshot link under **Controls → System**. Press `?` in the viewer for full camera controls and keyboard shortcuts.
 
-Open [**Controls → Atlas**](docs/star-atlas.md) to explore the solar neighborhood and zoom out to the Milky Way. Select a system on the map to see its route, or select an orange diamond in the sky to travel. The [atlas notes](docs/star-atlas.md#sources-and-adaptations) cover projection, catalog sampling, image credits and licenses.
+Open [**Controls → Atlas**](docs/star-atlas.md) to explore the solar neighborhood and zoom out to the Milky Way. Select a system on the map or its orange diamond in the sky to open the same system card. Choose **Travel** to visit another system. The [atlas notes](docs/star-atlas.md#sources-and-adaptations) cover projection, catalog sampling, image credits and licenses.
+
+### System survey
+
+Choose **System survey** on the TRAPPIST-1 or Kepler-47 card. The survey opens on **Overview** without changing your location.
+
+Read **Observations** for what astronomers measured, **Reconstruction** for how Orrery calculates the orbits and **Interpretation** for how the evidence informs the worlds you see. Choose a time window to see how many transit midpoints in the model fall within that interval of the measurements.
+
+![The TRAPPIST-1 survey showing how many modeled transits fell within one minute of the measured times](docs/system-survey.png)
+
+**Observed** shows measured transits, **Modeled** explains the orbits and **Imagined** compares planet portraits at their relative sizes. Choose a portrait to open its **Field guide** entry with sources and artwork notes.
+
+When inspecting a planet in either system or the star in TRAPPIST-1, choose **+ → Field guide** to open its entry directly. In Sol, the inspector shows data only. Find imagery dates and credits in **Help → Sources & credits**.
 
 ### Jupiter’s weather
 

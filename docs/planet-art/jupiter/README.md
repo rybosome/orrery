@@ -16,7 +16,7 @@ The benchmark was approved as **B3** on 17 December 2026, with the terracotta co
 
 ## View and weather
 
-The default Sol arrival is Earth. Select **Controls → Guides → Focus → Jupiter** to see the hemisphere that the real rotation presents. Press **R** to return to a sunlit portrait. Use **Inspect → Research & art** to see the sources and model limitations. The Spot can be on the far side.
+The default Sol arrival is Earth. Select **Controls → Guides → Focus → Jupiter** to see the hemisphere that the real rotation presents. Press **R** to return to a sunlit portrait. Use **Help → Sources & credits → Jupiter** to see the sources and model limitations. The Spot can be on the far side.
 
 The comparison camera sits 4.6 equatorial radii from the center at 59.2715° E on the equator, north up. The simulation clock is 2 May 2021, 02:33:30.3 UTC, an instant chosen for the subsolar geometry. The weather represents 26 June 2019 at every date. The System III frame carries it without differential rotation or evolution. DE432s supplies the position of the Jupiter system barycenter (5). The physical planet is 599. Mean radius stays 69,911 km. The projected figure uses 71,492 km equatorial and 66,854 km polar radii.
 

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef } from 'react'
 import type { SceneDefinition, SceneTimeDefinition } from '../scenes/sceneDefinition.js'
+import { Sources } from './ResearchPanel.js'
 
 /** Props for {@link HelpOverlay}. */
 export interface HelpOverlayProps {
@@ -37,6 +38,32 @@ export function formatSceneTimeRange(time: Pick<SceneTimeDefinition, 'minUtc' | 
   const startDate = time.minUtc.length >= 10 ? time.minUtc.slice(0, 10) : time.minUtc
   const endDate = time.maxUtc.length >= 10 ? time.maxUtc.slice(0, 10) : time.maxUtc
   return `${startDate} to ${endDate} UTC`
+}
+
+function SolCredits({ definition }: { definition: SceneDefinition }) {
+  return (
+    <details>
+      <summary>Sources &amp; credits</summary>
+      <p>
+        The clock sets the planets’ positions and lighting. The clouds reflect observations from specific dates.
+        Changing the clock won’t recreate the weather on that day.
+      </p>
+      {definition.bodies.map(({ id, research }) =>
+        research ? (
+          <details key={id} name="sol-imagery" className="helpControlGroup">
+            <summary>{research.artworkLabel}</summary>
+            <p>{research.observations}</p>
+            <p>{research.assumptions}</p>
+            <p>{research.interpretation}</p>
+            <Sources links={[...research.observationSources, ...research.modelSources]} />
+          </details>
+        ) : null,
+      )}
+      <a href="https://github.com/rybosome/orrery/blob/main/CREDITS.md" target="_blank" rel="noopener noreferrer">
+        All image credits ↗
+      </a>
+    </details>
+  )
 }
 
 /** Modal help dialog describing the viewer and its controls. */
@@ -86,7 +113,6 @@ export function HelpOverlay({ isOpen, definition, onClose }: HelpOverlayProps) {
   const starLabel = definition.bodies.find((b) => b.id === definition.primaryLight.bodyId)?.style.label ?? 'the star'
   const bodySummary = summarizeSceneBodies(definition)
   const timeRange = formatSceneTimeRange(definition.time)
-  const example = definition.bodies.find((b) => b.research != null)
 
   return (
     <div className="helpBackdrop" onClick={handleBackdropClick} role="presentation">
@@ -116,18 +142,34 @@ export function HelpOverlay({ isOpen, definition, onClose }: HelpOverlayProps) {
               scene includes {definition.id === 'sol' ? 'the ' : ''}
               {bodySummary}.
             </p>
+            {definition.id === 'sol' && <SolCredits definition={definition} />}
           </section>
 
           <section className="helpSection">
             <h3 className="helpSectionTitle">Star atlas &amp; travel</h3>
             <p>
-              Open <strong>Controls → Atlas</strong> and select a system on the map to see its route. You can also
-              select an orange diamond in the sky. Nearby destinations may share a marker. Choose{' '}
-              <strong>Travel</strong>.
+              Select a system in <strong>Controls → Atlas</strong> or tap its orange diamond in the sky. Both open the
+              same card. Choose <strong>Travel</strong> to visit another system. For TRAPPIST-1 and Kepler-47, choose{' '}
+              <strong>System survey</strong> to explore without traveling.
+            </p>
+            {definition.id === 'kepler-47' && (
+              <p>
+                From Kepler-47, Sol and TRAPPIST-1 appear close together. Their diamonds stay separate so you can tap
+                either one. Thin lines point to their true positions.
+              </p>
+            )}
+            <p>
+              The survey opens on <strong>Overview</strong>, with sections on <strong>Observations</strong>,{' '}
+              <strong>Reconstruction</strong> and <strong>Interpretation</strong>. Choose a time window to compare
+              modeled and measured transits.
             </p>
             <p>
-              Drag or use the arrow keys to pan. Scroll, pinch or press + and − to zoom. Hover over or tap the magnifier
-              to zoom or recenter. In the Milky Way, select a shared marker to zoom in.
+              Explore transit times in <strong>Observed</strong>, orbits in <strong>Modeled</strong> and artwork in{' '}
+              <strong>Imagined</strong>. The <strong>Field guide</strong> brings these together for each world.
+            </p>
+            <p>
+              On the map, drag or use the arrow keys to pan. Scroll, pinch or press + and − to zoom. Hover over or tap
+              the magnifier to zoom or recenter. Select a shared map marker to zoom in.
             </p>
             <p>
               The rings and grid measure from your current system. <strong>Map</strong> matches those guides.{' '}
@@ -211,18 +253,15 @@ export function HelpOverlay({ isOpen, definition, onClose }: HelpOverlayProps) {
                   space to deselect.
                 </p>
                 <p>
-                  You can also jump to any body from the <strong>Focus</strong> dropdown under{' '}
-                  <strong>CONTROLS → GUIDES</strong>.
-                  {example ? (
-                    <>
-                      {' '}
-                      Choose <strong>Inspect</strong> beside Focus. For bodies with notes, such as{' '}
-                      {example.style.label ?? example.id}, open <strong>Research &amp; art</strong> to see what
-                      astronomers measured, what the model assumes, and which visual details are artistic
-                      interpretation.
-                    </>
-                  ) : null}
+                  Under <strong>Controls → Guides</strong>, choose any body from <strong>Focus</strong> and select{' '}
+                  <strong>Inspect</strong> beside it to open or close its inspector.
                 </p>
+                {(definition.id === 'trappist-1' || definition.id === 'kepler-47') && (
+                  <p>
+                    For {definition.id === 'trappist-1' ? 'the star or any planet' : 'any planet'}, choose{' '}
+                    <strong>+ → Field guide</strong> in the inspector to open its entry directly.
+                  </p>
+                )}
               </div>
             </div>
           </section>

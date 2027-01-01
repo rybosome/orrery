@@ -15,6 +15,7 @@ import { PlaybackControls } from './ui/PlaybackControls.js'
 import { HelpOverlay } from './ui/HelpOverlay.js'
 import { InfoOverlay } from './ui/InfoOverlay.js'
 import { SelectionInspector } from './ui/SelectionInspector.js'
+import type { SurveyRequest } from './ui/systemSurvey/SystemSurvey.js'
 import { sampleBodyLighting } from './e2eHooks/bodyLightingProbe.js'
 import { markTspiceViewerRenderedScene } from './e2eHooks/index.js'
 import { installSceneInteractions, type SceneInteractions } from './interaction/installSceneInteractions.js'
@@ -37,6 +38,7 @@ import type { Guide } from './atlas/draw'
 import { systems } from './atlas/systems'
 
 const StarAtlas = lazy(() => import('./atlas/StarAtlas'))
+const SystemSurvey = lazy(() => import('./ui/systemSurvey/SystemSurvey.js'))
 
 const PLANET_SCALE_MAX = 800
 const PLANET_SCALE_SLIDER_MAX = Math.round(20 * Math.log10(PLANET_SCALE_MAX))
@@ -455,6 +457,12 @@ export function SceneCanvas({
   const [lookModeEnabled, setLookModeEnabled] = useState(false)
 
   const [helpOpen, setHelpOpen] = useState(false)
+  const [surveyRequest, setSurveyRequest] = useState<SurveyRequest | null>(null)
+  const guideScene =
+    definition.id === 'trappist-1' ||
+    (definition.id === 'kepler-47' && selectedBody && bodiesById.get(selectedBody)?.kind === 'planet')
+      ? definition.id
+      : null
   const panModeEnabledRef = useRef(panModeEnabled)
   const lookModeEnabledRef = useRef(lookModeEnabled)
   const focusOnOriginRef = useRef<(() => void) | null>(null)
@@ -675,7 +683,7 @@ export function SceneCanvas({
     refocusBody,
     toggleLabels: () => setLabelsEnabled((v) => !v),
     getDefaultResumeRateSecPerSec,
-    enabled: !isE2e && spiceClient != null && !atlasOpen,
+    enabled: !isE2e && spiceClient != null && !atlasOpen && !surveyRequest,
   })
 
   const frameView = (framing: Framing) => {
@@ -1555,7 +1563,8 @@ export function SceneCanvas({
                         home={homeSystem}
                         guide={atlasGuide}
                         setGuide={setAtlasGuide}
-                        helpOpen={helpOpen}
+                        modalOpen={helpOpen || !!surveyRequest}
+                        onSystemSurvey={(scene) => setSurveyRequest({ scene, from: 'Atlas' })}
                         onHelp={() => setHelpOpen(true)}
                         onClose={() => {
                           setOverlayOpen(false)
@@ -1824,7 +1833,7 @@ export function SceneCanvas({
                             </option>
                           ))}
                         </select>
-                        {bodiesById.get(focusBody)?.research && (
+                        {bodiesById.has(focusBody) && (
                           <button
                             className={`btn ${selectedBody === focusBody ? 'btn--active' : ''}`}
                             type="button"
@@ -2226,6 +2235,11 @@ export function SceneCanvas({
       {/* Selection Inspector - shows when a body is selected */}
       {!isE2e && selectedBody && spiceClient ? (
         <SelectionInspector
+          onGuide={
+            guideScene
+              ? () => setSurveyRequest({ scene: guideScene, from: 'Inspector', body: selectedBody })
+              : undefined
+          }
           timeStore={timeStore}
           selectedBody={selectedBody}
           focusBody={focusBody}
@@ -2263,7 +2277,13 @@ export function SceneCanvas({
         <ScaleBar ref={scaleBarRef} enlarged={sunScaleMultiplier !== 1 || planetScaleMultiplier !== 1} />
       )}
       {!isE2e && homeSystem && (
-        <SkyDestination ref={skyDestination} home={homeSystem} onOpen={() => setOverlayOpen(false)} />
+        <SkyDestination
+          ref={skyDestination}
+          home={homeSystem}
+          onOpen={() => setOverlayOpen(false)}
+          modalOpen={helpOpen || !!surveyRequest}
+          onSystemSurvey={(scene) => setSurveyRequest({ scene, from: 'Sky' })}
+        />
       )}
       {/* Render HUD overlays */}
       {showRenderHud && <RenderHud stats={hudStats} />}
@@ -2283,6 +2303,17 @@ export function SceneCanvas({
       </InfoOverlay>
 
       <HelpOverlay isOpen={helpOpen} definition={definition} onClose={() => setHelpOpen(false)} />
+      {surveyRequest && (
+        <Suspense
+          fallback={
+            <div role="status" className="sceneBootNotice">
+              Opening system survey…
+            </div>
+          }
+        >
+          <SystemSurvey {...surveyRequest} onClose={() => setSurveyRequest(null)} />
+        </Suspense>
+      )}
     </div>
   )
 }

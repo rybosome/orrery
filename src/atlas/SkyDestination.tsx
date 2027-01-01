@@ -1,7 +1,8 @@
 import { useEffect, useImperativeHandle, useMemo, useRef, useState, type Ref } from 'react'
 import type { Object3D, PerspectiveCamera } from 'three'
-import { Callout, placeCallout } from './Callout'
+import { Callout, placeCallout, skyFloor, type OpenSurvey } from './Callout'
 import { projectDestination, route, systems, type Point, type System } from './systems'
+import { layoutSkyMarkers, type SkyMarker } from './view'
 import './destination.css'
 
 export type SkyHandle = {
@@ -9,21 +10,27 @@ export type SkyHandle = {
 }
 
 /** Project both destinations in the label pass. Keep only one active travel card. */
-export function SkyDestination({ ref, home, onOpen }: { ref: Ref<SkyHandle>; home: System; onOpen: () => void }) {
+export function SkyDestination({
+  ref,
+  home,
+  onOpen,
+  modalOpen,
+  onSystemSurvey,
+}: {
+  ref: Ref<SkyHandle>
+  home: System
+  onOpen: () => void
+  modalOpen: boolean
+  onSystemSurvey: OpenSurvey
+}) {
   const paths = useMemo(
     () => systems.filter((s) => s !== home).map((s) => ({ target: s, direction: route(home, s).direction })),
     [home],
   )
-  const [first, second] = paths
-  const markers = [
-    { target: first.target, name: first.target.name },
-    { target: second.target, name: second.target.name },
-    { target: first.target, companion: second.target, name: first.target.name + ' + ' + second.target.name },
-  ]
   const [active, setActive] = useState<number | null>(null)
   const overlay = useRef<HTMLDivElement>(null)
   const anchor = useRef<Point | null>(null)
-  const points = useRef<(Point | null)[]>([])
+  const points = useRef<(SkyMarker | null)[]>([])
   const triggers = useRef<(HTMLButtonElement | null)[]>([])
   useImperativeHandle(
     ref,
@@ -32,25 +39,33 @@ export function SkyDestination({ ref, home, onOpen }: { ref: Ref<SkyHandle>; hom
         const root = overlay.current!
         const w = root.clientWidth,
           h = root.clientHeight
-        const visible: (Point | null)[] = paths.map(({ direction }) => {
+        const projected = paths.map(({ direction }) => {
           const p = projectDestination(direction, camera, bodies)
           return p && { x: p.x * w, y: p.y * h }
         })
-        // From Kepler-47 the two nearby systems are only 0.65° apart.
-        // Check occultation first so a hidden destination can't join the group.
-        const [a, b] = visible
-        if (a && b && Math.hypot(a.x - b.x, a.y - b.y) < 40) {
-          visible[0] = visible[1] = null
-          visible.push({ x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 })
-        } else visible.push(null)
+        // Resolve occultation before separating the markers. From Kepler-47
+        // the directions of Sol and TRAPPIST-1 are just 0.65° apart.
+        const visible = layoutSkyMarkers(projected, w, projected[0] && projected[1] ? skyFloor(root, h) : h)
         visible.forEach((p, i) => {
           const button = triggers.current[i]!
           if (button.hidden !== !p) button.hidden = !p
           if (!p) return
-          const { x, y } = p
+          const { x, y, source } = p
           const last = points.current[i]
-          if (last && last.x === x && last.y === y) return
+          if (last?.x === x && last.y === y && last.source?.x === source?.x && last.source?.y === source?.y) return
           button.style.transform = `translate(${x - 14}px,${y - 14}px)`
+          button.classList.toggle('split', !!source)
+          if (source) {
+            const dx = String(14 + source.x - x)
+            const dy = String(14 + source.y - y)
+            const line = button.querySelector('line')!
+            const dot = button.querySelector('circle')!
+            line.setAttribute('x2', dx)
+            line.setAttribute('y2', dy)
+            dot.setAttribute('cx', dx)
+            dot.setAttribute('cy', dy)
+            return
+          }
           button.classList.toggle('left', (x < w / 2 && x > 150) || x > w - 150)
           button.classList.toggle('above', (y > 75 && y < h / 2) || y > h - 75)
         })
@@ -70,6 +85,7 @@ export function SkyDestination({ ref, home, onOpen }: { ref: Ref<SkyHandle>; hom
     [active, paths],
   )
   useEffect(() => {
+    if (modalOpen) return
     const outside = (e: PointerEvent) => {
       if (overlay.current?.contains(e.target as Node)) return
       for (const button of triggers.current) button?.blur()
@@ -88,12 +104,18 @@ export function SkyDestination({ ref, home, onOpen }: { ref: Ref<SkyHandle>; hom
       document.removeEventListener('pointerdown', outside)
       document.removeEventListener('keydown', key)
     }
-  }, [active])
+  }, [active, modalOpen])
   return (
-    <div className="skyDestination" ref={overlay}>
-      {markers.map(({ name }, i) => (
+    <div
+      className="skyDestination"
+      ref={overlay}
+      onKeyDown={(event) => {
+        if (event.key === ' ') event.stopPropagation()
+      }}
+    >
+      {paths.map(({ target }, i) => (
         <button
-          key={name}
+          key={target.scene}
           type="button"
           className="skyMarker"
           hidden
@@ -101,7 +123,7 @@ export function SkyDestination({ ref, home, onOpen }: { ref: Ref<SkyHandle>; hom
             triggers.current[i] = el
           }}
           aria-expanded={active === i}
-          aria-label={`Explore ${name} in the sky`}
+          aria-label={`Explore ${target.name} in the sky`}
           onClick={(event) => {
             if (event.detail) event.currentTarget.blur()
             onOpen()
@@ -109,14 +131,18 @@ export function SkyDestination({ ref, home, onOpen }: { ref: Ref<SkyHandle>; hom
             setActive(active === i ? null : i)
           }}
         >
-          <span className="labelBox">{name}</span>
+          <svg aria-hidden="true" width="28" height="28">
+            <line x1="14" y1="14" />
+            <circle r="1.7" />
+          </svg>
+          <span className="labelBox">{target.name}</span>
         </button>
       ))}
       {active !== null && (
         <Callout
           home={home}
-          target={markers[active].target}
-          companion={markers[active].companion}
+          target={paths[active].target}
+          onSystemSurvey={onSystemSurvey}
           anchor={anchor}
           onClose={(event) => {
             setActive(null)

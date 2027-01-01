@@ -399,6 +399,13 @@
       "credit": "The Missing Rim. Original procedural terrain, impact basins, frost, materials and renders for TRAPPIST-1 h.",
       "rights": "Orrery",
       "url": "https://github.com/rybosome/orrery/tree/main/tools/planet-art/trappist-1h"
+    },
+    {
+      "id": "system-survey",
+      "creator": "Orrery",
+      "credit": "System survey, sky markers and destination cards in the Orrery viewer.",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/orrery/blob/main/docs/star-atlas.md"
     }
   ],
   "assets": [
@@ -2851,6 +2858,144 @@
       ],
       "description": "Orrery screenshot of TRAPPIST-1 h",
       "modifications": "Captured the focused planet in the TRAPPIST-1 scene."
+    },
+    {
+      "path": "public/static/compare/trappist-1b.jpg",
+      "origin": "derived",
+      "sources": [
+        "terrain"
+      ],
+      "description": "System survey portrait of TRAPPIST-1 b",
+      "modifications": "Cropped and reduced the centered globe from docs/trappist-1b.png to a 352-pixel square.",
+      "generatedBy": "scripts/compare-portraits.mjs",
+      "sha256": "9356365962ee155868f63b814d1d4eb471a5e8c113ba95083aa9e4ebf9155b86"
+    },
+    {
+      "path": "public/static/compare/trappist-1c.jpg",
+      "origin": "derived",
+      "sources": [
+        "crossing-terrain"
+      ],
+      "description": "System survey portrait of TRAPPIST-1 c",
+      "modifications": "Cropped and reduced the centered globe from docs/trappist-1c.png to a 352-pixel square.",
+      "generatedBy": "scripts/compare-portraits.mjs",
+      "sha256": "c0fe78092ccf992e7e8bbb8c9e96f5a614939c4dbcaadf916e19837c59666f5d"
+    },
+    {
+      "path": "public/static/compare/trappist-1d.jpg",
+      "origin": "derived",
+      "sources": [
+        "cleft-terrain"
+      ],
+      "description": "System survey portrait of TRAPPIST-1 d",
+      "modifications": "Cropped and reduced the centered globe from docs/trappist-1d.png to a 352-pixel square.",
+      "generatedBy": "scripts/compare-portraits.mjs",
+      "sha256": "867b7db2b79bc551a1b233a1ad1c407f11b1e99ca0518ef426761945ecca34cb"
+    },
+    {
+      "path": "public/static/compare/trappist-1e.jpg",
+      "origin": "derived",
+      "sources": [
+        "breakwater-planet"
+      ],
+      "description": "System survey portrait of TRAPPIST-1 e",
+      "modifications": "Cropped and reduced the centered globe from docs/trappist-1e.png to a 352-pixel square.",
+      "generatedBy": "scripts/compare-portraits.mjs",
+      "sha256": "4860a4871ad48037facadc0c154032e8b46848c94ac717c6c9ef1054fd5603f8"
+    },
+    {
+      "path": "public/static/compare/trappist-1f.jpg",
+      "origin": "derived",
+      "sources": [
+        "offset-terrain"
+      ],
+      "description": "System survey portrait of TRAPPIST-1 f",
+      "modifications": "Cropped and reduced the centered globe from docs/trappist-1f.png to a 352-pixel square.",
+      "generatedBy": "scripts/compare-portraits.mjs",
+      "sha256": "d4dc3dc4d66df236bddd31de4d1129ac0549c6e621c2301bf510181f44ad3a7b"
+    },
+    {
+      "path": "public/static/compare/trappist-1g.jpg",
+      "origin": "derived",
+      "sources": [
+        "comb-terrain"
+      ],
+      "description": "System survey portrait of TRAPPIST-1 g",
+      "modifications": "Cropped and reduced the centered globe from docs/trappist-1g.png to a 352-pixel square.",
+      "generatedBy": "scripts/compare-portraits.mjs",
+      "sha256": "63e15ec2698d9ad29ee1396f215afd095896ec26fbdd6fb7f639bf23483f545d"
+    },
+    {
+      "path": "public/static/compare/trappist-1h.jpg",
+      "origin": "derived",
+      "sources": [
+        "missing-rim-terrain"
+      ],
+      "description": "System survey portrait of TRAPPIST-1 h",
+      "modifications": "Cropped and reduced the centered globe from docs/trappist-1h.png to a 352-pixel square.",
+      "generatedBy": "scripts/compare-portraits.mjs",
+      "sha256": "da15faff218ba5237a36a0b29523307c36693cb1d322f7760f36011fb323f54f"
+    },
+    {
+      "path": "public/static/compare/kepler-47b.jpg",
+      "origin": "derived",
+      "sources": [
+        "window-planet"
+      ],
+      "description": "System survey portrait of Kepler-47 b",
+      "modifications": "Cropped and reduced the rightmost Orrery render from docs/planet-art/kepler-47b/benchmark.jpg to a 352-pixel square.",
+      "generatedBy": "scripts/compare-portraits.mjs",
+      "sha256": "50fa0ada8864da00325a6fcdb3c2fb379efd41a89aa27095be2fdab87a0e1173"
+    },
+    {
+      "path": "public/static/compare/kepler-47d.jpg",
+      "origin": "derived",
+      "sources": [
+        "bend-planet"
+      ],
+      "description": "System survey portrait of Kepler-47 d",
+      "modifications": "Cropped and reduced the rightmost Orrery render from docs/planet-art/kepler-47d/benchmark.jpg to a 352-pixel square.",
+      "generatedBy": "scripts/compare-portraits.mjs",
+      "sha256": "865db8c2c7d1d0a5f33b3554cf960c3a21811fb4f0401869cf54a09e046ab88a"
+    },
+    {
+      "path": "public/static/compare/kepler-47c.jpg",
+      "origin": "derived",
+      "sources": [
+        "collar-planet"
+      ],
+      "description": "System survey portrait of Kepler-47 c",
+      "modifications": "Cropped and reduced the rightmost Orrery render from docs/planet-art/kepler-47c/benchmark.jpg to a 352-pixel square.",
+      "generatedBy": "scripts/compare-portraits.mjs",
+      "sha256": "7dbacb33b8fa63ee187a824881ee5457481a6c4faa463f65faa6a10e1b0e8283"
+    },
+    {
+      "path": "docs/sky-beacons.png",
+      "description": "Sol and TRAPPIST-1 in the sky from Kepler-47 b",
+      "origin": "derived",
+      "sources": [
+        "system-survey",
+        "window-planet"
+      ],
+      "modifications": "Captured the Kepler-47 scene with the TRAPPIST-1 destination card open.",
+      "sha256": "bfbd7d6b018cef229f49161e86f81030c175238e80dcecc1454397e13a8d94b7"
+    },
+    {
+      "path": "docs/system-survey.png",
+      "description": "TRAPPIST-1 survey with the one-minute transit comparison",
+      "origin": "derived",
+      "sources": [
+        "system-survey",
+        "terrain",
+        "crossing-terrain",
+        "cleft-terrain",
+        "breakwater-planet",
+        "offset-terrain",
+        "comb-terrain",
+        "missing-rim-terrain"
+      ],
+      "modifications": "Captured the Overview tab with portraits of the seven planets beside the transit counts.",
+      "sha256": "a7b204959fa65aadddeb0321aa14c640d2d12f7913efd71a8ebd4d11e16305cc"
     }
   ]
 }

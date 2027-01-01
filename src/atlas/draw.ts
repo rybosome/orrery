@@ -284,13 +284,13 @@ export function drawChart(ctx: CanvasRenderingContext2D, chart: Chart) {
     circle(x, y, 16, groupColor + '79')
     circle(x, y, 10, groupColor, '#051815ab')
     circle(x, y, 3, groupColor, groupColor)
-    line(x, y + (top > y ? 10 : -10), left + 10, top > y ? top : top + height, groupColor)
+    line(x, y + (top > y ? 10 : -10), left + 10, top > y ? top : top + height, mint)
     box(left, top, width, height, typeof hover === 'string' ? mint : '#5c997d')
     text(
       regional <= 0.5 ? 'All systems' : wide ? 'Solar neighborhood' : 'Sol + TRAPPIST-1',
       left + width / 2,
       top + height / 2,
-      groupColor,
+      mint,
       wide ? 12 : 11,
       'center',
       600,
