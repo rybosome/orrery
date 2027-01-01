@@ -38,7 +38,10 @@ test('the expanded inspector opens the field guide at the selected world and res
     'href',
     'https://doi.org/10.1038/s41550-026-02806-9',
   )
-  await expect(entry.getByRole('link', { name: /Agol/ })).toHaveAttribute('href', 'https://doi.org/10.3847/PSJ/abd022')
+  await expect(entry.getByRole('link', { name: /Dayside temperature/ })).toHaveAttribute(
+    'href',
+    /trappist-1-b-dayside-temperature-comparison\/$/,
+  )
   await expect(entry.getByRole('link', { name: /Our research notes/ })).toHaveAttribute(
     'href',
     /custom-kernels\/trappist-1\/README.md$/,
@@ -87,6 +90,10 @@ test('field guide follows inspection and comparing other planets leaves focus an
   await model.press('Home')
   const overview = dialog.getByRole('tabpanel', { name: 'Overview' })
   await expect(overview).toContainText('half an hour later')
+  await expect(overview.getByRole('link', { name: /Agol/ })).toHaveAttribute(
+    'href',
+    'https://doi.org/10.3847/PSJ/abd022',
+  )
   await expect(overview.getByRole('link', { name: /Timing checks/ })).toHaveAttribute(
     'href',
     /trappist-1\/validation\/README.md$/,
@@ -105,6 +112,12 @@ test('field guide follows inspection and comparing other planets leaves focus an
   }
 
   await readWorld('c', 'The Crossing')
+  await expect(entry).toContainText('Venus')
+  await expect(entry).toContainText('thin, cloudless layer of carbon dioxide')
+  await expect(entry.getByRole('link', { name: /Zieba/ })).toHaveAttribute(
+    'href',
+    'https://doi.org/10.1038/s41586-023-06232-z',
+  )
   await readWorld('d', 'The Cleft')
   await expect(entry.getByRole('link', { name: /Piaulet-Ghorayeb/ })).toHaveAttribute(
     'href',
@@ -117,10 +130,12 @@ test('field guide follows inspection and comparing other planets leaves focus an
     'https://doi.org/10.3847/1538-3881/ae990a',
   )
   await readWorld('g', 'The Comb')
-  await expect(entry).toContainText('30 crossings')
+  await expect(dialog.getByRole('article').locator('header')).toContainText('30 transits')
+  await expect(entry).toContainText('iron core')
   await expect(entry.getByRole('link', { name: /Transit times/ })).toHaveAttribute('href', /#L404-L433$/)
   await readWorld('h', 'The Missing Rim')
-  await expect(entry).toContainText('14 crossings')
+  await expect(dialog.getByRole('article').locator('header')).toContainText('14 transits')
+  await expect(entry).toContainText('150 days apart')
   await expect(entry.getByRole('link', { name: /Transit times/ })).toHaveAttribute('href', /#L434-L447$/)
   await expect(entry.getByRole('link', { name: /Peacock et al/ })).toHaveAttribute(
     'href',
@@ -134,7 +149,11 @@ test('field guide follows inspection and comparing other planets leaves focus an
   await inspect.click()
   await expect(panel).toHaveAccessibleName('TRAPPIST-1')
   await read.click()
-  await expect(entry).toContainText('447 measurements')
+  await expect(entry).toContainText('205 km')
+  await expect(entry.getByRole('link', { name: /Opening positions/ })).toHaveAttribute(
+    'href',
+    /epoch-checkpoints\.csv#L18$/,
+  )
   await close.click()
   await inspect.click()
   await expect(panel).toHaveCount(0)
@@ -146,7 +165,8 @@ test('the Kepler-47 guide compares the three planets in orbital order', async ({
   await expand.click()
   await read.click()
   await expect(guide).toHaveAttribute('aria-selected', 'true')
-  await expect(entry).toContainText('24 crossings')
+  await expect(dialog.getByRole('article').locator('header')).toContainText('24 transits')
+  await expect(entry).toContainText('16-hour spin')
   await expect(entry.getByRole('link', { name: /Transit times/ })).toHaveAttribute('href', /transits\.csv#L2-L32$/)
   await dialog.getByRole('tab', { name: 'Observed' }).click()
   await expect(dialog.locator('.transitMark')).toHaveCount(34)
@@ -159,6 +179,9 @@ test('the Kepler-47 guide compares the three planets in orbital order', async ({
   await worlds.nth(1).click()
   await expect(guide).toHaveAttribute('aria-selected', 'true')
   await expect(entry.getByRole('link', { name: /Transit times/ })).toHaveAttribute('href', /transits\.csv#L33-L40$/)
+  await expect(entry).toContainText('edge of the brighter star')
+  await dialog.getByRole('button', { name: /Kepler-47 c · The Broken Collar/ }).click()
+  await expect(entry).toContainText('100 times Earth’s volume')
   await close.click()
   await expect(panel).toHaveAccessibleName('Kepler-47 b')
 })

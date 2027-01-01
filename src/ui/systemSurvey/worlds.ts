@@ -4,7 +4,7 @@ import trappistTimes from '../../../custom-kernels/trappist-1/research/raw/agol-
 import { KEPLER47_SCENE } from '../../scenes/kepler47.js'
 import type { BodyResearch, ResearchSource } from '../../scenes/sceneDefinition.js'
 import { TRAPPIST1_SCENE } from '../../scenes/trappist1.js'
-import { trappistResearch } from '../../scenes/trappist1Research.js'
+import { trappistOrbitSources, trappistResearch } from '../../scenes/trappist1Research.js'
 
 export type World = {
   id: string
@@ -123,13 +123,17 @@ const keplerArt = {
     research: {
       artworkLabel: 'Imagined clouds',
       observations:
-        'Kepler caught 24 crossings of the brighter star by planet b. The dips in light tell us that b is about three times as wide as Earth. Its mass is much harder to pin down.',
+        'The dips in starlight put b’s diameter at just over three times Earth’s. Its mass is harder to measure. Estimates range from a few Earth masses to more than twenty.',
       observationSources: [orosz, { ...crossings, url: `${crossings.url}#L2-L32` }],
       assumptions:
-        'We gave b a 16-hour day, borrowing the length of a rotation from Neptune. The observations leave its spin and the makeup of its atmosphere open.',
-      modelSources: [notes, { label: 'Banik (2025)', url: 'https://arxiv.org/abs/2501.09644' }],
+        'When the scene opens, the two suns are nearly 7° apart in b’s sky. Only the brighter sun casts shadows in Orrery. We borrowed b’s 16-hour spin from Neptune.',
+      modelSources: [
+        notes,
+        { label: 'Light and spin', url: `${project}/docs/planet-art/kepler-47b/README.md#orientation-and-light` },
+        { label: 'Banik (2025)', url: 'https://arxiv.org/abs/2501.09644' },
+      ],
       interpretation:
-        'We imagined a high veil of haze with a gap thousands of kilometers wide. Look for thin strands crossing the opening. Where they bunch together, they cast shadows on the blue-green clouds below.',
+        'Look for thin strands crossing the gap in the ivory haze. Where they bunch together, they cast shadows on the blue-green clouds below. We put the two cloud layers 50 km apart.',
     },
   },
   d: {
@@ -138,13 +142,13 @@ const keplerArt = {
     research: {
       artworkLabel: 'Imagined clouds',
       observations:
-        'Astronomers first spotted a dip they couldn’t assign to b or c. They eventually timed six crossings by a third planet, d. It orbits between the first two and is the largest of the three.',
+        'Kepler-47’s largest planet was the last one discovered. An unexplained dip in starlight led astronomers to d, a world seven times as wide as Earth orbiting between b and c.',
       observationSources: [orosz, { ...crossings, url: `${crossings.url}#L33-L40` }],
       assumptions:
-        'In the model, d just grazes the edge of the brighter star on each crossing. Its low density suggests a thick layer of hydrogen and helium. We chose a 20-hour day.',
+        'Our model includes two passes that Kepler couldn’t time. In all eight, d clips the edge of the brighter star. On the first four, d blocks some light even though its center stays outside the star’s disk.',
       modelSources: [notes, { label: 'Grazing transits', url: `${keplerRoot}/validation/README.md#model-events` }],
       interpretation:
-        'We imagined long bands of wind turning south. On the inside of the turn, the bands open into a patchwork of smaller clouds. Their pale tops catch the light and cast shadows into the haze.',
+        'We gave d a 20-hour spin. Follow the blue cloud bands as they turn south. On the inside of the bend, the bands break into smaller clouds whose pale tops cast shadows into the haze.',
     },
   },
   c: {
@@ -153,13 +157,13 @@ const keplerArt = {
     research: {
       artworkLabel: 'Imagined clouds',
       observations:
-        'Kepler recorded just four crossings by the outermost planet. More than 300 days passed between each pair. The dips in starlight put c’s diameter at nearly five times Earth’s.',
+        'With a diameter 4.65 times Earth’s, c has about 100 times Earth’s volume. Yet astronomers estimate that it has only two to five times Earth’s mass.',
       observationSources: [orosz, { ...crossings, url: `${crossings.url}#L41-L44` }],
       assumptions:
-        'The low density of c suggests a deep atmosphere. One model favors haze, though the uncertainty in the planet’s mass leaves room for clear skies. We gave c an 18-hour day.',
+        'Such a low density suggests a deep layer of hydrogen and helium. One model favors haze, but the answer depends on c’s mass. Within the range astronomers measured, clear skies are possible too.',
       modelSources: [notes, { label: 'Tang et al. (2025)', url: 'https://arxiv.org/abs/2510.02201' }],
       interpretation:
-        'We gave the southern hemisphere a quiet wash of violet. In the north, two bright cloud banks nearly meet. Follow the narrow channel between them to see small curls unravel along its edge.',
+        'We gave c an 18-hour spin. Two white cloud banks almost meet in the north. Follow the indigo channel between them to see small curls unravel along its edge.',
     },
   },
 }
@@ -177,7 +181,7 @@ export const systems: Record<'trappist-1' | 'kepler-47', SurveySystem> = {
     overview: {
       observations: {
         text: 'TRAPPIST-1 dims as its seven rocky planets cross in front of it. Astronomers timed 447 of these transits. Each planet’s gravity shifts the others’ arrival times. Agol and colleagues used those shifts to estimate the planets’ masses.',
-        sources: [...trappistResearch.star.modelSources, ...trappistResearch.star.observationSources],
+        sources: trappistOrbitSources,
       },
       reconstruction: {
         text: 'Starting with the masses, positions and speeds from that study, we calculated how gravity moves all eight bodies. We checked when the planets would cross the star as seen from Earth. Orrery replays those orbits between 2015 and 2019.',

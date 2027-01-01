@@ -35,7 +35,10 @@ async function selectKepler(page: Page) {
   await expect(map).toHaveAttribute('data-region', 'Orion Arm')
   const { x, y, width, height } = (await map.boundingBox())!
   const scale = Math.min(width, height) / (55 * 1.58 ** 10)
-  await page.mouse.click(x + width / 2 - 1612.25 * scale, y + height / 2 - 284.08 * scale)
+  const kepler = { x: x + width / 2 - 1612.25 * scale, y: y + height / 2 - 284.08 * scale }
+  // The region name can change several frames before the marker reaches this zoom level.
+  await expect.poll(() => isOrange(map, kepler)).toBe(true)
+  await page.mouse.click(kepler.x, kepler.y)
 }
 
 async function isOrange(canvas: Locator, p: { x: number; y: number }) {

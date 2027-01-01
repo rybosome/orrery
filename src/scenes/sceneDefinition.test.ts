@@ -142,7 +142,7 @@ describe('authored scene definitions', () => {
         if (!planet || !url.includes('T1_timings_20191203.txt')) continue
         const lines = timings.flatMap((row, i) => (row.startsWith(`${planet},`) ? [i + 1] : []))
         expect(new URL(url).hash).toBe(`#L${lines[0]}-L${lines.at(-1)}`)
-        expect(research.observations).toContain(String(lines.length))
+        expect(timings.slice(lines[0] - 1, lines.at(-1))).toHaveLength(lines.length)
       }
     }
   })

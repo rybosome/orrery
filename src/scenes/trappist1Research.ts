@@ -5,64 +5,77 @@ const notes = {
   label: 'Our research notes',
   url: 'https://github.com/rybosome/orrery/blob/main/custom-kernels/trappist-1/README.md',
 }
-const rotation = { label: 'Turbet et al. (2018)', url: 'https://doi.org/10.1051/0004-6361/201731620' }
 const heat = { label: 'Gillon et al. (2026)', url: 'https://doi.org/10.1038/s41550-026-02806-9' }
+const peacock = { label: 'Peacock et al. (2026)', url: 'https://doi.org/10.3847/1538-3881/aeb943' }
 const timings = {
   label: 'Transit times',
   url: 'https://github.com/ericagol/TRAPPIST1_Spitzer/blob/0a417ab77425a016eed2b492efa8a556631ac152/data/T1_timings_20191203.txt',
 }
+
+export const trappistOrbitSources = [orbits, notes, timings]
 
 /** Reading notes for the surfaces, light and motions in this scene. */
 export const trappistResearch = {
   star: {
     artworkLabel: 'Illustrative lighting',
     observations:
-      'Seen from Earth, TRAPPIST-1 dims each time one of its seven planets passes in front of it. The study we use includes 447 measurements of when this happened.',
-    observationSources: [timings],
+      'Webb caught the innermost planet, b, and the outermost, h, crossing TRAPPIST-1 together. The star also flared during that visit.',
+    observationSources: [peacock],
     assumptions:
-      'The planets pull on the star as they orbit it. We calculate how all eight bodies move around their shared center of mass. We keep the light steady throughout playback.',
-    modelSources: [orbits, notes],
+      'All seven planets tug on the star. When the scene opens, the system’s center of mass lies just 205 km from the star’s center, well inside its 83,000 km radius.',
+    modelSources: [
+      orbits,
+      {
+        label: 'Opening positions',
+        url: 'https://github.com/rybosome/orrery/blob/main/custom-kernels/trappist-1/validation/epoch-checkpoints.csv#L18',
+      },
+      notes,
+    ],
     interpretation:
-      'We chose a warm light for the planets and added a glow around the star. We placed the band of the Milky Way behind planet b and filled the sky with stars at invented positions.',
+      'We gave the star a steady glow and left out the flares. In the opening view, the Milky Way runs behind the dark edge of planet b. We chose that angle and the positions of the background stars.',
   },
   b: {
     artworkLabel: 'Imagined surface',
     observations:
-      'The Webb telescope measured infrared light from the day side of planet b. It found no clear signal from the night side. These measurements cannot show individual craters.',
+      'Webb’s infrared measurements put b’s dayside temperature near 230 °C. As the night side turned toward Earth, the glow faded below what Webb could reliably detect.',
     observationSources: [
       heat,
       {
         label: 'Webb eclipse graph',
         url: 'https://science.nasa.gov/asset/webb/rocky-exoplanet-trappist-1-b-secondary-eclipse-light-curve/',
       },
+      {
+        label: 'Dayside temperature',
+        url: 'https://science.nasa.gov/asset/webb/rocky-exoplanet-trappist-1-b-dayside-temperature-comparison/',
+      },
     ],
     assumptions:
-      'We calculate the orbit from the times planet b crosses in front of its star. The contrast between day and night makes a thick atmosphere unlikely, so we show bare rock without haze.',
-    modelSources: [orbits, notes],
+      'Winds in a thick atmosphere could carry heat to the night side. The sharp contrast fits the world we show here, where dark rock absorbs starlight and radiates the heat back into space.',
+    modelSources: [notes],
     interpretation:
-      'In our version of planet b, lava buried old craters and cooled into the dark plains. A broken arc of copper-colored crust still shows through. We call it the Drowned Ring.',
+      'Lava flooded a crater and buried all but a copper-colored arc of its rim. Follow the dark plains through the gap in the Drowned Ring. Smaller craters mark impacts that came after the lava cooled.',
   },
   c: {
     artworkLabel: 'Imagined surface',
     observations:
-      'As planet c moved behind its star, Webb recorded a drop in infrared light. The missing light tells us how much heat came from the planet’s day side.',
+      'Webb measured c’s infrared glow at a wavelength that carbon dioxide absorbs. The day side was brighter than astronomers would expect through a thick atmosphere like Venus’s.',
     observationSources: [
-      heat,
+      { label: 'Zieba et al. (2023)', url: 'https://doi.org/10.1038/s41586-023-06232-z' },
       {
         label: 'Webb measurements',
         url: 'https://science.nasa.gov/asset/webb/trappist-1-c-emission-spectra/',
       },
     ],
     assumptions:
-      'We use the timing of planet c’s crossings in front of the star to trace its orbit. The heat measurements leave room for a thin atmosphere. We chose to show exposed rock with no visible haze.',
-    modelSources: [orbits, notes],
+      'Bare rock and a thin, cloudless layer of carbon dioxide both fit the measurement. We chose exposed rock with no haze over the pale plains.',
+    modelSources: [heat, notes],
     interpretation:
-      'We call this landscape The Crossing. In our imagined history, impacts spread pale crushed rock across the lowlands. As the crust cooled, it buckled into a ridge that cuts across an older crater. Webb cannot see these features or their colors.',
+      'At The Crossing, trace the faint curve of an old crater wall until it disappears beneath a ridge. A smaller crater cuts into the ridge itself. We imagined the crust buckling between those two impacts.',
   },
   d: {
     artworkLabel: 'Imagined surface',
     observations:
-      'Webb measured how much light planet d blocked during two crossings of its star. After accounting for bright patches on the star, astronomers found no clear signs of gases around the planet.',
+      'Webb watched d cross its star twice. After accounting for bright patches on the star, astronomers found no clear trace of water vapor, methane or carbon dioxide around d.',
     observationSources: [
       { label: 'Piaulet-Ghorayeb et al. (2025)', url: 'https://doi.org/10.3847/1538-4357/adf207' },
       {
@@ -71,63 +84,66 @@ export const trappistResearch = {
       },
     ],
     assumptions:
-      'We use the timing of crossings to trace planet d’s orbit. A thin atmosphere could escape detection. High clouds could also hide gases below them. We chose to show an airless world.',
-    modelSources: [orbits, notes],
+      'High clouds could hide the gases below them. A very thin atmosphere could also escape detection. We show d as an airless world.',
+    modelSources: [notes],
     interpretation:
-      'We call the bend in the dark plain The Cleft. In our imagined history, lava cooled around a wedge of older rock. Farther north, an impact scattered bronze-colored fragments beside a crater. Webb cannot see these details.',
+      'Follow the dark plain south through The Cleft to a wedge of pale rock. Lava flowed around that high ground and buried most of an old crater. Farther north, a younger impact scattered bronze-colored fragments.',
   },
   e: {
     artworkLabel: 'Imagined surface',
     observations:
-      'Our orbit study includes 49 crossings of planet e in front of its star. In four later crossings, Webb measured how much light e blocked at different wavelengths. Patches on the star make it hard to tell whether e has an atmosphere.',
+      'Across four transits of e, Webb saw a different pattern of dimming at infrared wavelengths each time. Patches on the star can mimic the signal of gases around e.',
     observationSources: [
       { ...timings, url: `${timings.url}#L322-L370` },
       { label: 'Espinoza et al. (2025)', url: 'https://doi.org/10.3847/2041-8213/adf42e' },
       { label: 'Glidden et al. (2025)', url: 'https://doi.org/10.3847/2041-8213/adf62e' },
     ],
     assumptions:
-      'We use the crossing times to trace the orbit. We assume roughly the same side faces the star throughout the year. We imagine e kept enough air and water for part of an ocean to stay open on that side.',
-    modelSources: [orbits, { label: 'Sergeev et al. (2022)', url: 'https://doi.org/10.3847/PSJ/ac6cf2' }, notes],
+      'Both a nitrogen-rich atmosphere and an airless world fit the data. We chose a climate in which e has enough air and water for an ocean to stay open under the star while ice spreads from the dark side.',
+    modelSources: [{ label: 'Sergeev et al. (2022)', url: 'https://doi.org/10.3847/PSJ/ac6cf2' }, notes],
     interpretation:
-      'We call the chain of volcanic islands The Breakwater. In our imagined history, the islands hold back a shelf of ice. Follow its long point toward a wisp of cloud. Two more islands rise out of the dark water beyond it.',
+      'The advancing ice shelf catches on The Breakwater, a chain of volcanic islands. A warm current keeps a narrow passage open behind the long point. Look beyond it for two more islands in the dark water.',
   },
   f: {
     artworkLabel: 'Imagined surface',
     observations:
-      'Our orbit study includes 33 crossings of planet f in front of its star. During five later crossings, Webb recorded light at different wavelengths. The star flared during each visit. These observations cannot tell us whether the surface is frozen.',
+      'The star flared during all five Webb visits to f. The clearest readings suggest that if f has an atmosphere of mostly hydrogen and helium, its surface pressure is at most about 2% of Earth’s.',
     observationSources: [
       { ...timings, url: `${timings.url}#L371-L403` },
       { label: 'Lim et al. (2026)', url: 'https://doi.org/10.3847/1538-3881/ae990a' },
     ],
     assumptions:
-      'We use the crossing times to trace the orbit. We assume roughly the same side faces the star throughout the year. We imagine an ocean cold enough for a sheet of ice to cover it.',
-    modelSources: [orbits, rotation, notes],
+      'Heavier gases could still form a thicker atmosphere. We imagined an ocean that freezes over even under the midday star. The islands mark a shallow shelf where peaks rise through the ice.',
+    modelSources: [notes],
     interpretation:
-      'We call the sharp step in the dark ice The Offset. In our imagined history, two plates slipped past each other. Broken white ice piled up on one side and the gap froze over. A few rocky islands rise through the ice on the other side.',
+      'The Offset marks where two plates of ice slid past each other. Look for ridges that stop at the dark seam and resume farther south on the opposite bank. The seam formed as cracks opened and froze shut.',
   },
   g: {
     artworkLabel: 'Imagined surface',
     observations:
-      'Our orbit study includes 30 crossings of planet g in front of its star. The planet receives about a quarter as much starlight per square meter as Earth does. These measurements cannot tell us whether ice covers the surface.',
+      'Astronomers estimate that g is about 13% wider than Earth and 32% more massive. At its distance from the star, it receives about a quarter as much starlight per square meter as Earth does.',
     observationSources: [{ ...timings, url: `${timings.url}#L404-L433` }, orbits],
     assumptions:
-      'We use the crossing times to trace the orbit. We assume roughly the same side faces the star throughout the year. We imagine a cold world where ice fills the valleys and only the highest ridges stand clear.',
-    modelSources: [orbits, rotation, notes],
+      'A dry planet and one with a larger iron core and nearly 4% water by mass can both match g’s size. We chose enough water to bury the valleys in ice while leaving the highest ridges exposed.',
+    modelSources: [{ label: 'Interior models', url: 'https://doi.org/10.1051/0004-6361/202450307' }, notes],
     interpretation:
-      'We call this branching mountain divide The Comb. Follow two glaciers around the hooked spur. They meet and spread into a fan beside the last peaks of a ridge buried in ice.',
+      'Two glaciers curl around a hooked spur of The Comb and spread into a fan where they meet. Follow the dark ridge into the fan. Its peaks disappear one by one beneath the ice.',
   },
   h: {
     artworkLabel: 'Imagined surface',
     observations:
-      'Our orbit study includes 14 crossings of planet h in front of its star. Webb watched two later crossings. Patches on the star affected the first measurement. The second showed no clear signs of an atmosphere.',
-    observationSources: [
-      { ...timings, url: `${timings.url}#L434-L447` },
-      { label: 'Peacock et al. (2026)', url: 'https://doi.org/10.3847/1538-3881/aeb943' },
-    ],
+      'Webb watched h cross its star twice, 150 days apart. Cool patches on the star likely affected the first measurement. During the second transit, h blocked nearly the same fraction of light at every wavelength Webb measured.',
+    observationSources: [{ ...timings, url: `${timings.url}#L434-L447` }, peacock],
     assumptions:
-      'We use the crossing times to trace the orbit. We assume roughly the same side faces the star throughout the year. We chose a clear sky, though the measurements also allow a hazy atmosphere of nitrogen and methane.',
-    modelSources: [orbits, rotation, notes],
+      'An airless planet and a hazy world with nitrogen and methane both fit the data. We chose a clear sky. Over the western hollows, the star stays so low that a nearby crater wall can block it all year.',
+    modelSources: [
+      notes,
+      {
+        label: 'Shadow calculations',
+        url: 'https://github.com/rybosome/orrery/blob/main/tools/planet-art/trappist-1h/shadows.py',
+      },
+    ],
     interpretation:
-      'We call this broken circle The Missing Rim. In our imagined history, a younger impact cut away the eastern wall. Look across the dark plain to the west. The pale flecks are frost in deep hollows.',
+      'A second impact knocked out the eastern wall of an older crater. Look west of The Missing Rim for pale flecks. We imagined frost collecting where the floors of small hollows stay in shadow.',
   },
 } satisfies Record<string, BodyResearch>
