@@ -2,6 +2,8 @@ import * as THREE from 'three'
 import { expect, test } from 'vitest'
 
 import { bodyFixedFocusPose } from '../scene/runtime/focusAutoZoom.js'
+import { KEPLER47_SCENE } from '../scenes/kepler47.js'
+import { TRAPPIST1_SCENE } from '../scenes/trappist1.js'
 import { SOL_SCENE } from '../scenes/sol.js'
 import { CameraController } from './CameraController.js'
 import { computeOrbitAnglesToKeepPointInView } from './sunFocus.js'
@@ -10,7 +12,7 @@ test('Sol retains its Z-up orbit, including the direction of yaw and pitch', () 
   const camera = new THREE.PerspectiveCamera()
   camera.up.set(0, 0, 1)
   const controller = new CameraController(SOL_SCENE.viewer.homePoses.get('EARTH')!)
-  controller.resetLookOffset()
+  controller.resetLookOffset(SOL_SCENE.viewer.orbitalNorth)
   controller.yaw = Math.PI / 2
   controller.pitch = Math.PI / 6
   controller.applyToCamera(camera)
@@ -104,6 +106,41 @@ test.each([0, Math.PI / 2, -Math.PI / 2, Math.PI])(
       const dir = camera.getWorldDirection(new THREE.Vector3()).applyQuaternion(inverse)
       expect(dir.x).toBeCloseTo(-0.01, 4)
       expect(dir.y).toBeCloseTo(-0.02, 4)
+    }
+  },
+)
+
+test.each([SOL_SCENE, TRAPPIST1_SCENE, KEPLER47_SCENE])(
+  '$id recenters with upward drags moving north and leftward drags east',
+  ({ viewer }) => {
+    const orbitUp = 'orbitUp' in viewer ? viewer.orbitUp : 'z'
+    const north = viewer.orbitalNorth
+    const camera = new THREE.PerspectiveCamera()
+    if (orbitUp === 'z') camera.up.set(0, 0, 1)
+    const initial = {
+      target: new THREE.Vector3(),
+      radius: 1,
+      yaw: 0,
+      pitch: 0,
+      lookYaw: 0.2,
+      lookPitch: -0.3,
+      lookRoll: 0.8,
+    }
+    const controller = new CameraController(initial, { orbitUp })
+    controller.resetLookOffset(north)
+    controller.applyToCamera(camera)
+    expect(camera.getWorldDirection(new THREE.Vector3()).dot(camera.position)).toBeCloseTo(-1)
+    const east = north.clone().cross(camera.position).normalize()
+    const center = controller.snapshot()
+    for (const sign of [-1, 1]) {
+      controller.restore(center)
+      controller.orbit(0, sign * 0.48)
+      controller.applyToCamera(camera)
+      expect(camera.position.dot(north) * sign).toBeGreaterThan(0.4)
+      controller.restore(center)
+      controller.orbit(sign * 0.48, 0)
+      controller.applyToCamera(camera)
+      expect(camera.position.dot(east) * sign).toBeGreaterThan(0.4)
     }
   },
 )

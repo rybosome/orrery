@@ -268,14 +268,12 @@ export class CameraController {
     this.clampState()
   }
 
-  /**
-   * Resets the free-look offset (yaw/pitch/roll) to zero.
-   * Call this when focusing a new object or using recenter view.
-   */
-  resetLookOffset() {
+  /** Recenter on the target with the north end of the orbit axis up. */
+  resetLookOffset(orbitalNorth: THREE.Vector3) {
     this.lookYaw = 0
     this.lookPitch = 0
-    this.lookRoll = 0
+    // Kepler-47's pole is near -Y, but its saved orbit angles use +Y.
+    this.lookRoll = orbitalNorth[this.orbitUp] < 0 ? Math.PI : 0
   }
 
   /** Resolve a screen-space orbit into the unrolled frame stored in shared views. */

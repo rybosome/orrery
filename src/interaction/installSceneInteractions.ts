@@ -31,6 +31,7 @@ export function installSceneInteractions(args: {
   renderOnce: (timeMs?: number) => void
 
   computeFocusRadius: (radiusWorld: number) => number
+  resetLookOffset: () => void
 
   sceneBodyIds: ReadonlySet<string>
   setFocusBody: (body: string) => void
@@ -51,6 +52,7 @@ export function installSceneInteractions(args: {
     invalidate,
     renderOnce,
     computeFocusRadius,
+    resetLookOffset,
     setFocusBody,
     sceneBodyIds,
     setSelectedBody,
@@ -684,11 +686,11 @@ export function installSceneInteractions(args: {
             const selectionChanged = nextSelectedUiId !== selectedUiId
             if (selectionChanged) {
               setSelectedMesh(hitMesh)
-              // Clear look offset when focusing new object
-              controller.resetLookOffset()
               if (resolved.focusBody) {
+                // Only the scene runtime knows whether the focus actually changed.
                 setFocusBody(resolved.focusBody)
               } else {
+                resetLookOffset()
                 // The mesh has no scene body, so we can't safely focus via
                 // SPICE. Fall back to focusing by world position.
                 const target = new THREE.Vector3()
@@ -803,14 +805,13 @@ export function installSceneInteractions(args: {
     const nextSelectedUiId = resolved.selectedUiId
     if (nextSelectedUiId !== selectedUiId) {
       setSelectedMesh(hitMesh)
-      // Clear look offset when focusing new object
-      controller.resetLookOffset()
-
       if (resolved.focusBody) {
+        // Inspecting the current planet must preserve its authored aim and roll.
         setFocusBody(resolved.focusBody)
-        // Let focus-body changes drive camera centering + auto-zoom.
         return
       }
+
+      resetLookOffset()
 
       // The mesh has no scene body, so we can't safely focus via SPICE. Fall
       // back to focusing by world position.
