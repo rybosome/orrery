@@ -32,7 +32,11 @@ The [approved v06 system](../../../../docs/planet-art/saturn/README.md) uses thr
 
 ## Uranus · November 2022
 
-The [v02 northern portrait](../../../../docs/planet-art/uranus/README.md) uses one linear data PNG per level under `uranus-2022/`. The preview is 256 × 128, medium 1024 × 512 and full 2048 × 1024. RGB stores latitude displacement, signed contrast and cloud density. The [rebuild instructions](../../../../tools/planet-art/uranus/README.md) include decoding and verification. The existing `uranus-ring-coverage.png` supplies the ten narrow rings. The legacy demo `uranus.png` remains available for old links.
+The [v02 northern portrait](../../../../docs/planet-art/uranus/README.md) uses one linear data PNG per level under `uranus-2022/`. The preview is 256 × 128, medium 1024 × 512 and full 2048 × 1024. RGB stores latitude displacement, signed contrast and cloud density. The [rebuild instructions](../../../../tools/planet-art/uranus/README.md) include decoding and verification.
+
+Sol and the body preview draw ten narrow rings directly in the [ring shader](../../../../src/scene/uranusRings.glsl). Two Voyager 2 stellar occultations guide the profile across Epsilon. The [ring checks](../../../../tools/planet-art/uranus/rings/README.md) cover the variable width and the response to light. No ring texture is requested.
+
+Keep `uranus-ring-coverage.png` for the [original C22b transit](../../../../tools/planet-art/uranus/studio/views.json). The older `uranus.png` and `uranus-rings.png` remain available for legacy links.
 
 ## Neptune · August 1989
 

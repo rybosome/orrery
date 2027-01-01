@@ -186,7 +186,11 @@ async function buildSceneRuntime(
       refine: !isE2e && bodyId === args.initialFocusId ? { firstFrame, invalidate } : undefined,
     })
 
-    if (body.style.appearance.venus || body.style.appearance.giantClouds?.maps.preview.beam) {
+    if (
+      body.style.appearance.uranusWeather ||
+      body.style.appearance.venus ||
+      body.style.appearance.giantClouds?.maps.preview.beam
+    ) {
       camera.layers.enable(RADIANCE_LAYER)
       resources.add(() => camera.layers.disable(RADIANCE_LAYER))
     }

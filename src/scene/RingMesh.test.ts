@@ -85,7 +85,7 @@ it('places B between C and the Cassini Division and resolves the Encke gap in A'
   expect(blocked(133800, 134200)).toBeGreaterThan(0.3)
 })
 
-it('retains thin Uranian rings, transparent gaps and subpixel coverage', () => {
+it('retains the historical C22b Uranus profile for comparisons with the coverage-only material', () => {
   const blocked = profile('URANUS', 41500, 51500)
   // Six is only 1.53 km wide, narrower than one texel.
   expect(blocked(41836, 41840)).toBeGreaterThan(0)

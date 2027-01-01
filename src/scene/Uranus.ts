@@ -4,7 +4,7 @@ import { createBodyGeometry } from './bodyFigure.js'
 import type { GiantLayer } from './GiantClouds.js'
 import { createMapLevels } from './giantMaps.js'
 import { loadTextureCached } from './loadTextureCached.js'
-import { createRingMesh } from './RingMesh.js'
+import { createUranusRings } from './UranusRings.js'
 import radiance from './uranus.glsl?raw'
 
 export type UranusWeather = { preview: string; medium?: string; full?: string }
@@ -27,7 +27,7 @@ async function loadWeather(url: string) {
   return { textures: texture, release }
 }
 
-/** The rings use their existing photometry. Only the globe changes. */
+/** C22b weather with independent observer and solar paths through the rings. */
 export function createUranus(options: CreateBodyMeshOptions, maps: UranusWeather) {
   const { appearance } = options
   const geometry = createBodyGeometry(appearance)
@@ -41,11 +41,12 @@ export function createUranus(options: CreateBodyMeshOptions, maps: UranusWeather
     oblique: new THREE.Uniform(1),
     calibrated: new THREE.Uniform(false),
   }
-  material.customProgramCacheKey = () => 'orrery-uranus-2022-v1'
+  const rings = createUranusRings(mesh, !!appearance.rings, uniforms.energy)
+  material.customProgramCacheKey = () => 'orrery-uranus-M-v1'
   material.onBeforeCompile = (shader) => {
-    Object.assign(shader.uniforms, uniforms)
+    Object.assign(shader.uniforms, uniforms, rings.uniforms)
     shader.vertexShader = `
-      varying vec3 vN, vEye;
+      varying vec3 ringLocal, vN, vEye;
       varying vec2 vWeather;
       #include <common>
       #include <logdepthbuf_pars_vertex>
@@ -53,37 +54,29 @@ export function createUranus(options: CreateBodyMeshOptions, maps: UranusWeather
         vec4 mvPosition=modelViewMatrix*vec4(position,1.);
         vN=normalMatrix*normal;
         vEye=-mvPosition.xyz;
-        vWeather=uv;
+        ringLocal=position; vWeather=uv;
         gl_Position=projectionMatrix*mvPosition;
         #include <logdepthbuf_vertex>
       }`
-    shader.fragmentShader = radiance
+    shader.fragmentShader = rings.receiver + radiance
   }
   // Measure phase at body center even in an off-axis view.
   const observer = new THREE.Vector3(),
     center = new THREE.Vector3()
   mesh.onBeforeRender = (_renderer, _scene, camera) => {
+    rings.pose(camera)
     observer.setFromMatrixPosition(camera.matrixWorld)
     center.setFromMatrixPosition(mesh.matrixWorld)
     const cosine = observer.sub(center).normalize().dot(uniforms.toSun.value)
     uniforms.oblique.value = THREE.MathUtils.smoothstep(1 - cosine, 0.005, 0.2)
   }
-  const update: BodyMeshUpdate = ({ sunDirWorld, sunLightIntensity = 2.1 }) => {
+  const update: BodyMeshUpdate = ({ sunDirWorld, sunLightIntensity = 2.1, etSec, sunDistanceKm }) => {
     uniforms.toSun.value.copy(sunDirWorld).normalize()
     uniforms.energy.value = sunLightIntensity / 2.1
+    rings.update(uniforms.toSun.value, etSec, sunDistanceKm)
   }
   let disposed = false
   const invalidate = options.invalidate ?? options.refine?.invalidate
-  const style = appearance.rings
-  const rings =
-    style &&
-    createRingMesh({
-      innerRadius: style.innerRadiusRatio,
-      outerRadius: style.outerRadiusRatio,
-      color: style.color,
-      textureUrl: style.textureUrl,
-    })
-  if (rings) mesh.add(rings.mesh)
   const detail = createMapLevels({
     maps,
     load: loadWeather,
@@ -95,21 +88,16 @@ export function createUranus(options: CreateBodyMeshOptions, maps: UranusWeather
       mesh.userData.mapLevel = level
     },
   })
-  const ready = Promise.all([
-    detail.ready.catch((error) => {
-      if (!disposed) console.warn('Using analytic Uranus haze without local weather', error)
-    }),
-    rings?.ready.then(() => {
-      if (!disposed) invalidate?.()
-    }),
-  ]).then(() => {})
+  const ready = detail.ready.catch((error) => {
+    if (!disposed) console.warn('Using analytic Uranus haze without local weather', error)
+  })
   return {
     mesh,
     ready,
     detail,
     update,
     setGiantDisplay(layer: GiantLayer, calibrated: boolean) {
-      if (rings) rings.mesh.visible = layer === 'all'
+      rings.display(layer)
       uniforms.calibrated.value = calibrated
       invalidate?.()
     },
@@ -118,10 +106,7 @@ export function createUranus(options: CreateBodyMeshOptions, maps: UranusWeather
       disposed = true
       detail.dispose()
       uniforms.fields.value = null
-      if (rings) {
-        mesh.remove(rings.mesh)
-        rings.dispose()
-      }
+      rings.dispose()
       geometry.dispose()
       material.dispose()
     },

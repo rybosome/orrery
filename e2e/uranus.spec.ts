@@ -43,7 +43,7 @@ test('Sol streams Uranus weather and restores the pale north cap above a bluer d
   await page.addInitScript(() => Object.defineProperty(navigator, 'deviceMemory', { value: 8 }))
   await page.setViewportSize({ width: 800, height: 480 })
   await page.goto('/sol/s/' + encodeSnapshotDocument(north))
-  const medium = ['uranus-2022/medium.png', 'uranus-2022/preview.png', 'uranus-ring-coverage.png']
+  const medium = ['uranus-2022/medium.png', 'uranus-2022/preview.png']
   await expect.poll(() => [...files].sort(), { timeout: 25_000 }).toEqual(medium)
   await page.setViewportSize({ width: 1024, height: 800 })
   await expect.poll(() => [...files].sort(), { timeout: 25_000 }).toEqual(['uranus-2022/full.png', ...medium])
@@ -74,10 +74,63 @@ test('Sol streams Uranus weather and restores the pale north cap above a bluer d
   const help = page.getByRole('dialog', { name: 'Orrery Help' })
   await help.getByText('Sources & credits', { exact: true }).click()
   await help.getByText('Uranus · November 2022 weather').click()
+  await expect(help.getByText(/The Epsilon ring widens/)).toBeVisible()
+  await expect(help.getByRole('link', { name: /French et al/ })).toHaveAttribute(
+    'href',
+    'https://arxiv.org/abs/2401.04634',
+  )
   await expect(help.getByRole('link', { name: /Hubble OPAL/ })).toHaveAttribute(
     'href',
     'https://doi.org/10.17909/T9G593',
   )
   await help.getByRole('button', { name: 'Close help' }).click()
   expect(errors).toEqual([])
+})
+
+test('Epsilon changes from reflection to silhouette across the Milky Way at ordinary Sol focus', async ({ page }) => {
+  test.setTimeout(90_000)
+  const { player, scale, guides, orbitPaths, system, rendering } = createDefaultSceneSnapshotV1()
+  const arrival: SceneSnapshotV2 = {
+    v: 2,
+    sceneId: 'sol',
+    focusBodyId: 'URANUS',
+    camera: {
+      target: [0, 0, 0],
+      radius: 0.10500492823415501,
+      yaw: 2.5895984329866697,
+      pitch: 0.9762996915940848,
+      lookYaw: 0,
+      lookPitch: 0,
+      lookRoll: -1.8137505427999092,
+    },
+    player: { ...player, etSec: 0 },
+    scale,
+    guides,
+    orbitPaths,
+    system: { ...system, animatedSky: true, skyTwinkle: false },
+    rendering,
+  }
+  const rings: string[] = []
+  page.on('request', (req) => {
+    if (req.url().includes('uranus-ring')) rings.push(req.url())
+  })
+  await page.setViewportSize({ width: 1440, height: 960 })
+  await page.goto('/sol/s/' + encodeSnapshotDocument(arrival))
+  await expect(page.getByRole('button', { name: 'Expand controls' })).toBeVisible({ timeout: 30_000 })
+  // Measure local contrast, allowing the sky to run. These are full viewport
+  // coordinates in the first-focus benchmark, including the viewer border.
+  await expect
+    .poll(
+      async () => {
+        const { width, data } = PNG.sync.read(await page.screenshot())
+        function contrast(x: number, y: number) {
+          const green = (row: number) => data[4 * (row * width + x) + 1]
+          return green(y) - (green(y - 4) + green(y + 4)) / 2
+        }
+        return [contrast(220, 417) > 6, contrast(1040, 98) < -4, contrast(267, 494) > 6]
+      },
+      { timeout: 25_000 },
+    )
+    .toEqual([true, true, true])
+  expect(rings).toEqual([])
 })

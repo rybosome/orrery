@@ -1,6 +1,6 @@
 # Uranus v02 · Northern spring
 
-[Approved views and evidence](../../../docs/planet-art/uranus/README.md) · [Blender](studio/) · [Release hashes](manifest.json) · [Shipped maps](../../../public/static/textures/planets/uranus-2022)
+[Rings v01 · profiles and cameras](rings/README.md) · [Approved views and evidence](../../../docs/planet-art/uranus/README.md) · [Blender](studio/) · [Release hashes](manifest.json) · [Shipped maps](../../../public/static/textures/planets/uranus-2022)
 
 ## Rebuild and verify
 

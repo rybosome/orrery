@@ -4,6 +4,8 @@
 
 ## Blender
 
+This studio reproduces the historical C22b transit with the original circular coverage. Use the [v01 ring studio](../rings/studio/README.md) for the current foreground, physical lighting and mutual shadows.
+
 Run the [weather build](../README.md) first. Keep `work` set to that external output directory. The following commands run in a fresh background process from the repository root. The reference version is Blender 5.3.1.
 
 ```sh
@@ -24,10 +26,10 @@ The build verifies the decoded packed fields against the master, the original ri
 Start the shipped material in one terminal. Run the second command in another terminal from the same checkout after the server starts. Install the project’s Playwright Chromium if needed.
 
 ```sh
-pnpm planet:preview --body URANUS --no-open --port 47441
+pnpm planet:preview --body URANUS --level full --no-open --port 47441
 node tools/planet-art/uranus/compare.mjs 47441
 ```
 
-The check restores the recorded viewport, camera, Sun, layer and display for each approved illustration. It compares the rendered canvas with the original C22b PNG in RGB8, excluding pixels where green falls below 3 in both images. It flags RMS at or above 2 levels or a 95th percentile above 2. The reference Metal run measured RMS from 0.130 to 0.423. Look at the limb and transit at native scale if the GPU or browser changes.
+The check restores the viewport, camera, Sun, layer and display for nine C22b weather images and eight [M ring illustrations](../../../../docs/planet-art/uranus/rings/README.md). M’s transit replaces the earlier thread crop at the same framing. The preview should request the full weather map and skip the historical coverage map. The comparison excludes pixels where green falls below 3 in both images. It flags RGB8 RMS at or above 2 levels, a 95th percentile above 2 or a peak above 5 on a ring reference.
 
 The historical [material sketch](portrait.glsl) used `UINDEX 2` on the standard oblate globe at revision `7f6a240`. The [current renderer](../../../../src/scene/Uranus.ts) samples the generated fields. The [Sol test](../../../../e2e/uranus.spec.ts) checks the live camera, streaming, northern contrast and inspector separately.

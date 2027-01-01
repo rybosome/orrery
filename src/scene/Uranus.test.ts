@@ -61,6 +61,7 @@ it('keeps Uranus weather linear and registered when swapping levels and hiding i
   b.detail!.setView(1, false)
   expect(u.fields.value.name).toBe(urls.preview)
   expect(request.mock.calls.map(([key]) => key)).not.toContain('static/textures/planets/uranus.png')
+  expect(request.mock.calls.map(([key]) => key)).not.toContain(appearance.rings!.textureUrl)
   b.dispose()
   expect(b.mesh.children).toHaveLength(0)
   expect(u.fields.value).toBeNull()
@@ -78,7 +79,7 @@ it('leaves a lit analytic atmosphere and functioning rings on malformed weather'
   const u = read(b)
   expect(u.loaded.value).toBe(false)
   expect(u.fields.value).toBeNull()
-  expect((b.mesh.children[0] as THREE.Mesh<THREE.RingGeometry, THREE.MeshStandardMaterial>).material.visible).toBe(true)
+  expect((b.mesh.children[0] as THREE.Mesh<THREE.RingGeometry, THREE.ShaderMaterial>).material.visible).toBe(true)
   b.update!({ sunDirWorld: new THREE.Vector3(2, 0, 0), etSec: -1e6, sunLightIntensity: 1.05 })
   expect(u.toSun.value.toArray()).toEqual([1, 0, 0])
   expect(u.energy.value).toBe(0.5)
@@ -120,5 +121,5 @@ it('does not request deferred weather after disposal', async () => {
   b.dispose()
   begin()
   await b.ready
-  expect(request.mock.calls.map(([name]) => name)).toEqual([appearance.rings!.textureUrl])
+  expect(request).not.toHaveBeenCalled()
 })

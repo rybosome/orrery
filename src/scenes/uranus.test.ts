@@ -9,11 +9,12 @@ const { PNG } = createRequire(import.meta.url)('pngjs')
 const planet = SOL_SCENE.bodies.find((body) => body.id === 'URANUS')!
 const { figure, rings, surface, uranusWeather } = planet.style.appearance
 
-it('keeps the November weather on the oblate figure inside the existing ring sheet', () => {
+it('keeps the November weather on the oblate figure and preserves Sol’s ring framing', () => {
   expect(planet.body).toBe(7)
   expect(planet.naifIds).toEqual({ body: 799, barycenter: 7 })
   expect(planet.bodyFixedFrame).toBe('IAU_URANUS')
   expect(figure).toEqual({ meanRadiusKm: 25362, equatorialRadiusKm: 25559, polarRadiusKm: 24973 })
+  // The focus bounds stay fixed while Epsilon can reach beyond 51,500 km.
   expect(rings!.innerRadiusRatio * planet.style.radiusKm).toBeCloseTo(41500)
   expect(rings!.outerRadiusRatio * planet.style.radiusKm).toBeCloseTo(51500)
   expect(rings!.textureUrl).toBe('static/textures/planets/uranus-ring-coverage.png')

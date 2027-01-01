@@ -201,7 +201,31 @@ With `sunLongitude` and `sunLatitude` held fixed, move `latitude` from 26 throug
 
 ### Inspect Uranus
 
-Use `--level preview`, `medium` or `full` to load one packed weather map. Select **Surface only** (`clear`) to hide the rings while keeping the atmosphere. The `all` layer restores the normal ring coverage. The [matched camera check](../tools/planet-art/uranus/studio/README.md#viewer) compares the full material to ten [approved C22b views](planet-art/uranus/README.md), including the 150-pixel globe and the two cloud sites.
+Use `--level preview`, `medium` or `full` to load one packed weather map. Compare **Weather only** (`clear`), **Cast shadow only** (`ringShadow`), **Rings alone** (`rings`) and the normal view (`all`). The shadow view shows the globe without the foreground. The rings view hides the globe and keeps the eclipse. The [matched camera check](../tools/planet-art/uranus/studio/README.md#viewer) covers nine weather portraits and eight [M views](planet-art/uranus/rings/README.md).
+
+To distinguish an observer crossing from solar equinox, use this setup after the full preview loads. Step the observer latitude from −2° to +2° with the Sun fixed. Then hold the eye at +12° and step the Sun from −4° to +4°. The [saved views](../tools/planet-art/uranus/rings/studio/views.json) include the two faces and an eclipse at the same January 2010 solar direction.
+
+```js
+const show = (latitude, sunLatitude, layer = 'all') =>
+  window.planetPreview.setView({
+    etSec: 315576066.2,
+    longitude: -166,
+    latitude,
+    distance: 7.6,
+    fov: 25,
+    roll: 7,
+    offsetX: 0,
+    offsetY: 0,
+    sunLongitude: -140.92331709,
+    sunLatitude,
+    sunDistanceKm: 3006454940.95,
+    display: 'shipped',
+    layer,
+  })
+show(0, 8.008) // The sheet disappears. Compare show(0, 8.008, "ringShadow").
+```
+
+Try `show(12, 0)` and then `show(12, 0, "ringShadow")`. The difference is the foreground crossing a nearly shadow-free globe.
 
 ### Inspect Neptune
 

@@ -1136,7 +1136,7 @@ Sources · [breakwater-planet](#breakwater-planet)
 
 ### [public/static/textures/planets/uranus-ring-coverage.png](public/static/textures/planets/uranus-ring-coverage.png)
 
-Uranus ring coverage (derived).
+Legacy Uranus ring coverage for the C22b transit (derived).
 
 Integrated representative normal blocked fractions for ten circularized narrow rings into a 4096 × 1 profile.
 
@@ -1146,7 +1146,7 @@ Sources · [uranus-ring-table](#uranus-ring-table)
 
 ### [public/static/textures/planets/uranus-rings.png](public/static/textures/planets/uranus-rings.png)
 
-Uranus ring texture (derived).
+Legacy Uranus ring texture (derived).
 
 Collapsed a cropped band into a radial opacity profile. Resized to 512 × 64.
 
@@ -1673,6 +1673,126 @@ Uranus v02 with the rings open. (derived).
 Rendered the reconstructed atmosphere and ten narrow circular rings in the Orrery material preview.
 
 Sources · [opal-uranus-2022](#opal-uranus-2022), [uranus-weather](#uranus-weather), [uranus-ring-table](#uranus-ring-table)
+
+### [docs/planet-art/uranus/rings/arrival.png](docs/planet-art/uranus/rings/arrival.png)
+
+Uranus ring benchmark M · First focus in Sol (derived).
+
+Rendered the ring profiles and reconstructed C22b atmosphere against the procedural sky in Sol.
+
+Sources · [uranus-ring-model](#uranus-ring-model), [uranus-pps](#uranus-pps), [uranus-iss](#uranus-iss), [uranus-ring-table](#uranus-ring-table), [uranus-weather](#uranus-weather), [opal-uranus-2022](#opal-uranus-2022)
+
+### [docs/planet-art/uranus/rings/veil.png](docs/planet-art/uranus/rings/veil.png)
+
+Uranus ring benchmark M · Epsilon against the Milky Way (derived).
+
+Rendered the ring profiles and reconstructed C22b atmosphere against the procedural sky in Sol.
+
+Sources · [uranus-ring-model](#uranus-ring-model), [uranus-pps](#uranus-pps), [uranus-iss](#uranus-iss), [uranus-ring-table](#uranus-ring-table), [uranus-weather](#uranus-weather), [opal-uranus-2022](#opal-uranus-2022)
+
+### [docs/planet-art/uranus/rings/plane.png](docs/planet-art/uranus/rings/plane.png)
+
+Uranus ring benchmark M · Near the plane of the rings (derived).
+
+Rendered the ring profiles and reconstructed C22b atmosphere against the procedural sky in Sol.
+
+Sources · [uranus-ring-model](#uranus-ring-model), [uranus-pps](#uranus-pps), [uranus-iss](#uranus-iss), [uranus-ring-table](#uranus-ring-table), [uranus-weather](#uranus-weather), [opal-uranus-2022](#opal-uranus-2022)
+
+### [docs/planet-art/uranus/rings/cross.png](docs/planet-art/uranus/rings/cross.png)
+
+Uranus ring benchmark M · Low transit over the southern hemisphere (derived).
+
+Rendered the ring profiles and reconstructed C22b atmosphere against the procedural sky in Sol.
+
+Sources · [uranus-ring-model](#uranus-ring-model), [uranus-pps](#uranus-pps), [uranus-iss](#uranus-iss), [uranus-ring-table](#uranus-ring-table), [uranus-weather](#uranus-weather), [opal-uranus-2022](#opal-uranus-2022)
+
+### [docs/planet-art/uranus/rings/arc.png](docs/planet-art/uranus/rings/arc.png)
+
+Uranus ring benchmark M · Epsilon crossing the limb (derived).
+
+Rendered the ring profiles and reconstructed C22b atmosphere against the procedural sky in Sol.
+
+Sources · [uranus-ring-model](#uranus-ring-model), [uranus-pps](#uranus-pps), [uranus-iss](#uranus-iss), [uranus-ring-table](#uranus-ring-table), [uranus-weather](#uranus-weather), [opal-uranus-2022](#opal-uranus-2022)
+
+### [docs/planet-art/uranus/rings/transit.png](docs/planet-art/uranus/rings/transit.png)
+
+Uranus ring benchmark M · The C22b camera with the new rings (derived).
+
+Rendered the ring profiles, foreground transmission and shadows with the reconstructed C22b atmosphere in the body preview.
+
+Sources · [uranus-ring-model](#uranus-ring-model), [uranus-pps](#uranus-pps), [uranus-iss](#uranus-iss), [uranus-ring-table](#uranus-ring-table), [uranus-weather](#uranus-weather), [opal-uranus-2022](#opal-uranus-2022)
+
+### [docs/planet-art/uranus/rings/shadow.png](docs/planet-art/uranus/rings/shadow.png)
+
+Uranus ring benchmark M · Epsilon entering the shadow of Uranus (derived).
+
+Rendered the ring profiles, foreground transmission and shadows with the reconstructed C22b atmosphere in the body preview.
+
+Sources · [uranus-ring-model](#uranus-ring-model), [uranus-pps](#uranus-pps), [uranus-iss](#uranus-iss), [uranus-ring-table](#uranus-ring-table), [uranus-weather](#uranus-weather), [opal-uranus-2022](#opal-uranus-2022)
+
+### [docs/planet-art/uranus/rings/day.png](docs/planet-art/uranus/rings/day.png)
+
+Uranus ring benchmark M · The sunlit face of the rings (derived).
+
+Rendered the ring profiles, foreground transmission and shadows with the reconstructed C22b atmosphere in the body preview.
+
+Sources · [uranus-ring-model](#uranus-ring-model), [uranus-pps](#uranus-pps), [uranus-iss](#uranus-iss), [uranus-ring-table](#uranus-ring-table), [uranus-weather](#uranus-weather), [opal-uranus-2022](#opal-uranus-2022)
+
+### [docs/planet-art/uranus/rings/back.png](docs/planet-art/uranus/rings/back.png)
+
+Uranus ring benchmark M · The opposite face of the rings (derived).
+
+Rendered the ring profiles, foreground transmission and shadows with the reconstructed C22b atmosphere in the body preview.
+
+Sources · [uranus-ring-model](#uranus-ring-model), [uranus-pps](#uranus-pps), [uranus-iss](#uranus-iss), [uranus-ring-table](#uranus-ring-table), [uranus-weather](#uranus-weather), [opal-uranus-2022](#opal-uranus-2022)
+
+### [docs/planet-art/uranus/rings/intersection.png](docs/planet-art/uranus/rings/intersection.png)
+
+Uranus ring benchmark M · Foreground strands and their shadows (derived).
+
+Rendered the ring profiles, foreground transmission and shadows with the reconstructed C22b atmosphere in the body preview.
+
+Sources · [uranus-ring-model](#uranus-ring-model), [uranus-pps](#uranus-pps), [uranus-iss](#uranus-iss), [uranus-ring-table](#uranus-ring-table), [uranus-weather](#uranus-weather), [opal-uranus-2022](#opal-uranus-2022)
+
+### [docs/planet-art/uranus/rings/nov.png](docs/planet-art/uranus/rings/nov.png)
+
+Uranus ring benchmark M · The open rings in northern spring (derived).
+
+Rendered the ring profiles and reconstructed C22b atmosphere against the procedural sky in Sol.
+
+Sources · [uranus-ring-model](#uranus-ring-model), [uranus-pps](#uranus-pps), [uranus-iss](#uranus-iss), [uranus-ring-table](#uranus-ring-table), [uranus-weather](#uranus-weather), [opal-uranus-2022](#opal-uranus-2022)
+
+### [docs/planet-art/uranus/rings/north150.png](docs/planet-art/uranus/rings/north150.png)
+
+Uranus ring benchmark M · The northern globe at 150 pixels (derived).
+
+Rendered the ring profiles and reconstructed C22b atmosphere against the procedural sky in Sol.
+
+Sources · [uranus-ring-model](#uranus-ring-model), [uranus-pps](#uranus-pps), [uranus-iss](#uranus-iss), [uranus-ring-table](#uranus-ring-table), [uranus-weather](#uranus-weather), [opal-uranus-2022](#opal-uranus-2022)
+
+### [docs/planet-art/uranus/rings/family.png](docs/planet-art/uranus/rings/family.png)
+
+Uranus ring benchmark M · Inner strands and the broad side of Epsilon (derived).
+
+Rendered the ring profiles, foreground transmission and shadows with the reconstructed C22b atmosphere in the body preview.
+
+Sources · [uranus-ring-model](#uranus-ring-model), [uranus-pps](#uranus-pps), [uranus-iss](#uranus-iss), [uranus-ring-table](#uranus-ring-table), [uranus-weather](#uranus-weather), [opal-uranus-2022](#opal-uranus-2022)
+
+### [docs/planet-art/uranus/rings/epsilon.png](docs/planet-art/uranus/rings/epsilon.png)
+
+Uranus ring benchmark M · Light through the middle of Epsilon (derived).
+
+Rendered the ring profiles, foreground transmission and shadows with the reconstructed C22b atmosphere in the body preview.
+
+Sources · [uranus-ring-model](#uranus-ring-model), [uranus-pps](#uranus-pps), [uranus-iss](#uranus-iss), [uranus-ring-table](#uranus-ring-table), [uranus-weather](#uranus-weather), [opal-uranus-2022](#opal-uranus-2022)
+
+### [docs/planet-art/uranus/rings/ridges.png](docs/planet-art/uranus/rings/ridges.png)
+
+Uranus ring benchmark M · Structure across the broad side of Epsilon (derived).
+
+Rendered the 32 radial intervals of the wide Epsilon profile under staged illumination.
+
+Sources · [uranus-ring-model](#uranus-ring-model), [uranus-pps](#uranus-pps), [uranus-iss](#uranus-iss)
 
 ### [docs/trappist-1f.png](docs/trappist-1f.png)
 
@@ -2247,6 +2367,24 @@ Vital Statistics for Uranus’s Rings. Narrow ring parameters after P. D. Nichol
 Uranus in northern spring. Procedural atmosphere, display model, benchmark illustrations and viewer render. The maps contain no photographic pixels.
 
 [Orrery](<https://github.com/rybosome/orrery/tree/main/tools/planet-art/uranus>) · Orrery project work (no separate license granted here)
+
+### uranus-iss
+
+M. R. Showalter, M. K. Gordon and D. Olson (2013), [VG2-U-ISS-2/3/4/6-PROCESSED-V1.0](https://doi.org/10.17189/1522427). Clear-filter frames C2679007, C2682250 and C2684718 from 22–24 January 1986 provided checks on reflected light and extinction. C2685219 guided the appearance of backlit dust. The illustrations contain no spacecraft image pixels.
+
+[Voyager 2 ISS, NASA/JPL-Caltech and NASA PDS Ring-Moon Systems Node](<https://pds-rings.seti.org/voyager/iss/calib_images.html>) · [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/)
+
+### uranus-pps
+
+M. R. Showalter (2003), VG2-SR/UR/NR-PPS-2/4-OCC-V1.0, volume VG_2801. The 1 km optical depth profiles PU1P01EE and PU2P01EE from 24 January 1986 sample Epsilon as σ Sgr and β Per emerge from behind it. Orrery resamples and normalizes both profiles. The two ingress cuts, PU1P01EI and PU2P01EI, provide independent width checks. [NASA science data terms](https://science.data.nasa.gov/about/license).
+
+[Voyager 2 PPS, NASA and NASA PDS Ring-Moon Systems Node](<https://pds-rings.seti.org/voyager/pps/profiles.html>) · [NASA media guidelines](https://www.nasa.gov/nasa-brand-center/images-and-media/)
+
+### uranus-ring-model
+
+Following Epsilon. Benchmark M and the v01 ring model. The orbit and width follow [French et al. (2024)](https://arxiv.org/abs/2401.04634). [Karkoschka (2001)](https://doi.org/10.1006/icar.2001.6596) guides the visible phase response. The scattering gains and the interpolation between two stellar crossings are artistic choices. [Rebuild and verification](tools/planet-art/uranus/rings/README.md).
+
+[Orrery](<https://github.com/rybosome/orrery/tree/main/tools/planet-art/uranus/rings>) · Orrery project work (no separate license granted here)
 
 ### venus
 

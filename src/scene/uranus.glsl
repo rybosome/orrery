@@ -59,6 +59,7 @@ void main(){
   float grazing=1.-.73*exp(-pow(mu/(.142+.11*oblique),1.6));
   vec3 y=(.927-.088*oblique)*haze*incidence*grazing;
   y+=vec3(.0002,.00052,.00078)*smoothstep(-.1,0.,d);
+  if(uShadows)y*=1.-castOnCloud();
   gl_FragColor=vec4(energy*(calibrated?y:cameraInput(y)),1.);
   #include <colorspace_fragment>
 }
