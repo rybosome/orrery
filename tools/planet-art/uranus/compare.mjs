@@ -5,7 +5,9 @@ import { chromium } from '@playwright/test'
 import { PNG } from 'pngjs'
 
 const cameras = JSON.parse(readFileSync(new URL('./studio/views.json', import.meta.url)))
+const rings = JSON.parse(readFileSync(new URL('./rings/studio/views.json', import.meta.url)))
 const folder = new URL('../../../docs/planet-art/uranus/benchmark/', import.meta.url)
+const ringFolder = new URL('../rings/', folder)
 const port = Number(process.argv[2] ?? 47441)
 assert(Number.isInteger(port) && port > 0 && port <= 65535)
 const browser = await chromium.launch({ args: process.platform === 'darwin' ? ['--use-angle=metal'] : [] })
@@ -25,10 +27,20 @@ try {
     resources.some((p) => p.endsWith('/uranus-2022/full.png')),
     'Start the full Uranus preview',
   )
-  assert(resources.some((p) => p.endsWith('/uranus-ring-coverage.png')))
-  for (const file of readdirSync(folder).filter((name) => name.endsWith('.png'))) {
+  assert(!resources.some((p) => p.endsWith('/uranus-ring-coverage.png')))
+  // The M transit replaces the old thread-crop at the same camera. Keep
+  // the other nine C22b portraits as independent weather references.
+  const weather = readdirSync(folder).filter((file) => file.endsWith('.png') && file !== 'thread-crop.png')
+  const scans = readdirSync(ringFolder).filter(
+    (file) => file.endsWith('.png') && rings[file.slice(0, -4)].viewer === 'body',
+  )
+  assert.equal(weather.length, 9)
+  assert.equal(scans.length, 8)
+  for (const file of [...weather, ...scans]) {
     const name = file.slice(0, -4)
-    const { settings, width, height, position, light } = cameras.preview[name]
+    const scan = scans.includes(file)
+    const settings = scan ? rings[name].settings : cameras.preview[name].settings
+    const { width, height, position, light } = scan ? settings : cameras.preview[name]
     await page.setViewportSize({ width, height })
     await page.waitForFunction(
       ([w, h]) => {
@@ -37,10 +49,13 @@ try {
       },
       [width, height],
     )
-    const { pose, png } = await page.evaluate((s) => {
-      const pose = window.planetPreview.setView(s)
-      return { pose, png: document.querySelector('canvas').toDataURL().split(',')[1] }
-    }, settings)
+    const { pose, png } = await page.evaluate(
+      (s) => {
+        const pose = window.planetPreview.setView(s)
+        return { pose, png: document.querySelector('canvas').toDataURL().split(',')[1] }
+      },
+      { ...settings, sunDistanceKm: settings.sunDistanceKm },
+    )
     for (const [actual, expected] of [
       [pose.position, position],
       [pose.light, light],
@@ -50,7 +65,7 @@ try {
         name + ' camera or Sun moved',
       )
     }
-    const target = PNG.sync.read(readFileSync(new URL(file, folder)))
+    const target = PNG.sync.read(readFileSync(new URL(file, scan ? ringFolder : folder)))
     const view = PNG.sync.read(Buffer.from(png, 'base64'))
     for (const image of [view, target]) assert.deepEqual([image.width, image.height], [width, height])
     // Match the original review mask. Exclude pixels dark in both images.
@@ -69,8 +84,10 @@ try {
     let n = 0
     const p95 = histogram.findIndex((bin) => (n += bin) >= 0.95 * count)
     const rms = Math.sqrt(squares / count)
-    console.log(name, 'RGB8 RMS', rms.toFixed(3), 'p95', p95)
-    assert(count > 0 && rms < 2 && p95 <= 2, name + ' differs from C22b')
+    const peak = histogram.findLastIndex((bin) => bin > 0)
+    console.log(name, 'RGB8 RMS', rms.toFixed(3), 'p95', p95, 'peak', peak)
+    assert(count > 0 && rms < 2 && p95 <= 2, name + ' differs from ' + (scan ? 'M' : 'C22b'))
+    if (scan) assert(peak <= 5, name + ' has a large local change in the rings')
   }
   assert.deepEqual(errors, [])
 } finally {

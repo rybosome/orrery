@@ -30,9 +30,9 @@ Choose **Controls → Guides → Focus → Saturn**. Pause the clock and orbit t
 
 ### Uranus in northern spring
 
-![Uranus with the pale northern haze and ten narrow rings in the material preview](docs/planet-art/uranus/system.png)
+![Uranus with pale northern haze and fine rings in Sol](docs/planet-art/uranus/rings/nov.png)
 
-Choose **Controls → Guides → Focus → Uranus**. The initial view faces south. Set the clock to November 10, 2022 and refocus to see the pale northern haze. Two wisps sit close to its edge. [Observations and approved views](docs/planet-art/uranus/README.md) · [Rebuild the maps and Blender scene](tools/planet-art/uranus/README.md) · [Hubble OPAL and ring credits](CREDITS.md)
+Choose **Controls → Guides → Focus → Uranus**. The initial view faces south. [Follow Epsilon](docs/planet-art/uranus/rings/README.md) from a faint reflection on the left to a dark arc against the Milky Way. Set the clock to November 10, 2022 and refocus to see the pale northern haze. Two wisps sit close to its edge. [Observations and approved views](docs/planet-art/uranus/README.md) · [Rebuild the maps and Blender scene](tools/planet-art/uranus/README.md) · [Hubble OPAL and ring credits](CREDITS.md)
 
 ### Neptune’s southern streamer
 

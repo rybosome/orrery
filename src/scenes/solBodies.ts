@@ -271,7 +271,8 @@ export const SOL_BODIES: readonly SceneBodyDefinition[] = [
           full: 'static/textures/planets/uranus-2022/full.png',
         },
         rings: {
-          // Narrow main rings from Six through Epsilon, with transparent margins.
+          // Keep the historical C22b framing and profile for the coverage-only material.
+          // UranusRings evaluates the wider, eccentric system without a texture fetch.
           innerRadiusRatio: 41_500 / 25_362,
           outerRadiusRatio: 51_500 / 25_362,
           textureUrl: 'static/textures/planets/uranus-ring-coverage.png',

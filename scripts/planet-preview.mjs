@@ -39,6 +39,7 @@ pnpm planet:preview --body VENUS [--albedo WEATHER.png --optics OPTICS.png] [--l
   [--et 535760153.36768335] [--layer direct|indirect|transmission|ringShadow|haze|intrinsic]
 pnpm planet:preview --body NEPTUNE [--level preview|medium|full] [--albedo FILE --optics FILE]
 pnpm planet:preview --body URANUS [--level preview|medium|full]
+  [--et 315576066.2] [--layer all|clear|rings|ringShadow]
 pnpm planet:preview --body SATURN [--albedo FILE --optics FILE --beam FILE]
   [--layer atmosphere|reflection|transmission|through|ringShadow|planetShadow|indirect|direct|rings]
 pnpm planet:preview --body JUPITER [--albedo FILE --optics FILE] [--wake FILE] [--color-scale 1.2]

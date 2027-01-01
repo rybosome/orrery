@@ -13,7 +13,7 @@ from mathutils import Vector, Matrix
 sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-from native import Graph, UNIT, RE, RP, Y, BLUE, TEAL, HONEY, WINE, bodies, object_in
+from native import Graph, UNIT, RE, RP, BLUE, TEAL, bodies, object_in, active_field, cloud_field, packed
 
 ROOT = HERE.parents[3]
 BAKE = Path(os.environ["URANUS_BAKE"]).resolve()
@@ -29,88 +29,9 @@ ORDER += [p["key"] for p in manifest["crossing"] if p["key"] not in ORDER]
 STEM = "Uranus-C22b"
 
 
-def packed(label, data):
-    """Lossless float32 data, native bottom-up order. Alpha is a separate quantity."""
-    h, w, _ = data.shape
-    im = B.data.images.new(label, w, h, alpha=True, float_buffer=True)
-    im.colorspace_settings.name = "Non-Color"
-    im.alpha_mode = "CHANNEL_PACKED"
-    im.use_half_precision = False
-    im.pixels.foreach_set(np.ascontiguousarray(data, dtype=np.float32).ravel())
-    im.update()
-    im.pack()
-    return im
-
-
-def active_field():
-    return np.memmap(master, "float32", "r", shape=(2048, 4096, 4))
-
-
 def globe(ob, sun):
-    g = Graph(ob, sun, "01   •   Polar haze and discrete clouds")
-    m, add, sub, mul, div, pw = g.m, g.add, g.sub, g.mul, g.div, g.power
-    plus, scale, vec, dot, split = g.plus, g.scale, g.vec, g.dot, g.split
-    # In this native shader the geometric hit is in the common IAU frame.
-    norm = vec("NORMALIZE", vec("MULTIPLY", g.P, (1., 1., (RE/RP)**2)), name="Oblate normal")
-    normal_obj = g.node("VectorTransform", "Local geographic normal")
-    normal_obj.vector_type = "NORMAL"
-    normal_obj.convert_from, normal_obj.convert_to = "WORLD", "OBJECT"
-    g.wire(normal_obj, 0, norm)
-    x, y, z = split(normal_obj.outputs[0], "Local axes")
-    u = add(.5, mul(1 / (2*pi), m("ARCTAN2", y, x)), "East from +X")
-    lat = mul(180/pi, m("ARCSINE", z), "Graphic latitude   •   degrees")
-    v = m("MINIMUM", 1-.5/2048, m("MAXIMUM", .5/2048, add(.5, div(lat, 180))), "Last valid row")
-    uv = g.xyz((u, v, 0.), "Body coordinates")
-    eye = g.node("CameraData", "Finite viewing distance")
-    toward = vec("NORMALIZE", plus(g.P, scale(g.V, div(eye.outputs["View Distance"], UNIT))), name="Center to camera")
-    tr = g.smooth(.005, .20, sub(1, dot(toward, g.L)), "Phase response")
-    mu = g.pos(dot(g.V, norm), "View cosine")
-    d = dot(g.L, norm, "Solar cosine")
-
-    g.block("02    Rotation B    /    packed atmospheric fields", TEAL)
-    weather = packed("10 Nov 2022 B   •   Δφ, fine structure, clouds, hood", active_field()[::-1])
-    rgb, cap = g.image(weather, uv)
-    warp, detail, cloud = split(rgb, "Displacement • detail • two clouds")
-    lat = add(lat, mul(g.val("Contour displacement", 1.), warp), "Warped latitude")
-    detail = mul(g.val("C22b contrast", 1.), detail)
-    cloud = mul(g.val("Cloud strength", 1.), cloud)
-    cap = mul(g.val("Northern haze", 1.), cap)
-    def bell(center, width):
-        return g.ext(mul(.5, pw(div(sub(lat, center), width), 2)), f"{center:g}°  /  width {width:g}°")
-
-    g.block("03    Color    /    polar haze, collar and winter extension", BLUE)
-    base = plus((.618,.874,1.), scale((.159,.071,-.009), cap), "Background + hood")
-    base = plus(base, scale((.014,.008,.001), bell(30.8,3.8)))
-    base = plus(base, scale((-.013,-.006,-.002), bell(36.8,2.0)))
-    base = plus(base, scale((.018,.016,.013), mul(g.val("Collar strength",1.),bell(47.8,1.15))))
-    winter = g.smooth(20.,67.,mul(-1,lat),"Southern wash")
-    base = plus(base, scale((.036,.018,-.002),mul(winter,g.val("Southern haze",1.))))
-    gray = dot(base, Y, "Linear luminance")
-    base = g.blend(g.xyz([gray]*3), base, add(1.,mul(.145,tr)), "Shared ice-giant chroma")
-    base = plus(base, scale((.049,.024,.005),mul(tr,sub(cap,.54))),"Haze in oblique light")
-    oblique = add(mul(.019,bell(48,2.9)),mul(-.022,bell(37,2.4)))
-    oblique = add(oblique,add(mul(.009,bell(29,2.1)),mul(-.008,bell(16,4.))))
-    detail = add(detail,mul(tr,oblique),"Phase-conditioned contrast")
-
-    g.block("04    Slant paths    /    colored attenuation", TEAL)
-    day = add(g.pos(d),mul(.010,pw(g.pos(sub(1.,div(m("ABSOLUTE",d),.04))),2)), "Soft horizon")
-    def column(a):
-        return m("INVERSE_SQRT",add(.0025,mul(.9975,mul(a,a))))
-    depth = sub(add(column(mu),column(day)),2.,"Excess path")
-    keep = g.ext(mul(g.val("Extinction",.045,.2),depth),"Transmission")
-    tex = plus(scale(base,add(1.,mul(detail,keep))),scale((.117,.060,.024),mul(cloud,keep)),"Cloud signal")
-    haze = g.blend(tex,(.61,.823,.938),mul(.56,sub(1.,keep)),"Haze source")
-
-    g.block("05    Reflected light    /    regularized Minnaert response", HONEY)
-    view = m("MAXIMUM",mu,.12)
-    inc = g.xyz([mul(pw(day,k),pw(view,mul((k-1.),sub(1.,mul(tr,.94))))) for k in (.755,.801,.839)],"Spectral incidence")
-    limb = sub(1.,mul(g.val("Edge attenuation",.73,1.),g.ext(pw(div(mu,add(.142,mul(.11,tr))),1.6))),"Grazing path")
-    out = scale(vec("MULTIPLY",haze,inc),mul(sub(.927,mul(.088,tr)),limb))
-    out = plus(out,scale((.0002,.00052,.00078),g.smooth(-.1,0.,d,"Twilight")))
-
-    g.block("06    Camera    /    nominal curve inversion before ring transit", WINE)
-    h = vec("MAXIMUM",vec("SUBTRACT",out,.82),0.)
-    t = plus(vec("MINIMUM",out,.82),vec("DIVIDE",scale(h,.098),plus(h,.098)),"Soft shoulder")
+    g, t, _, _ = cloud_field(ob, sun, master, "06    Camera    /    nominal curve inversion before ring transit")
+    plus, scale, vec, split, m = g.plus, g.scale, g.vec, g.split, g.m
     a = plus(2.51,scale(t,-2.43))
     b = plus(.03,scale(t,-.59))
     root = g.xyz([m("SQRT",w) for w in split(plus(vec("MULTIPLY",b,b),scale(vec("MULTIPLY",a,t),.56)))],"Quadratic root")
@@ -344,7 +265,7 @@ def audit(sc,dest):
     decoded=np.empty(2048*4096*4,dtype=np.float32)
     src.pixels.foreach_get(decoded)
     fresh=decoded.reshape((2048,4096,4))[::-1]
-    assert np.array_equal(fresh,active_field()),np.abs(fresh-active_field()).max()
+    assert np.array_equal(fresh,active_field(master)),np.abs(fresh-active_field(master)).max()
     data={"blender":B.app.version_string,"fieldSHA256":hashlib.sha256(fresh.tobytes()).hexdigest(),
           "profileSHA256":hashlib.sha256(B.data.images[profile.name].packed_file.data).hexdigest(),
           "nodes":{g.name:len(g.nodes) for g in B.data.node_groups},
