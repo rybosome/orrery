@@ -88,7 +88,7 @@ function start(config: Config) {
       : 1
   const ringedClouds = Boolean(config.files.beam || giantClouds?.maps.preview.beam)
   const giant = !!config.files.optics || !!giantClouds || !!venus
-  const radiance = ringedClouds || !!venus
+  const radiance = ringedClouds || !!venus || !!uranusWeather
   document.querySelector('h1')!.textContent = target.style.label ?? target.id
   const files = uranusWeather
     ? { level: config.level, fields: uranusWeather[config.level] ?? uranusWeather.preview }
@@ -121,7 +121,9 @@ function start(config: Config) {
         coverage: giantClouds?.profile === 'neptune' ? 'Cloud signal' : 'Coverage',
         opticalDepth: giantClouds?.profile === 'neptune' ? 'Haze field' : 'Optical depth',
       }
-    : { clear: 'Surface only' }
+    : uranusWeather
+      ? { clear: 'Weather only', rings: 'Rings alone', ringShadow: 'Cast shadow only' }
+      : { clear: 'Surface only' }
   if (wet) {
     display.add(new Option('Neutral light', 'neutral'))
     for (const [key, [label]] of Object.entries(wetLayers)) layer.add(new Option(label, key))

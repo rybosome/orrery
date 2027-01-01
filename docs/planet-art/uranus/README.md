@@ -1,10 +1,10 @@
 # Uranus in northern spring
 
-[Approved benchmark](benchmark/) · [Rebuild v02](../../../tools/planet-art/uranus/README.md) · [Blender studio and cameras](../../../tools/planet-art/uranus/studio/README.md) · [Sources](../../../CREDITS.md)
+[Following Epsilon · rings v01](rings/README.md) · [C22b weather](benchmark/) · [Rebuild v02](../../../tools/planet-art/uranus/README.md) · [Blender studio and cameras](../../../tools/planet-art/uranus/studio/README.md) · [Sources](../../../CREDITS.md)
 
-![Uranus in the material preview with the pale northern haze and fine rings at normal exposure](system.png)
+![The pale northern haze and Epsilon in the November Sol view](rings/nov.png)
 
-In Sol, choose **Controls → Guides → Focus → Uranus**. The starting view faces the quieter southern hemisphere. Set the clock to 10 November 2022 around 11:10 UTC and refocus to see the sunlit north. Open **Inspect → Research & art** for the observations and assumptions. [The browser test](../../../e2e/uranus.spec.ts) restores the northern camera directly.
+In Sol, choose **Controls → Guides → Focus → Uranus**. The starting view faces the quieter southern hemisphere. Follow Epsilon from the dark sky on the left across the brighter Milky Way. Set the clock to 10 November 2022 around 11:10 UTC and refocus to see the sunlit north. Open **Inspect → Research & art** for the observations and assumptions. [The browser test](../../../e2e/uranus.spec.ts) restores the northern camera directly.
 
 ## What to look for
 
@@ -19,7 +19,7 @@ The small disk should show the pale haze even when the two clouds disappear. The
 | [164° E, 41.5° N](benchmark/cloud164.png) and [188° E, 34° N](benchmark/cloud188.png) | The lower wisp is brighter. The two lie on opposite sides of the texture seam.                                                                                                                                        |
 | [Bright limb](benchmark/limb.png) and [terminator](benchmark/dusk.png)                | Fine detail fades along a longer path through the haze. The lit edge stays colored.                                                                                                                                   |
 | [South](benchmark/south.png)                                                          | Most of the weather below 30° S is inferred. Keep it quiet.                                                                                                                                                           |
-| [Ring transit](benchmark/thread-crop.png)                                             | At normal exposure a thin arc against the sky darkens over the disk. Judge its width at one image pixel per display pixel.                                                                                            |
+| [Ring transit](rings/transit.png)                                                     | The M transit governs the foreground and shadows. The [original C22b transit](benchmark/thread-crop.png) records the previous rings.                                                                                  |
 
 ## Observations and reconstruction
 
@@ -29,19 +29,19 @@ Visible color follows [Irwin et al. (2024), Fig. 7](https://doi.org/10.1093/mnra
 
 The weather stays fixed in IAU_URANUS at every date. North is +Z even with retrograde spin. Longitudes increase from +X toward +Y. Cloud coordinates use planetographic latitude on the 25,559 × 24,973 km figure. The camera and Sun use planetocentric latitude. SPICE moves the body and changes the illumination. A 1986 view therefore shows southern summer lighting on the same 2022 atmosphere. A seasonal interpolation would require independent constraints on weather development.
 
-The [PDS ring table](https://pds-rings.seti.org/uranus/uranus_rings_table.html) underlies the existing [coverage profile](../../../scripts/ring-coverage.mjs). The ten components share one equatorial plane. Circular averaging omits Epsilon’s eccentricity, variation in width and azimuthal structure. The sheet casts no mutual shadows with the globe. Subpixel arcs can disappear near a plane crossing.
+The [ring artwork](rings/README.md) adds the changing width and precession of Epsilon, nine finer strands and mutual shadows. The [earlier system portrait](system.png) records the historical coverage profile.
 
 ## Checks and cost
 
-Run the [matched camera checks](../../../tools/planet-art/uranus/studio/README.md) against the full material. In the reference Chromium Metal run the 95th percentile of absolute RGB differences was at most one 8-bit level in each of the ten comparisons. Motion and oblique views can expose sampling differences at silhouettes. The 2048-wide full map saves 1,928,912 bytes and 32 MiB of mipmapped storage relative to the 4096-wide trial.
+Run the [matched camera checks](../../../tools/planet-art/uranus/studio/README.md#viewer) against the full material. In Chromium Metal, the 95th percentile of absolute RGB differences stayed within one 8-bit level for the nine C22b weather views. Peak differences across the eight M preview images were at most two levels. The [Sol check](../../../tools/planet-art/uranus/rings/README.md) also restores the sky and the descent.
 
-| Direct view | Weather and ring files | Resident weather with mipmaps |
-| ----------- | ---------------------: | ----------------------------: |
-| Startup     |           28,898 bytes |                      0.17 MiB |
-| Medium      |          305,125 bytes |                      2.83 MiB |
-| Full        |          885,980 bytes |                     10.83 MiB |
+| Direct view | Weather files | Resident weather with mipmaps |
+| ----------- | ------------: | ----------------------------: |
+| Startup     |  28,742 bytes |                      0.17 MiB |
+| Medium      | 304,969 bytes |                      2.83 MiB |
+| Full        | 885,824 bytes |                     10.83 MiB |
 
-The preview stays resident. The table counts a direct visit to each tier. Moving from medium to full also transfers the earlier map. On one M4 Pro run in Chromium Metal, median frame submission intervals stayed at 8.3 ms and close-view p95 changed from 9.5 to 10.2 ms. These measurements exclude network variability and do not predict performance on phones.
+The preview stays resident. The table counts a direct visit to each tier. Moving from medium to full also transfers the earlier map. The rings request no texture. In Chromium on an M4 Pro the change added about 0.32–0.43 ms per frame in paired batches. Budget 0.5 ms and leave 1.2 ms of headroom given higher GPU timer readings. Small viewports and multiple pixel ratios were checked on desktop hardware.
 
 ## Credit
 

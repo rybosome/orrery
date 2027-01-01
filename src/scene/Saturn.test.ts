@@ -205,7 +205,7 @@ it('preserves diagnostics and separate program identities while repeatedly evict
   expect(j.mesh.material.customProgramCacheKey()).toBe('orrery-giant-atmosphere-v1')
   expect(a.mesh.material.customProgramCacheKey()).not.toBe(j.mesh.material.customProgramCacheKey())
   expect(u.detail?.level()).toBe('preview')
-  expect(u.mesh.material.customProgramCacheKey()).toBe('orrery-uranus-2022-v1')
+  expect(u.mesh.material.customProgramCacheKey()).toBe('orrery-uranus-M-v1')
   const r = ring(a)
   for (let n = 0; n < 16; n++) {
     const [near, far] = n % 2 ? [a, j] : [j, a]

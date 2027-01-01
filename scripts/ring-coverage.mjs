@@ -3,6 +3,8 @@ import { createHash } from 'node:crypto'
 import { readFileSync, writeFileSync } from 'node:fs'
 import { PNG } from 'pngjs'
 
+// Rebuild the historical profiles, including the C22b Uranus transit.
+// Current Uranus renders use src/scene/uranusRings.glsl.
 // At repo root, pass the unmodified NASA PDS table to:
 // node scripts/ring-coverage.mjs /path/to/UVIS_HSP_2008_359_BETCRU_I_TAU10KM.TAB
 // https://pds-rings.seti.org/holdings/volumes/COUVIS_8xxx/COUVIS_8001/data/UVIS_HSP_2008_359_BETCRU_I_TAU10KM.TAB

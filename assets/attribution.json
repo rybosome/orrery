@@ -317,6 +317,27 @@
       "url": "https://github.com/rybosome/orrery/tree/main/tools/planet-art/uranus"
     },
     {
+      "id": "uranus-iss",
+      "creator": "Voyager 2 ISS, NASA/JPL-Caltech and NASA PDS Ring-Moon Systems Node",
+      "credit": "M. R. Showalter, M. K. Gordon and D. Olson (2013), [VG2-U-ISS-2/3/4/6-PROCESSED-V1.0](https://doi.org/10.17189/1522427). Clear-filter frames C2679007, C2682250 and C2684718 from 22–24 January 1986 provided checks on reflected light and extinction. C2685219 guided the appearance of backlit dust. The illustrations contain no spacecraft image pixels.",
+      "rights": "NASA",
+      "url": "https://pds-rings.seti.org/voyager/iss/calib_images.html"
+    },
+    {
+      "id": "uranus-pps",
+      "creator": "Voyager 2 PPS, NASA and NASA PDS Ring-Moon Systems Node",
+      "credit": "M. R. Showalter (2003), VG2-SR/UR/NR-PPS-2/4-OCC-V1.0, volume VG_2801. The 1 km optical depth profiles PU1P01EE and PU2P01EE from 24 January 1986 sample Epsilon as σ Sgr and β Per emerge from behind it. Orrery resamples and normalizes both profiles. The two ingress cuts, PU1P01EI and PU2P01EI, provide independent width checks. [NASA science data terms](https://science.data.nasa.gov/about/license).",
+      "rights": "NASA",
+      "url": "https://pds-rings.seti.org/voyager/pps/profiles.html"
+    },
+    {
+      "id": "uranus-ring-model",
+      "creator": "Orrery",
+      "credit": "Following Epsilon. Benchmark M and the v01 ring model. The orbit and width follow [French et al. (2024)](https://arxiv.org/abs/2401.04634). [Karkoschka (2001)](https://doi.org/10.1006/icar.2001.6596) guides the visible phase response. The scattering gains and the interpolation between two stellar crossings are artistic choices. [Rebuild and verification](tools/planet-art/uranus/rings/README.md).",
+      "rights": "Orrery",
+      "url": "https://github.com/rybosome/orrery/tree/main/tools/planet-art/uranus/rings"
+    },
+    {
       "id": "venus",
       "creator": "USGS",
       "credit": "Magellan global mosaic of Venus, colorized radar imagery.",
@@ -1909,7 +1930,7 @@
       "sources": [
         "uranus-ring-table"
       ],
-      "description": "Uranus ring coverage",
+      "description": "Legacy Uranus ring coverage for the C22b transit",
       "modifications": "Integrated representative normal blocked fractions for ten circularized narrow rings into a 4096 × 1 profile.",
       "generatedBy": "scripts/ring-coverage.mjs",
       "sha256": "7f80794dd030e557a4d699c656a067ba103b6b4fd9cbd5492a46c5bc4f374b0f"
@@ -1921,7 +1942,7 @@
       "sources": [
         "uranus-rings"
       ],
-      "description": "Uranus ring texture",
+      "description": "Legacy Uranus ring texture",
       "modifications": "Collapsed a cropped band into a radial opacity profile. Resized to 512 × 64."
     },
     {
@@ -2611,6 +2632,228 @@
       ],
       "modifications": "Rendered the reconstructed atmosphere and ten narrow circular rings in the Orrery material preview.",
       "sha256": "e5a89b15eb4d0922a0727a0259bb37bd9016f57e09c84a1ccfff0771f400d428"
+    },
+    {
+      "path": "docs/planet-art/uranus/rings/arrival.png",
+      "description": "Uranus ring benchmark M · First focus in Sol",
+      "origin": "derived",
+      "sources": [
+        "uranus-ring-model",
+        "uranus-pps",
+        "uranus-iss",
+        "uranus-ring-table",
+        "uranus-weather",
+        "opal-uranus-2022"
+      ],
+      "modifications": "Rendered the ring profiles and reconstructed C22b atmosphere against the procedural sky in Sol.",
+      "sha256": "4709296371e5a314f954bf4e44cf38fe75a2e92b55f245a73e226a39ecfe60e0"
+    },
+    {
+      "path": "docs/planet-art/uranus/rings/veil.png",
+      "description": "Uranus ring benchmark M · Epsilon against the Milky Way",
+      "origin": "derived",
+      "sources": [
+        "uranus-ring-model",
+        "uranus-pps",
+        "uranus-iss",
+        "uranus-ring-table",
+        "uranus-weather",
+        "opal-uranus-2022"
+      ],
+      "modifications": "Rendered the ring profiles and reconstructed C22b atmosphere against the procedural sky in Sol.",
+      "sha256": "c2c81a5840a9f6340d90d6616161885cdcc682046fce88f778c5558de5cdccea"
+    },
+    {
+      "path": "docs/planet-art/uranus/rings/plane.png",
+      "description": "Uranus ring benchmark M · Near the plane of the rings",
+      "origin": "derived",
+      "sources": [
+        "uranus-ring-model",
+        "uranus-pps",
+        "uranus-iss",
+        "uranus-ring-table",
+        "uranus-weather",
+        "opal-uranus-2022"
+      ],
+      "modifications": "Rendered the ring profiles and reconstructed C22b atmosphere against the procedural sky in Sol.",
+      "sha256": "cd6a99dcc9eb5d766665f9f66ba1efe302bb20dbda6f23c2e3b753d95cf28055"
+    },
+    {
+      "path": "docs/planet-art/uranus/rings/cross.png",
+      "description": "Uranus ring benchmark M · Low transit over the southern hemisphere",
+      "origin": "derived",
+      "sources": [
+        "uranus-ring-model",
+        "uranus-pps",
+        "uranus-iss",
+        "uranus-ring-table",
+        "uranus-weather",
+        "opal-uranus-2022"
+      ],
+      "modifications": "Rendered the ring profiles and reconstructed C22b atmosphere against the procedural sky in Sol.",
+      "sha256": "1f1c9a37ded0a2a515e58a2b42f8bfaf5f9d25e5f0817cc0c9f397cefe17d1c4"
+    },
+    {
+      "path": "docs/planet-art/uranus/rings/arc.png",
+      "description": "Uranus ring benchmark M · Epsilon crossing the limb",
+      "origin": "derived",
+      "sources": [
+        "uranus-ring-model",
+        "uranus-pps",
+        "uranus-iss",
+        "uranus-ring-table",
+        "uranus-weather",
+        "opal-uranus-2022"
+      ],
+      "modifications": "Rendered the ring profiles and reconstructed C22b atmosphere against the procedural sky in Sol.",
+      "sha256": "076fbb079003a4f485fd4540e2b6baa8231086aa39bfe2d192b34139bf6cc362"
+    },
+    {
+      "path": "docs/planet-art/uranus/rings/transit.png",
+      "description": "Uranus ring benchmark M · The C22b camera with the new rings",
+      "origin": "derived",
+      "sources": [
+        "uranus-ring-model",
+        "uranus-pps",
+        "uranus-iss",
+        "uranus-ring-table",
+        "uranus-weather",
+        "opal-uranus-2022"
+      ],
+      "modifications": "Rendered the ring profiles, foreground transmission and shadows with the reconstructed C22b atmosphere in the body preview.",
+      "sha256": "7a5b613c22f4be1b863e466d454c764af887e8c9c285fa6653e44202babf389d"
+    },
+    {
+      "path": "docs/planet-art/uranus/rings/shadow.png",
+      "description": "Uranus ring benchmark M · Epsilon entering the shadow of Uranus",
+      "origin": "derived",
+      "sources": [
+        "uranus-ring-model",
+        "uranus-pps",
+        "uranus-iss",
+        "uranus-ring-table",
+        "uranus-weather",
+        "opal-uranus-2022"
+      ],
+      "modifications": "Rendered the ring profiles, foreground transmission and shadows with the reconstructed C22b atmosphere in the body preview.",
+      "sha256": "9496efb685926109f84f37cb6be43a6a9bbc252740c9162d09a4cb7934a1e56a"
+    },
+    {
+      "path": "docs/planet-art/uranus/rings/day.png",
+      "description": "Uranus ring benchmark M · The sunlit face of the rings",
+      "origin": "derived",
+      "sources": [
+        "uranus-ring-model",
+        "uranus-pps",
+        "uranus-iss",
+        "uranus-ring-table",
+        "uranus-weather",
+        "opal-uranus-2022"
+      ],
+      "modifications": "Rendered the ring profiles, foreground transmission and shadows with the reconstructed C22b atmosphere in the body preview.",
+      "sha256": "ed504eeaef264abbf1862c239ede2ca6717aa7fc4b83ca63c182e6d9ab6143ee"
+    },
+    {
+      "path": "docs/planet-art/uranus/rings/back.png",
+      "description": "Uranus ring benchmark M · The opposite face of the rings",
+      "origin": "derived",
+      "sources": [
+        "uranus-ring-model",
+        "uranus-pps",
+        "uranus-iss",
+        "uranus-ring-table",
+        "uranus-weather",
+        "opal-uranus-2022"
+      ],
+      "modifications": "Rendered the ring profiles, foreground transmission and shadows with the reconstructed C22b atmosphere in the body preview.",
+      "sha256": "70a3b738dc8238681033698bc6e00de67a692dcccd7ba71592c8df6fd23d501f"
+    },
+    {
+      "path": "docs/planet-art/uranus/rings/intersection.png",
+      "description": "Uranus ring benchmark M · Foreground strands and their shadows",
+      "origin": "derived",
+      "sources": [
+        "uranus-ring-model",
+        "uranus-pps",
+        "uranus-iss",
+        "uranus-ring-table",
+        "uranus-weather",
+        "opal-uranus-2022"
+      ],
+      "modifications": "Rendered the ring profiles, foreground transmission and shadows with the reconstructed C22b atmosphere in the body preview.",
+      "sha256": "6f7cb98c3120aaed3cbcbcf4e2ec1d3b27aa5cb65c32c1dac93a8aea8da2840b"
+    },
+    {
+      "path": "docs/planet-art/uranus/rings/nov.png",
+      "description": "Uranus ring benchmark M · The open rings in northern spring",
+      "origin": "derived",
+      "sources": [
+        "uranus-ring-model",
+        "uranus-pps",
+        "uranus-iss",
+        "uranus-ring-table",
+        "uranus-weather",
+        "opal-uranus-2022"
+      ],
+      "modifications": "Rendered the ring profiles and reconstructed C22b atmosphere against the procedural sky in Sol.",
+      "sha256": "9c6f2ef33e9f86c87c474bcbbf25482e3b54846cd3b6c1062d69fa71cdacfd31"
+    },
+    {
+      "path": "docs/planet-art/uranus/rings/north150.png",
+      "description": "Uranus ring benchmark M · The northern globe at 150 pixels",
+      "origin": "derived",
+      "sources": [
+        "uranus-ring-model",
+        "uranus-pps",
+        "uranus-iss",
+        "uranus-ring-table",
+        "uranus-weather",
+        "opal-uranus-2022"
+      ],
+      "modifications": "Rendered the ring profiles and reconstructed C22b atmosphere against the procedural sky in Sol.",
+      "sha256": "17f3f18e9264f595ed61fe180da362986e4d2002594a4b070b81afb2d645566b"
+    },
+    {
+      "path": "docs/planet-art/uranus/rings/family.png",
+      "description": "Uranus ring benchmark M · Inner strands and the broad side of Epsilon",
+      "origin": "derived",
+      "sources": [
+        "uranus-ring-model",
+        "uranus-pps",
+        "uranus-iss",
+        "uranus-ring-table",
+        "uranus-weather",
+        "opal-uranus-2022"
+      ],
+      "modifications": "Rendered the ring profiles, foreground transmission and shadows with the reconstructed C22b atmosphere in the body preview.",
+      "sha256": "7b4f643b1b4219b0e27c59be94eb651cd37afe22e3ce3639e49afb0271350ee9"
+    },
+    {
+      "path": "docs/planet-art/uranus/rings/epsilon.png",
+      "description": "Uranus ring benchmark M · Light through the middle of Epsilon",
+      "origin": "derived",
+      "sources": [
+        "uranus-ring-model",
+        "uranus-pps",
+        "uranus-iss",
+        "uranus-ring-table",
+        "uranus-weather",
+        "opal-uranus-2022"
+      ],
+      "modifications": "Rendered the ring profiles, foreground transmission and shadows with the reconstructed C22b atmosphere in the body preview.",
+      "sha256": "30da07564974d25a40335423997776146682e6753e53d665843070d83a9eb81f"
+    },
+    {
+      "path": "docs/planet-art/uranus/rings/ridges.png",
+      "description": "Uranus ring benchmark M · Structure across the broad side of Epsilon",
+      "origin": "derived",
+      "sources": [
+        "uranus-ring-model",
+        "uranus-pps",
+        "uranus-iss"
+      ],
+      "modifications": "Rendered the 32 radial intervals of the wide Epsilon profile under staged illumination.",
+      "sha256": "718730e1827799aa6fe13a00f6b5cd865d6054d452003ce71f1a9d93fb5295c4"
     },
     {
       "path": "docs/trappist-1f.png",

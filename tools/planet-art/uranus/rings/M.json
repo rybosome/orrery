@@ -1,0 +1,141 @@
+{
+  "id": "M",
+  "version": 1,
+  "title": "Following Epsilon",
+  "sequence": [
+    "arrival",
+    "veil",
+    "orbit",
+    "plane",
+    "cross",
+    "arc",
+    "transit",
+    "shadow",
+    "day",
+    "back",
+    "intersection",
+    "nov",
+    "north150",
+    "family",
+    "epsilon",
+    "ridges"
+  ],
+  "portrait": {
+    "id": "C22b",
+    "epoch": "November 2022",
+    "equatorKm": 25559,
+    "poleKm": 24973,
+    "unitKm": 25362,
+    "frame": "IAU_URANUS",
+    "time": "Body-fixed static weather with PCK orientation"
+  },
+  "epsilon": {
+    "aKm": 51149.279,
+    "aeKm": 405.894,
+    "shape": "r=a*(1-e*e)/(1+e*cos(f)), e=ae/a, f measured from projected periapse",
+    "widthKm": "58.574 - 38.712*cos(f)",
+    "maxOuterKm": 51603.816,
+    "meanNormalTau": "43 / widthKm",
+    "bins": "Equal radial fractions from inner to outer edge. Multiply mean by mix(narrow,broad,smoothstep(23,94,widthKm)).",
+    "narrow": [
+      0.1471046, 0.4599846, 0.6451512, 0.5876573, 0.8216568, 0.9479602, 1.048049, 1.0466492, 1.0557353, 1.030498,
+      0.9452624, 0.8282894, 0.8979514, 0.9871116, 0.9243646, 0.8542418, 0.8965542, 1.0633909, 1.0556411, 1.1935909,
+      1.3626776, 1.6423847, 2.4806788, 2.4169748, 1.7427764, 0.9934871, 1.0709295, 1.0848665, 0.7436595, 0.5390177,
+      0.3475545, 0.1381483
+    ],
+    "broad": [
+      1.762694, 1.260091, 1.1969046, 1.0045438, 0.799371, 0.7594041, 0.7097703, 0.8972729, 0.5598593, 0.9097041,
+      0.6984896, 0.6135899, 0.6212125, 0.7298324, 0.6532671, 0.4142272, 0.8080737, 0.6561515, 0.9005669, 1.3179226,
+      1.518891, 0.8835009, 1.4975378, 1.6954687, 1.8687441, 1.1850859, 1.0199669, 0.7837575, 1.0039851, 0.9518353,
+      0.9720132, 1.3462653
+    ],
+    "normalEquivalentOpaqueWidthKm": [16.289308602393007, 33.97479272684027],
+    "source": "pps.json",
+    "sheet": "Viewer equator. Aligned edges. No vertical rim."
+  },
+  "time": {
+    "etEpoch": -440208000,
+    "epoch": "1986-01-19 12:00:00 TDB",
+    "longitudeDeg": 307.076,
+    "advanceDegPerDay": 1.3632575,
+    "periodDays": 264.07336838418274,
+    "positivePoleJ2000RaDecDeg": [77.311327, 15.172795],
+    "rule": "Use absolute ET, pause, jump or reverse without integration. X=normalize(J2000 north cross P), Y=P cross X. Rotate X about P by longitudeDeg + advanceDegPerDay*(ET-etEpoch)/86400, transform to body and normalize XY."
+  },
+  "circularUniformInner": [
+    {
+      "name": "6",
+      "radiusKm": 41838,
+      "widthKm": 1.53,
+      "normalTau": 0.3
+    },
+    {
+      "name": "5",
+      "radiusKm": 42234,
+      "widthKm": 2.28,
+      "normalTau": 0.5
+    },
+    {
+      "name": "4",
+      "radiusKm": 42571,
+      "widthKm": 2.33,
+      "normalTau": 0.3
+    },
+    {
+      "name": "Alpha",
+      "radiusKm": 44718,
+      "widthKm": 8.46,
+      "normalTau": 0.4
+    },
+    {
+      "name": "Beta",
+      "radiusKm": 45661,
+      "widthKm": 9.49,
+      "normalTau": 0.3
+    },
+    {
+      "name": "Eta",
+      "radiusKm": 47176,
+      "widthKm": 1.6,
+      "normalTau": 0.4
+    },
+    {
+      "name": "Gamma",
+      "radiusKm": 47627,
+      "widthKm": 2.15,
+      "normalTau": 0.3
+    },
+    {
+      "name": "Delta",
+      "radiusKm": 48300,
+      "widthKm": 4.6,
+      "normalTau": 0.5
+    },
+    {
+      "name": "Lambda",
+      "radiusKm": 50024,
+      "widthKm": 2.3,
+      "normalTau": 0.1
+    }
+  ],
+  "light": {
+    "linearGainEpsilon": 1.65,
+    "linearGainInner": 5.825,
+    "linearTint": [1.02, 1, 0.985],
+    "phaseDegrees": "q=0.05*10^(-0.4*(0.030*alpha+0.5*alpha/(8+alpha)))",
+    "lambdaExtra": "Add 0.095 * max(0,-cos(alpha))^65 to gained q, with angle converted to radians. Illustrative only.",
+    "law": "Compute local reflected/transmitted single scattering and slant attenuation per bin before filtering. No background sampling in material.",
+    "solarRadiusKm": 695700,
+    "sketchFootprintSigmaPx": 0.4
+  },
+  "omissions": [
+    "Zeta",
+    "Nu",
+    "Mu",
+    "uniform dust veil",
+    "clumps and particle patterns",
+    "inclined or eccentric inner orbits and distinct shoulders",
+    "fine edge modes",
+    "vertical thickness"
+  ]
+}
